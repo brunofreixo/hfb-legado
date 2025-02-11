@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Clínica Incluir</title>
+  <title>HFB WEB | HOME</title>
 
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css"> 
