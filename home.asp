@@ -28,7 +28,7 @@ abre_conexao()
 
   <div class="home-content-wrapper">
     <div class="background-farmacia-container">
-      <img class="background-farmacia-img" src="dist/img/farmacia.jpg">
+      <img class="background-farmacia-img" src="dist/img/emergencia.jpg">
     </div>
   </div>
 

@@ -277,7 +277,7 @@ tipo = request.form("tipo")
 										</div>
 										<div class="row">
 											<div class="col-md-12">
-												<label>Diagnóstico</label>
+												<label>Justificativa do Parecer</label>
 												<textarea class="form-control" name="diagnostico" placeholder="Digite o diagnóstico do paciente" rows="4" <%if not isnull(rsquery("data_saida")) then response.write "readonly" end if%>><%response.write rsquery("diagnostico")%></textarea>
 											</div>
 										</div>
