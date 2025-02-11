@@ -73,6 +73,11 @@ dados = request.form("dados")
 if dados = "" then
 	dados = "entrada"
 end if
+desfecho = request.form("desfecho")
+if desfecho = "" then
+	desfecho = "s, n"
+end if
+classificacao = request.form("classificacao")
 %>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
@@ -119,6 +124,7 @@ end if
               <div class="card-body">
 			  
 				<form name="form" method="post">
+					<input type="hidden" name="flag" value="s">
 					<div class="row">
 						
 						<div class="col-md-12">
@@ -194,7 +200,7 @@ end if
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-md-4">
+								<div class="col-md-2">
 									<div class="custom-control custom-radio">
 									  <input class="custom-control-input" type="radio" id="customRadio1" name="dados" value="entrada" <%if dados = "entrada" then response.write "checked" end if%>>
 									  <label for="customRadio1" class="custom-control-label">Dados entrada</label>
@@ -203,6 +209,27 @@ end if
 									  <input class="custom-control-input" type="radio" id="customRadio2" name="dados" value="saida" <%if dados = "saida" then response.write "checked" end if%>>
 									  <label for="customRadio2" class="custom-control-label">Dados destino</label>
 									</div>
+								</div>
+								<div class="col-md-2">
+									<div class="custom-control custom-checkbox">
+									  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
+									  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+									</div>
+									<div class="custom-control custom-checkbox">
+									  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
+									  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+									</div>
+								</div>
+								<div class="col-md-2">
+									<label>Classificação de risco</label>
+									<select class="form-control" name="classificacao">
+										<option></option>
+										<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
+										<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
+										<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
+										<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
+										<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
+									</select>
 								</div>
 							</div>
 
@@ -216,7 +243,7 @@ end if
 				</form>
 			  </div>
 			  <div class="card-body">
-                <table id="example1" class="table table-bordered table-striped display nowrap">
+                <table id="example1" class="table table-bordered table-striped display">
                   <thead>
                     <tr>
 						<%if dados = "entrada" then%>
@@ -227,6 +254,7 @@ end if
 						  <th>Hora Des.</th>
 						<%end if%>
 						  <th>Paciente</th>
+						  <th>Class. Risco</th>
 						  <th>Pront.</th>
 						  <th>Boletim</th>
 						<%if dados = "entrada" then%>
@@ -241,7 +269,7 @@ end if
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.prontuario, M.boletim, M.turno_entrada, P.nome, P.data_nasc, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
+				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.prontuario, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
 				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
@@ -255,6 +283,17 @@ end if
 				  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
 				  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
+				  if classificacao <> "" then sqlstmt = sqlstmt & " and M.classificacao = '" & classificacao & "'" end if
+				  
+				  if desfecho = "s, n" or desfecho = "" then
+				  else
+					  if instr(desfecho,"s") > 0 then 
+						sqlstmt = sqlstmt & " and (M.data_saida <> '' or not isnull(M.data_saida)) "
+					  end if
+					  if instr(desfecho,"n") > 0  then
+						sqlstmt = sqlstmt & " and (M.data_saida = '' or isnull(M.data_saida)) "
+					  end if
+				  end if
 				  
 				  if dataini <> "" then 
 					sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
@@ -298,6 +337,27 @@ end if
 							end if
 						end if
 					end if
+					
+					classificacao = rsquery("classificacao")
+					if classificacao = "AZUL" then
+						corclass = "info"
+					else
+						if classificacao = "VERDE" then
+							corclass = "success"
+						else
+							if classificacao = "AMARELO" then
+								corclass = "warning"
+							else
+								if classificacao = "LARANJA" then
+									corclass = "orange"
+								else
+									if classificacao = "VERMELHO" then
+										corclass = "danger"
+									end if
+								end if
+							end if
+						end if
+					end if
 				  %>
 					<tr>
 						<%if dados = "entrada" then%>
@@ -308,6 +368,7 @@ end if
 						  <td><%response.write rsquery("hora_saida") & "(" & rsquery("turno_saida") & ")"%></td>
 						<%end if%>
 						  <td><%response.write rsquery("nome")%></td>
+						  <td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
 						  <td><%response.write rsquery("prontuario")%></td>
 						  <td><%response.write rsquery("boletim")%></td>
 						<%if dados = "entrada" then%>

@@ -61,7 +61,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.prontuario, M.diagnostico, M.queixa_principal, M.boletim, M.data_entrada, M.hora_entrada, M.turno_entrada, M.cod_especialidade, M.parecer, M.data_saida, M.hora_saida, M.turno_saida, M.diagnostico_desfecho, M.leito_saida, P.nome, O.origem, U.unidade, L.leito, L.codigo as cod_leito, E.especialidade, S.saida, U1.unidade as unidade_saida "
+sqlstmt = "SELECT M.prontuario, M.diagnostico, M.queixa_principal, M.classificacao, M.boletim, M.data_entrada, M.hora_entrada, M.turno_entrada, M.cod_especialidade, M.parecer, M.data_saida, M.hora_saida, M.turno_saida, M.diagnostico_desfecho, M.leito_saida, P.nome, O.origem, U.unidade, L.leito, L.codigo as cod_leito, E.especialidade, S.saida, U1.unidade as unidade_saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -217,6 +217,12 @@ tipo = request.form("tipo")
 											<label>Leito</label>
 											<select class="form-control" readonly>
 												<option><%response.write rsquery("leito")%></option>
+											</select>
+										</div>
+										<div class="col-md-3">
+											<label>Classificação de risco</label>
+											<select class="form-control" name="turno" readonly>
+												<option><%response.write rsquery("classificacao")%></option>
 											</select>
 										</div>
 										<div class="col-md-2">

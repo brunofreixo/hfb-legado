@@ -84,6 +84,7 @@ if especialidade = "" then
 	especialidade = 0
 end if
 queixa = request.form("queixa")
+classificacao = request.form("classificacao")
 %>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
@@ -251,6 +252,17 @@ queixa = request.form("queixa")
 									rsquery.movenext
 									wend
 									%>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<label>Classificação de risco</label>
+								<select class="form-control" name="classificacao">
+									<option></option>
+									<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
+									<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
+									<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
+									<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
+									<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
 								</select>
 							</div>
 							<div class="col-md-2">

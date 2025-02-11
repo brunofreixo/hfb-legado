@@ -38,8 +38,9 @@
 		end if
 		turno = request.form("turno")
 		queixa = request.form("queixa")
+		classificacao = request.form("classificacao")
 		
-		sqlstmt = "insert into movimentacoes (cod_paciente, prontuario, boletim, data_entrada, hora_entrada, cod_origem, cod_unidade_entrada, cod_leito_entrada, turno_entrada, queixa_principal, data_cadastro, hora_cadastro, cod_usuario_cadastro) values (" & paciente & ", " & prontuario & ", '" & boletim & "', '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", " & unidade & ", " & leito & ", '" & turno & "', '" & queixa & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ")"
+		sqlstmt = "insert into movimentacoes (cod_paciente, prontuario, boletim, data_entrada, hora_entrada, cod_origem, cod_unidade_entrada, cod_leito_entrada, turno_entrada, queixa_principal, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao) values (" & paciente & ", " & prontuario & ", '" & boletim & "', '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", " & unidade & ", " & leito & ", '" & turno & "', '" & queixa & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
