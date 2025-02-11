@@ -23,6 +23,7 @@
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
           <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
+		  <li class="nav-header">MENU</li>
           <li class="nav-item">
             <a href="movimentacao.asp" class="nav-link">
               <i class="nav-icon fas fa-medkit"></i>
@@ -35,8 +36,8 @@
               <p>Sair</p>
             </a>
 		  </li>
-      
-      <li class="nav-item">
+		  <li class="nav-header">PARÂMETROS</li>
+          <li class="nav-item">
             <a href="paciente.asp" class="nav-link">
               <i class="nav-icon fas fa-user-nurse"></i>
               <p>Pacientes</p>
