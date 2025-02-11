@@ -1,0 +1,89 @@
+  <!-- Main Sidebar Container -->
+  <aside class="main-sidebar sidebar-dark-primary elevation-4">
+    <!-- Brand Logo -->
+    <a href="home.asp" class="brand-link">
+      <img src="dist/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+      <span class="brand-text font-weight-light">HFB WEB</span>
+    </a>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <!-- Sidebar user (optional) -->
+      <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        <div class="image">
+          <img src="dist/img/avatar<%response.write session("avatar")%>.png" class="img-circle elevation-2" alt="User Image">
+        </div>
+        <div class="info">
+          <a href="#" class="d-block"><%response.write session("nome")%></a>
+        </div>
+      </div>
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+          <!-- Add icons to the links using the .nav-icon class
+               with font-awesome or any other icon font library -->
+		  <li class="nav-header">MENU</li>
+          <li class="nav-item">
+            <a href="movimentacao.asp" class="nav-link">
+              <i class="nav-icon fas fa-medkit"></i>
+              <p>Movimentações</p>
+            </a>
+          </li>
+		  <li class="nav-item">
+            <a href="logout.asp" class="nav-link">
+              <i class="nav-icon fas fa-times"></i>
+              <p>Sair</p>
+            </a>
+		  </li>
+		  <li class="nav-header">PARÂMETROS</li>
+          <li class="nav-item">
+            <a href="paciente.asp" class="nav-link">
+              <i class="nav-icon fas fa-user-nurse"></i>
+              <p>Pacientes</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="origens.asp" class="nav-link">
+              <i class="nav-icon fas fa-tree"></i>
+              <p>Origens</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="saida.asp" class="nav-link">
+              <i class="nav-icon fas fa-arrow-right"></i>
+              <p>Saida</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="procedimento.asp" class="nav-link">
+              <i class="nav-icon fas fa-stethoscope"></i>
+              <p>Procedimentos</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="unidade.asp" class="nav-link">
+              <i class="nav-icon fas fa-clinic-medical"></i>
+              <p>Unidades</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="leito.asp" class="nav-link">
+              <i class="nav-icon fas fa-bed"></i>
+              <p>Leitos</p>
+            </a>
+          </li>
+           <%if session("adm") = "S" then%>
+            <li class="nav-item">
+              <a href="usuario.asp" class="nav-link">
+                <i class="nav-icon fas fa-user"></i>
+                <p>Usuários</p>
+              </a>
+            </li>
+          <%end if%>       
+        </ul>
+      </nav>
+      <!-- /.sidebar-menu -->
+    </div>
+    <!-- /.sidebar -->
+  </aside>

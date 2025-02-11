@@ -1,0 +1,45 @@
+.production [class*=sidebar-dark-] 
+{
+    background-color: #343a40 !important;
+}
+
+.homologation [class*=sidebar-dark-] 
+{
+    background-color: #343a40 !important;
+}
+
+.development [class*=sidebar-dark-] 
+{
+    background-color: #343a40 !important;
+}
+
+textarea {
+    margin: 15px 0;
+    width: 50%;
+    height: 50px;
+}
+
+.rcbfocus:focus{
+    background-color: #e8f0fe;
+    transition: background-color 0.7s ease;
+}
+
+
+/* Pagina HOME */
+.home-content-wrapper
+{
+    height: 88vh !important;
+}
+
+.background-farmacia-container
+{
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.background-farmacia-img
+{
+    width: inherit;
+    height: inherit;
+    opacity: 0.5;
+}
