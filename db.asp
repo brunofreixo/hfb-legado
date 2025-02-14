@@ -37,7 +37,7 @@ sub pega_data()
 	sData(0) = Right("0" & sData(0), 2)
 	sData(1) = Right("0" & sData(1), 2)
 	wDataAtual = sData(0) & "/" & sData(1) & "/" & sData(2)
-	wDataAtualInvertida = sData(2) & "/" & sData(0)& "/" & sData(1)
+	wDataAtualInvertida = sData(2) & "/" & sData(1)& "/" & sData(0)
 	
 	wIPAtual=Request.ServerVariables("REMOTE_ADDR")
 end sub	

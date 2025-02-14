@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
 </head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
 <%
 abre_conexao()
@@ -58,7 +58,7 @@ if grafico <> "" then
 	set rsquery = conn.execute(sqlstmt)
 	
 	if not rsquery.eof then
-		label = grafico
+		label = ucase(grafico)
 %>
     <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
         <script type="text/javascript">
@@ -78,6 +78,7 @@ if grafico <> "" then
         var options = {
           title: '<%response.write label%>',
           is3D: true,
+		  /*pieSliceText: 'value',*/
         };
 
         var chart = new google.visualization.PieChart(document.getElementById('dashboard'));
@@ -118,170 +119,197 @@ end if
       <div class="container-fluid">
         <div class="row">
           <div class="col-12">
-            <div class="card">
-				<div class="card card-success">
-				  <div class="card-body">
+			<div class="card card-success">
+			  <div class="card-body">
+				<%
+				sqlstmt1 = "select U.unidade, sum(CASE WHEN L.status = 'LIVRE' THEN 1 ELSE 0 END) AS LIVRE, sum(CASE WHEN L.status = 'OCUPADO' THEN 1 ELSE 0 END) AS OCUPADO "
+				sqlstmt1 = sqlstmt1 & " from leitos L "
+				sqlstmt1 = sqlstmt1 & " left join unidades U on L.cod_unidade = U.codigo "
+				sqlstmt1 = sqlstmt1 & " group by U.unidade order by U.unidade"
+				set rsquery1 = conn.execute(sqlstmt1)
+				
+				fundo = "warning,info,success,danger"
+				fundo = split(fundo,",")	
+				%>
+				<!-- Small boxes (Stat box) -->
+				<div class="row">
 					<%
-					sqlstmt1 = "select U.unidade, sum(CASE WHEN L.status = 'LIVRE' THEN 1 ELSE 0 END) AS LIVRE, sum(CASE WHEN L.status = 'OCUPADO' THEN 1 ELSE 0 END) AS OCUPADO "
-					sqlstmt1 = sqlstmt1 & " from leitos L "
-					sqlstmt1 = sqlstmt1 & " left join unidades U on L.cod_unidade = U.codigo "
-					sqlstmt1 = sqlstmt1 & " group by U.unidade order by U.unidade"
-					set rsquery1 = conn.execute(sqlstmt1)
-					
-					fundo = "warning,info,success,danger"
-					fundo = split(fundo,",")	
+					z=0
+					while not rsquery1.eof
 					%>
-					<!-- Small boxes (Stat box) -->
-					<div class="row">
-						<%
-						z=0
-						while not rsquery1.eof
-						%>
-						<div class="col-lg-3 col-6">
-							<!-- small box -->
-							<div class="small-box bg-<%response.write fundo(z)%>">
-							  <div class="inner">
-								<h3><%response.write rsquery1("ocupado") & "/" & rsquery1("livre")%></h3>
-								<p><%response.write rsquery1("unidade")%></p>
-							  </div>
-							  <div class="icon">
-								<i class="fas fa-bed"></i>
-							  </div>
-							  <!--<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>-->
-							</div>
+					<div class="col-lg-3 col-6">
+						<!-- small box -->
+						<div class="small-box bg-<%response.write fundo(z)%>">
+						  <div class="inner">
+							<h3><%response.write rsquery1("ocupado") & "/" & rsquery1("livre")%></h3>
+							<p><%response.write rsquery1("unidade")%></p>
+						  </div>
+						  <div class="icon">
+							<i class="fas fa-bed"></i>
+						  </div>
+						  <!--<a href="#" class="small-box-footer">More info <i class="fas fa-arrow-circle-right"></i></a>-->
 						</div>
-						<!-- ./col -->
-						<%
-						z=z+1
-						rsquery1.movenext
-						wend
-						%>
 					</div>
-				  </div>
-				  <div class="card-body">
-					<form name="form" method="post">
-						<div class="row">
-							<div class="col-md-2">
-								<label>Label gráfico</label>
-								<div class="form-check">						  
-									<label class="form-check-label"><input type="radio" name="grafico" value="Unidade" class="form-check-input" <%if grafico = "Unidade" then response.write "checked" end if%>> Unidade</label><br>
-									<label class="form-check-label"><input type="radio" name="grafico" value="Origem" class="form-check-input" <%if grafico = "Origem" then response.write "checked" end if%>> Origem</label><br>
-									<label class="form-check-label"><input type="radio" name="grafico" value="Saida" class="form-check-input" <%if grafico = "Saida" then response.write "checked" end if%>> Saída</label><br>
-								</div><br>
-								<label>Gráfico</label>
-								<div class="form-check">		
-									<label class="form-check-label"><input type="radio" name="dash" value="pizza" class="form-check-input" <%if dash = "pizza" then response.write "checked" end if%>> Pizza</label><br>
-								</div>
-							</div>
-							<div class="col-md-4">
-								<label>Filtro</label>
-								<div class="row">
-									<div class="col-md-6">
-										<label>Unidade</label>
-										<select class="form-control" name="unidade">
-											<option></option>
-											<%
-											sqlstmtF = "SELECT unidade FROM unidades WHERE tipo='ENTRADA' ORDER BY unidade"
-											set rsqueryF = conn.execute(sqlstmtF)
-											
-											while not rsqueryF.eof
-											%>
-												<option <%if unidade = rsqueryF("unidade") then response.write "selected" end if%>><%response.write rsqueryF("unidade")%></option>
-											<%
-											rsqueryF.movenext
-											wend
-											%>
-										</select>
-									</div>
-									<div class="col-md-6">
-										<label>Origem</label>
-										<select class="form-control" name="origem">
-											<option></option>
-											<%
-											sqlstmtF = "SELECT origem FROM origens ORDER BY origem"
-											set rsqueryF = conn.execute(sqlstmtF)
-											
-											while not rsqueryF.eof
-											%>
-												<option <%if unidade = rsqueryF("origem") then response.write "selected" end if%>><%response.write rsqueryF("origem")%></option>
-											<%
-											rsqueryF.movenext
-											wend
-											%>
-										</select>
-									</div>
-									<div class="col-md-6">
-										<label>Saída</label>
-										<select class="form-control" name="saida">
-											<option></option>
-											<%
-											sqlstmtF = "SELECT saida FROM saidas ORDER BY saida"
-											set rsqueryF = conn.execute(sqlstmtF)
-											
-											while not rsqueryF.eof
-											%>
-												<option <%if unidade = rsqueryF("saida") then response.write "selected" end if%>><%response.write rsqueryF("saida")%></option>
-											<%
-											rsqueryF.movenext
-											wend
-											%>
-										</select>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-6" align="right">
-								<button class="btn btn-info">Filtrar</button>
-							</div>
-						</div>
-					</form>
-				  </div>
-				  <div class="card-body">
-					<div class="col-md-6" align="right">
-					  <div id="dashboard" style="width: 100%; min-height: 400px;"></div>
-					  <%
-						if semresult = "sim" then
-							response.write "Sem resultado encontrado!"
-						end if
-					  %>
-					</div>
-				  </div>
-				  <div class="card-body">
-					<div class="row">
-					  <div class="col-lg-6">
-						<div class="card">
-						<%
-						if grafico <> "" then
-						set rsquery = conn.execute(sqlstmt)
-						%>	
-						  <table>
-							<tr>
-								<th>Gráfico</th>
-								<th>Valor</th>
-							</tr>
-							<%
-							while not rsquery.eof
-							%>
-							<tr>
-								<td><%response.write rsquery("grafico")%></td>
-								<td><%response.write rsquery("valor")%></td>
-							</tr>
-							<%
-							rsquery.movenext
-							wend
-							%>
-						  </table>
-						<%
-						end if
-						%>
-						</div>
-					  </div>
-					</div>
-				  </div>
-				  <!-- /.card-body -->
+					<!-- ./col -->
+					<%
+					z=z+1
+					rsquery1.movenext
+					wend
+					%>
 				</div>
-            <!-- /.card -->
+			  </div>
+			  <div class="card-body">
+				<form name="form" method="post">
+					<div class="row">
+						<section class="col-lg-12 connectedSortable ui-sortable">
+							<div class="card" style="position: relative; left: 0px; top: 0px;">
+							  <div class="card-header ui-sortable-handle" style="cursor: move;">
+								<h3 class="card-title">
+								  <i class="fas fa-chart-pie mr-1"></i>
+								  Filtro
+								</h3>
+							  </div><!-- /.card-header -->
+							  <div class="card-body">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Label gráfico</label>
+										<div class="form-check">						  
+											<label class="form-check-label"><input type="radio" name="grafico" value="Unidade" class="form-check-input" <%if grafico = "Unidade" then response.write "checked" end if%>> Unidade</label><br>
+											<label class="form-check-label"><input type="radio" name="grafico" value="Origem" class="form-check-input" <%if grafico = "Origem" then response.write "checked" end if%>> Origem</label><br>
+											<label class="form-check-label"><input type="radio" name="grafico" value="Saida" class="form-check-input" <%if grafico = "Saida" then response.write "checked" end if%>> Saída</label><br>
+										</div><br>
+									</div>
+									<div class="col-md-4">
+										<div class="row">
+											<div class="col-md-6">
+												<label>Unidade</label>
+												<select class="form-control" name="unidade">
+													<option></option>
+													<%
+													sqlstmtF = "SELECT unidade FROM unidades WHERE tipo='ENTRADA' ORDER BY unidade"
+													set rsqueryF = conn.execute(sqlstmtF)
+													
+													while not rsqueryF.eof
+													%>
+														<option <%if unidade = rsqueryF("unidade") then response.write "selected" end if%>><%response.write rsqueryF("unidade")%></option>
+													<%
+													rsqueryF.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div class="col-md-6">
+												<label>Origem</label>
+												<select class="form-control" name="origem">
+													<option></option>
+													<%
+													sqlstmtF = "SELECT origem FROM origens ORDER BY origem"
+													set rsqueryF = conn.execute(sqlstmtF)
+													
+													while not rsqueryF.eof
+													%>
+														<option <%if unidade = rsqueryF("origem") then response.write "selected" end if%>><%response.write rsqueryF("origem")%></option>
+													<%
+													rsqueryF.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div class="col-md-6">
+												<label>Saída</label>
+												<select class="form-control" name="saida">
+													<option></option>
+													<%
+													sqlstmtF = "SELECT saida FROM saidas ORDER BY saida"
+													set rsqueryF = conn.execute(sqlstmtF)
+													
+													while not rsqueryF.eof
+													%>
+														<option <%if unidade = rsqueryF("saida") then response.write "selected" end if%>><%response.write rsqueryF("saida")%></option>
+													<%
+													rsqueryF.movenext
+													wend
+													%>
+												</select>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12" align="center">
+										<button class="btn btn-info">Filtrar</button>
+									</div>
+								</div>
+							  </div><!-- /.card-body -->
+							</div>
+						</section>
+						<section class="col-lg-6 connectedSortable ui-sortable">
+							<div class="card" style="position: relative; left: 0px; top: 0px;">
+							  <div class="card-header ui-sortable-handle" style="cursor: move;">
+								<h3 class="card-title">
+								  <i class="fas fa-chart-pie mr-1"></i>
+								  Gráfico
+								</h3>
+								<div class="card-tools">
+								  <ul class="nav nav-pills ml-auto">
+									<li class="nav-item">
+									  <a class="nav-link active" href="#revenue-chart" data-toggle="tab">Pizza</a>
+									</li>
+								  </ul>
+								</div>
+							  </div><!-- /.card-header -->
+							  <div class="card-body">
+								<div class="tab-content p-0">
+									<div class="col-md-12" align="right">
+									  <div id="dashboard" style="width: 100%; min-height: 400px;"></div>
+									  <%
+										if semresult = "sim" then
+											response.write "Sem resultado encontrado!"
+										end if
+									  %>
+									</div>
+								</div>
+							  </div><!-- /.card-body -->
+								<div class="card-body">
+									<div class="row">
+									  <div class="col-lg-12">
+										<div class="card">
+										<%
+										if grafico <> "" then
+										set rsquery = conn.execute(sqlstmt)
+										%>	
+										  <table>
+											<tr>
+												<th><%response.write label%></th>
+												<th>VALOR</th>
+											</tr>
+											<%
+											while not rsquery.eof
+											%>
+											<tr>
+												<td><%response.write rsquery("grafico")%></td>
+												<td><%response.write rsquery("valor")%></td>
+											</tr>
+											<%
+											rsquery.movenext
+											wend
+											%>
+										  </table>
+										<%
+										end if
+										%>
+										</div>
+									  </div>
+									</div>
+								</div>
+							</div>
+						</section>
+						
+					</div>
+				</form>
+			  </div>
+			  
+			  <!-- /.card-body -->
 			</div>
           </div>
           <!-- /.col -->
