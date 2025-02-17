@@ -558,7 +558,7 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-2">
 												<label>Leito</label>
-												<input type="text" name="leito_saida" class="form-control" <%if not isnull(rsquery("data_saida")) then response.write "disabled" end if%>/>
+												<input type="text" value="<%response.write rsquery("unidade_saida")%>" name="leito_saida" class="form-control" <%if not isnull(rsquery("leito_saida")) then response.write "disabled" end if%>/>
 											</div>
 											<div class="col-md-2">
 												<label>Turno</label>
