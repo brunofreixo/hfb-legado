@@ -66,6 +66,47 @@ abre_conexao()
                 <h3 class="card-title">Pacientes</h3>
               </div>
               <!-- /.card-header -->
+
+
+              <%
+                  ' Função para formatar o telefone
+                  Function formata(telefone)
+
+                      ' Verifica se o telefone tem o formato correto (contando os números)
+                      If Len(telefone) = 11 Then
+                          ' Formata o telefone como (DDD) XXXXX-XXXX
+                          formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+                      ElseIf Len(telefone) = 10 Then
+                          ' Formata o telefone como (DDD) XXXX-XXXX
+                          formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
+                      Else
+                          ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
+                          formata = telefone
+                      End If
+                  End Function
+
+                  ' Função para formatar o CPF
+                  Function FormatCPF(cpf)
+                      cpf = Replace(cpf, ".", "")
+                      cpf = Replace(cpf, "-", "")
+                      If Len(cpf) = 11 Then
+                          FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
+                      Else
+                          FormatCPF = cpf
+                      End If
+                  End Function
+                  
+                  ' Função para formatar o CNS
+                  Function FormatCNS(cns)
+                      cns = Replace(cns, ". ", "")
+                      If Len(cns) = 15 Then
+                          FormatCNS = Mid(cns, 1, 4) & "." & Mid(cns, 5, 4) & "." & Mid(cns, 9, 5) & "." & Mid(cns, 14, 2)
+                      Else
+                          FormatCNS = cns
+                      End If
+                  End Function
+                  %>
+
               <div class="card-body">
                 <table id="example1" class="table table-bordered table-striped">
                   <thead>
@@ -89,12 +130,12 @@ abre_conexao()
 				  %>
 					<tr>
 					  <td><%response.write rsquery("nome")%></td>
-            <td><%response.write rsquery("cpf")%></td>
-            <td><%response.write rsquery("cns")%></td>
+            <td><%response.write FormatCPF(rsquery("cpf"))%></td> <!-- Formata o CPF -->
+            <td><%response.write FormatCNS(rsquery("cns"))%></td> <!-- Formata o CNS -->
             <td><%response.write rsquery("data_nasc")%></td>
             <td><%response.write rsquery("responsavel")%></td>
             <td><%response.write rsquery("nome_mae")%></td>
-					  <td><%response.write rsquery("telefone")%></td>
+				    <td><%response.write Formata(rsquery("telefone"))%></td> <!-- Aplica a formatação do telefone -->
             <td><a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
 					</tr>
 				  <%
@@ -213,5 +254,6 @@ fecha_conexao()
     // });
   });
 </script>
+
 </body>
 </html>

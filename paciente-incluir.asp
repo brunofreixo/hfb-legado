@@ -1,98 +1,93 @@
-<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="db.asp" -->
-<!DOCTYPE HTML>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Paciente Incluir</title>
- 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css"> 
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-  <!-- Select2 -->
-  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-  <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
-  <!-- BS Stepper -->
-  <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="dist/css/adminlte.min.css">
-	<link rel="stylesheet" href="dist/css/hfb.css">
+<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001" %>
+  <!--#INCLUDE file="db.asp" -->
+  <!DOCTYPE HTML>
+  <html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HFB WEB | Paciente Incluir</title>
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+    <!-- Select2 -->
+    <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <!-- BS Stepper -->
+    <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="dist/css/hfb.css">
     <!-- DataTables -->
-  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-  <link rel="stylesheet" href="dist/css/hfb.css">
+    <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+    <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+    <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="dist/css/hfb.css">
 
-  <script language="JavaScript">
+    <script language="JavaScript">
 
-    function lancarpaciente() 
-    {
-      if(confirm('Deseja finalizar essa operação?'))
-        document.form.action = "paciente-incluir-grava.asp";
-      else
-        return false;
-    }
+      function lancarpaciente() {
+        if (confirm('Deseja finalizar essa operação?'))
+          document.form.action = "paciente-incluir-grava.asp";
+        else
+          return false;
+      }
     </script>
 
 
-</head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
-<div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  </head>
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1>Incluir Pacientes</h1>
-          </div>
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Paciente</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
-            </ol>
-          </div>
-        </div>
-      </div><!-- /.container-fluid -->
-    </section>
+  <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+    <div class="wrapper">
+      <% abre_conexao() %>
+        <!--#INCLUDE file="nav.asp" -->
+        <!--#INCLUDE file="aside.asp" -->
 
-    <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
-          <div class="card-header">
-            <h3 class="card-title">Inclusão</h3>
-          </div>
-          <!-- /.card-header -->
-          <div class="card-body">
-            <form name="form" method="post">
-				  <div class="col-md-12 colum">
-						<div class="row">
-                            <div class="col-md-3">
-                               <label>Paciente</label><br>
-                              <input  type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" required>							
-                            </div>
-                            <div class="col-md-3">
-                              <label for="cpf">CPF:</label><br>
-                              <input type="number" class="rcbfocus form-control" max="99999999999"id="cpf" name="cpf"    placeholder="XXX.XXX.XXX-XX" required>
-                            </div>
-                            <div class="col-md-3">
-                              <label>CNS</label><br>
-                             <input id="inputQuantidade" type="number" maxlength="15"class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required>							
-                           </div>
-                           <div class="col-md-2">
+        <!-- Content Wrapper. Contains page content -->
+        <div class="content-wrapper">
+          <!-- Content Header (Page header) -->
+          <section class="content-header">
+            <div class="container-fluid">
+              <div class="row mb-2">
+                <div class="col-sm-6">
+                  <h1>Incluir Pacientes</h1>
+                </div>
+                <div class="col-sm-6">
+                  <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">Home</li>
+                    <li class="breadcrumb-item active">Paciente</li>
+                    <li class="breadcrumb-item active">Inclusão</li>
+                  </ol>
+                </div>
+              </div>
+            </div><!-- /.container-fluid -->
+          </section>
+
+          <!-- Main content -->
+          <section class="content">
+            <div class="container-fluid">
+              <div class="card card-default">
+                <div class="card card-success">
+                  <div class="card-header">
+                    <h3 class="card-title">Inclusão</h3>
+                  </div>
+                  <!-- /.card-header -->
+                  <div class="card-body">
+                    <form name="form" method="post">
+                      <div class="col-md-12 colum">
+                        <div class="row">
+                          <div class="col-md-1">
+                            <label>Prontuário</label>
+                            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" oninput="limite(this)">
+                          </div>
+                          <div class="col-md-3">
+                            <label>Paciente</label><br>
+                            <input type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" required>
+                          </div>
+                          <div class="col-md-2">
                             <label>Nascimento</label><br>
                             <div class="input-group">
                               <div class="input-group-prepend">
@@ -104,217 +99,440 @@ abre_conexao()
                           <div class="col-md-2">
                             <label>Idade</label>
                             <input type="text" id="idade" class="form-control" readonly>
+                          </div>
+                
+                          <div class="col-md-2">
+                            <label for="cpf">CPF:</label><br>
+                            <input type="text" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX"  required oninput="formatarCPF(this)">
+                          </div>
+                          <div class="col-md-2">
+                            <label>CNS</label><br>
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"  required oninput="formatarCNS(this)">
+                          </div>
                         </div>
-             </div>
-             <div class="row">
-                            <div class="col-md-3">
-                              <label>Responsável</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável" name="responsavel">							
+                        <div class="row" style="margin-top: 35px;">
+                          <div class="col-md-2">
+                            <label>Nome Da Mãe</label><br>
+                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"
+                              oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe"
+                              name="nome_mae">
                           </div>
-                            <div class="col-md-3">
-                              <label>Nome Da Mãe</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() "placeholder="Digite o Nome da Mãe" name="nome_mae">							
+                          <div class="col-md-2">
+                            <label>Responsável</label><br>
+                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"
+                              oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"
+                              name="responsavel">
                           </div>
-                           <div class="col-md-3">
+                          <div class="col-md-2">
                             <label>Telefone de contato</label><br>
-                           <input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone" required>							
-                         </div>
-                       
-							<div class="col-md-1" style="top: 30px;" align="right">
-								<button  onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
-							</div>
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone" required oninput="formatarTelefone(this)">
+                          </div><br>
+                          <div class="col-md-2">
+                            <label>Boletim</label>
+                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)">
+                          </div>
+                        </div>
+                        <div class="row" style="margin-top: 35px;">
+                          <div class="col-md-3">
+                            <label>Endereço</label><br>
+                            <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)">
+                          </div>
+                          <div class="col-md-3">
+                            <label>Número</label><br>
+                            <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm" required>
+                          </div>
+                          <div class="col-md-3">
+                            <label>Complemento</label><br>
+                            <input type="text" class="rcbfocus form-control"
+                              placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)">
+                          </div>
+                          <div class="col-md-3">
+                            <label>Bairro</label><br>
+                            <input type="text" class="rcbfocus form-control"
+                              placeholder="Digite o bairro" name="br" required oninput="permitirLetrasESpeciais(this)">
+                          </div>
+                          <div class="col-md-3">
+                            <label>Cidade</label><br>
+                            <input type="text" class="rcbfocus form-control"
+                              placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
+                          </div>
+                          <div class="col-md-3">
+                            <label>CEP</label><br>
+                            <input type="text" class="rcbfocus form-control" id="cep" name="cep"  placeholder="12345-678" oninput="formatarCEP(this)" >
+                          </div>
+                          <div class="col-md-5">
+                            <label>UF</label><br>
+                            <select  name="uf" class="rcbfocus form-control"  name="uf" style="width: 30%;" onchange="atualizarCidades()">
+                              <option>Escolha o Estado</option>
+                              <option value="AC">AC</option>
+                              <option value="AL">AL</option>
+                              <option value="AP">AP</option>
+                              <option value="AM">AM</option>
+                              <option value="BA">BA</option>
+                              <option value="CE">CE</option>
+                              <option value="DF">DF</option>
+                              <option value="ES">ES</option>
+                              <option value="GO">GO</option>
+                              <option value="MA">MA</option>
+                              <option value="MT">MT</option>
+                              <option value="MS">MS</option>
+                              <option value="MG">MG</option>
+                              <option value="PA">PA</option>
+                              <option value="PB">PB</option>
+                              <option value="PR">PR</option>
+                              <option value="PE">PE</option>
+                              <option value="PI">PI</option>
+                              <option value="RJ">RJ</option>
+                              <option value="RN">RN</option>
+                              <option value="RS">RS</option>
+                              <option value="RO">RO</option>
+                              <option value="RR">RR</option>
+                              <option value="SC">SC</option>
+                              <option value="SP">SP</option>
+                              <option value="SE">SE</option>
+                              <option value="TO">TO</option>
+                              <option value="EX">EX</option>
+                          </select>
+                          
+                          </div>
+                          <div class="col-md-1" style="top: 30px;" align="right">
+                            <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
+                          </div>
+                        </div>
+                    </form>
+                    <!-- /.row -->
+
+                  </div>
+
+                  <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+              </div>
             </div>
-			</form>
-            <!-- /.row -->
-
-          </div>
-          <!-- /.card-body -->
+            <!-- /.container-fluid -->
+          </section>
+          <!-- /.content -->
         </div>
-        <!-- /.card -->
-</div>
-      </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
+        <!-- /.content-wrapper -->
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
-</div>
-<!-- ./wrapper -->
+        <!--#INCLUDE file="footer.asp" -->
+        <!-- Control Sidebar -->
+        <aside class="control-sidebar control-sidebar-dark">
+          <!-- Control sidebar content goes here -->
+        </aside>
+        <!-- /.control-sidebar -->
+    </div>
+    <!-- ./wrapper -->
 
 
 
-<script>
-  function calcularIdade(dataNasc) {
-      if (!dataNasc) return ''; // Se não houver data, retorna vazio
-  
-      let dataAtual = new Date();
-      let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
-      let dia = parseInt(partesData[0], 10);
-      let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
-      let ano = parseInt(partesData[2], 10);
-  
-      let dataNascimento = new Date(ano, mes, dia);
-  
-      let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
-      let idadeMes = dataAtual.getMonth() - mes;
-      let idadeDia = dataAtual.getDate() - dia;
-  
-      // Ajuste para meses negativos
-      if (idadeMes < 0) {
+    <script>
+      function calcularIdade(dataNasc) {
+        if (!dataNasc) return ''; // Se não houver data, retorna vazio
+
+        let dataAtual = new Date();
+        let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
+        let dia = parseInt(partesData[0], 10);
+        let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
+        let ano = parseInt(partesData[2], 10);
+
+        let dataNascimento = new Date(ano, mes, dia);
+
+        let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
+        let idadeMes = dataAtual.getMonth() - mes;
+        let idadeDia = dataAtual.getDate() - dia;
+
+        // Ajuste para meses negativos
+        if (idadeMes < 0) {
           idadeMes += 12;
           idadeAno--;
-      }
-  
-      // Ajuste para dias negativos
-      if (idadeDia < 0) {
+        }
+
+        // Ajuste para dias negativos
+        if (idadeDia < 0) {
           let ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
           idadeDia += ultimoDiaDoMes;
           idadeMes--;
+        }
+
+        return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
       }
-  
-      return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
-  }
-  
-  function atualizarIdade() {
-      let dataNasc = document.getElementById("data").value;
-      document.getElementById("idade").value = calcularIdade(dataNasc);
-  }
-  
-  // Atualiza a idade ao carregar a página
-  window.onload = function () {
-      atualizarIdade();
-  };
-  window.onclick = function () {
-      atualizarIdade();
-  };
-  
-  // Atualiza a idade sempre que a data for alterada
-  document.getElementById("data").addEventListener("change", atualizarIdade);
-  </script>
-  
+
+      function atualizarIdade() {
+        let dataNasc = document.getElementById("data").value;
+        document.getElementById("idade").value = calcularIdade(dataNasc);
+      }
+
+      // Atualiza a idade ao carregar a página
+      window.onload = function () {
+        atualizarIdade();
+      };
+      window.onclick = function () {
+        atualizarIdade();
+      };
+
+      // Atualiza a idade sempre que a data for alterada
+      document.getElementById("data").addEventListener("change", atualizarIdade);
+    </script>
+
+    <!-- jQuery -->
+    <script src="plugins/jquery/jquery.min.js"></script>
+    <!-- Bootstrap 4 -->
+    <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!-- Select2 -->
+    <script src="plugins/select2/js/select2.full.min.js"></script>
+    <!-- InputMask -->
+    <script src="plugins/moment/moment.min.js"></script>
+
+    <!-- AdminLTE App -->
+    <script src="dist/js/adminlte.min.js"></script>
+
+    <!-- Custom HFB/GHC team specific script -->
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <script>
+      /* Brazilian initialisation for the jQuery UI date picker plugin. */
+      /* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
+      jQuery(function ($) {
+        $.datepicker.regional['pt-BR'] = {
+          closeText: 'Fechar',
+          prevText: '&#x3c;Anterior',
+          nextText: 'Pr&oacute;ximo&#x3e;',
+          currentText: 'Hoje',
+          monthNames: ['Janeiro', 'Fevereiro', 'Mar&ccedil;o', 'Abril', 'Maio', 'Junho',
+            'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'],
+          monthNamesShort: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
+            'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+          dayNames: ['Domingo', 'Segunda-feira', 'Ter&ccedil;a-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sabado'],
+          dayNamesShort: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'],
+          dayNamesMin: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'],
+          weekHeader: 'Sm',
+          dateFormat: 'dd/mm/yy',
+          firstDay: 0,
+          isRTL: false,
+          showMonthAfterYear: false,
+          yearSuffix: ''
+        };
+        $.datepicker.setDefaults($.datepicker.regional['pt-BR']);
+      });
+      $(function () {
+        $("#data").datepicker();
+      });
+
+      // Função de validação de datas
+      function validarData() {
+
+        var dataInput = document.getElementById("data").value;
+
+        // Verifica se a data está no formato dd/mm/yyyy
+        var regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+
+        if (dataInput != "") {
+          // Validação para Data Início
+          if (!regex.test(dataInput)) {
+            alert("Formato de Data Início inválido. Use dd/mm/yyyy.");
+            return false;
+          }
+
+          // Validação para Data 
+          if (!regex.test(dataInput)) {
+            alert("Formato de Data inválido. Use dd/mm/yyyy.");
+            return false;
+          }
+
+
+          // Extrai o dia, mês e ano da Data 
+          var partesData = dataInput.split('/');
+          var dia = parseInt(partesData[0], 10);
+          var mes = parseInt(partesData[1], 10) - 1;  // Meses começam do 0 (janeiro)
+          var ano = parseInt(partesData[2], 10);
+
+          // Cria objetos Date para Data Início e Data 
+          var data = new Date(ano, mes, dia);
 
 
 
+          // Verifica se a Data  é válida
+          if (data.getDate() !== dia || data.getMonth() !== mes || data.getFullYear() !== ano) {
+            alert("Data inválida.");
+            return false;
+          }
+        }
 
-<!-- jQuery -->
-<script src="plugins/jquery/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- Select2 -->
-<script src="plugins/select2/js/select2.full.min.js"></script>
-<!-- InputMask -->
-<script src="plugins/moment/moment.min.js"></script>
 
-<!-- AdminLTE App -->
-<script src="dist/js/adminlte.min.js"></script>
+        return true; // Se tudo estiver ok, retorna true para continuar com o envio do formulário
+      }
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+      // Vincula a função de validação ao evento de envio do formulário
+      document.querySelector("form[name='form']").onsubmit = function (event) {
+        if (!validarData()) {
+          event.preventDefault(); // Impede o envio do formulário se a validação falhar
+        }
+      };
+    </script>
+    <!-- validação da escrita do cpf-->
+
+    <script>
+      $(function () {
+        //Initialize Select2 Elements
+        $('.select2').select2()
+
+        //Initialize Select2 Elements
+        $('.select2bs4').select2({
+          theme: 'bootstrap4'
+        })
+
+      })
+
+
+    </script>
+
 <script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
-$(function() {
-$( "#data" ).datepicker();
-});
-
-// Função de validação de datas
-function validarData() {
-    
-    var dataInput = document.getElementById("data").value;
-
-    // Verifica se a data está no formato dd/mm/yyyy
-    var regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
-	
-	if (dataInput != "") {
-		// Validação para Data Início
-		if (!regex.test(dataInput)) {
-			alert("Formato de Data Início inválido. Use dd/mm/yyyy.");
-			return false;
-		}
-
-		// Validação para Data 
-		if (!regex.test(dataInput)) {
-			alert("Formato de Data inválido. Use dd/mm/yyyy.");
-			return false;
-		}
-
-		
-		// Extrai o dia, mês e ano da Data 
-		var partesData = dataInput.split('/');
-		var dia = parseInt(partesData[0], 10);
-		var mes = parseInt(partesData[1], 10) - 1;  // Meses começam do 0 (janeiro)
-		var ano = parseInt(partesData[2], 10);
-
-		// Cria objetos Date para Data Início e Data 
-		var data = new Date(ano, mes, dia);
-
-	  
-
-		// Verifica se a Data  é válida
-		if (data.getDate() !== dia || data.getMonth() !== mes || data.getFullYear() !== ano) {
-			alert("Data inválida.");
-			return false;
-		}
-	}
+  function permitirLetrasESpeciais(input) {
+      // Converte para maiúsculas e remove números e caracteres indesejados
+      input.value = input.value
+          .toUpperCase()                         // Converte para maiúsculas
+          .replace(/[0-9]/g, '')                 // Remove todos os números
+          .replace(/[^A-ZÀ-Ÿ\s\.,\-\/()]/g, ""); // Permite letras, acentos, espaços e caracteres especiais específicos
+          }
+</script>
 
 
-    return true; // Se tudo estiver ok, retorna true para continuar com o envio do formulário
-}
+<script>
+function formatarCEP(campo) {
+    // Remove todos os caracteres não numéricos
+    let cep = campo.value.replace(/\D/g, "");
 
-// Vincula a função de validação ao evento de envio do formulário
-document.querySelector("form[name='form']").onsubmit = function(event) {
-    if (!validarData()) {
-        event.preventDefault(); // Impede o envio do formulário se a validação falhar
+    // Limita o CEP a 8 dígitos
+    if (cep.length > 8) {
+        cep = cep.substring(0, 8);
     }
-};
+
+    // Formata o CEP (XXXXX-XXX)
+    if (cep.length > 5) {
+        cep = cep.substring(0, 5) + "-" + cep.substring(5, 8);
+    }
+
+    // Atualiza o valor do campo
+    campo.value = cep;
+
+    // Valida se o CEP está completo
+    if (cep.length === 9) { // 8 dígitos + 1 hífen
+        document.getElementById("erroCEP").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("erroCEP").textContent = "CEP inválido. Digite 8 dígitos.";
+    }
+}
 </script>
-<!-- validação da escrita do cpf-->
 
 <script>
-  $(function () {
-    //Initialize Select2 Elements
-    $('.select2').select2()
+  function limite(campo) {
+  // Remove todos os caracteres não numéricos
+  let valor = campo.value.replace(/\D/g, "");
 
-    //Initialize Select2 Elements
-    $('.select2bs4').select2({
-      theme: 'bootstrap4'
-    })
+  // Limita o valor a 8 dígitos
+  if (valor.length > 8) {
+      valor = valor.substring(0, 8);
+  }
 
-  })
-
+  // Atualiza o valor do campo
+  campo.value = valor;
+}
 </script>
-<%
-fecha_conexao()
-%>
-</body>
-</html>
+
+
+
+
+<script>
+  function formatarTelefone(lugar) {
+      let val = lugar.value.replace(/\D/g, ""); // Remove tudo que não for número
+      
+      if (val.length > 11) {
+        val = val.substring(0, 11);
+    }
+      // Garante que a formatação ocorra apenas quando necessário
+      if (val.length <= 10) { 
+          val = val.replace(/(\d{0,2})(\d{0,4})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
+              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
+          });
+      } else { 
+          val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
+              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
+          });
+      }
+
+      lugar.value = val;
+  }
+</script>
+
+
+
+
+
+
+<script>
+  function formatarCPF(campo) {
+    // Remove todos os caracteres não numéricos
+    let cpf = campo.value.replace(/\D/g, "");
+
+    // Limita o CPF a 11 dígitos
+    if (cpf.length > 11) {
+        cpf = cpf.substring(0, 11);
+    }
+
+    // Formata o CPF (XXX.XXX.XXX-XX)
+    if (cpf.length > 9) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "." + cpf.substring(9, 11);
+    } else if (cpf.length > 6) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6);
+    } else if (cpf.length > 3) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3);
+    }
+
+    // Atualiza o valor do campo
+    campo.value = cpf;
+
+    // Valida se o CPF está completo
+    if (cpf.length === 14) { // 11 dígitos + 3 pontos + 1 hífen
+        document.getElementById("erroCPF").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("erroCPF").textContent = "CPF inválido. Digite 11 dígitos.";
+    }
+}
+</script>
+
+<script>
+  function formatarCNS(campo) {
+    // Remove todos os caracteres não numéricos
+    let cns = campo.value.replace(/\D/g, "");
+
+    // Limita o CNS a 15 dígitos
+    if (cns.length > 15) {
+        cns = cns.substring(0, 15);
+    }
+
+    // Formata o CNS (XXX XXXX XXXX XXXX)
+    if (cns.length > 11) {
+        cns = cns.substring(0, 3) + "." + cns.substring(3, 7) + "." + cns.substring(7, 11) + "." + cns.substring(11, 15);
+    } else if (cns.length > 7) {
+        cns = cns.substring(0, 3) + "." + cns.substring(3, 7) + "." + cns.substring(7);
+    } else if (cns.length > 3) {
+        cns = cns.substring(0, 3) + "." + cns.substring(3);
+    }
+
+    // Atualiza o valor do campo
+    campo.value = cns;
+
+    // Valida se o CNS está completo
+    if (cns.length === 18) { // 15 dígitos + 3 espaços
+        document.getElementById("erroCNS").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("erroCNS").textContent = "CNS inválido. Digite 15 dígitos.";
+    }
+}
+</script>
+
+    <% fecha_conexao() %>
+  </body>
+  </html>
