@@ -20,31 +20,39 @@
 	pega_data()
 
 		paciente = request.form("paciente")
-		prontuario = request.form("prontuario")
-		boletim = request.form("boletim")
+
 		data_entrada = request.form("data_entrada")
 		hora_entrada = request.form("hora_entrada")
 		origem = request.form("origem")
 		if origem = "" then
 			origem = 0
 		end if
-		unidade = request.form("unidade")
-		if unidade = "" then
-			unidade = 0
-		end if
-		leito = request.form("leito")
-		if leito = "" then
-			leito = 0
-		end if
 		turno = request.form("turno")
 		queixa = request.form("queixa")
 		classificacao = request.form("classificacao")
+
+		observacao = request.form("observacao")
+		alergia = request.form("alergia")
+		medicacao = request.form("medicacao")
 		
-		sqlstmt = "insert into movimentacoes (cod_paciente, prontuario, boletim, data_entrada, hora_entrada, cod_origem, cod_unidade_entrada, cod_leito_entrada, turno_entrada, queixa_principal, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao) values (" & paciente & ", " & prontuario & ", '" & boletim & "', '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", " & unidade & ", " & leito & ", '" & turno & "', '" & queixa & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "')"
+		pa = request.form("pa")
+		fc = request.form("fc")
+		fr = request.form("fr")
+		tax = request.form("tax")
+		sao2 = request.form("sao2")
+		hgt = request.form("hgt")
+		dor = request.form("dor")
+		
+		sqlstmt = "insert into movimentacoes (cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, queixa_principal, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao) values (" & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', '" & queixa & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		sqlstmt = "update leitos set status='OCUPADO' where codigo=" & leito
+		sqlstmt = "select max(codigo) as codigo from movimentacoes where data_cadastro='" & wDataAtual & "' and hora_cadastro='" & wHoraAtual & "' and cod_usuario_cadastro=" & session("codigo")
+		'response.write sqlstmt & "<br>"
+		set rsquery = conn.execute(sqlstmt)
+		
+		sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor) values (" & session("codigo") & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "')"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"		

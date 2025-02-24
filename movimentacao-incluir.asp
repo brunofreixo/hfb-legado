@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
   <!-- DataTables -->
   <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
   <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
@@ -29,7 +31,7 @@
       else
         return false;
     }
-	function exibeLeito()
+	function selectPaciente()
 	{
 		document.form.action = "movimentacao-incluir.asp";
 		document.form.submit();
@@ -49,8 +51,6 @@ paciente = request.form("paciente")
 if paciente = "" then
 	paciente = 0
 end if
-prontuario = request.form("prontuario")
-boletim = request.form("boletim")
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
 	data_entrada = wDataAtual
@@ -63,13 +63,9 @@ origem = request.form("origem")
 if origem = "" then
 	origem = 0
 end if
-unidade = request.form("unidade")
-if unidade = "" then
-	unidade = 0
-end if
-leito = request.form("leito")
-if leito = "" then
-	leito = 0
+queixa = request.form("queixa")
+if queixa = "" then
+	queixa = 0
 end if
 turno = request.form("turno")
 if turno = "" then
@@ -78,10 +74,6 @@ if turno = "" then
 	else
 		turno = "NOTURNO"
 	end if
-end if
-especialidade = request.form("especialidade")
-if especialidade = "" then
-	especialidade = 0
 end if
 queixa = request.form("queixa")
 classificacao = request.form("classificacao")
@@ -126,9 +118,9 @@ classificacao = request.form("classificacao")
 				<div class="card-body">
 					<div class="col-md-12">
 						<div class="row">
-							<div class="col-md-6">
+							<div class="col-md-12">
 								<label>Paciente</label>
-								<select class="form-control" name="paciente" required>
+								<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
 									<option></option>
 									<%
 									sqlstmt = "select codigo, nome from pacientes order by nome"
@@ -143,14 +135,40 @@ classificacao = request.form("classificacao")
 									%>
 								</select>
 							</div>
-							<div class="col-md-3">
-								<label>Prontuário</label>
-								<input type="number" class="rcbfocus form-control" placeholder="Número" name="prontuario" value="<%response.write prontuario%>"/>
+							<%
+							if cint(paciente) > 0 then
+							%>
+							<div class="col-md-4">
+								<%
+								sqlstmt = "select * from pacientes where codigo=" & paciente
+								set rsquery = conn.execute(sqlstmt)
+								%>
+								<label>CPF:</label>
+								<%
+								cpf = rsquery("cpf")
+								if cdbl(cpf) <> 0 then
+									if len(cpf) = 10 then
+										cpf = 0 & cpf
+									else
+										if len(cpf) = 9 then
+											cpf = 00 & cpf
+										end if
+									end if
+									response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
+								end if
+								%>
 							</div>
-							<div class="col-md-3">
-								<label>Boletim</label>
-								<input type="text" class="rcbfocus form-control" name="boletim" value="<%response.write boletim%>"/>
+							<div class="col-md-4">
+								<label>CNS:</label>
+								<%response.write rsquery("cns")%>
 							</div>
+							<div class="col-md-4">
+								<label>Data de Nascimento:</label>
+								<%response.write rsquery("data_nasc")%>
+							</div>
+							<%
+							end if
+							%>
 						</div>
 						<!-- /.row -->
 					</div>
@@ -159,6 +177,10 @@ classificacao = request.form("classificacao")
 				<!-- /.card-body -->
 			</div>
 			<!-- /.card -->
+			
+			<%
+			if cint(paciente) > 0 then
+			%>
 		
 			<div class="card card-success">
 				<div class="card-header">
@@ -188,15 +210,13 @@ classificacao = request.form("classificacao")
 									<div class="input-group-prepend">
 									  <span class="input-group-text"><i class="far fa-clock"></i></span>
 									</div>
-									<input type="text" class="rcbfocus form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required/>
+									<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required/>
 								</div>
 							</div>
-						</div>
-						<div class="row">
 							<div class="col-md-3">
 								<label>Origem</label>
 								<select class="form-control" name="origem">
-									<option></option>
+									<option value="">Informe a origem</option>
 									<%
 									sqlstmt = "select codigo, origem from origens"
 									set rsquery = conn.execute(sqlstmt)
@@ -211,53 +231,38 @@ classificacao = request.form("classificacao")
 								</select>
 							</div>
 							<div class="col-md-2">
-								<label>Unidade</label>
-								<select class="form-control" name="unidade" onchange="exibeLeito();">
-									<option></option>
-									<%
-									sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
-									set rsquery = conn.execute(sqlstmt)
-									
-									while not rsquery.eof
-									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if cint(unidade) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
-									<%
-									rsquery.movenext
-									wend
-									%>
+								<label>Turno</label>
+								<select class="form-control" name="turno" required>
+									<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
+									<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
 								</select>
 							</div>
-							<div class="col-md-2">
-								<label>Leito</label>
-								<select class="form-control" name="leito" >
+						</div>
+						<div class="row">
+							<div class="col-md-4">
+								<label>Queixa principal</label>
+								<select class="form-control" name="queixa" >
 									<%
-									sqlstmt = "select codigo, leito from leitos where status='LIVRE' "
-									if unidade <> 0 then
-										sqlstmt = sqlstmt & " and cod_unidade=" & unidade
-										msg = "Selecione o leito"
-									else
-										sqlstmt = sqlstmt & " and cod_unidade=0"
-										msg = "Selecione a unidade"
-									end if
-									sqlstmt = sqlstmt & " order by leito"
+									sqlstmt = "select codigo, queixa from queixa_principal "
+									sqlstmt = sqlstmt & " order by queixa"
 									'response.write sqlstmt 
 									set rsquery = conn.execute(sqlstmt)
 									%>
-									<option value=""><%response.write msg%></option>
+									<option value="">Selecione a queixa principal</option>
 									<%
 									while not rsquery.eof
 									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if leito = rsquery("codigo") then response.write "selected" end if%>><%response.write rsquery("leito")%></option>
+										<option value="<%response.write rsquery("codigo")%>" <%if queixa = rsquery("codigo") then response.write "selected" end if%>><%response.write rsquery("queixa")%></option>
 									<%
 									rsquery.movenext
 									wend
 									%>
 								</select>
 							</div>
-							<div class="col-md-3">
+							<div class="col-md-4">
 								<label>Classificação de risco</label>
 								<select class="form-control" name="classificacao">
-									<option></option>
+									<option value="">Selecione a classificação de risco</option>
 									<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
 									<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
 									<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
@@ -265,19 +270,23 @@ classificacao = request.form("classificacao")
 									<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
 								</select>
 							</div>
-							<div class="col-md-2">
-								<label>Turno</label>
-								<select class="form-control" name="turno" required>
-									<option></option>
-									<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
-									<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
-								</select>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<label>Observações</label>
+								<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-md-12">
-								<label>Queixa principal</label>
-								<textarea class="form-control" name="queixa" placeholder="Digite a queixa do paciente" rows="4"><%response.write queixa%></textarea>
+								<label>Alergias</label>
+								<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-12">
+								<label>Medicações em uso</label>
+								<textarea class="form-control" name="medicacao" placeholder="Medicações em uso" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 							</div>
 						</div>
 					</div>
@@ -286,6 +295,55 @@ classificacao = request.form("classificacao")
 				<!-- /.card-body -->
 			</div>
 			<!-- /.card -->
+			
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Sinais vitais</h3>
+					<div class="card-tools">
+					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-4">
+								<label>PA</label>
+								<input type="text" class="form-control" name="pa" placeholder="mmHg">
+							</div>
+							<div class="col-md-4">
+								<label>FC</label>
+								<input type="text" class="form-control" name="fc" placeholder="bpm">
+							</div>
+							<div class="col-md-4">
+								<label>FR</label>
+								<input type="text" class="form-control" name="fr" placeholder="mrpm">
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-3">
+								<label>TAx</label>
+								<input type="text" class="form-control" name="tax" placeholder="ºC">
+							</div>
+							<div class="col-md-3">
+								<label>SaO2</label>
+								<input type="text" class="form-control" name="sao2" placeholder="%">
+							</div>
+							<div class="col-md-3">
+								<label>HGT</label>
+								<input type="text" class="form-control" name="hgt" placeholder="mg/dL">
+							</div>
+							<div class="col-md-3">
+								<label>DOR</label>
+								<input type="text" class="form-control" name="dor">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
 			<div class="card card-success">
 				<div class="card-body">
 					<div class="col-md-12">
@@ -297,6 +355,10 @@ classificacao = request.form("classificacao")
 					</div>
 				</div>
 			</div>
+			<%
+			end if
+			%>
+			
 		</div>
 		<!-- /.container-fluid -->
 	</section>
@@ -319,6 +381,8 @@ classificacao = request.form("classificacao")
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
 
@@ -360,6 +424,11 @@ $(function() {
 $( "#dataini" ).datepicker();
 $( "#datafim" ).datepicker();
 });
+</script>
+<script>
+    $(function () {
+      $('.select2').select2()
+    });
 </script>
 <%
 fecha_conexao()
