@@ -143,14 +143,7 @@ classificacao = request.form("classificacao")
 									%>
 								</select>
 							</div>
-							<div class="col-md-3">
-								<label>Prontuário</label>
-								<input type="number" class="rcbfocus form-control" placeholder="Número" name="prontuario" value="<%response.write prontuario%>"/>
-							</div>
-							<div class="col-md-3">
-								<label>Boletim</label>
-								<input type="text" class="rcbfocus form-control" name="boletim" value="<%response.write boletim%>"/>
-							</div>
+							
 						</div>
 						<!-- /.row -->
 					</div>

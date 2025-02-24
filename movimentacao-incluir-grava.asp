@@ -20,8 +20,6 @@
 	pega_data()
 
 		paciente = request.form("paciente")
-		prontuario = request.form("prontuario")
-		boletim = request.form("boletim")
 		data_entrada = request.form("data_entrada")
 		hora_entrada = request.form("hora_entrada")
 		origem = request.form("origem")
