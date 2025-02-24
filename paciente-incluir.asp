@@ -125,12 +125,11 @@
                           </div>
                           <div class="col-md-2">
                             <label>Telefone de contato</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"
-                              placeholder="Digite o Numero De Contato" name="telefone" required>
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone" required oninput="formatarTelefone(this)">
                           </div><br>
                           <div class="col-md-2">
                             <label>Boletim</label>
-                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" name="telefone" oninput="limite(this)">
+                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)">
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
@@ -441,20 +440,35 @@ function formatarCEP(campo) {
   campo.value = valor;
 }
 </script>
+
+
+
+
 <script>
-  function telefone(campo) {
-  // Remove todos os caracteres não numéricos
-  let valor = campo.value.replace(/\D/g, "");
+  function formatarTelefone(lugar) {
+      let val = lugar.value.replace(/\D/g, ""); // Remove tudo que não for número
+      
+      if (val.length > 11) {
+        val = val.substring(0, 11);
+    }
+      // Garante que a formatação ocorra apenas quando necessário
+      if (val.length <= 10) { 
+          val = val.replace(/(\d{0,2})(\d{0,4})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
+              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
+          });
+      } else { 
+          val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
+              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
+          });
+      }
 
-  // Limita o valor a 8 dígitos
-  if (valor.length > 11) {
-      valor = valor.substring(0, 11);
+      lugar.value = val;
   }
-
-  // Atualiza o valor do campo
-  campo.value = valor;
-}
 </script>
+
+
+
+
 
 
 <script>

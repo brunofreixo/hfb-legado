@@ -66,6 +66,32 @@ abre_conexao()
                 <h3 class="card-title">Pacientes</h3>
               </div>
               <!-- /.card-header -->
+
+
+              <%
+                  ' Função para formatar o telefone
+                  Function formata(telefone)
+                      ' Remove qualquer caractere não numérico
+                      telefone = Replace(telefone, "(", "")
+                      telefone = Replace(telefone, ")", "")
+                      telefone = Replace(telefone, "-", "")
+                      telefone = Replace(telefone, " ", "")
+
+                      ' Verifica se o telefone tem o formato correto (contando os números)
+                      If Len(telefone) = 11 Then
+                          ' Formata o telefone como (DDD) XXXXX-XXXX
+                          formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+                      ElseIf Len(telefone) = 10 Then
+                          ' Formata o telefone como (DDD) XXXX-XXXX
+                          formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
+                      Else
+                          ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
+                          formata = telefone
+                      End If
+                  End Function
+
+                %>
+
               <div class="card-body">
                 <table id="example1" class="table table-bordered table-striped">
                   <thead>
@@ -94,7 +120,7 @@ abre_conexao()
             <td><%response.write rsquery("data_nasc")%></td>
             <td><%response.write rsquery("responsavel")%></td>
             <td><%response.write rsquery("nome_mae")%></td>
-					  <td><%response.write rsquery("telefone")%></td>
+				    <td><%response.write Formata(rsquery("telefone"))%></td> <!-- Aplica a formatação do telefone -->
             <td><a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
 					</tr>
 				  <%
@@ -213,5 +239,6 @@ fecha_conexao()
     // });
   });
 </script>
+
 </body>
 </html>

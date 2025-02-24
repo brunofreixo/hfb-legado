@@ -38,6 +38,10 @@
 
 	cpf = Replace(cpf, ".", "")
 	cns = Replace(cns, ".", "")
+	telefone = Replace(telefone, "(", "")
+	telefone = Replace(telefone, ")", "")
+	telefone = Replace(telefone, "-", "")
+	
 
 	sqlstmt = "select codigo from pacientes where cpf ='"  & cpf & "'"
 	'set rsquery = conn.execute(sqlstmt)
