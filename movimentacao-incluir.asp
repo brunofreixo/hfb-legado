@@ -88,13 +88,13 @@ classificacao = request.form("classificacao")
 		<div class="container-fluid">
 			<div class="row mb-2">
 				<div class="col-sm-6">
-					<h1>Incluir Entrada</h1>
+					<h1>Entrada</h1>
 				</div>
 				<div class="col-sm-6">
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
 						<li class="breadcrumb-item active">Movimentações</li>
-						<li class="breadcrumb-item active">Inclusão</li>
+						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>
 			</div>
