@@ -37,6 +37,7 @@
 	boletim = request.form("boletim")
 
 	cpf = Replace(cpf, ".", "")
+	cpf = Replace(cpf, "-", "")
 	cns = Replace(cns, ".", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")

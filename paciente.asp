@@ -67,10 +67,11 @@ abre_conexao()
               </div>
               <!-- /.card-header -->
 
-
               <%
                   ' Função para formatar o telefone
                   Function formata(telefone)
+                  
+                  telefone = Replace(telefone, " ", "")
 
                       ' Verifica se o telefone tem o formato correto (contando os números)
                       If Len(telefone) = 11 Then

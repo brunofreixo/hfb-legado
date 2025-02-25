@@ -7,7 +7,6 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HFB WEB | Paciente Incluir</title>
-
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
     <!-- Font Awesome -->
@@ -36,8 +35,6 @@
           return false;
       }
     </script>
-
-
   </head>
 
   <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
@@ -93,7 +90,7 @@
                               <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                               </div>
-                              <input type="text" id="data" class="form-control" name="data_nasc" />
+                              <input type="text" id="data" class="form-control" name="data_nasc" oninput="formataDATA(this)" />
                             </div>
                           </div>
                           <div class="col-md-2">
@@ -111,13 +108,13 @@
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-2">
+                          <div class="col-md-3">
                             <label>Nome Da Mãe</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"
                               oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe"
                               name="nome_mae">
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md-3">
                             <label>Responsável</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"
                               oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"
@@ -137,7 +134,7 @@
                             <label>Endereço</label><br>
                             <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)">
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-2">
                             <label>Número</label><br>
                             <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm" required>
                           </div>
@@ -156,13 +153,13 @@
                             <input type="text" class="rcbfocus form-control"
                               placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-2">
                             <label>CEP</label><br>
                             <input type="text" class="rcbfocus form-control" id="cep" name="cep"  placeholder="12345-678" oninput="formatarCEP(this)" >
                           </div>
                           <div class="col-md-5">
                             <label>UF</label><br>
-                            <select  name="uf" class="rcbfocus form-control"  name="uf" style="width: 30%;" onchange="atualizarCidades()">
+                            <select class="rcbfocus form-control"  name="uf" style="width: 30%;" onchange="atualizarCidades()">
                               <option>Escolha o Estado</option>
                               <option value="AC">AC</option>
                               <option value="AL">AL</option>
@@ -223,8 +220,6 @@
         <!-- /.control-sidebar -->
     </div>
     <!-- ./wrapper -->
-
-
 
     <script>
       function calcularIdade(dataNasc) {
@@ -341,7 +336,6 @@
             return false;
           }
 
-
           // Extrai o dia, mês e ano da Data 
           var partesData = dataInput.split('/');
           var dia = parseInt(partesData[0], 10);
@@ -350,8 +344,6 @@
 
           // Cria objetos Date para Data Início e Data 
           var data = new Date(ano, mes, dia);
-
-
 
           // Verifica se a Data  é válida
           if (data.getDate() !== dia || data.getMonth() !== mes || data.getFullYear() !== ano) {
@@ -441,13 +433,10 @@ function formatarCEP(campo) {
 }
 </script>
 
-
-
-
 <script>
   function formatarTelefone(lugar) {
       let val = lugar.value.replace(/\D/g, ""); // Remove tudo que não for número
-      
+
       if (val.length > 11) {
         val = val.substring(0, 11);
     }
@@ -465,11 +454,6 @@ function formatarCEP(campo) {
       lugar.value = val;
   }
 </script>
-
-
-
-
-
 
 <script>
   function formatarCPF(campo) {
@@ -533,6 +517,34 @@ function formatarCEP(campo) {
 }
 </script>
 
+<script>
+  function formataDATA(campo) {
+    // Remove todos os caracteres não numéricos   
+    let data = campo.value.replace(/\D/g, "");
+
+    if (data.length > 18) {
+        data = data.substring(0, 8);
+    }
+
+    if (data.length > 11) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
+    } else if (data.length > 7) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
+    } else if (data.length > 3) {
+        data = data.substring(0, 2) + "/" + data.substring(2);
+    }
+
+    campo.value = data;
+
+    if (data.length === 10) {
+        document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
+    }
+}
+</script>
+
+</script>
     <% fecha_conexao() %>
   </body>
   </html>

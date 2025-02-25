@@ -14,16 +14,32 @@
 <%
 	abre_conexao()
 		
-		codigo = request.form("codigo")
-		nome = request.form("nome")
-		cpf = request.form("cpf")
-		cns = request.form("cns")
-		data_nasc = request.form("data_nasc")
-		responsavel = request.form("responsavel")
-		nome_mae = request.form("nome_mae")
-		telefone = request.form("telefone")
+	codigo = request.form("codigo")
+	nome = request.form("nome")
+	cpf = request.form("cpf")
+	cns = request.form("cns")
+	telefone = request.form("telefone")
+	nome_mae = request.form("nome_mae")
+	responsavel = request.form("responsavel")
+	data_nasc = request.form("data_nasc")
+	endereco = request.form("rua")
+	numero = request.form("nm")
+	complemento = request.form("cp")
+	bairro = request.form("br")
+	cidade = request.form("cd")
+	uf = request.form("uf")
+	cep = request.form("cep")
+	prontuario = request.form("prontuario")
+	boletim = request.form("boletim")
+
+	cpf = Replace(cpf, ".", "")
+	cpf = Replace(cpf, "-", "")
+	cns = Replace(cns, ".", "")
+	telefone = Replace(telefone, "(", "")
+	telefone = Replace(telefone, ")", "")
+	telefone = Replace(telefone, "-", "")
 	
-		sqlstmt = "UPDATE pacientes SET nome='" & nome & "', cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',  nome_mae='" & nome_mae & "', telefone='" & telefone & "' WHERE codigo= " & codigo
+		sqlstmt = "UPDATE pacientes SET nome='" & nome & "', cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco ='" & endereco & "',numero="& numero &" , complemento='" & complemento & "' , bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "',cep='" & cep & "',boletim= '" & boletim & "'  WHERE codigo= " & codigo 
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
