@@ -82,7 +82,7 @@
                           </div>
                           <div class="col-md-3">
                             <label>Paciente</label><br>
-                            <input type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" required>
+                            <input type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
                           </div>
                           <div class="col-md-2">
                             <label>Nascimento</label><br>
@@ -100,11 +100,11 @@
                 
                           <div class="col-md-2">
                             <label for="cpf">CPF:</label><br>
-                            <input type="text" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX"  required oninput="formatarCPF(this)">
+                            <input type="text" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
                           </div>
                           <div class="col-md-2">
                             <label>CNS</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"  required oninput="formatarCNS(this)">
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"   oninput="formatarCNS(this)">
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
@@ -122,7 +122,7 @@
                           </div>
                           <div class="col-md-2">
                             <label>Telefone de contato</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone" required oninput="formatarTelefone(this)">
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div><br>
                           <div class="col-md-2">
                             <label>Boletim</label>
@@ -132,11 +132,11 @@
                         <div class="row" style="margin-top: 35px;">
                           <div class="col-md-3">
                             <label>Endereço</label><br>
-                            <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)">
+                            <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-2">
                             <label>Número</label><br>
-                            <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm" required>
+                            <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm" >
                           </div>
                           <div class="col-md-3">
                             <label>Complemento</label><br>
@@ -146,12 +146,12 @@
                           <div class="col-md-3">
                             <label>Bairro</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite o bairro" name="br" required oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-3">
                             <label>Cidade</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-2">
                             <label>CEP</label><br>
