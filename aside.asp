@@ -24,6 +24,12 @@
           <!-- Add icons to the links using the .nav-icon class
                with font-awesome or any other icon font library -->
 		  <li class="nav-header">MENU</li>
+      <li class="nav-item">
+        <a href="paciente.asp" class="nav-link">
+          <i class="nav-icon fas fa-user-nurse"></i>
+          <p>Pacientes</p>
+        </a>
+      </li>
           <li class="nav-item">
             <a href="movimentacao.asp" class="nav-link">
               <i class="nav-icon fas fa-medkit"></i>
@@ -37,12 +43,7 @@
             </a>
 		  </li>
 		  <li class="nav-header">PARÂMETROS</li>
-          <li class="nav-item">
-            <a href="paciente.asp" class="nav-link">
-              <i class="nav-icon fas fa-user-nurse"></i>
-              <p>Pacientes</p>
-            </a>
-          </li>
+    
           <li class="nav-item">
             <a href="origens.asp" class="nav-link">
               <i class="nav-icon fas fa-tree"></i>
@@ -55,6 +56,14 @@
               <p>Saida</p>
             </a>
           </li>
+          <%if session("adm") = "S" then%>
+          <li class="nav-item">
+            <a href="queixa.asp" class="nav-link">
+              <i class="nav-icon fas fa-heartbeat"></i>
+              <p>Queixa</p>
+            </a>
+          </li>
+          <%end if%>  
           <li class="nav-item">
             <a href="procedimento.asp" class="nav-link">
               <i class="nav-icon fas fa-stethoscope"></i>
