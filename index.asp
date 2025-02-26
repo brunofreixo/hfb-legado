@@ -64,7 +64,7 @@
   </div>
 </div>
 <div class="login-logo">
-    <img src="dist/img/logo-hospital.png" style="width: 50%; margin-top:100px ;">
+    <img src="dist/img/novalogo.png" style="width: 70%; margin-top:100px ;">
   </div>
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
