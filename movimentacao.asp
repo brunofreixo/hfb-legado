@@ -387,7 +387,7 @@ classificacao = request.form("classificacao")
 									<label class="custom-control-label"></label>
 									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_saida") & " " & rsquery("hora_saida")%></span>
 								</div>
-							  <a href="movimentacao-alterar.asp?aba=<%response.write aba%>&pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>	
+							  <a href="movimentacao-andamento.asp?aba=<%response.write aba%>&pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>	
 							</div>
 						  </td>
 					</tr>
