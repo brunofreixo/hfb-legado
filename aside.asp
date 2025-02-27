@@ -45,15 +45,27 @@
 		  <li class="nav-header">PARÂMETROS</li>
     
           <li class="nav-item">
+            <a href="especialidade.asp" class="nav-link">
+              <i class="nav-icon fas fa-tree"></i>
+              <p>Especialidades</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="leito.asp" class="nav-link">
+              <i class="nav-icon fas fa-bed"></i>
+              <p>Leitos</p>
+            </a>
+          </li>
+          <li class="nav-item">
             <a href="origens.asp" class="nav-link">
               <i class="nav-icon fas fa-tree"></i>
               <p>Origens</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="saida.asp" class="nav-link">
-              <i class="nav-icon fas fa-arrow-right"></i>
-              <p>Saida</p>
+            <a href="procedimento.asp" class="nav-link">
+              <i class="nav-icon fas fa-stethoscope"></i>
+              <p>Procedimentos</p>
             </a>
           </li>
           <%if session("adm") = "S" then%>
@@ -63,23 +75,17 @@
               <p>Queixa</p>
             </a>
           </li>
-          <%end if%>  
           <li class="nav-item">
-            <a href="procedimento.asp" class="nav-link">
-              <i class="nav-icon fas fa-stethoscope"></i>
-              <p>Procedimentos</p>
+            <a href="saida.asp" class="nav-link">
+              <i class="nav-icon fas fa-arrow-right"></i>
+              <p>Saida</p>
             </a>
           </li>
+          <%end if%>  
           <li class="nav-item">
             <a href="unidade.asp" class="nav-link">
               <i class="nav-icon fas fa-clinic-medical"></i>
               <p>Unidades</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="leito.asp" class="nav-link">
-              <i class="nav-icon fas fa-bed"></i>
-              <p>Leitos</p>
             </a>
           </li>
            <%if session("adm") = "S" then%>

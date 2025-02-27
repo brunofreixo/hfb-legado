@@ -33,7 +33,7 @@
 		showAlertAndGoTo "Inserido com sucesso!", "origens.asp"
 	else
 
-		showAlertAndGoTo "paciente já cadastrada!", "origens.asp"
+		showAlertAndGoTo "Origem já cadastrada!", "origens.asp"
 
 	end if
 

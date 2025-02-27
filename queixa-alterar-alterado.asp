@@ -6,7 +6,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB GHC | Procedimentos alterar</title>
+  <title>HFB GHC | Queixa alterar</title>
 
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">

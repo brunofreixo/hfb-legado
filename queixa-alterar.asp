@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Queixas Incluir</title>
+  <title>HFB WEB | Queixas Alterar</title>
 
     <!-- Google Font: Source Sans Pro -->
     <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
@@ -57,13 +57,13 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Incluir Queixas</h1>
+            <h1>Alterar Queixas</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Queixa</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
+			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
@@ -76,7 +76,7 @@
         <div class="card card-default">
           <div class="card card-success">
           <div class="card-header">
-            <h3 class="card-title">Inclusão</h3>
+            <h3 class="card-title">Alterar</h3>
           </div>
           <!-- /.card-header -->
           <div class="card-body">
@@ -89,7 +89,7 @@
                     <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" value="<%response.write rsquery("queixa")%>" />
                   </div>
                   <div class="col-md-1" style="top: 30px;"  align="right">
-                    <button onclick="lancarQueixa();" class="btn btn-info">Incluir</button>
+                    <button onclick="lancarQueixa();" class="btn btn-info">Alterar</button>
                   </div>
                 </div>
               </div>
