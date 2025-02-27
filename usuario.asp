@@ -69,10 +69,10 @@
                       <table id="example1" class="table table-bordered table-striped">
                         <thead>
                           <tr>
-                            <th>Cod</th>
-                            <th>Nome</th>
-                            <th>Usuário</th>
-                            <th>Detalhes</th>
+                            <th>COD</th>
+                            <th>NOME</th>
+                            <th>USUÁRIO</th>
+                            <th>DETALHES</th>
                           </tr>
                         </thead>
                         <tbody>

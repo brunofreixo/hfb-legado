@@ -71,6 +71,8 @@ abre_conexao()
                   <thead>
                     <tr>
                       <th>QUEIXA</th>
+                      <th>DETALHES</th>
+
                     </tr>
                   </thead>
                   <tbody>

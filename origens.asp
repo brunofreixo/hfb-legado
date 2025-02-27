@@ -70,7 +70,8 @@ abre_conexao()
                 <table id="example1" class="table table-bordered table-striped">
                   <thead>
                     <tr>
-                      <th>Nome</th>
+                      <th>NOME</th>
+                      <th>DETALHES</th>
                     </tr>
                   </thead>
                   <tbody>

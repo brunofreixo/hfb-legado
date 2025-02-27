@@ -73,6 +73,7 @@ abre_conexao()
                       <th>TIPO</th>
                       <th>NOME</th>
                       <th>PRAZO</th>
+                      <th>DETALHES</th>
                     </tr>
                   </thead>
                   <tbody>
