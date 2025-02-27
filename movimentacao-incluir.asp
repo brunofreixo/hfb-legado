@@ -123,12 +123,12 @@ classificacao = request.form("classificacao")
 								<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
 									<option></option>
 									<%
-									sqlstmt = "select codigo, nome from pacientes order by nome"
+									sqlstmt = "select codigo, nome, prontuario from pacientes order by nome"
 									set rsquery = conn.execute(sqlstmt)
 									
 									while not rsquery.eof
 									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if cint(paciente) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("nome")%></option>
+										<option value="<%response.write rsquery("codigo")%>" <%if cint(paciente) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("nome") & " - " & rsquery("prontuario")%></option>
 									<%
 									rsquery.movenext
 									wend
@@ -137,35 +137,41 @@ classificacao = request.form("classificacao")
 							</div>
 							<%
 							if cint(paciente) > 0 then
-							%>
-							<div class="col-md-4">
-								<%
 								sqlstmt = "select * from pacientes where codigo=" & paciente
 								set rsquery = conn.execute(sqlstmt)
-								%>
-								<label>CPF:</label>
-								<%
-								cpf = rsquery("cpf")
-								if cdbl(cpf) <> 0 then
-									if len(cpf) = 10 then
-										cpf = 0 & cpf
-									else
-										if len(cpf) = 9 then
-											cpf = 00 & cpf
+							%>
+								<div class="col-md-6">
+									<label>Prontuário:</label>
+									<%response.write rsquery("prontuario")%>
+								</div>
+								<div class="col-md-6">
+									<label>Boletim:</label>
+									<%response.write rsquery("boletim")%>
+								</div>
+								<div class="col-md-4">
+									<label>CPF:</label>
+									<%
+									cpf = rsquery("cpf")
+									if cdbl(cpf) <> 0 then
+										if len(cpf) = 10 then
+											cpf = "0" & cpf
+										else
+											if len(cpf) = 9 then
+												cpf = "00" & cpf
+											end if
 										end if
+										response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
 									end if
-									response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-								end if
-								%>
-							</div>
-							<div class="col-md-4">
-								<label>CNS:</label>
-								<%response.write rsquery("cns")%>
-							</div>
-							<div class="col-md-4">
-								<label>Data de Nascimento:</label>
-								<%response.write rsquery("data_nasc")%>
-							</div>
+									%>
+								</div>
+								<div class="col-md-4">
+									<label>CNS:</label>
+									<%response.write rsquery("cns")%>
+								</div>
+								<div class="col-md-4">
+									<label>Data de Nascimento:</label>
+									<%response.write rsquery("data_nasc")%>
+								</div>
 							<%
 							end if
 							%>
@@ -349,7 +355,7 @@ classificacao = request.form("classificacao")
 					<div class="col-md-12">
 						<div class="row">
 							<div class="col-md-12"  align="center">
-								<button onclick="incluiMovimenta();" class="btn btn-info">Incluir</button>
+								<button onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
 							</div>						
 						</div>
 					</div>

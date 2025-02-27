@@ -113,7 +113,6 @@ classificacao = request.form("classificacao")
         <div class="row">
           <div class="col-12">
 
-            <div class="card">
 				<div class="card card-success">
 
               <div class="card-header">
@@ -329,6 +328,8 @@ classificacao = request.form("classificacao")
 							if rsquery("hora_entrada") < horacheck then
 								'cor = "#FFC2C2" 'VERMELHO
 								cor = "danger"
+							else
+								cor = "warning"
 							end if
 						else
 							if cint(diadif) > 2 then
@@ -337,6 +338,7 @@ classificacao = request.form("classificacao")
 							end if
 						end if
 					end if
+					
 					
 					classificacao = rsquery("classificacao")
 					if classificacao = "AZUL" then
@@ -399,8 +401,7 @@ classificacao = request.form("classificacao")
                 </table>
               </div>
               <!-- /.card-body -->
-            </div>
-            <!-- /.card -->
+
 			</div>
           </div>
           <!-- /.col -->

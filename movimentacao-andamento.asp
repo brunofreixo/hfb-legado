@@ -1,0 +1,673 @@
+<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!--#INCLUDE file="db.asp" -->
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HFB WEB | Movimentação Andamento</title>
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+  <!-- DataTables -->
+  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+  <link rel="stylesheet" href="dist/css/hfb.css">
+
+  <script language="JavaScript">
+
+    function salvarAdiciona()
+    {
+      if(confirm('Deseja salvar essas informações?'))
+        document.adiciona.action = "movimentacao-alterar-adicionado.asp";
+      else
+        return false;
+    }
+    function salvaParecer()
+    {
+      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
+        document.parecer.action = "movimentacao-andamento-parecer.asp";
+      else
+        return false;
+    }
+    function salvaCID()
+    {
+		document.cid.action = "movimentacao-andamento-cid.asp";
+		document.cid.submit();
+    }
+	function adicionaEvolucao()
+	{
+	  if(confirm('Deseja inserir evolução? Essa operação é irreversível.'))
+		document.evolucao.action = "movimentacao-andamento-evolucao.asp";
+	  else
+		return false;
+	}
+	function exibeLeito(codigo)
+	{
+		document.cid.action = "movimentacao-andamento.asp?pid="+codigo;
+		document.cid.submit();
+	}
+    </script>
+
+
+</head>
+<body class="<% response.Write(environment) %> hold-transition sidebar-mini">
+
+<div class="wrapper">
+<%
+abre_conexao()
+pega_data()
+
+codigo = request("pid")
+
+sqlstmt = "SELECT M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+sqlstmt = sqlstmt & " FROM movimentacoes M "
+sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
+sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
+'response.write sqlstmt & "<br>"
+set rsquery = conn.execute(sqlstmt)
+
+if isnull(rsquery("cod_unidade_entrada")) or rsquery("cod_unidade_entrada") = "" or request.form("unidade") <> "" then
+	unidade = request.form("unidade")
+	if unidade = "" then
+		unidade = 0
+	end if
+else
+	unidade = rsquery("cod_unidade_entrada")
+end if
+if isnull(rsquery("cod_leito_entrada")) or rsquery("cod_leito_entrada") = "" or request.form("leito") <> "" then
+	leito = request.form("leito")
+	if leito = "" then
+		leito = 0
+	end if
+else
+	leito = rsquery("cod_leito_entrada")
+end if
+if isnull(rsquery("cod_cid_entrada")) or rsquery("cod_cid_entrada") = "" or request.form("cid") <> "" then
+	cid = request.form("cid")
+	if cid = "" then
+		cid = 0
+	end if
+else
+	cid = rsquery("cod_cid_entrada")
+end if
+%>
+<!--#INCLUDE file="nav.asp" -->
+<!--#INCLUDE file="aside.asp" -->
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+	<!-- Content Header (Page header) -->
+	<section class="content-header">
+		<div class="container-fluid">
+			<div class="row mb-2">
+				<div class="col-sm-6">
+					<h1>Andamento</h1>
+				</div>
+				<div class="col-sm-6">
+					<ol class="breadcrumb float-sm-right">
+						<li class="breadcrumb-item">Home</li>
+						<li class="breadcrumb-item active">Movimentações</li>
+						<li class="breadcrumb-item active">Andamento</li>
+					</ol>
+				</div>
+			</div>
+		</div><!-- /.container-fluid -->
+	</section>
+
+    <!-- Main content -->
+    <section class="content">
+		<div class="container-fluid">
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Dados do paciente</h3>
+					<div class="card-tools">
+					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-6">
+								<label>Paciente:</label>
+								<%response.write rsquery("nome")%>
+							</div>
+							<div class="col-md-3">
+								<label>Prontuário:</label>
+								<%response.write rsquery("prontuario")%>
+							</div>
+							<div class="col-md-3">
+								<label>Boletim:</label>
+								<%response.write rsquery("boletim")%>
+							</div>
+							<div class="col-md-3">
+								<label>CPF:</label>
+								<%
+								cpf = rsquery("cpf")
+								if cdbl(cpf) <> 0 then
+									if len(cpf) = 10 then
+										cpf = "0" & cpf
+									else
+										if len(cpf) = 9 then
+											cpf = "00" & cpf
+										end if
+									end if
+									response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
+								end if
+								%>
+							</div>
+							<div class="col-md-3">
+								<label>CNS:</label>
+								<%response.write rsquery("cns")%>
+							</div>
+							<div class="col-md-3">
+								<label>Data de Nascimento:</label>
+								<%response.write rsquery("data_nasc")%>
+							</div>
+							<div class="col-md-3">
+								<label>Telefone:</label>
+								<%response.write rsquery("telefone")%>
+							</div>
+							<div class="col-md-6">
+								<label>Nome mãe:</label>
+								<%response.write rsquery("nome_mae")%>
+							</div>
+							<div class="col-md-6">
+								<label>Responsável:</label>
+								<%response.write rsquery("responsavel")%>
+							</div>
+						</div>
+						<!-- /.row -->
+					</div>
+					<!-- /.12 -->
+				</div>
+				<!-- /.card-body -->
+			</div>
+			<!-- /.card -->
+			
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Dados de entrada</h3>
+					<div class="card-tools">
+					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-2">
+								<label>Data:</label>
+								<%response.write rsquery("data_entrada")%>
+							</div>
+							<div class="col-md-2">
+								<label>Hora:</label>
+								<%response.write rsquery("hora_entrada")%>
+							</div>
+							<div class="col-md-4">
+								<label>Origem:</label>
+								<%response.write rsquery("origem")%>
+							</div>
+							<div class="col-md-2">
+								<label>Turno:</label>
+								<%response.write rsquery("turno_entrada")%>
+							</div>
+							<div class="col-md-8">
+								<label>Queixa principal:</label>
+								<%response.write rsquery("queixa")%>
+							</div>
+							<div class="col-md-4">
+								<label>Classificação de Risco:</label>
+								<%
+								classificacao = rsquery("classificacao")
+								if classificacao = "AZUL" then
+									corclass = "info"
+								else
+									if classificacao = "VERDE" then
+										corclass = "success"
+									else
+										if classificacao = "AMARELO" then
+											corclass = "warning"
+										else
+											if classificacao = "LARANJA" then
+												corclass = "orange"
+											else
+												if classificacao = "VERMELHO" then
+													corclass = "danger"
+												end if
+											end if
+										end if
+									end if
+								end if
+								%>
+								<span class="badge badge-<%response.write corclass%>"><%
+								response.write classificacao
+								%></span>
+							</div>
+							<div class="col-md-12">
+								<label>Observações:</label>
+								<%response.write rsquery("observacao")%>
+							</div>
+							<div class="col-md-12">
+								<label>Alergias:</label>
+								<%response.write rsquery("alergia")%>
+							</div>
+							<div class="col-md-12">
+								<label>Medicações em uso:</label>
+								<%response.write rsquery("medicacao")%>
+							</div>
+						</div>
+						<!-- /.row -->
+					</div>
+					<!-- /.12 -->
+				</div>
+				<!-- /.card-body -->
+			</div>
+			<!-- /.card -->
+			
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Sinais vitais</h3>
+					<div class="card-tools">
+					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-1">
+								<label>PA:</label>
+								<%response.write rsquery("pa")%>
+							</div>
+							<div class="col-md-1">
+								<label>FC:</label>
+								<%response.write rsquery("fc")%>
+							</div>
+							<div class="col-md-2">
+								<label>FR:</label>
+								<%response.write rsquery("fr")%>
+							</div>
+							<div class="col-md-2">
+								<label>TAx:</label>
+								<%response.write rsquery("tax")%>
+							</div>
+							<div class="col-md-2">
+								<label>SaO2:</label>
+								<%response.write rsquery("sato2")%>
+							</div>
+							<div class="col-md-2">
+								<label>HGT:</label>
+								<%response.write rsquery("hgt")%>
+							</div>
+							<div class="col-md-2">
+								<label>DOR:</label>
+								<%response.write rsquery("dor")%>
+							</div>
+						</div>
+						<!-- /.row -->
+					</div>
+					<!-- /.12 -->
+				</div>
+				<!-- /.card-body -->
+			</div>
+			<!-- /.card -->
+			
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Dados de andamento</h3>
+					<div class="card-tools">
+					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<form name="cid" method="post">
+							<input type="hidden" name="codigo" value="<%response.write codigo%>">
+							<div class="row">
+								<div class="col-md-2">
+									<label>Unidade</label>
+									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
+										<option value="0"></option>
+										<%
+										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(unidade) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label>Leito</label>
+									<select class="form-control" name="leito">
+										<%
+										sqlstmtL = "select codigo, leito from leitos where status='LIVRE' "
+										if unidade <> 0 then
+											sqlstmtL = sqlstmtL & " and cod_unidade=" & unidade
+											msg = "Selecione o leito"
+										else
+											sqlstmtL = sqlstmtL & " and cod_unidade=0"
+											msg = "Selecione a unidade"
+										end if
+										sqlstmtL = sqlstmtL & " order by leito"
+										'response.write sqlstmtL 
+										set rsqueryL = conn.execute(sqlstmtL)
+										%>
+										<option value="0"><%response.write msg%></option>
+										<%
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(leito) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("leito")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-8">
+									<label>CID</label>
+									<select name="cid" class="select2" style="width:100%;">
+										<option option value="0"></option>
+										<%
+										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-12" align="center">
+									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
+								</div>
+							</div>
+						</form>
+						<!-- /.row -->
+						
+						<form name="evolucao" method="post">
+							<input type="hidden" name="codigo" value="<%response.write codigo%>">
+							<div class="callout callout-success">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="row">
+											<div class="col-md-12">
+												<label>Evolução</label>
+												<input type="text" class="form-control" placeholder="Evolução" name="evolucao">
+											</div>
+											<div class="col-md-4">
+												<label>Data</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+													</div>
+													<input type="text" id="dataevo" class="form-control" name="data_evolucao" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4">
+												<label>Hora</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-clock"></i></span>
+													</div>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_evolucao" value="<%response.write wHoraAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4" align="center">
+												<br>
+												<button type="submit" class="btn btn-info" onclick="adicionaEvolucao();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<table class="table table-sm">
+											<thead>
+												<tr>
+													<th>Evolução</th>
+													<th>Data</th>
+												</tr>
+											</thead>
+											<tbody>
+											<%
+											sqlstmtL = "select evolucao, data, hora from movimentacao_evolucao where cod_movimentacao=" & codigo
+											set rsqueryL = conn.execute(sqlstmtL)
+											  
+											while not rsqueryL.eof
+											%>
+												<tr>
+													<td><%response.write rsqueryL("evolucao")%></td>
+													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+												</tr>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</form>
+						<!-- /.row -->
+						
+						<form name="parecer" method="post">
+							<input type="hidden" name="codigo" value="<%response.write codigo%>">
+							<div class="callout callout-success">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="row">
+											<div class="col-md-4">
+												<label>Parecer</label>
+												<select name="parecer" class="form-control">
+													<option></option>
+													<option>Sim</option>
+													<option>Não</option>
+												</select>
+											</div>
+											<div class="col-md-8">
+												<label>Especialidade</label>
+												<select name="especialidade" class="form-control">
+													<option></option>
+													<%
+													sqlstmtL = "select codigo, especialidade from especialidades order by especialidade"
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("especialidade")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div class="col-md-12">
+												<label>Justificativa</label>
+												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+											</div>
+											<div class="col-md-4">
+												<label>Data</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+													</div>
+													<input type="text" id="dataevo" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4">
+												<label>Hora</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-clock"></i></span>
+													</div>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_parecer" value="<%response.write wHoraAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4" align="center">
+												<br>
+												<button type="submit" class="btn btn-info" onclick="salvaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="row">
+											<div class="col-md-12">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Especialidade</th>
+															<th>Justificativa</th>
+															<th>Data</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+													  
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("especialidade")%></td>
+															<td><%response.write rsqueryL("justificativa")%></td>
+															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														</tr>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</form>
+						<!-- /.row -->
+						
+						
+					</div>
+					<!-- /.12 -->
+				</div>
+				<!-- /.card-body -->
+			</div>
+			<!-- /.card -->
+
+			<!--
+			<div class="card card-success">
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-12"  align="center">
+								<button onclick="incluiMovimenta();" class="btn btn-info">Incluir</button>
+							</div>						
+						</div>
+					</div>
+				</div>
+			</div>
+			-->
+		</div>
+		<!-- /.container-fluid -->
+	</section>
+	<!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<!--#INCLUDE file="footer.asp" -->
+
+	<!-- Control Sidebar -->
+	<aside class="control-sidebar control-sidebar-dark">
+		<!-- Control sidebar content goes here -->
+	</aside>
+	<!-- /.control-sidebar -->
+</div>
+<!-- ./wrapper -->
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+
+<!-- AdminLTE App -->
+<script src="dist/js/adminlte.min.js"></script>
+
+<!-- Custom HFB/GHC team specific script -->
+<script src="js/script.js"></script>
+<!-- Page specific script -->
+
+<!-- CALENDÁRIO DATA -->
+<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+<script>
+/* Brazilian initialisation for the jQuery UI date picker plugin. */
+/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
+jQuery(function($){
+	$.datepicker.regional['pt-BR'] = {
+		closeText: 'Fechar',
+		prevText: '&#x3c;Anterior',
+		nextText: 'Pr&oacute;ximo&#x3e;',
+		currentText: 'Hoje',
+		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
+		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
+		'Jul','Ago','Set','Out','Nov','Dez'],
+		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
+		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+		weekHeader: 'Sm',
+		dateFormat: 'dd/mm/yy',
+		firstDay: 0,
+		isRTL: false,
+		showMonthAfterYear: false,
+		yearSuffix: ''};
+	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
+});
+$(function() {
+$( "#dataevo" ).datepicker();
+$( "#datapar" ).datepicker();
+});
+</script>
+<script>
+    $(function () {
+      $('.select2').select2()
+    });
+</script>
+<%
+fecha_conexao()
+%>
+</body>
+</html>
