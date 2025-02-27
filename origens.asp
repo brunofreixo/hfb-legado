@@ -82,7 +82,7 @@ abre_conexao()
 				  %>
 					<tr>
 					<td><%response.write rsquery("origem")%></td>
-          
+          <td><a href="origens-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
 					</tr>
 				  <%
 				  rsquery.movenext
@@ -149,7 +149,7 @@ fecha_conexao()
     .DataTable({
       "columnDefs":[
         {
-        targets: 0,
+        targets: 1,
        
         },
     ],
