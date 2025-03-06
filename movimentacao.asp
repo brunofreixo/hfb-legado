@@ -236,7 +236,8 @@ classificacao = request.form("classificacao")
 								</div>
 								<div class="col-md-2">
 									<i class="fas fa-edit" style="color:#007bff;"></i> Andamento<br>
-									<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho
+									<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho<br>
+									<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
 								</div>
 							</div>
 
@@ -395,8 +396,12 @@ classificacao = request.form("classificacao")
 									<label class="custom-control-label"></label>
 									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_saida") & " " & rsquery("hora_saida")%></span>
 								</div>
-							  <a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-							  <a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
+								<%if rsquery("data_saida")= "" or isnull(rsquery("data_saida")) then%>
+									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
+								<%else%>
+									<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
+								<%end if%>
 							</div>
 						  </td>
 					</tr>

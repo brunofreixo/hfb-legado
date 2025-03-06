@@ -26,7 +26,7 @@
 
     function finalizaMovimenta()
     {
-      if(confirm('Deseja finalizar este atendimento? Essa operação é irreversível.'))
+      if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.'))
         document.desfecho.action = "movimentacao-desfecho-grava.asp";
       else
         return false;
@@ -447,6 +447,7 @@ end if
 				<!-- /.card-header -->
 				
 				<form name="desfecho" method="post">
+					<input type="hidden" name="codigo" value="<%response.write codigo%>">
 					<div class="card-body">
 						<div class="col-md-12">
 							<div class="row">
@@ -456,7 +457,7 @@ end if
 										<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 										</div>
-										<input type="text" id="dataini" class="form-control" name="data_entrada" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+										<input type="text" id="dataini" class="form-control" name="data_desfecho" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 									</div>
 								</div>
 								<div class="col-md-2">
@@ -465,7 +466,7 @@ end if
 										<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-clock"></i></span>
 										</div>
-										<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write wHoraAtual%>" required/>
+										<input type="text" class="form-control" placeholder="hh:mm" name="hora_desfecho" value="<%response.write wHoraAtual%>" required/>
 									</div>
 								</div>
 								<div class="col-md-6">
@@ -514,7 +515,7 @@ end if
 									</select>
 								</div>
 								<div class="col-md-12" align="center">
-									<button type="button" class="btn btn-info" onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+									<button type="submit" class="btn btn-info" onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 								</div>
 							</div>
 						</div>

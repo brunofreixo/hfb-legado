@@ -55,7 +55,7 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"		
+		showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
 
 	fecha_conexao()
 %>
