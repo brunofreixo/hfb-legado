@@ -86,7 +86,7 @@ abre_conexao()
 					<tr>
                       <td><%response.write rsquery("tipo")%></td>
 					  <td><%response.write rsquery("nome")%></td>
-                      <td><%response.write rsquery("prazo")%></td>
+                      <td><%response.write rsquery("prazo")%>  Hora(s)</td>
                       <td><a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
 					</tr>
 				  <%
