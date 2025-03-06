@@ -455,12 +455,29 @@ fecha_conexao()
     .DataTable({
       "columnDefs":[
         {
-        targets: 2,
+        targets: 8,
        
         },
     ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+      "buttons": [
+		{extend: "pdf",
+                text: "Exportar PDF",
+                customize: function (doc) {
+					 // Define a orientação para paisagem
+                    doc.pageOrientation = 'landscape';
+
+                    // Ajusta margens do documento
+                    doc.pageMargins = [10, 20, 40, 20]; // [esquerda, topo, direita, baixo]
+
+                    // Ajusta a largura das colunas automaticamente
+                    doc.defaultStyle.alignment = "left";
+
+                    // Evita que o texto ultrapasse os limites da página
+                    doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
+
+			}
+		} ,"copy", "csv", "excel", "print", "colvis"],
     })
     .buttons()
     .container()
