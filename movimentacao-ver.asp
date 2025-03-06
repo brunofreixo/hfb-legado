@@ -445,7 +445,7 @@ end if
 							</div>
 							<div class="col-md-2">
 								<label>Hora:</label>
-								<%response.write rsquery("data_saida")%>
+								<%response.write rsquery("hora_saida")%>
 							</div>
 							<div class="col-md-6">
 								<label>CID:</label>

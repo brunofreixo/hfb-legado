@@ -399,9 +399,8 @@ classificacao = request.form("classificacao")
 								<%if rsquery("data_saida")= "" or isnull(rsquery("data_saida")) then%>
 									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
 									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
-								<%else%>
-									<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
 								<%end if%>
+								<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
 							</div>
 						  </td>
 					</tr>
