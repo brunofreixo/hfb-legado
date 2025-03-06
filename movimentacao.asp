@@ -230,6 +230,12 @@ classificacao = request.form("classificacao")
 										<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
 									</select>
 								</div>
+								<div class="col-md-4">
+								</div>
+								<div class="col-md-2">
+									<i class="fas fa-edit" style="color:#007bff;"></i> Andamento<br>
+									<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho
+								</div>
 							</div>
 
 						</div>
@@ -387,7 +393,8 @@ classificacao = request.form("classificacao")
 									<label class="custom-control-label"></label>
 									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_saida") & " " & rsquery("hora_saida")%></span>
 								</div>
-							  <a href="movimentacao-andamento.asp?aba=<%response.write aba%>&pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>	
+							  <a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+							  <a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
 							</div>
 						  </td>
 					</tr>
@@ -556,19 +563,6 @@ $( "#dataini" ).datepicker();
 $( "#datafim" ).datepicker();
 });
 </script>
-    <script>
-        function alternarTRs(x) {
-            var trh = document.getElementById("trh"+x);
-			var trd = document.getElementById("trd"+x);
 
-            if (trh.style.display === "none") {
-                trh.style.display = "table-row";
-				trd.style.display = "table-row";
-            } else {
-                trh.style.display = "none";
-				trd.style.display = "none";
-            }
-        }
-    </script>
 </body>
 </html>

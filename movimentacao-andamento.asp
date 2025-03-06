@@ -24,20 +24,11 @@
 
   <script language="JavaScript">
 
-    function salvarAdiciona()
-    {
-      if(confirm('Deseja salvar essas informações?'))
-        document.adiciona.action = "movimentacao-alterar-adicionado.asp";
-      else
-        return false;
-    }
-    function salvaParecer()
-    {
-      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
-        document.parecer.action = "movimentacao-andamento-parecer.asp";
-      else
-        return false;
-    }
+	function exibeLeito(codigo)
+	{
+		document.cid.action = "movimentacao-andamento.asp?pid="+codigo+"#leito";
+		document.cid.submit();
+	}
     function salvaCID()
     {
 		document.cid.action = "movimentacao-andamento-cid.asp";
@@ -50,11 +41,25 @@
 	  else
 		return false;
 	}
-	function exibeLeito(codigo)
+    function adicionaParecer()
+    {
+      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
+        document.parecer.action = "movimentacao-andamento-parecer.asp";
+      else
+        return false;
+    }
+	function exibeProcedimento(codigo)
 	{
-		document.cid.action = "movimentacao-andamento.asp?pid="+codigo;
-		document.cid.submit();
+		document.procedimento.action = "movimentacao-andamento.asp?pid="+codigo+"#procedimento";
+		document.procedimento.submit();
 	}
+    function adicionaProcedimento()
+    {
+      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
+        document.procedimento.action = "movimentacao-andamento-procedimento.asp";
+      else
+        return false;
+    }
     </script>
 
 
@@ -102,6 +107,8 @@ if isnull(rsquery("cod_cid_entrada")) or rsquery("cod_cid_entrada") = "" or requ
 else
 	cid = rsquery("cod_cid_entrada")
 end if
+
+tipo = request.form("tipo")
 %>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
@@ -331,7 +338,7 @@ end if
 			</div>
 			<!-- /.card -->
 			
-			<div class="card card-success">
+			<div class="card card-success" id="leito">
 				<div class="card-header">
 					<h3 class="card-title">Dados de andamento</h3>
 					<div class="card-tools">
@@ -534,7 +541,7 @@ end if
 											</div>
 											<div class="col-md-4" align="center">
 												<br>
-												<button type="submit" class="btn btn-info" onclick="salvaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+												<button type="submit" class="btn btn-info" onclick="adicionaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
 											</div>
 										</div>
 									</div>
@@ -560,6 +567,109 @@ end if
 															<td><%response.write rsqueryL("especialidade")%></td>
 															<td><%response.write rsqueryL("justificativa")%></td>
 															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														</tr>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</form>
+						<!-- /.row -->
+						
+						<form name="procedimento" method="post">
+							<input type="hidden" name="codigo" value="<%response.write codigo%>">
+							<div class="callout callout-success">
+								<div class="row" id="procedimento">
+									<div class="col-md-6">
+										<div class="row">
+											<div class="col-md-4">
+												<label>Tipo</label>
+												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
+													<option></option>
+													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
+													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
+													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
+												</select>
+											</div>
+											<div class="col-md-8">
+												<label>Procedimento</label>
+												<select name="procedimento" class="form-control">
+													<%
+													sqlstmtL = "select codigo, nome from procedimentos "
+													if tipo = "" then
+														sqlstmtL = sqlstmtL & " where codigo=0"
+													%>
+														<option value="">Selecione o tipo</option>
+													<%
+													else
+														sqlstmtL = sqlstmtL & " where tipo='" & tipo & "' order by nome"
+													%>
+														<option value="">Selecione o procedimento</option>
+													<%
+													end if
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("nome")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div class="col-md-4">
+												<label>Data solicitação</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+													</div>
+													<input type="text" id="dataevo" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4">
+												<label>Hora solicitação</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-clock"></i></span>
+													</div>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required/>
+												</div>
+											</div>
+											<div class="col-md-4" align="center">
+												<br>
+												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="row">
+											<div class="col-md-12">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Tipo</th>
+															<th>Procedimento</th>
+															<th>Data solicitação</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+													  
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("tipo")%></td>
+															<td><%response.write rsqueryL("nome")%></td>
+															<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
 														</tr>
 													<%
 													rsqueryL.movenext

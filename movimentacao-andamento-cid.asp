@@ -23,11 +23,11 @@
 		leito = request.form("leito")
 		cid = request.form("cid")
 		
-		sqlstmt = "UPDATE movimentacoes SET cod_unidade_entrada=" & unidade & ", cod_leito_entrada=" & leito & ", cod_cid_entrada=" & cid & " WHERE codigo= " & codigo
+		sqlstmt = "UPDATE movimentacoes SET cod_unidade_entrada=" & unidade & ", cod_leito_entrada=" & leito & ", cod_cid_entrada=" & cid & ", cod_usuario_andamento=" & session("codigo") & ", data_andamento='" & wDataAtual & "', hora_andamento='" & wHoraAtual & "' WHERE codigo= " & codigo
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo
+		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
 
 	fecha_conexao()
 %>
