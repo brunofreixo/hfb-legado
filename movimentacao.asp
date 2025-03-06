@@ -148,9 +148,11 @@ classificacao = request.form("classificacao")
 									</div>
 								</div>
 								<div class="col-md-2">
-									<label>Paciente</label>
-									<input type="text" class="form-control" name="paciente" value="<%response.write paciente%>"/>
-								</div>
+    <label>Paciente</label>
+    <input type="text" class="form-control" name="paciente" 
+        value="<%= Server.HTMLEncode(paciente) %>" 
+        oninput="this.value = this.value.toUpperCase();" />
+</div>
 								<div class="col-md-2">
 									<label>Origem</label>
 									<%
