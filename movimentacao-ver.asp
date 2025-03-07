@@ -212,15 +212,15 @@ end if
 							</div>
 							<div class="col-md-12">
 								<label>Observações:</label>
-								<%response.write rsquery("observacao")%>
+								<%response.write replace(rsquery("observacao"),chr(13),"<br>")%>
 							</div>
 							<div class="col-md-12">
 								<label>Alergias:</label>
-								<%response.write rsquery("alergia")%>
+								<%response.write replace(rsquery("alergia"),chr(13),"<br>")%>
 							</div>
 							<div class="col-md-12">
 								<label>Medicações em uso:</label>
-								<%response.write rsquery("medicacao")%>
+								<%response.write replace(rsquery("medicacao"),chr(13),"<br>")%>
 							</div>
 						</div>
 						<!-- /.row -->
@@ -327,7 +327,7 @@ end if
 										while not rsqueryL.eof
 										%>
 											<tr>
-												<td><%response.write rsqueryL("evolucao")%></td>
+												<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 												<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 											</tr>
 										<%
@@ -363,7 +363,7 @@ end if
 												%>
 													<tr>
 														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write rsqueryL("justificativa")%></td>
+														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													</tr>
 												<%
@@ -457,7 +457,7 @@ end if
 							</div>
 							<div class="col-md-12">
 								<label>Desfecho:</label>
-								<%response.write rsquery("desfecho")%>
+								<%response.write replace(rsquery("desfecho"),chr(13),"<br>")%>
 							</div>
 							<div class="col-md-4">
 								<label>Unidade (transferência interna):</label>

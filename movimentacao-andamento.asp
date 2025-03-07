@@ -475,7 +475,7 @@ tipo = request.form("tipo")
 											while not rsqueryL.eof
 											%>
 												<tr>
-													<td><%response.write rsqueryL("evolucao")%></td>
+													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 												</tr>
 											<%
@@ -569,7 +569,7 @@ tipo = request.form("tipo")
 													%>
 														<tr>
 															<td><%response.write rsqueryL("especialidade")%></td>
-															<td><%response.write rsqueryL("justificativa")%></td>
+															<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														</tr>
 													<%
