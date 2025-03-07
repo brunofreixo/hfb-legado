@@ -75,7 +75,7 @@ if dados = "" then
 end if
 desfecho = request.form("desfecho")
 if desfecho = "" then
-	desfecho = "s, n"
+	desfecho = "n"
 end if
 classificacao = request.form("classificacao")
 %>
