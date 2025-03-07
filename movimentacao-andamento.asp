@@ -433,7 +433,7 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-12">
 												<label>Evolução</label>
-												<input type="text" class="form-control" placeholder="Evolução" name="evolucao">
+												<textarea class="form-control" name="evolucao" placeholder="Adicione a evolução do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 											</div>
 											<div class="col-md-4">
 												<label>Data</label>
