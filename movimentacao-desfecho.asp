@@ -497,11 +497,24 @@ end if
 										<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
 									</select>
 								</div>
-								<div class="col-md-12">
+								<div class="col-md-3">
 									<label>Desfecho</label>
-									<textarea class="form-control" name="desfecho" placeholder="Informações sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+									<select class="form-control" name="saida">
+										<option></option>
+										<%
+										sqlstmtL = "select codigo, saida from saidas order by saida"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("saida")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
 								</div>
-								<div class="col-md-4">
+								<div class="col-md-3">
 									<label>Unidade (transferência interna)</label>
 									<select name="unidade" class="form-control select2" style="width:100%;">
 										<option value="0"></option>
@@ -517,6 +530,10 @@ end if
 										wend
 										%>
 									</select>
+								</div>
+								<div class="col-md-12">
+									<label>Observações</label>
+									<textarea class="form-control" name="desfecho" placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 								</div>
 								<div class="col-md-12" align="center">
 									<button type="submit" class="btn btn-info" onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
