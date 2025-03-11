@@ -23,7 +23,7 @@
 		data = request.form("data_evolucao")
 		hora = request.form("hora_evolucao")
 		
-		sqlstmt = "INSERT INTO movimentacao_evolucao (cod_movimentacao, evolucao, data, hora) values (" & codigo & ",'" & evolucao & "','" & data & "','" & hora & "')"
+		sqlstmt = "INSERT INTO movimentacao_evolucao (cod_movimentacao, evolucao, data, hora, cod_usuario) values (" & codigo & ",'" & evolucao & "','" & data & "','" & hora & "'," & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

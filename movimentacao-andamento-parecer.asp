@@ -25,7 +25,7 @@
 		data = request.form("data_parecer")
 		hora = request.form("hora_parecer")
 		
-		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, parecer, cod_especialidade, justificativa, data, hora) VALUES (" & codigo & ", 'Sim', " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "')"
+		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, parecer, cod_especialidade, justificativa, data, hora, cod_usuario) VALUES (" & codigo & ", 'Sim', " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', " & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
