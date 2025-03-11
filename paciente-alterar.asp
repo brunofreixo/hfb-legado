@@ -129,11 +129,11 @@ set rsquery = conn.execute(sqlstmt)
 					<div class="row">
             <div class="col-md-1">
               <label>Prontuário</label>
-              <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" value="<%response.write rsquery("prontuario")%>">
+              <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>">
             </div>
 						<div class="col-md-3">
 							<label>Paciente</label><br>
-							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="nome"  value="<%response.write rsquery("nome")%>">
+							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
 						</div>
             <div class="col-md-2">
 							<label>Nascimento</label><br>
@@ -141,7 +141,7 @@ set rsquery = conn.execute(sqlstmt)
 								<div class="input-group-prepend">
 								  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 								</div>
-								<input  id="data" class="form-control" name="data_nasc" oninput="formataDATA(this)" value="<%response.write rsquery("data_nasc")%>">
+								<input  id="data" class="form-control" name="data_nasc" oninput="formataDATA(this)" required value="<%response.write rsquery("data_nasc")%>">
 							</div>
 						</div>
             <div class="col-md-2">
@@ -150,59 +150,59 @@ set rsquery = conn.execute(sqlstmt)
            </div>
 						<div class="col-md-2">
 							<label for="cpf">CPF:</label>
-							<input type="text" class="rcbfocus form-control" max="99999999999" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX"  oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
+							<input type="text" class="rcbfocus form-control" max="99999999999" id="cpf" required name="cpf" placeholder="XXX.XXX.XXX-XX"  oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
 						</div>   
 						<div class="col-md-2">
 							<label>CNS</label>
-							<input  type="text" maxlength="15" class="rcbfocus form-control" max="999999999999999" placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>">							
+							<input  type="text" maxlength="15" class="rcbfocus form-control" required max="999999999999999" placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>">							
 						</div>
 					</div>
           <div class="row" style="margin-top: 35px;">
             <div class="col-md-3">
               <label>Nome Da Mãe</label><br>
               <input  id="inputQuantidade" type="text" class="rcbfocus form-control" 
-              oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
+              oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
            </div>
 						<div class="col-md-3">
 							<label>Responsável</label><br>
-							<input  type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel"  value="<%response.write rsquery("responsavel")%>">
+							<input  type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" required name="responsavel"  value="<%response.write rsquery("responsavel")%>">
 						 </div>
 						<div class="col-md-2">
 							<label>Telefone de contato</label><br>
-							<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
+							<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
 						</div>
             <div class="col-md-2">
               <label>Boletim</label>
-              <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)"  value="<%response.write rsquery("boletim")%>">
+              <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required  oninput="limite(this)"  value="<%response.write rsquery("boletim")%>">
             </div>
           </div>
           <div class="row" style="margin-top: 35px;">
             <div class="col-md-3">
               <label>Endereço</label><br>
-              <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>">
+              <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>">
             </div>
             <div class="col-md-2">
               <label>Número</label><br>
-              <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm"  value="<%response.write rsquery("numero")%>">
+              <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" required name="nm"  value="<%response.write rsquery("numero")%>">
             </div>
             <div class="col-md-3">
               <label>Complemento</label><br>
               <input type="text" class="rcbfocus form-control"
-                placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("complemento")%>">
+                placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("complemento")%>">
             </div>
             <div class="col-md-3">
               <label>Bairro</label><br>
               <input type="text" class="rcbfocus form-control"
-                placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("bairro")%>">
+                placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("bairro")%>">
             </div>
             <div class="col-md-3">
               <label>Cidade</label><br>
               <input type="text" class="rcbfocus form-control"
-                placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("cidade")%>">
+                placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("cidade")%>">
             </div>
             <div class="col-md-2">
               <label>CEP</label><br>
-              <input type="text" class="rcbfocus form-control" id="cep" name="cep"  placeholder="12345-678" oninput="formatarCEP(this)" value="<%response.write rsquery("cep")%>" >
+              <input type="text" class="rcbfocus form-control" id="cep" name="cep" required placeholder="12345-678" oninput="formatarCEP(this)" value="<%response.write rsquery("cep")%>" >
             </div>
             <div class="col-md-5">
               <label>UF</label><br>
