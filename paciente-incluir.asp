@@ -35,8 +35,8 @@
           return false;
       }
     </script>
+    
   </head>
-
   <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
     <div class="wrapper">
       <% abre_conexao() %>
@@ -63,6 +63,17 @@
             </div><!-- /.container-fluid -->
           </section>
 
+
+<%
+sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+set rsquery = conn.execute(sqlstmt)
+
+contador = cint(rsquery("contador"))+1
+%>
+
+
+
+
           <!-- Main content -->
           <section class="content">
             <div class="container-fluid">
@@ -78,21 +89,21 @@
                         <div class="row">
                           <div class="col-md-2">
                             <label>Prontuário</label>
-                            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" oninput="limite(this)">
+                            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required oninput="limite(this)">
                           </div>
                           <div class="col-md-2">
                             <label>Boletim</label>
-                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)">
+                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required oninput="limite(this)">
                           </div>
                           <div class="col-md-2">
                             <label>CNS</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"   oninput="formatarCNS(this)">
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required  oninput="formatarCNS(this)">
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
-						  <div class="col-md-6">
+					      	  <div class="col-md-6">
                             <label>Paciente</label><br>
-                            <input type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
+                            <input type="text" class="rcbfocus form-control" max="99999999999" required oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
                           </div>
                           <div class="col-md-2">
                             <label>Nascimento</label><br>
@@ -100,7 +111,7 @@
                               <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                               </div>
-                              <input type="text" id="data" class="form-control" name="data_nasc" oninput="formataDATA(this)" />
+                              <input type="text" id="data" class="form-control" required name="data_nasc" oninput="formataDATA(this)" />
                             </div>
                           </div>
                           <div class="col-md-2">
@@ -110,56 +121,54 @@
                 
                           <div class="col-md-2">
                             <label for="cpf">CPF:</label><br>
-                            <input type="text" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
+                            <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
                           </div>
                           <div class="col-md-5">
                             <label>Nome Da Mãe</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"
-                              oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe"
+                              oninput="this.value = this.value.toUpperCase() " required placeholder="Digite o Nome da Mãe"
                               name="nome_mae">
                           </div>
                           <div class="col-md-5">
                             <label>Responsável</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"
-                              oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"
-                              name="responsavel">
+                            <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"name="responsavel">
                           </div>
                           <div class="col-md-2">
                             <label>Telefone de contato</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
+                            <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div><br>
                         </div>
                         <div class="row" style="margin-top: 35px;">
                           <div class="col-md-3">
                             <label>Endereço</label><br>
-                            <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)">
+                            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-2">
                             <label>Número</label><br>
-                            <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" name="nm" >
+                            <input type="number" class="rcbfocus form-control" required placeholder="Digite o Numero Do endereço" name="nm" >
                           </div>
                           <div class="col-md-3">
                             <label>Complemento</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite o complemento" name="cp" required oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-3">
                             <label>Bairro</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite o bairro" name="br" required oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-3">
                             <label>Cidade</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-2">
                             <label>CEP</label><br>
-                            <input type="text" class="rcbfocus form-control" id="cep" name="cep"  placeholder="12345-678" oninput="formatarCEP(this)" >
+                            <input type="text" class="rcbfocus form-control" required id="cep" name="cep"  placeholder="12345-678" oninput="formatarCEP(this)" >
                           </div>
-                          <div class="col-md-5">
+                          <div class="col-md-3">
                             <label>UF</label><br>
-                            <select class="rcbfocus form-control"  name="uf" style="width: 30%;" onchange="atualizarCidades()">
+                            <select class="rcbfocus form-control" required name="uf" style="width: 30%;" onchange="atualizarCidades()">
                               <option>Escolha o Estado</option>
                               <option value="AC">AC</option>
                               <option value="AL">AL</option>
@@ -190,8 +199,13 @@
                               <option value="TO">TO</option>
                               <option value="EX">EX</option>
                           </select>
-                          
-                          </div>
+                        </div>  
+                       <div class="col-md-3" style="top: 30px;" align="right">
+                          <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
+                          <label for="semIdentificacao">Sem Identificação</label>
+                        </div>
+                     
+                         
                           <div class="col-md-1" style="top: 30px;" align="right">
                             <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
                           </div>
@@ -253,21 +267,33 @@
         return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
       }
 
-      function atualizarIdade() {
-        let dataNasc = document.getElementById("data").value;
-        document.getElementById("idade").value = calcularIdade(dataNasc);
-      }
+      function verificarResponsavel() {
+    let idadeInput = document.getElementById("idade").value;
+    let responsavelInput = document.getElementsByName("responsavel")[0]; // Pegando o input pelo nome
 
-      // Atualiza a idade ao carregar a página
-      window.onload = function () {
-        atualizarIdade();
-      };
-      window.onclick = function () {
-        atualizarIdade();
-      };
+    if (idadeInput) {
+        let idadeNumerica = parseInt(idadeInput.split(" ")[0], 10); // Pegando apenas o número de anos
 
-      // Atualiza a idade sempre que a data for alterada
-      document.getElementById("data").addEventListener("change", atualizarIdade);
+        if (idadeNumerica < 17) {
+            responsavelInput.setAttribute("required", "required");
+        } else {
+            responsavelInput.removeAttribute("required");
+        }
+    }
+}
+
+function atualizarIdade() {
+    let dataNasc = document.getElementById("data").value;
+    let idadeCalculada = calcularIdade(dataNasc);
+    document.getElementById("idade").value = idadeCalculada;
+    verificarResponsavel(); // Verifica se o campo "Responsável" deve ser obrigatório
+}
+
+// Atualiza a idade ao carregar a página e quando o usuário clicar ou alterar a data
+window.onload = atualizarIdade;
+window.onclick = atualizarIdade;
+document.getElementById("data").addEventListener("change", atualizarIdade);
+
     </script>
 
     <!-- jQuery -->
@@ -544,7 +570,85 @@ function formatarCEP(campo) {
 }
 </script>
 
-</script>
+  <script>
+
+    function preencherSemIdentificacao() {
+    let checkbox = document.getElementById("semIdentificacao");
+
+    let prontuario = document.getElementsByName("prontuario")[0];
+    let boletim = document.getElementsByName("boletim")[0];
+    let cns = document.getElementsByName("cns")[0];
+    let nome = document.getElementsByName("nome")[0];
+    let dataNasc = document.getElementsByName("data_nasc")[0];
+    let idade = document.getElementById("idade");
+    let cpf = document.getElementsByName("cpf")[0];
+    let nomeMae = document.getElementsByName("nome_mae")[0];
+    let responsavel = document.getElementsByName("responsavel")[0];
+    let telefone = document.getElementsByName("telefone")[0];
+    let rua = document.getElementsByName("rua")[0];
+    let nm = document.getElementsByName("nm")[0];
+    let cp = document.getElementsByName("cp")[0];
+    let br = document.getElementsByName("br")[0];
+    let cd = document.getElementsByName("cd")[0];
+    let cep = document.getElementsByName("cep")[0];
+    let uf = document.getElementsByName("uf")[0];
+
+    if (checkbox.checked) {
+        prontuario.value = "0";
+        boletim.value = "0";
+        cns.value = "0";
+        nome.value = "Sem Identificação <%= contador %>"; // Insere o contador vindo do ASP
+        dataNasc.value = "12/12/1212";
+        idade.value = "";
+        cpf.value = "000.000.000-00";
+        nomeMae.value = "-";
+        responsavel.value = "-";
+        telefone.value = "00000000000";
+        rua.value = "-";
+        nm.value = "0";
+        cp.value = "-";
+        br.value = "-";
+        cd.value = "-";
+        cep.value = "00000-000";
+        uf.value = "RJ";
+
+        // Desabilitar os campos para evitar edições
+        let inputs = document.querySelectorAll("input, select");
+        inputs.forEach(input => {
+            if (input.type !== "checkbox") {
+                input.setAttribute("readonly", "true");
+            }
+        });
+
+    } else {
+        // Habilitar os campos novamente
+        let inputs = document.querySelectorAll("input, select");
+        inputs.forEach(input => {
+            input.removeAttribute("readonly");
+        });
+
+        // Limpar os valores para permitir um novo preenchimento
+        prontuario.value = "";
+        boletim.value = "";
+        cns.value = "";
+        nome.value = "";
+        dataNasc.value = "";
+        idade.value = "";
+        cpf.value = "";
+        nomeMae.value = "";
+        responsavel.value = "";
+        telefone.value = "";
+        rua.value = "";
+        nm.value = "";
+        cp.value = "";
+        br.value = "";
+        cd.value = "";
+        cep.value = "";
+        uf.value = "";
+    }
+}
+
+  </script>
     <% fecha_conexao() %>
   </body>
   </html>
