@@ -76,11 +76,21 @@
                     <form name="form" method="post">
                       <div class="col-md-12 colum">
                         <div class="row">
-                          <div class="col-md-1">
+                          <div class="col-md-2">
                             <label>Prontuário</label>
                             <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" oninput="limite(this)">
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-2">
+                            <label>Boletim</label>
+                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)">
+                          </div>
+                          <div class="col-md-2">
+                            <label>CNS</label><br>
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"   oninput="formatarCNS(this)">
+                          </div>
+                        </div>
+                        <div class="row" style="margin-top: 35px;">
+						  <div class="col-md-6">
                             <label>Paciente</label><br>
                             <input type="text" class="rcbfocus form-control" max="99999999999" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
                           </div>
@@ -102,19 +112,13 @@
                             <label for="cpf">CPF:</label><br>
                             <input type="text" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
                           </div>
-                          <div class="col-md-2">
-                            <label>CNS</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"   oninput="formatarCNS(this)">
-                          </div>
-                        </div>
-                        <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-3">
+                          <div class="col-md-5">
                             <label>Nome Da Mãe</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"
                               oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe"
                               name="nome_mae">
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-5">
                             <label>Responsável</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"
                               oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"
@@ -124,10 +128,6 @@
                             <label>Telefone de contato</label><br>
                             <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div><br>
-                          <div class="col-md-2">
-                            <label>Boletim</label>
-                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim"  oninput="limite(this)">
-                          </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
                           <div class="col-md-3">

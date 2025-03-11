@@ -32,7 +32,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida "
+sqlstmt = "SELECT M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -43,6 +43,7 @@ sqlstmt = sqlstmt & " LEFT JOIN unidades U2 ON M.cod_unidade_saida = U2.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
 sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
 'response.write sqlstmt & "<br>"
 set rsquery = conn.execute(sqlstmt)
@@ -212,15 +213,30 @@ end if
 							</div>
 							<div class="col-md-12">
 								<label>Observações:</label>
-								<%response.write rsquery("observacao")%>
+								<%
+								observacao = rsquery("observacao")
+								if not isnull(observacao) then
+									response.write replace(observacao,chr(13),"<br>")
+								end if
+								%>
 							</div>
 							<div class="col-md-12">
 								<label>Alergias:</label>
-								<%response.write rsquery("alergia")%>
+								<%
+								alergia = rsquery("alergia")
+								if not isnull(alergia) then
+									response.write replace(alergia,chr(13),"<br>")
+								end if
+								%>
 							</div>
 							<div class="col-md-12">
 								<label>Medicações em uso:</label>
-								<%response.write rsquery("medicacao")%>
+								<%
+								medicacao = rsquery("medicacao")
+								if not isnull(medicacao) then
+									response.write replace(medicacao,chr(13),"<br>")
+								end if
+								%>
 							</div>
 						</div>
 						<!-- /.row -->
@@ -327,7 +343,7 @@ end if
 										while not rsqueryL.eof
 										%>
 											<tr>
-												<td><%response.write rsqueryL("evolucao")%></td>
+												<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 												<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 											</tr>
 										<%
@@ -363,7 +379,7 @@ end if
 												%>
 													<tr>
 														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write rsqueryL("justificativa")%></td>
+														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													</tr>
 												<%
@@ -455,13 +471,23 @@ end if
 								<label>Turno:</label>
 								<%response.write rsquery("turno_saida")%>
 							</div>
-							<div class="col-md-12">
+							<div class="col-md-4">
 								<label>Desfecho:</label>
-								<%response.write rsquery("desfecho")%>
+								<%response.write rsquery("saida")%>
 							</div>
 							<div class="col-md-4">
 								<label>Unidade (transferência interna):</label>
 								<%response.write rsquery("unidade_saida")%>
+							</div>
+							<div class="col-md-12">
+								<label>Observação:</label>
+								<%
+								desfecho = rsquery("desfecho")
+								if not isnull(desfecho) then
+									response.write replace(desfecho,chr(13),"<br>")
+								end if
+								%>
+							</div>
 						</div>
 					</div>
 				</div>

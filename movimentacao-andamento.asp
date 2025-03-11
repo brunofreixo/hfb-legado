@@ -433,7 +433,7 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-12">
 												<label>Evolução</label>
-												<input type="text" class="form-control" placeholder="Evolução" name="evolucao">
+												<textarea class="form-control" name="evolucao" placeholder="Adicione a evolução do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 											</div>
 											<div class="col-md-4">
 												<label>Data</label>
@@ -475,7 +475,7 @@ tipo = request.form("tipo")
 											while not rsqueryL.eof
 											%>
 												<tr>
-													<td><%response.write rsqueryL("evolucao")%></td>
+													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 												</tr>
 											<%
@@ -569,7 +569,7 @@ tipo = request.form("tipo")
 													%>
 														<tr>
 															<td><%response.write rsqueryL("especialidade")%></td>
-															<td><%response.write rsqueryL("justificativa")%></td>
+															<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														</tr>
 													<%

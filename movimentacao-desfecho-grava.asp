@@ -25,8 +25,9 @@
 		data = request.form("data_desfecho")
 		hora = request.form("hora_desfecho")
 		unidade = request.form("unidade")
+		saida = request.form("saida")
 		
-		sqlstmt = "UPDATE movimentacoes SET data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", data_desfecho='" & wDataAtual & "', hora_desfecho='" & wHoraAtual & "', cod_usuario_desfecho=" & session("codigo") & " WHERE codigo=" & codigo
+		sqlstmt = "UPDATE movimentacoes SET data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", data_desfecho='" & wDataAtual & "', hora_desfecho='" & wHoraAtual & "', cod_usuario_desfecho=" & session("codigo") & ", cod_saida=" & saida & " WHERE codigo=" & codigo
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
