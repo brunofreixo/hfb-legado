@@ -354,75 +354,22 @@ tipo = request.form("tipo")
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						<form name="cid" method="post">
-							<input type="hidden" name="codigo" value="<%response.write codigo%>">
-							<div class="row">
-								<div class="col-md-2">
-									<label>Destino</label>
-									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
-										<option value="0"></option>
-										<%
-										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(unidade) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-2">
-									<label>Leito</label>
-									<select class="form-control" name="leito">
-										<%
-										sqlstmtL = "select codigo, leito from leitos where status='LIVRE' "
-										if unidade <> 0 then
-											sqlstmtL = sqlstmtL & " and cod_unidade=" & unidade
-											msg = "Selecione o leito"
-										else
-											sqlstmtL = sqlstmtL & " and cod_unidade=0"
-											msg = "Selecione a unidade"
-										end if
-										sqlstmtL = sqlstmtL & " order by leito"
-										'response.write sqlstmtL 
-										set rsqueryL = conn.execute(sqlstmtL)
-										%>
-										<option value="0"><%response.write msg%></option>
-										<%
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(leito) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("leito")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-8">
-									<label>CID</label>
-									<select name="cid" class="select2" style="width:100%;">
-										<option option value="0"></option>
-										<%
-										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-12" align="center">
-									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
-								</div>
-							</div>
-						</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+						
 						<!-- /.row -->
 						
 						<form name="evolucao" method="post">
@@ -688,6 +635,75 @@ tipo = request.form("tipo")
 							</div>
 						</form>
 						<!-- /.row -->
+						 <form name="cid" method="post">
+							<input type="hidden" name="codigo" value="<%response.write codigo%>">
+							<div class="row">
+								<div class="col-md-2">
+									<label>Destino</label>
+									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
+										<option value="0"></option>
+										<%
+										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(unidade) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label>Leito</label>
+									<select class="form-control" name="leito">
+										<%
+										sqlstmtL = "select codigo, leito from leitos where status='LIVRE' "
+										if unidade <> 0 then
+											sqlstmtL = sqlstmtL & " and cod_unidade=" & unidade
+											msg = "Selecione o leito"
+										else
+											sqlstmtL = sqlstmtL & " and cod_unidade=0"
+											msg = "Selecione a unidade"
+										end if
+										sqlstmtL = sqlstmtL & " order by leito"
+										'response.write sqlstmtL 
+										set rsqueryL = conn.execute(sqlstmtL)
+										%>
+										<option value="0"><%response.write msg%></option>
+										<%
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(leito) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("leito")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-8">
+									<label>CID</label>
+									<select name="cid" class="select2" style="width:100%;">
+										<option option value="0"></option>
+										<%
+										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-12" align="center">
+									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
+								</div>
+							</div>
+						</form>
 						
 						
 					</div>
