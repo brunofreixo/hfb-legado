@@ -214,24 +214,27 @@ end if
 							<div class="col-md-12">
 								<label>Observações:</label>
 								<%
-								if not isnull(rsquery("observacao")) then
-									response.write replace(rsquery("observacao"),chr(13),"<br>")
+								observacao = rsquery("observacao")
+								if not isnull(observacao) then
+									response.write replace(observacao,chr(13),"<br>")
 								end if
 								%>
 							</div>
 							<div class="col-md-12">
 								<label>Alergias:</label>
 								<%
-								if not isnull(rsquery("alergia")) then
-									response.write replace(rsquery("alergia"),chr(13),"<br>")
+								alergia = rsquery("alergia")
+								if not isnull(alergia) then
+									response.write replace(alergia,chr(13),"<br>")
 								end if
 								%>
 							</div>
 							<div class="col-md-12">
 								<label>Medicações em uso:</label>
 								<%
-								if not isnull(rsquery("medicacao")) then
-									response.write replace(rsquery("medicacao"),chr(13),"<br>")
+								medicacao = rsquery("medicacao")
+								if not isnull(medicacao) then
+									response.write replace(medicacao,chr(13),"<br>")
 								end if
 								%>
 							</div>
@@ -479,8 +482,9 @@ end if
 							<div class="col-md-12">
 								<label>Observação:</label>
 								<%
-								if not isnull(rsquery("desfecho")) then
-									response.write replace(rsquery("desfecho"),chr(13),"<br>")
+								desfecho = rsquery("desfecho")
+								if not isnull(desfecho) then
+									response.write replace(desfecho,chr(13),"<br>")
 								end if
 								%>
 							</div>
