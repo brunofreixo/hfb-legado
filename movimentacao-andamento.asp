@@ -358,7 +358,7 @@ tipo = request.form("tipo")
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="row">
 								<div class="col-md-2">
-									<label>Unidade</label>
+									<label>Destino</label>
 									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
 										<option value="0"></option>
 										<%
