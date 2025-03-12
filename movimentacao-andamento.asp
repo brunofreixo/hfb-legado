@@ -663,7 +663,7 @@ tipo = request.form("tipo")
 									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
 										<option value="0"></option>
 										<%
-										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
+										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
 										set rsqueryL = conn.execute(sqlstmtL)
 										
 										while not rsqueryL.eof
@@ -679,7 +679,7 @@ tipo = request.form("tipo")
 									<label>Leito</label>
 									<select class="form-control" name="leito">
 										<%
-										sqlstmtL = "select codigo, leito from leitos where status='LIVRE' "
+										sqlstmtL = "select codigo, leito from leitos where status='LIVRE'"
 										if unidade <> 0 then
 											sqlstmtL = sqlstmtL & " and cod_unidade=" & unidade
 											msg = "Selecione o leito"

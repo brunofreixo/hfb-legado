@@ -81,10 +81,10 @@ set rsquery = conn.execute(sqlstmt)
           <!-- /.card-header -->
           <div class="card-body">
             <form name="form" method="post">
-				<div class="col-md-12">
-					<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-					<div class="row">
-						<div class="col-md-4">
+				      <div class="col-md-12">
+				    	<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+					  <div class="row">
+					  	<div class="col-md-4">
 							<label>Unidade</label><br>
 							<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="unidade" value="<%response.write rsquery("unidade")%>"  />                
 						</div>
@@ -106,7 +106,11 @@ set rsquery = conn.execute(sqlstmt)
 							  %>
 							</select>
 						</div>					
-						<div class="col-md-4" style="top: 20px;" align="right">
+              <div  class="col-md-1" style="top: 25px;" align="right"> 
+                <input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked"  end if %> /> 
+                <label for="adm">ATIVO</label> 
+              </div>
+						<div class="col-md-1" style="top: 20px;" align="right">
 							<button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
 						</div>
 					</div>

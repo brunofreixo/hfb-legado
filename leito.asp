@@ -77,7 +77,7 @@ abre_conexao()
                   <tbody>
               
 				  <%
-          sqlstmt = "SELECT U.unidade, L.codigo, L.leito, status FROM leitos L LEFT JOIN unidades U ON L.cod_unidade = U.codigo ORDER BY U.unidade"
+          sqlstmt = "SELECT  U.unidade, L.codigo, L.leito, L.status FROM leitos L LEFT JOIN unidades U ON L.cod_unidade = U.codigo ORDER BY U.unidade"
           set rsquery = conn.execute(sqlstmt)
           
 				  

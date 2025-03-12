@@ -502,7 +502,7 @@ end if
 									<select class="form-control" name="saida">
 										<option></option>
 										<%
-										sqlstmtL = "select codigo, saida from saidas order by saida"
+										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' order by saida"
 										set rsqueryL = conn.execute(sqlstmtL)
 										
 										while not rsqueryL.eof
@@ -519,7 +519,7 @@ end if
 									<select name="unidade" class="form-control select2" style="width:100%;">
 										<option value="0"></option>
 										<%
-										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' order by unidade"
+										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
 										set rsqueryL = conn.execute(sqlstmtL)
 										
 										while not rsqueryL.eof

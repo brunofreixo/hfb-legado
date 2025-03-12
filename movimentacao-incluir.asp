@@ -224,7 +224,7 @@ classificacao = request.form("classificacao")
 								<select class="form-control" name="origem">
 									<option value="">Informe a origem</option>
 									<%
-									sqlstmt = "select codigo, origem from origens"
+									sqlstmt = "select codigo, origem from origens WHERE status = 'ATIVO'"
 									set rsquery = conn.execute(sqlstmt)
 									
 									while not rsquery.eof
@@ -249,7 +249,7 @@ classificacao = request.form("classificacao")
 								<label>Queixa principal</label>
 								<select class="form-control" name="queixa" >
 									<%
-									sqlstmt = "select codigo, queixa from queixa_principal "
+									sqlstmt = "select codigo, queixa from queixa_principal  WHERE status = 'ATIVO'"
 									sqlstmt = sqlstmt & " order by queixa"
 									'response.write sqlstmt 
 									set rsquery = conn.execute(sqlstmt)

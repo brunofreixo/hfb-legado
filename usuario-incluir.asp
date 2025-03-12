@@ -103,7 +103,6 @@ abre_conexao()
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
 					  </div>
-            <label></label>
 					  <div class="col-md-3 column">
               <label for="adm">Administrador</label>
                 <div>     

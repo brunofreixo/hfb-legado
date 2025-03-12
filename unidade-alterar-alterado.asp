@@ -16,14 +16,15 @@
 		codigo = request.form("codigo")
 		unidade = request.form("unidade")
 		tipo = request.form("tipo")
+		isstatusFormValue = request.form("status")
 
-		If isSldFormValue = "" Then
-			saldo = 0
-		Else
-			saldo = isSldFormValue
-		End If
+		if isstatusFormValue = "" then
+			statu = "INATIVO"
+		else
+			statu = "ATIVO"
+		end if 
 
-		sqlstmt = "UPDATE unidades SET unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
+		sqlstmt = "UPDATE unidades SET status='" & statu & "', unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		If Err.Number <> 0 Then

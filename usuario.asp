@@ -77,7 +77,7 @@
                         </thead>
                         <tbody>
                           <% sqlstmt="SELECT codigo, nome, usuario FROM usuarios"
-						  set rsquery=conn.execute(sqlstmt)
+						               set rsquery=conn.execute(sqlstmt)
                             while not rsquery.eof %>
                             <tr>
                               <td>

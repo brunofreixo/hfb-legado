@@ -78,7 +78,7 @@ abre_conexao()
                   </thead>
                   <tbody>
 				  <%
-                  sqlstmt = "SELECT codigo, nome, tipo, prazo FROM procedimentos "
+                  sqlstmt = "SELECT status, codigo, nome, tipo, prazo FROM procedimentos "
 				  set rsquery = conn.execute(sqlstmt)
 				  
 				  while not rsquery.eof
@@ -87,7 +87,9 @@ abre_conexao()
                       <td><%response.write rsquery("tipo")%></td>
 					  <td><%response.write rsquery("nome")%></td>
                       <td><%response.write rsquery("prazo")%>  Hora(s)</td>
-                      <td><a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
+                      <td><a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+                      <label class="checkbox-container"><input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked" end if %> /></label>
+                      </td>
 					</tr>
 				  <%
 				  rsquery.movenext

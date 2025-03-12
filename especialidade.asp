@@ -77,14 +77,16 @@ abre_conexao()
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT codigo, especialidade  FROM especialidades ORDER BY especialidade "
+				  sqlstmt = "SELECT status, codigo, especialidade  FROM especialidades ORDER BY especialidade "
 				  set rsquery = conn.execute(sqlstmt)
 				  
 				  while not rsquery.eof
 				  %>
 					<tr>
 					  <td><%response.write rsquery("especialidade")%></td>
-            <td><a href="especialidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
+            <td><a href="especialidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+            <label class="checkbox-container"><input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked" end if %> /></label>
+            </td>
 					</tr>
 				  <%
 				  rsquery.movenext
