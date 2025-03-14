@@ -309,20 +309,7 @@ end if
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-2">
-								<label>Unidade:</label>
-								<%response.write rsquery("unidade")%>
-							</div>
-							<div class="col-md-2">
-								<label>Leito:</label>
-								<%response.write rsquery("leito")%>
-							</div>
-							<div class="col-md-8">
-								<label>CID:</label>
-								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
-							</div>
-						</div>
+						
 						<!-- /.row -->
 
 						<div class="callout callout-success">
@@ -420,6 +407,7 @@ end if
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
 													</tr>
+													
 												<%
 												rsqueryL.movenext
 												wend
@@ -432,6 +420,20 @@ end if
 							</div>
 						</div>
 						<!-- /.row -->
+						 <div class="row">
+							<div class="col-md-2">
+								<label>Unidade:</label>
+								<%response.write rsquery("unidade")%>
+							</div>
+							<div class="col-md-2">
+								<label>Leito:</label>
+								<%response.write rsquery("leito")%>
+							</div>
+							<div class="col-md-8">
+								<label>CID:</label>
+								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
+							</div>
+						</div>
 						
 					</div>
 					<!-- /.12 -->
