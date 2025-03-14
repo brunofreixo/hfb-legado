@@ -14,18 +14,19 @@
 	abre_conexao()
     
 		codigo = request.form("codigo")
+		if codigo = "" then
+			codigo = request("pid")
+		end if
 		unidade = request.form("unidade")
 		tipo = request.form("tipo")
-		isstatusFormValue = request.form("status")
-
-		if isstatusFormValue = "" then
-			statu = "INATIVO"
+		statu = request("status")
+		
+		if statu <> "" then
+			sqlstmt = "UPDATE unidades SET status='" & statu & "' WHERE codigo=" & codigo
 		else
-			statu = "ATIVO"
-		end if 
-
-		sqlstmt = "UPDATE unidades SET status='" & statu & "', unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
-		'response.write sqlstmt & "<br>"
+			sqlstmt = "UPDATE unidades SET unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
+		end if
+		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		If Err.Number <> 0 Then
        		Response.Write "Erro: " & Err.Description
