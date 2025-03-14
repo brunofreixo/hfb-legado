@@ -419,7 +419,7 @@ end if
 
 						<div class="row">
 							<div class="col-md-2">
-								<label>Unidade:</label>
+								<label>Destino:</label>
 								<%response.write rsquery("unidade")%>
 							</div>
 							<div class="col-md-2">
