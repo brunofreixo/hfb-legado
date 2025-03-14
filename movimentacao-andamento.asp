@@ -380,7 +380,7 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-12">
 												<label>Evolução</label>
-												<textarea class="form-control" name="evolucao" placeholder="Adicione a evolução do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+												<textarea class="form-control" name="evolucao" placeholder="Adicione a evolução do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
 											<div class="col-md-4">
 												<label>Data</label>
@@ -451,7 +451,7 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-4">
 												<label>Parecer</label>
-												<select name="parecer" class="form-control">
+												<select name="parecer" class="form-control" required>
 													<option></option>
 													<option>Sim</option>
 													<option>Não</option>
@@ -459,7 +459,7 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-8">
 												<label>Especialidade</label>
-												<select name="especialidade" class="form-control">
+												<select name="especialidade" class="form-control" required>
 													<option></option>
 													<%
 													sqlstmtL = "select codigo, especialidade from especialidades order by especialidade"
@@ -476,7 +476,7 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-12">
 												<label>Justificativa</label>
-												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
 											<div class="col-md-4">
 												<label>Data</label>
@@ -563,7 +563,7 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-8">
 												<label>Procedimento</label>
-												<select name="procedimento" class="form-control">
+												<select name="procedimento" class="form-control" required>
 													<%
 													sqlstmtL = "select codigo, nome from procedimentos "
 													if tipo = "" then
@@ -660,7 +660,7 @@ tipo = request.form("tipo")
 							<div class="row">
 								<div class="col-md-2">
 									<label>Destino</label>
-									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);">
+									<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);" required>
 										<option value="0"></option>
 										<%
 										sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
@@ -704,7 +704,7 @@ tipo = request.form("tipo")
 								</div>
 								<div class="col-md-8">
 									<label>CID</label>
-									<select name="cid" class="select2" style="width:100%;">
+									<select name="cid" class="select2" style="width:100%;" required>
 										<option option value="0"></option>
 										<%
 										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
