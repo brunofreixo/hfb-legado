@@ -411,6 +411,7 @@ classificacao = request.form("classificacao")
 				  Response.clear
 				  wend
 				  %>
+				 </tbody>
                 </table>
               </div>
               <!-- /.card-body -->
