@@ -42,6 +42,8 @@
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")
 	telefone = Replace(telefone, "-", "")
+	telefone = Replace(telefone, "", "")
+
 	
 
 	sqlstmt = "select codigo from pacientes where cpf ='"  & cpf & "'"

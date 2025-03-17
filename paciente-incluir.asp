@@ -383,10 +383,7 @@ contador = cint(rsquery("contador"))+1
           var data = new Date(ano, mes, dia);
 
           // Verifica se a Data  é válida
-          if (data.getDate() !== dia || data.getMonth() !== mes || data.getFullYear() !== ano) {
-            alert("Data inválida.");
-            return false;
-          }
+        
         }
 
 

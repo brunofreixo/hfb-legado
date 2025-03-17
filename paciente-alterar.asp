@@ -388,15 +388,11 @@ $( "#data" ).datepicker();
         val = val.substring(0, 11);
     }
       // Garante que a formatação ocorra apenas quando necessário
-      if (val.length <= 10) { 
-          val = val.replace(/(\d{0,2})(\d{0,4})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
-              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
-          });
-      } else { 
+      if (val.length <= 11) { 
           val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
               return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
           });
-      }
+      } 
 
       lugar.value = val;
   }
