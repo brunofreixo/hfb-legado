@@ -22,8 +22,15 @@
 	usuario = request.form("usuario")
 	email = request.form("email")
 	senha = request.form("senha")
-
+	crm = request.form("crm")
+	cpf = request.form("cpf")
+	coren = request.form("coren")
 	isAdmFormValue = request.form("adm")
+
+	cpf = Replace(cpf, ".", "")
+	cpf = Replace(cpf, "-", "")
+	coren = Replace(coren, "-", "")
+	crm = Replace(crm, "-", "")
 
 	if isAdmFormValue = "" then
 		adm = "N"
@@ -35,7 +42,7 @@
 	avatar = 5
 	
 
-		sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, adm, acesso) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "','" & adm & "', '" & primeiroacesso & "')"
+		sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, adm, acesso, coren, cpf, crm) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "','" & adm & "', '" & primeiroacesso & "','" & coren & "','" & cpf & "','" & crm & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

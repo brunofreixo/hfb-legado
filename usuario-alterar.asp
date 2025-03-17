@@ -96,9 +96,21 @@ set rsquery = conn.execute(sqlstmt)
 					  <div class="col-md-3">
 					 	<input type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>"/>
 					  </div>
+            <label>CPF</label>
+					  <div class="col-md-3">
+            <input type="text" class="rcbfocus form-control"  name="cpf" placeholder="XXX.XXX.XXX-XX"  oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
+					  </div>
+            <label>COREM</label>
+					  <div class="col-md-3">
+					 	<input type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="coren" oninput="formatarCOREN(this)" value="<%response.write FormatCOREN(rsquery("coren"))%>"/>
+					  </div>
+            <label>CRM</label>
+					  <div class="col-md-3">
+					 	<input type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="crm" oninput="formatarCRM(this)" value="<%response.write FormatCRM(rsquery("crm"))%>"/>
+					  </div>
 					  <label>Usuário</label>
 					  <div class="col-md-3">
-					 	<input type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" value="<%response.write rsquery("usuario")%>"/>
+					 	<input type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario"  value="<%response.write rsquery("usuario")%>"/>
 					  </div>
 					  <label>Email</label>
 					  <div class="col-md-3">
@@ -200,6 +212,121 @@ set rsquery = conn.execute(sqlstmt)
   })
 
 </script>
+
+<script>
+  function formatarCPF(campo) {
+    // Remove todos os caracteres não numéricos
+    let cpf = campo.value.replace(/\D/g, "");
+
+    // Limita o CPF a 11 dígitos
+    if (cpf.length > 11) {
+        cpf = cpf.substring(0, 11);
+    }
+
+    // Formata o CPF (XXX.XXX.XXX-XX)
+    if (cpf.length > 9) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "." + cpf.substring(9, 11);
+    } else if (cpf.length > 6) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6);
+    } else if (cpf.length > 3) {
+        cpf = cpf.substring(0, 3) + "." + cpf.substring(3);
+    }
+
+    // Atualiza o valor do campo
+    campo.value = cpf;
+
+    // Valida se o CPF está completo
+    if (cpf.length === 14) { // 11 dígitos + 3 pontos + 1 hífen
+        document.getElementById("erroCPF").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("erroCPF").textContent = "CPF inválido. Digite 11 dígitos.";
+    }
+}
+</script>
+<script>
+  function formatarCOREN(campo) {
+      // Remove caracteres não alfanuméricos
+      let coren = campo.value.replace(/[^a-zA-Z0-9]/g, "");
+
+      // Garante que os dois primeiros caracteres sejam letras (UF)
+      let uf = coren.substring(0, 2).toUpperCase().replace(/[^A-Z]/g, "");
+
+      // Garante que a parte numérica tenha no máximo 6 dígitos
+      let numero = coren.substring(2).replace(/\D/g, "").substring(0, 6);
+
+      // Garante que os últimos caracteres sejam letras (categoria)
+      let categoria = coren.substring(8).toUpperCase().replace(/[^A-Z]/g, "").substring(0, 3);
+
+      // Monta a string formatada
+      let corenFormatado = uf;
+      if (numero.length > 0) corenFormatado += "-" + numero;
+      if (categoria.length > 0) corenFormatado += "-" + categoria;
+
+      // Atualiza o valor do campo
+      campo.value = corenFormatado;
+
+      // Validação: COREN deve ter exatamente o formato esperado (UF-123456-CAT)
+      if (corenFormatado.length === 13) {
+          document.getElementById("erroCOREN").textContent = ""; // Limpa erro
+      } else {
+          document.getElementById("erroCOREN").textContent = "COREN inválido. Formato: UF-123456-CAT";
+      }
+  }
+</script>
+
+<script>
+  function formatarCRM(campo) {
+      // Remove todos os caracteres não alfanuméricos
+      let crm = campo.value.replace(/[^a-zA-Z0-9]/g, "");
+
+      // Separa a parte numérica (até 6 dígitos) e a UF (2 letras)
+      let numero = crm.substring(0, 6).replace(/\D/g, ""); // Apenas números
+      let uf = crm.substring(6, 8).toUpperCase().replace(/[^A-Z]/g, ""); // Apenas letras
+
+      // Monta o CRM formatado
+      let crmFormatado = numero;
+      if (uf.length > 0) crmFormatado += "-" + uf;
+
+      // Atualiza o valor do campo
+      campo.value = crmFormatado;
+
+      // Validação: CRM deve ter de 4 a 6 dígitos + UF
+      if (numero.length >= 4 && numero.length <= 6 && uf.length === 2) {
+          document.getElementById("erroCRM").textContent = ""; // Limpa erro
+      } else {
+          document.getElementById("erroCRM").textContent = "CRM inválido. Formato: 123456-UF";
+      }
+  }
+</script>
+<%
+    Function FormatCPF(cpf)
+       
+        If Len(cpf) = 11 Then
+           FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
+        Else
+           FormatCPF = cpf
+        End If
+    End Function
+
+    Function FormatCRM(crm)
+                
+         If Len(crm) = 8 Then
+            FormatCRM = Mid(crm, 1, 6) & "-" & Mid(crm, 7, 8) 
+         Else
+            FormatCRM = crm
+         End If
+    End Function  
+
+    Function FormatCOREN(coren)
+                
+          If Len(coren) = 11 Then
+              Formatcoren = Mid(coren, 1, 2) & "-" & Mid(coren, 3, 8) & "-" & Mid(coren, 9, 11) 
+          Else
+              Formatcoren = coren
+          End If
+    End Function  
+                  
+%>
 <%
 fecha_conexao()
 %>

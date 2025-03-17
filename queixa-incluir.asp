@@ -81,10 +81,12 @@ abre_conexao()
               <div class="col-md-12">
                 <div class="row">
                   <div class="col-md-3">
-                    <label>Queixa</label>
-                    <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa"/>
-                  </div>
-                  <div class="col-md-1" style="top: 30px;"  align="right">
+                     <label for="queixa">Queixa</label>
+                      <input id="queixa" type="text" class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" 
+                        oninput="this.value = this.value.replace(/[a-z]/g, c => c.toUpperCase())">
+                        </div>
+                        
+                      <div class="col-md-1" style="top: 30px;"  align="right">
                     <button onclick="lancarQueixa();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>

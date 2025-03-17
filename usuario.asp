@@ -72,12 +72,15 @@
                             <th>COD</th>
                             <th>NOME</th>
                             <th>USUÁRIO</th>
+                            <th>COREN</th>
+                            <th>CRM</th>
+                            <th>CPF</th>
                             <th>DETALHES</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <% sqlstmt="SELECT codigo, nome, usuario FROM usuarios"
-						               set rsquery=conn.execute(sqlstmt)
+                          <% sqlstmt="SELECT * FROM usuarios"
+						  set rsquery=conn.execute(sqlstmt)
                             while not rsquery.eof %>
                             <tr>
                               <td>
@@ -89,6 +92,14 @@
                               <td>
                                 <%response.write rsquery("usuario")%>
                               </td>
+                              <td>
+                                <%response.write FormatCOREN(rsquery("coren"))%>
+                              <td>
+                                <%response.write FormatCRM(rsquery("crm"))%>
+                              </td> 
+                               <td>
+                                <%response.write FormatCPF(rsquery("cpf"))%>
+                              </td> 
                               <td><a href="usuario-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i
                                     class="fas fa-edit"></i></a></td>
 
@@ -147,6 +158,36 @@
     <script src="dist/js/adminlte.min.js"></script>
     <!-- Page specific script -->
 
+<%
+     ' Função para formatar o CPF
+                  Function FormatCPF(cpf)
+                
+                      If Len(cpf) = 11 Then
+                          FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
+                      Else
+                          FormatCPF = cpf
+                      End If
+                  End Function  
+
+                  Function FormatCRM(crm)
+                
+                      If Len(crm) = 8 Then
+                          FormatCRM = Mid(crm, 1, 6) & "-" & Mid(crm, 7, 8) 
+                      Else
+                          FormatCRM = crm
+                      End If
+                  End Function  
+
+                   Function FormatCOREN(coren)
+                
+                      If Len(coren) = 11 Then
+                          Formatcoren = Mid(coren, 1, 2) & "-" & Mid(coren, 3, 8) & "-" & Mid(coren, 9, 11) 
+                      Else
+                          Formatcoren = coren
+                      End If
+                  End Function  
+                  
+                  %>
   </body>
 
   </html>

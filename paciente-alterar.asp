@@ -150,11 +150,11 @@ set rsquery = conn.execute(sqlstmt)
            </div>
 						<div class="col-md-2">
 							<label for="cpf">CPF:</label>
-							<input type="text" class="rcbfocus form-control" max="99999999999" id="cpf" required name="cpf" placeholder="XXX.XXX.XXX-XX"  oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
+							<input type="text" class="rcbfocus form-control"  id="cpf" required name="cpf" placeholder="XXX.XXX.XXX-XX"  oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
 						</div>   
 						<div class="col-md-2">
 							<label>CNS</label>
-							<input  type="text" maxlength="15" class="rcbfocus form-control" required max="999999999999999" placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>">							
+							<input  type="text" maxlength="15" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>">							
 						</div>
 					</div>
           <div class="row" style="margin-top: 35px;">

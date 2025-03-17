@@ -106,10 +106,7 @@ set rsquery = conn.execute(sqlstmt)
 							  %>
 							</select>
 						</div>					
-              <div  class="col-md-1" style="top: 25px;" align="right"> 
-                <input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked"  end if %> /> 
-                <label for="adm">ATIVO</label> 
-              </div>
+          
 						<div class="col-md-1" style="top: 20px;" align="right">
 							<button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
 						</div>

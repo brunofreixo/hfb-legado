@@ -20,8 +20,16 @@
 	usuario = request.form("usuario")
 	email = request.form("email")
 	senha = request.form("senha")
+	cpf = request.form("cpf")
+	coren = request.form("coren")
+	crm = request.form("crm")
 	senhanova = request.form("senhanova")
 	isAdmFormValue = request.form("adm")
+
+	cpf = Replace(cpf, ".", "")
+	cpf = Replace(cpf, "-", "")
+	coren = Replace(coren, "-", "")
+	crm = Replace(crm, "-", "")
 
 
 		if senha <> senhanova then 
@@ -52,7 +60,7 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' "
+		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' "
 		
 		if senha <> ""  then
 			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
