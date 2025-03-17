@@ -234,67 +234,78 @@ contador = cint(rsquery("contador"))+1
         <!-- /.control-sidebar -->
     </div>
     <!-- ./wrapper -->
-
+     <script>
+      if (dataNasc.value !== "00/00/0000") {
+    validarData(dataNasc.value);
+}
+</script>
     <script>
-      function calcularIdade(dataNasc) {
-        if (!dataNasc) return ''; // Se não houver data, retorna vazio
+  function calcularIdade(dataNasc) {
+    if (!dataNasc) return ''; // Se não houver data, retorna vazio
 
-        let dataAtual = new Date();
-        let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
-        let dia = parseInt(partesData[0], 10);
-        let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
-        let ano = parseInt(partesData[2], 10);
+    let dataAtual = new Date();
+    let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
+    let dia = parseInt(partesData[0], 10);
+    let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
+    let ano = parseInt(partesData[2], 10);
 
-        let dataNascimento = new Date(ano, mes, dia);
+    let dataNascimento = new Date(ano, mes, dia);
 
-        let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
-        let idadeMes = dataAtual.getMonth() - mes;
-        let idadeDia = dataAtual.getDate() - dia;
+    let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
+    let idadeMes = dataAtual.getMonth() - mes;
+    let idadeDia = dataAtual.getDate() - dia;
 
-        // Ajuste para meses negativos
-        if (idadeMes < 0) {
-          idadeMes += 12;
-          idadeAno--;
-        }
+    // Ajuste para meses negativos
+    if (idadeMes < 0) {
+      idadeMes += 12;
+      idadeAno--;
+    }
 
-        // Ajuste para dias negativos
-        if (idadeDia < 0) {
-          let ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
-          idadeDia += ultimoDiaDoMes;
-          idadeMes--;
-        }
+    // Ajuste para dias negativos
+    if (idadeDia < 0) {
+      let ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
+      idadeDia += ultimoDiaDoMes;
+      idadeMes--;
+    }
 
-        return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
-      }
+    return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
+  }
 
-      function verificarResponsavel() {
+  function verificarResponsavel() {
     let idadeInput = document.getElementById("idade").value;
     let responsavelInput = document.getElementsByName("responsavel")[0]; // Pegando o input pelo nome
 
     if (idadeInput) {
-        let idadeNumerica = parseInt(idadeInput.split(" ")[0], 10); // Pegando apenas o número de anos
+      let idadeNumerica = parseInt(idadeInput.split(" ")[0], 10); // Pegando apenas o número de anos
 
-        if (idadeNumerica < 17) {
-            responsavelInput.setAttribute("required", "required");
-        } else {
-            responsavelInput.removeAttribute("required");
-        }
+      if (idadeNumerica < 17) {
+        responsavelInput.setAttribute("required", "required");
+      } else {
+        responsavelInput.removeAttribute("required");
+      }
     }
-}
+  }
 
-function atualizarIdade() {
+  function atualizarIdade() {
     let dataNasc = document.getElementById("data").value;
+
+    // Verificar se a data é "00/00/0000" antes de calcular a idade
+    if (dataNasc === "00/00/0000") {
+      return; // Não faz nada se a data for inválida
+    }
+
     let idadeCalculada = calcularIdade(dataNasc);
     document.getElementById("idade").value = idadeCalculada;
     verificarResponsavel(); // Verifica se o campo "Responsável" deve ser obrigatório
-}
+  }
 
-// Atualiza a idade ao carregar a página e quando o usuário clicar ou alterar a data
-window.onload = atualizarIdade;
-window.onclick = atualizarIdade;
-document.getElementById("data").addEventListener("change", atualizarIdade);
+  // Atualiza a idade ao carregar a página e quando o usuário clicar ou alterar a data
+  window.onload = atualizarIdade;
+  window.onclick = atualizarIdade;
+  document.getElementById("data").addEventListener("change", atualizarIdade);
 
-    </script>
+</script>
+
 
     <!-- jQuery -->
     <script src="plugins/jquery/jquery.min.js"></script>
@@ -598,7 +609,7 @@ function formatarCEP(campo) {
         boletim.value = "0";
         cns.value = "0";
         nome.value = "Sem Identificação <%= contador %>"; // Insere o contador vindo do ASP
-        dataNasc.value = "12/12/1212";
+        dataNasc.value = "00/00/0000";
         idade.value = "";
         cpf.value = "000.000.000-00";
         nomeMae.value = "-";
@@ -612,6 +623,7 @@ function formatarCEP(campo) {
         cep.value = "00000-000";
         uf.value = "RJ";
 
+      
         // Desabilitar os campos para evitar edições
         let inputs = document.querySelectorAll("input, select");
         inputs.forEach(input => {
