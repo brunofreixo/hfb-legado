@@ -95,12 +95,8 @@ abre_conexao()
 					  <td><%response.write rsquery("unidade")%></td>
 					  <td><%response.write rsquery("tipo")%></td>
 					  <td>
-						<a href="unidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i>
-						<a href="unidade-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i>
-					  </a>
-					  <!--<label class="checkbox-container"><input type="checkbox" name="status" <% 'if rsquery("status") = "ATIVO" then response.Write "checked" end if %> /></label>-->
-        
-
+						   <a href="unidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i>
+						   <a href="unidade-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
             </td>
 					</tr>
 				  <%

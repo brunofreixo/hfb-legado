@@ -80,11 +80,21 @@ abre_conexao()
 				  set rsquery = conn.execute(sqlstmt)
 				  
 				  while not rsquery.eof
+				  
+				  if rsquery("status") = "ATIVO" then
+					cor = "green"
+					statu = "INATIVO"
+				  else
+				    cor = "red"
+					statu = "ATIVO"
+				  end if
+				  
 				  %>
 					<tr>
 					<td><%response.write rsquery("origem")%></td>
-          <td><a href="origens-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-          <label class="checkbox-container"><input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked" end if %> /></label>
+          <td>
+            <a href="origens-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+            <a href="origens-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
           </td>
 					</tr>
 				  <%

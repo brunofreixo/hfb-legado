@@ -88,7 +88,7 @@ abre_conexao()
 				  <div class="col-md-12">
 					<div class="form-group">
             <div>
-					  <label>Nome</label>
+					  <label>NOME</label>
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome"/>
 					  </div>
@@ -104,22 +104,22 @@ abre_conexao()
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm"  oninput="formatarCRM(this)"/>
 					  </div>
-					  <label>Usuário</label>
+					  <label>USÚARIO</label>
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario"/>
 					  </div>
-					  <label>Email</label>
+					  <label>EMAIL</label>
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu email" name="email"/>
 					  </div>
-					  <label>Senha</label>
+					  <label>SENHA</label>
 					  <div class="col-md-3">
 					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
 					  </div>
 					  <div class="col-md-3 column">
-              <label for="adm">Administrador</label>
+              <label for="adm">ADMINISTRADOR</label>
                 <div>     
-                   <input type="checkbox" name="adm"  /> <label for="adm">Sim</label>
+                   <input type="checkbox" name="adm"  /> <label for="adm">SIM</label>
                 </div>
             </div>
 					</div>

@@ -78,18 +78,28 @@ abre_conexao()
                   </thead>
                   <tbody>
 				  <%
-                  sqlstmt = "SELECT status, codigo, nome, tipo, prazo FROM procedimentos "
+          sqlstmt = "SELECT status, codigo, nome, tipo, prazo FROM procedimentos "
 				  set rsquery = conn.execute(sqlstmt)
 				  
-				  while not rsquery.eof
+				   while not rsquery.eof
+				  
+				  if rsquery("status") = "ATIVO" then
+					cor = "green"
+					statu = "INATIVO"
+				  else
+				    cor = "red"
+					statu = "ATIVO"
+				  end if
+				  
 				  %>
 					<tr>
-                      <td><%response.write rsquery("tipo")%></td>
+            <td><%response.write rsquery("tipo")%></td>
 					  <td><%response.write rsquery("nome")%></td>
-                      <td><%response.write rsquery("prazo")%>  Hora(s)</td>
-                      <td><a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-                      <label class="checkbox-container"><input type="checkbox" name="status" <% if rsquery("status") = "ATIVO" then response.Write "checked" end if %> /></label>
-                      </td>
+            <td><%response.write rsquery("prazo")%>  Hora(s)</td>
+            <td>
+              <a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+              <a href="procedimento-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
+            </td>
 					</tr>
 				  <%
 				  rsquery.movenext

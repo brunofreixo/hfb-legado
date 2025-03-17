@@ -47,28 +47,4 @@ textarea {
     color: #FFF;
     background-color: #fd7e14;
 }
-.status{
-    width: 17x; 
-    height: 17px; 
-    border-radius: 24;
-    border: none; 
-    cursor: pointer; 
 
-}
-input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    top: 50px;
-    border-radius: 24px;
-    appearance: none; /* Remove o estilo padrão */
-    border: 2px solid red; /* Vermelho quando desmarcado */
-    background-color: red;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-  
-  input[type="checkbox"]:checked {
-    background-color: green; /* Verde quando marcado */
-    border-color: green;
-  }
-  

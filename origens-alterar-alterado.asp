@@ -15,11 +15,19 @@
 	abre_conexao()
 		
 		codigo = request.form("codigo")
+		if codigo = "" then
+			codigo = request("pid")
+		end if
 		origem = request.form("origem")
+		statu = request("status")
 		
-	
+		if statu <> "" then
+			sqlstmt = "UPDATE origens SET status='" & statu & "' WHERE codigo=" & codigo
+		else
 		sqlstmt = "UPDATE origens SET origem ='" & origem & "' WHERE codigo= " & codigo
-		response.write sqlstmt & "<br>"
+		end if
+		
+			response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
 		If Err.Number <> 0 Then

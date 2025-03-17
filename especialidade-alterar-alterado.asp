@@ -15,10 +15,20 @@
 	abre_conexao()
 		
 		codigo = request.form("codigo")
+		if codigo = "" then
+			codigo = request("pid")
+		end if
 		especialidade = request.form("especialidade")
+		statu = request("status")
+		
+		if statu <> "" then
+			sqlstmt = "UPDATE especialidades SET status='" & statu & "' WHERE codigo=" & codigo
+		else
+			sqlstmt = "UPDATE especialidades SET especialidade ='" & especialidade & "' WHERE codigo= " & codigo
+		end if
+		response.write sqlstmt & "<br>"
 		
 	
-		sqlstmt = "UPDATE especialidades SET especialidade ='" & especialidade & "' WHERE codigo= " & codigo
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 

@@ -27,6 +27,7 @@
 			sqlstmt = "UPDATE unidades SET unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
 		end if
 		response.write sqlstmt & "<br>"
+		
 		set rsquery = conn.execute(sqlstmt)
 		If Err.Number <> 0 Then
        		Response.Write "Erro: " & Err.Description
