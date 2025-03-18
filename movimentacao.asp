@@ -310,6 +310,8 @@ classificacao = request.form("classificacao")
 					sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) <= " & mid(datafim,7,4)&mid(datafim,4,2)&mid(datafim,1,2)
 				  end if
 				  
+				  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) desc"
+				  
 				  'response.write sqlstmt & "<br>"
 				  set rsquery = conn.execute(sqlstmt)
 				  
@@ -372,7 +374,7 @@ classificacao = request.form("classificacao")
 				  %>
 					<tr>
 						<%if dados = "entrada" then%>
-						  <td><%response.write rsquery("data_entrada")%></td>
+						  <td><%response.write mid(rsquery("data_entrada"),7,4)&"-"&mid(rsquery("data_entrada"),4,2)&"-"&mid(rsquery("data_entrada"),1,2)%></td>
 						  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
 						<%else%>
 						  <td><%response.write rsquery("data_saida")%></td>
@@ -469,8 +471,14 @@ fecha_conexao()
     .DataTable({
       "columnDefs":[
         {
-        targets: 8,
-       
+        targets: 0,
+              render: function(data, type, row) {
+            if (type === 'display' || type === 'filter') {
+                var parts = data.split('-');
+                return parts[2] + '/' + parts[1] + '/' + parts[0];
+            }
+          return data; 
+          }
         },
     ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
@@ -492,6 +500,7 @@ fecha_conexao()
 
 			}
 		} ,"copy", "csv", "excel", "print", "colvis"],
+		 "order": [[0, "desc"], [1, "desc"]],
     })
     .buttons()
     .container()
