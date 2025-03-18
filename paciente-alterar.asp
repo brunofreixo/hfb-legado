@@ -164,9 +164,9 @@ set rsquery = conn.execute(sqlstmt)
               oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
            </div>
 						<div class="col-md-3">
-							<label>Responsável</label><br>
-							<input  type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" required name="responsavel"  value="<%response.write rsquery("responsavel")%>">
-						 </div>
+              <label>Responsável</label><br>
+               <input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel" value="<%response.write rsquery("responsavel")%>">
+            </div>
 						<div class="col-md-2">
 							<label>Telefone de contato</label><br>
 							<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
@@ -188,7 +188,7 @@ set rsquery = conn.execute(sqlstmt)
             <div class="col-md-3">
               <label>Complemento</label><br>
               <input type="text" class="rcbfocus form-control"
-                placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("complemento")%>">
+                placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)"  value="<%response.write rsquery("complemento")%>">
             </div>
             <div class="col-md-3">
               <label>Bairro</label><br>
@@ -269,52 +269,63 @@ set rsquery = conn.execute(sqlstmt)
 <script>
   function calcularIdade(dataNasc) {
       if (!dataNasc) return ''; // Se não houver data, retorna vazio
-  
+
       let dataAtual = new Date();
       let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
       let dia = parseInt(partesData[0], 10);
       let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
       let ano = parseInt(partesData[2], 10);
-  
+
       let dataNascimento = new Date(ano, mes, dia);
-  
+
       let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
-      let idadeMes = dataAtual.getMonth() - mes;
-      let idadeDia = dataAtual.getDate() - dia;
-  
+      let idadeMes = dataAtual.getMonth() - dataNascimento.getMonth();
+      let idadeDia = dataAtual.getDate() - dataNascimento.getDate();
+
       // Ajuste para meses negativos
       if (idadeMes < 0) {
           idadeMes += 12;
           idadeAno--;
       }
-  
+
       // Ajuste para dias negativos
       if (idadeDia < 0) {
           let ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
           idadeDia += ultimoDiaDoMes;
           idadeMes--;
       }
-  
-      return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
+
+      return { anos: idadeAno, meses: idadeMes, dias: idadeDia }; // Retorna um objeto com anos, meses e dias
   }
-  
+
   function atualizarIdade() {
       let dataNasc = document.getElementById("data").value;
-      document.getElementById("idade").value = calcularIdade(dataNasc);
+      let idade = calcularIdade(dataNasc);
+      let responsavel = document.getElementById("responsavel");
+
+      // Exibe a idade completa
+      if (idade.anos !== undefined) {
+          document.getElementById("idade").value = `${idade.anos} anos, ${idade.meses} meses, ${idade.dias} dias`;
+      } else {
+          document.getElementById("idade").value = '';
+      }
+
+      // Valida se o responsável é necessário
+      if (idade.anos < 18) {
+          responsavel.setAttribute("required", "required");
+      } else {
+          responsavel.removeAttribute("required");
+      }
   }
-  
+
   // Atualiza a idade ao carregar a página
   window.onload = function () {
       atualizarIdade();
   };
 
-  window.onclick = function () {
-      atualizarIdade();
-  };
-  
   // Atualiza a idade sempre que a data for alterada
   document.getElementById("data").addEventListener("change", atualizarIdade);
-  </script>
+</script>
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
