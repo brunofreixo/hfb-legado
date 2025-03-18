@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HFB WEB | Unidade Alterar</title>
 
-    <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -82,40 +82,39 @@ set rsquery = conn.execute(sqlstmt)
           <div class="card-body">
             <form name="form" method="post">
 				      <div class="col-md-12">
-				    	<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-					  <div class="row">
-					  	<div class="col-md-4">
-							<label>Unidade</label><br>
-							<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="unidade" value="<%response.write rsquery("unidade")%>"  />                
-						</div>
-						<div class="col-md-4">
-							<label>Tipos</label>
-							<%
-							sqlstmt = "select distinct tipo from unidades order by tipo"
-							set rsquery1 = conn.execute(sqlstmt)
-							%>
-							<select id="selectedMedicamento" class="form-control campoDefault select2" style="width: 100%;" name="tipo">
-							  <option></option>
-							  <%
-							  while not rsquery1.eof
-							  %>
-							  <option <% if rsquery("tipo") = rsquery1("tipo")  then response.write "selected" end if%>><%response.write rsquery1("tipo")%></option>
-							  <%
-							  rsquery1.movenext
-							  wend
-							  %>
-							</select>
-						</div>					
-          
-						<div class="col-md-1" style="top: 20px;" align="right">
-							<button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
-						</div>
-					</div>
-				</div>
-			</form>
-            <!-- /.row -->
-
-          </div>
+                    <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                  <div class="row">
+                        <div class="col-md-4">
+                          <label>Unidade</label><br>
+                        <input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="unidade" value="<%response.write rsquery("unidade")%>"  />                
+                        </div>
+                        <div class="col-md-4">
+                          <label>Tipos</label>
+                          <%
+                          sqlstmt = "select distinct tipo from unidades order by tipo"
+                          set rsquery1 = conn.execute(sqlstmt)
+                          %>
+                          <select id="selectedMedicamento" class="form-control campoDefault select2" style="width: 100%;" name="tipo">
+                          <option></option>
+                          <%
+                          while not rsquery1.eof
+                          %>
+                          <option <% if rsquery("tipo") = rsquery1("tipo")  then response.write "selected" end if%>><%response.write rsquery1("tipo")%></option>
+                          <%
+                          rsquery1.movenext
+                          wend
+                          %>
+                          </select>
+                        </div>					
+              
+                        <div class="col-md-1" style="top: 20px;" align="right">
+                            <button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
+                          </div>
+                    </div>
+                </div>
+            </form>
+               <!-- /.row -->
+        </div>
           <!-- /.card-body -->
         </div>
         <!-- /.card -->
