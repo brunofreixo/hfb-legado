@@ -377,7 +377,7 @@ classificacao = request.form("classificacao")
 						  <td><%response.write mid(rsquery("data_entrada"),7,4)&"-"&mid(rsquery("data_entrada"),4,2)&"-"&mid(rsquery("data_entrada"),1,2)%></td>
 						  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
 						<%else%>
-						  <td><%response.write rsquery("data_saida")%></td>
+						  <td><%response.write mid(rsquery("data_saida"),7,4)&"-"&mid(rsquery("data_saida"),4,2)&"-"&mid(rsquery("data_saida"),1,2)%></td>
 						  <td><%response.write rsquery("hora_saida") & "(" & rsquery("turno_saida") & ")"%></td>
 						<%end if%>
 						  <td><%response.write rsquery("nome")%></td>
