@@ -432,9 +432,26 @@ end if
 							<div class="col-md-8">
 								<label>CID:</label>
 								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
-							</div>
-						</div>
-						
+							 </div>
+						       </div>
+				                </div>
+					             <form style="display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: 20px; padding: 0 10px;">
+                                  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                   <label for="assinatura_medico" style="margin-bottom: 10px;">MÉDICO(A)</label>
+                                    <!-- Linha para assinatura -->
+                                     <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
+                                      <input type="text" name="assinatura_medico" id="assinatura_medico" style="width: 200px; border: none; text-align: center;">
+                                      </div>
+                                       <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                       <label for="assinatura_enfermeira" style="margin-bottom: 10px;">ENFERMEIRO(A)</label>
+                                      <!-- Linha para assinatura -->
+                                      <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
+                                    <input type="text" name="assinatura_enfermeira" id="assinatura_enfermeira" style="width: 200px; border: none; text-align: center;">
+                                  </div>
+                                </form>
+                            </body>
+                         </html>
+								  
 					</div>
 					<!-- /.12 -->
 					
