@@ -69,20 +69,60 @@
 
           contador = cint(rsquery("contador"))+1
 
+<<<<<<< Updated upstream
           sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
           set rsquery = conn.execute(sqlstmt)
 
           identificador = cint(rsquery("identificador"))+1
           %>
+=======
+<!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-default">
+      <div class="card card-success">
+        <div class="card-header">
+          <h3 class="card-title">Inclusão</h3>
+        </div>
+        <div class="card-body">
+          <form name="form" method="post">
+            <div class="row">
+              <div class="col-md-2">
+                <label>Prontuário</label>
+                <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required oninput="limite(this)">
+              </div>
+              <div class="col-md-2">
+                <label>Boletim</label>
+                <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="limite(this)">
+              </div>
+              <div class="col-md-2">
+                <label>CNS</label>
+                <input type="text" class="rcbfocus form-control" placeholder="Digite o Número da CNS" name="cns" required oninput="formatarCNS(this)">
+              </div>
+            </div>
 
-          <!-- Main content -->
-          <section class="content">
-            <div class="container-fluid">
-              <div class="card card-default">
-                <div class="card card-success">
-                  <div class="card-header">
-                    <h3 class="card-title">Inclusão</h3>
+            <!-- Nome e Nome Social -->
+            <div class="row mt-3">
+              <div class="col-md-6">
+                <label>Nome</label>
+                <input type="text" class="rcbfocus form-control" required oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome" name="nome">
+              </div>
+              <div class="col-md-6">
+                <label>Nome Social</label>
+                <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
+              </div>
+            </div>
+>>>>>>> Stashed changes
+
+            <!-- Nascimento, Idade e CPF -->
+            <div class="row mt-3">
+              <div class="col-md-2">
+                <label>Nascimento</label>
+                <div class="input-group">
+                  <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                   </div>
+<<<<<<< Updated upstream
                   <!-- /.card-header -->
                   <div class="card-body">
                     <form name="form" method="post">
@@ -217,6 +257,112 @@
                           </div>
                         </div>
                     </form>
+=======
+                  <input type="text" id="data" class="form-control" required name="data_nasc" oninput="formataDATA(this)">
+                </div>
+              </div>
+              <div class="col-md-2">
+                <label>Idade</label>
+                <input type="text" id="idade" class="form-control" readonly>
+              </div>
+              <div class="col-md-2">
+                <label for="cpf">CPF</label>
+                <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)">
+              </div>
+            </div>
+
+            <!-- Nome da Mãe, Responsável e Telefone -->
+            <div class="row mt-3">
+              <div class="col-md-5">
+                <label>Nome da Mãe</label>
+                <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" required placeholder="Digite o Nome da Mãe" name="nome_mae">
+              </div>
+              <div class="col-md-5">
+                <label>Responsável</label>
+                <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Nome do Responsável" name="responsavel">
+              </div>
+              <div class="col-md-2">
+                <label>Telefone de Contato</label>
+                <input type="text" class="rcbfocus form-control" required placeholder="Digite o Número de Contato" name="telefone" oninput="formatarTelefone(this)">
+              </div>
+            </div>
+
+            <!-- Endereço -->
+            <div class="row mt-3">
+              <div class="col-md-3">
+                <label>Endereço</label>
+                <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua" oninput="permitirLetrasESpeciais(this)">
+              </div>
+              <div class="col-md-2">
+                <label>Número</label>
+                <input type="number" class="rcbfocus form-control" required placeholder="Número" name="nm">
+              </div>
+              <div class="col-md-3">
+                <label>Complemento</label>
+                <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)">
+              </div>
+              <div class="col-md-3">
+                <label>Bairro</label>
+                <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required oninput="permitirLetrasESpeciais(this)">
+              </div>
+            </div>
+
+            <div class="row mt-3">
+              <div class="col-md-3">
+                <label>Cidade</label>
+                <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
+              </div>
+              <div class="col-md-2">
+                <label>CEP</label>
+                <input type="text" class="rcbfocus form-control" required id="cep" name="cep" placeholder="12345-678" oninput="formatarCEP(this)">
+              </div>
+              <div class="col-md-2">
+                <label>UF</label>
+                <select class="rcbfocus form-control" required name="uf">
+                  <option>Escolha o Estado</option>
+                  <option value="AC">AC</option>
+                  <option value="AL">AL</option>
+                  <option value="AP">AP</option>
+                  <option value="AM">AM</option>
+                  <option value="BA">BA</option>
+                  <option value="CE">CE</option>
+                  <option value="DF">DF</option>
+                  <option value="ES">ES</option>
+                  <option value="GO">GO</option>
+                  <option value="MA">MA</option>
+                  <option value="MT">MT</option>
+                  <option value="MS">MS</option>
+                  <option value="MG">MG</option>
+                  <option value="PA">PA</option>
+                  <option value="PB">PB</option>
+                  <option value="PR">PR</option>
+                  <option value="PE">PE</option>
+                  <option value="PI">PI</option>
+                  <option value="RJ">RJ</option>
+                  <option value="RN">RN</option>
+                  <option value="RS">RS</option>
+                  <option value="RO">RO</option>
+                  <option value="RR">RR</option>
+                  <option value="SC">SC</option>
+                  <option value="SP">SP</option>
+                  <option value="SE">SE</option>
+                  <option value="TO">TO</option>
+                  <option value="EX">EX</option>
+                </select>
+              </div>
+            
+              <!-- Sem Identificação e Botão Incluir alinhados ao lado de UF -->
+              <div class="col-md-3 d-flex align-items-center">
+                <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
+                <label for="semIdentificacao" class="ml-2 mb-0">Sem Identificação</label>
+                <button onclick="lancarpaciente();" class="btn btn-info ml-3">Incluir</button>
+              </div>
+            </div>
+            
+            
+            
+
+>>>>>>> Stashed changes
                     <!-- /.row -->
 
                   </div>

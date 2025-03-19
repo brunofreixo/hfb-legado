@@ -132,8 +132,12 @@ set rsquery = conn.execute(sqlstmt)
               <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>" readonly>
             </div>
 						<div class="col-md-3">
-							<label>Paciente</label><br>
+							<label>Nome</label><br>
 							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
+						</div>
+            <div class="col-md-3">
+							<label>Nome Social</label><br>
+							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
 						</div>
             <div class="col-md-2">
 							<label>Nascimento</label><br>
