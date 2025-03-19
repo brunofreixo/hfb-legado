@@ -63,16 +63,17 @@
             </div><!-- /.container-fluid -->
           </section>
 
+          <%
+          sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+          set rsquery = conn.execute(sqlstmt)
 
-<%
-sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
-set rsquery = conn.execute(sqlstmt)
+          contador = cint(rsquery("contador"))+1
 
-contador = cint(rsquery("contador"))+1
-%>
+          sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+          set rsquery = conn.execute(sqlstmt)
 
-
-
+          identificador = cint(rsquery("identificador"))+1
+          %>
 
           <!-- Main content -->
           <section class="content">
@@ -101,7 +102,7 @@ contador = cint(rsquery("contador"))+1
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
-					      	  <div class="col-md-6">
+					      	        <div class="col-md-6">
                             <label>Paciente</label><br>
                             <input type="text" class="rcbfocus form-control" max="99999999999" required oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
                           </div>
@@ -139,7 +140,7 @@ contador = cint(rsquery("contador"))+1
                           </div><br>
                         </div>
                         <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-3">
+                          <div class="col-md-4">
                             <label>Endereço</label><br>
                             <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)">
                           </div>
@@ -169,7 +170,7 @@ contador = cint(rsquery("contador"))+1
                           <div class="col-md-3">
                             <label>UF</label><br>
                             <select class="rcbfocus form-control" required name="uf" style="width: 30%;" onchange="atualizarCidades()">
-                              <option>Escolha o Estado</option>
+                              <option>Estado</option>
                               <option value="AC">AC</option>
                               <option value="AL">AL</option>
                               <option value="AP">AP</option>
@@ -200,12 +201,17 @@ contador = cint(rsquery("contador"))+1
                               <option value="EX">EX</option>
                           </select>
                         </div>  
-                       <div class="col-md-3" style="top: 30px;" align="right">
-                          <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
-                          <label for="semIdentificacao">Sem Identificação</label>
-                        </div>
-                     
-                         
+                       <div class="col-md-2" style=" top: 30px;" >
+                            <div>
+                                <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
+                                <label for="semIdentificacao">Sem Identificação</label>
+                              </div>
+                              <div>
+                               <input type="checkbox" id="foraDeClinica" onchange="preencherForaDeClinica()">  
+                                <label for="foraDeClinica">Fora de clinica</label>
+                              </div>
+                         </div>
+
                           <div class="col-md-1" style="top: 30px;" align="right">
                             <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
                           </div>
@@ -606,6 +612,83 @@ function formatarCEP(campo) {
         boletim.value = "0";
         cns.value = "0";
         nome.value = "Sem Identificação <%= contador %>"; // Insere o contador vindo do ASP
+        dataNasc.value = "00/00/0000";
+        idade.value = "";
+        cpf.value = "000.000.000-00";
+        nomeMae.value = "-";
+        responsavel.value = "-";
+        telefone.value = "00000000000";
+        rua.value = "-";
+        nm.value = "0";
+        cp.value = "-";
+        br.value = "-";
+        cd.value = "-";
+        cep.value = "00000-000";
+        uf.value = "RJ";
+
+      
+        // Desabilitar os campos para evitar edições
+        let inputs = document.querySelectorAll("input, select");
+        inputs.forEach(input => {
+            if (input.type !== "checkbox") {
+                input.setAttribute("readonly", "true");
+            }
+        });
+
+    } else {
+        // Habilitar os campos novamente
+        let inputs = document.querySelectorAll("input, select");
+        inputs.forEach(input => {
+            input.removeAttribute("readonly");
+        });
+
+        // Limpar os valores para permitir um novo preenchimento
+        prontuario.value = "";
+        boletim.value = "";
+        cns.value = "";
+        nome.value = "";
+        dataNasc.value = "";
+        idade.value = "";
+        cpf.value = "";
+        nomeMae.value = "";
+        responsavel.value = "";
+        telefone.value = "";
+        rua.value = "";
+        nm.value = "";
+        cp.value = "";
+        br.value = "";
+        cd.value = "";
+        cep.value = "";
+        uf.value = "";
+    }
+}
+
+    function preencherForaDeClinica() {
+    let checkbox = document.getElementById("foraDeClinica");
+
+    let prontuario = document.getElementsByName("prontuario")[0];
+    let boletim = document.getElementsByName("boletim")[0];
+    let cns = document.getElementsByName("cns")[0];
+    let nome = document.getElementsByName("nome")[0];
+    let dataNasc = document.getElementsByName("data_nasc")[0];
+    let idade = document.getElementById("idade");
+    let cpf = document.getElementsByName("cpf")[0];
+    let nomeMae = document.getElementsByName("nome_mae")[0];
+    let responsavel = document.getElementsByName("responsavel")[0];
+    let telefone = document.getElementsByName("telefone")[0];
+    let rua = document.getElementsByName("rua")[0];
+    let nm = document.getElementsByName("nm")[0];
+    let cp = document.getElementsByName("cp")[0];
+    let br = document.getElementsByName("br")[0];
+    let cd = document.getElementsByName("cd")[0];
+    let cep = document.getElementsByName("cep")[0];
+    let uf = document.getElementsByName("uf")[0];
+
+    if (checkbox.checked) {
+        prontuario.value = "0";
+        boletim.value = "0";
+        cns.value = "0";
+        nome.value = "Fora de Clinica <%= identificador %>"; // Insere o contador vindo do ASP
         dataNasc.value = "00/00/0000";
         idade.value = "";
         cpf.value = "000.000.000-00";
