@@ -49,7 +49,7 @@
 	End if
 		
 		if rsquery.eof then
-		sqlstmt = "insert into unidades (unidade, tipo) values ('" & unidade & "', '" & tipo & "')"
+		sqlstmt = "insert into unidades (unidade, tipo, status) values ('" & unidade & "', '" & tipo & "', 'ATIVO')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

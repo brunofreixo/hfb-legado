@@ -165,11 +165,11 @@ fecha_conexao()
       "columnDefs":[
         {
         targets: 2,
-       
         },
     ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+	  "order": [[1, "asc"], [0, "asc"]],
     })
     .buttons()
     .container()
