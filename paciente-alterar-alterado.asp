@@ -13,11 +13,9 @@
 <div class="wrapper">
 <%
 	abre_conexao()
-	
-	
+		
 	codigo = request.form("codigo")
 	nome = request.form("nome")
-	nomesocial = request.form("nomesocial")
 	cpf = request.form("cpf")
 	cns = request.form("cns")
 	telefone = request.form("telefone")
@@ -41,7 +39,7 @@
 	telefone = Replace(telefone, ")", "")
 	telefone = Replace(telefone, "-", "")
 	
-		sqlstmt = "UPDATE pacientes SET nome='" & nome & "', nome_social='" & nomesocial & "', prontuario="& prontuario &", cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco ='" & endereco & "',numero="& numero &" , complemento='" & complemento & "' , bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "',cep='" & cep & "',boletim= '" & boletim & "'  WHERE codigo= " & codigo 
+		sqlstmt = "UPDATE pacientes SET nome='" & nome & "', prontuario="& prontuario &", cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco ='" & endereco & "',numero="& numero &" , complemento='" & complemento & "' , bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "',cep='" & cep & "',boletim= '" & boletim & "'  WHERE codigo= " & codigo 
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
