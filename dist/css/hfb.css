@@ -47,4 +47,7 @@ textarea {
     color: #FFF;
     background-color: #fd7e14;
 }
+.modal-dialog {
+    max-width: 600px;
+}
 

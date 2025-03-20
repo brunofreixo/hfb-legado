@@ -354,24 +354,7 @@ tipo = request.form("tipo")
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-						
-						<!-- /.row -->
-						
+				
 						<form name="evolucao" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="callout callout-success">
@@ -443,11 +426,11 @@ tipo = request.form("tipo")
 						</form>
 						<!-- /.row -->
 						
-						<form name="parecer" method="post">
-							<input type="hidden" name="codigo" value="<%response.write codigo%>">
-							<div class="callout callout-success">
-								<div class="row">
-									<div class="col-md-6">
+						<div class="callout callout-success">
+							<div class="row">
+								<div class="col-md-6">
+									<form name="parecer" method="post">
+										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
 											<div class="col-md-4">
 												<label>Parecer</label>
@@ -501,49 +484,137 @@ tipo = request.form("tipo")
 												<button type="submit" class="btn btn-info" onclick="adicionaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
 											</div>
 										</div>
-									</div>
-									<div class="col-md-6">
-										<div class="row">
-											<div class="col-md-12">
-												<table class="table table-sm">
-													<thead>
-														<tr>
-															<th>Especialidade</th>
-															<th>Justificativa</th>
-															<th>Data</th>
-															<th>Usuário</th>
-														</tr>
-													</thead>
-													<tbody>
-													<%
-													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-													sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade, U.nome "
-													sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
-													sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
-													set rsqueryL = conn.execute(sqlstmtL)
-													  
-													while not rsqueryL.eof
-													%>
-														<tr>
-															<td><%response.write rsqueryL("especialidade")%></td>
-															<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
-															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-															<td><%response.write rsqueryL("nome")%></td>
-														</tr>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
-													</tbody>
-												</table>
-											</div>
+									</form>
+								</div>
+								
+								<div class="col-md-6">
+									<div class="row">
+										<div class="col-md-12">
+											<table class="table table-sm">
+												<thead>
+													<tr>
+														<th>Especialidade</th>
+														<th>Justificativa</th>
+														<th>Data</th>
+														<th>Usuário</th>
+														<th>Parecer</th>
+													</tr>
+												</thead>
+												<tbody>
+												<%
+												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
+												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+												sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+												set rsqueryL = conn.execute(sqlstmtL)
+												  
+												while not rsqueryL.eof
+												%>
+													<tr>
+														<td><%response.write rsqueryL("especialidade")%></td>
+														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
+														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														<td><%response.write rsqueryL("nome")%></td>
+														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
+													</tr>
+														<div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
+															<div class="modal-dialog">
+															  <div class="modal-content">
+																<div class="modal-header">
+																  <h4 class="modal-title">Parecer</h4>
+																  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+																	<span aria-hidden="true">&times;</span>
+																  </button>
+																</div>
+																<form name="parecer<%response.write rsqueryL("codigo")%>" method="post" action="movimentacao-andamento-parecer-medico.asp">
+																	<input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
+																	<input type="hidden" name="codparecer" value="<%response.write rsqueryL("codigo")%>">
+																	<div class="modal-body">
+																		<div class="row">
+																			<div class="col-md-6">
+																				<label>Especialidade:</label> <%response.write rsqueryL("especialidade")%>
+																			</div>
+																			<div class="col-md-6">
+																				<label>Data:</label> <%response.write rsqueryL("data") & " " & rsqueryL("hora")%>
+																			</div>
+																		</div>
+																		<label>Observação:</label>
+																		<%
+																		if rsqueryL("data_parecer") = "" or isnull(rsqueryL("data_parecer")) then
+																			dataparecer = "-"
+																			horaparecer = ""
+																			usuarioparecer = "-"
+																		%>
+																			<textarea class="form-control" name="observacao" placeholder="Observações adicionais a serem inseridas" rows="6" style="margin-top:0px;margin-bottom:0px;"></textarea>
+																		<%
+																		else
+																			dataparecer = rsqueryL("data_parecer")
+																			horaparecer = rsqueryL("hora_parecer")
+																			usuarioparecer = rsqueryL("nomeparecer")
+																			
+																			response.write replace(rsqueryL("observacao"),chr(13),"<br>")
+																		end if
+																		%>
+																		<div class="row">
+																			<div class="col-md-6">
+																				<label>Data:</label> <%response.write dataparecer & " " & horaparecer%>
+																			</div>
+																			<div class="col-md-6">
+																				<label>Usuário:</label> <%response.write usuarioparecer%>
+																			</div>
+																		</div>
+																		<hr>
+																		<label>Parecer médico:</label>
+																		<%
+																		if rsqueryL("data_medico") = "" or isnull(rsqueryL("data_medico")) then
+																			datamedico = "-"
+																			horamedico = ""
+																			usuariomedico = "-"
+																		%>
+																			<textarea class="form-control" name="parecer_medico" placeholder="Parecer com informações do médico responsável" rows="6" style="margin-top:0px;margin-bottom:0px;"></textarea>
+																		<%
+																		else
+																			datamedico = rsqueryL("data_medico")
+																			horamedico = rsqueryL("hora_medico")
+																			usuariomedico = rsqueryL("nomemedico")
+																			
+																			response.write replace(rsqueryL("parecer_medico"),chr(13),"<br>")
+																		end if
+																		%>
+																		<div class="row">
+																			<div class="col-md-6">
+																				<label>Data:</label> <%response.write datamedico & " " & horamedico%>
+																			</div>
+																			<div class="col-md-6">
+																				<label>Usuário:</label> <%response.write usuariomedico%>
+																			</div>
+																		</div>
+																	</div>
+																	<div class="modal-footer justify-content-between">
+																	  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+																	  <button type="submit" class="btn btn-primary">Salvar</button>
+																	</div>
+																</form>
+															  </div>
+															  <!-- /.modal-content -->
+															</div>
+															<!-- /.modal-dialog -->
+														</div>
+												<%
+												rsqueryL.movenext
+												wend
+												%>
+												</tbody>
+											</table>
 										</div>
 									</div>
 								</div>
 							</div>
-						</form>
+						</div>
 						<!-- /.row -->
 						
 						<form name="procedimento" method="post">
@@ -655,7 +726,8 @@ tipo = request.form("tipo")
 							</div>
 						</form>
 						<!-- /.row -->
-						 <form name="cid" method="post">
+						
+						<form name="cid" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="row">
 								<div class="col-md-2">
@@ -724,15 +796,14 @@ tipo = request.form("tipo")
 								</div>
 							</div>
 						</form>
-						
-						
+					
 					</div>
 					<!-- /.12 -->
 				</div>
 				<!-- /.card-body -->
 			</div>
 			<!-- /.card -->
-
+			
 			<!--
 			<div class="card card-success">
 				<div class="card-body">

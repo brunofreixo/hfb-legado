@@ -135,6 +135,10 @@ set rsquery = conn.execute(sqlstmt)
 							<label>Paciente</label><br>
 							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
 						</div>
+            <div class="col-md-3">
+							<label>Nome Social</label><br>
+							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" required name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
+						</div>
             <div class="col-md-2">
 							<label>Nascimento</label><br>
 							<div class="input-group">
@@ -154,7 +158,7 @@ set rsquery = conn.execute(sqlstmt)
 						</div>   
 						<div class="col-md-2">
 							<label>CNS</label>
-							<input  type="text" maxlength="15" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>">							
+							<input  type="text"  class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
 						</div>
 					</div>
           <div class="row" style="margin-top: 35px;">
@@ -447,12 +451,12 @@ $( "#data" ).datepicker();
 
     // Limita o CNS a 15 dígitos
     if (cns.length > 15) {
-        cns = cns.substring(0, 14);
+        cns = cns.substring(0, 15);
     }
 
     // Formata o CNS (XXX XXXX XXXX XXXX)
     if (cns.length > 11) {
-        cns = cns.substring(0, 3) + "." + cns.substring(3, 7) + "." + cns.substring(7, 11);
+        cns = cns.substring(0, 3) + "." + cns.substring(3, 7) + "." + cns.substring(7, 11) + "." + cns.substring(11, 15);
     } else if (cns.length > 7) {
         cns = cns.substring(0, 3) + "." + cns.substring(3, 7) + "." + cns.substring(7);
     } else if (cns.length > 3) {
@@ -463,14 +467,13 @@ $( "#data" ).datepicker();
     campo.value = cns;
 
     // Valida se o CNS está completo
-    if (cns.length === 17) { // 15 dígitos + 3 espaços
+    if (cns.length === 18) { // 15 dígitos + 3 espaços
         document.getElementById("erroCNS").textContent = ""; // Limpa a mensagem de erro
     } else {
         document.getElementById("erroCNS").textContent = "CNS inválido. Digite 15 dígitos.";
     }
 }
 </script>
-
 <script>
   function formatarCEP(campo) {
       // Remove todos os caracteres não numéricos
