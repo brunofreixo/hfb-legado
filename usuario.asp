@@ -63,56 +63,57 @@
                   <div class="card">
                     <div class="card card-success">
                       
-                    <div class="card-header">
-                      <h3 class="card-title">Usuário</h3>
-                    </div>
-                    <!-- /.card-header -->
-                    <div class="card-body">
-                      <table id="example1" class="table table-bordered table-striped">
-                        <thead>
-                          <tr>
-                            <th>COD</th>
-                            <th>NOME</th>
-                            <th>USUÁRIO</th>
-                            <th>COREN</th>
-                            <th>CRM</th>
-                            <th>CPF</th>
-                            <th>DETALHES</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <% sqlstmt="SELECT * FROM usuarios"
-						                set rsquery=conn.execute(sqlstmt)
-                            while not rsquery.eof %>
-                            <tr>
-                              <td>
-                                <%response.write rsquery("codigo")%>
-                              </td>
-                              <td>
-                                <%response.write rsquery("nome")%>
-                              </td>
-                              <td>
-                                <%response.write rsquery("usuario")%>
-                              </td>
-                              <td>
-                                <%response.write FormatCOREN(rsquery("coren"))%>
-                              <td>
-                                <%response.write FormatCRM(rsquery("crm"))%>
-                              </td> 
-                               <td>
-                                <%response.write FormatCPF(rsquery("cpf"))%>
-                              </td> 
-                              <td><a href="usuario-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i
-                                    class="fas fa-edit"></i></a></td>
+						<div class="card-header">
+						  <h3 class="card-title">Usuário</h3>
+						</div>
+						<!-- /.card-header -->
+						<div class="card-body">
+						  <table id="example1" class="table table-bordered table-striped">
+							<thead>
+							  <tr>
+								<th>COD</th>
+								<th>NOME</th>
+								<th>USUÁRIO</th>
+								<th>COREN</th>
+								<th>CRM</th>
+								<th>CPF</th>
+								<th>DETALHES</th>
+							  </tr>
+							</thead>
+							<tbody>
+							  <% sqlstmt="SELECT * FROM usuarios"
+											set rsquery=conn.execute(sqlstmt)
+								while not rsquery.eof %>
+								<tr>
+								  <td>
+									<%response.write rsquery("codigo")%>
+								  </td>
+								  <td>
+									<%response.write rsquery("nome")%>
+								  </td>
+								  <td>
+									<%response.write rsquery("usuario")%>
+								  </td>
+								  <td>
+									<%response.write FormatCOREN(rsquery("coren"))%>
+								  <td>
+									<%response.write FormatCRM(rsquery("crm"))%>
+								  </td> 
+								   <td>
+									<%response.write FormatCPF(rsquery("cpf"))%>
+								  </td> 
+								  <td><a href="usuario-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i
+										class="fas fa-edit"></i></a></td>
 
-                            </tr>
-                            <% rsquery.movenext 
-							Response.Flush 
-							Response.clear 
-							wend %>
-                      </table>
-                    </div>
-                    <!-- /.card-body -->
+								</tr>
+								<% rsquery.movenext 
+								Response.Flush 
+								Response.clear 
+								wend %>
+						  </table>
+						</div>
+						<!-- /.card-body -->
+					</div>
                   </div>
                   <!-- /.card -->
                 </div>
