@@ -74,7 +74,6 @@
 
           identificador = cint(rsquery("identificador"))+1
           %>
-
           <!-- Main content -->
           <section class="content">
             <div class="container-fluid">
@@ -102,9 +101,13 @@
                           </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
-					      	        <div class="col-md-6">
+					      	        <div class="col-md-3">
                             <label>Paciente</label><br>
-                            <input type="text" class="rcbfocus form-control" max="99999999999" required oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
+                            <input type="text" class="rcbfocus form-control"  required oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
+                          </div> 
+                          <div class="col-md-3">
+                            <label>Nome Social</label><br>
+                            <input type="text" class="rcbfocus form-control"   oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome social" name="nomesocial" >
                           </div>
                           <div class="col-md-2">
                             <label>Nascimento</label><br>
@@ -216,6 +219,7 @@
                             <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
                           </div>
                         </div>
+
                     </form>
                     <!-- /.row -->
 
@@ -593,6 +597,7 @@ function formatarCEP(campo) {
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
     let nome = document.getElementsByName("nome")[0];
+    let nomesocial = document.getElementsByName("nomesocial")[0];
     let dataNasc = document.getElementsByName("data_nasc")[0];
     let idade = document.getElementById("idade");
     let cpf = document.getElementsByName("cpf")[0];
@@ -612,6 +617,7 @@ function formatarCEP(campo) {
         boletim.value = "0";
         cns.value = "0";
         nome.value = "Sem Identificação <%= contador %>"; // Insere o contador vindo do ASP
+        nomesocial.value = "-";
         dataNasc.value = "00/00/0000";
         idade.value = "";
         cpf.value = "000.000.000-00";
@@ -647,6 +653,7 @@ function formatarCEP(campo) {
         boletim.value = "";
         cns.value = "";
         nome.value = "";
+        nomesocial.value = "";
         dataNasc.value = "";
         idade.value = "";
         cpf.value = "";
@@ -689,6 +696,7 @@ function formatarCEP(campo) {
         boletim.value = "0";
         cns.value = "0";
         nome.value = "Fora de Clinica <%= identificador %>"; // Insere o contador vindo do ASP
+        nomesocial.value = "-";
         dataNasc.value = "00/00/0000";
         idade.value = "";
         cpf.value = "000.000.000-00";
@@ -724,6 +732,7 @@ function formatarCEP(campo) {
         boletim.value = "";
         cns.value = "";
         nome.value = "";
+        nomesocial.value = "";
         dataNasc.value = "";
         idade.value = "";
         cpf.value = "";
