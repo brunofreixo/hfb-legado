@@ -503,7 +503,7 @@ tipo = request.form("tipo")
 												<tbody>
 												<%
 												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
 												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
 												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
 												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
@@ -583,6 +583,9 @@ tipo = request.form("tipo")
 																			usuariomedico = rsqueryL("nomemedico")
 																			
 																			response.write replace(rsqueryL("parecer_medico"),chr(13),"<br>")
+																			if rsqueryL("crm") <> "" and isnull(rsqueryL("crm")) then
+																				response.write "CRM: " & rsqueryL("crm")
+																			end if
 																		end if
 																		%>
 																		<div class="row">
