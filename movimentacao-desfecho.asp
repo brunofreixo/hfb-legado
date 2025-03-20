@@ -534,7 +534,7 @@ end if
 									</select>
 								</div>
 								<div class="col-md-2" style="top: 23px;"  align="center">
-									<a href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
+									<a href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;" target="_blank"> Autorização de Internação Hospitalar</a>
 								</div>
 								<div class="col-md-12">
 									<label>Observações</label>
@@ -548,7 +548,6 @@ end if
 					</div>
 				</form>
 			</div>
-
 			<!--
 			<div class="card card-success">
 				<div class="card-body">
