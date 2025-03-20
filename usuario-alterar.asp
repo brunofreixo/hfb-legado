@@ -82,6 +82,7 @@ set rsquery = conn.execute(sqlstmt)
     <section class="content">
       <div class="container-fluid">
         <div class="card card-default">
+               <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Alteração</h3>
           </div>
@@ -143,6 +144,7 @@ set rsquery = conn.execute(sqlstmt)
 							<div class="col-md-12" align="right">
 								<button onclick="lancarDispensacao();" class="btn btn-info">Alterar</button>
 							</div>
+               </div>
 						</div>
 					</div>
 				</div>
