@@ -90,7 +90,7 @@ classificacao = request.form("classificacao")
 				<div class="col-sm-6">
 					<h1>Entrada</h1>
 				</div>
-				  <div class="col-sm-6">
+				<div class="col-sm-6">
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
 						<li class="breadcrumb-item active">Movimentações</li>
@@ -112,18 +112,14 @@ classificacao = request.form("classificacao")
 					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
 						<i class="fas fa-minus"></i>
 					  </button>
-					
 					</div>
 				</div>
 				<!-- /.card-header -->
-				
 				<div class="card-body">
 					<div class="col-md-12">
 						<div class="row">
 							<div class="col-md-12">
 								<label>Paciente</label>
-								</div></div>
-								</div>
 								<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
 									<option></option>
 									<%
@@ -138,9 +134,7 @@ classificacao = request.form("classificacao")
 									wend
 									%>
 								</select>
-								
 							</div>
-							
 							<%
 							if cint(paciente) > 0 then
 								sqlstmt = "select * from pacientes where codigo=" & paciente
@@ -182,32 +176,14 @@ classificacao = request.form("classificacao")
 							end if
 							%>
 						</div>
-						 <style>
-           .btn-green {
-            padding: 10px 20px;
-            border: none;
-            cursor: pointer;
-            font-size: 10px;
-            border-radius: 5px;
-            background: linear-gradient(to bottom,rgb(36, 77, 63),rgba(0,206,209)); /* Gradiente de verde */
-            color: white;
-           }
-           .btn-green:hover {
-            background-color: darkgreen;
-           }
-                    </style>
-                     </head> 
-		              
-					  <button class="btn btn-info" style="float: right;" onclick="window.open('paciente-incluir.asp', '_blank')">
-                      Incluir Paciente Novo
-                    </button>
-
+						<!-- /.row -->
 					</div>
 					<!-- /.12 -->
-				  </div>
+				</div>
 				<!-- /.card-body -->
-			   </div>
+			</div>
 			<!-- /.card -->
+			
 			<%
 			if cint(paciente) > 0 then
 			%>
