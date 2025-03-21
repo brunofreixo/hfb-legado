@@ -49,7 +49,10 @@ pega_data()
 
 paciente = request.form("paciente")
 if paciente = "" then
-	paciente = 0
+	paciente = request("pid")
+	if paciente = "" then
+		paciente = 0
+	end if
 end if
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
@@ -226,7 +229,7 @@ classificacao = request.form("classificacao")
 							</div>
 							<div class="col-md-3">
 								<label>Origem</label>
-								<select class="form-control" name="origem">
+								<select class="form-control" name="origem"  required>
 									<option value="">Informe a origem</option>
 									<%
 									sqlstmt = "select codigo, origem from origens WHERE status = 'ATIVO'"
@@ -252,7 +255,7 @@ classificacao = request.form("classificacao")
 						<div class="row">
 							<div class="col-md-4">
 								<label>Queixa principal</label>
-								<select class="form-control" name="queixa" >
+								<select class="form-control" name="queixa"  required>
 									<%
 									sqlstmt = "select codigo, queixa from queixa_principal  WHERE status = 'ATIVO'"
 									sqlstmt = sqlstmt & " order by queixa"
@@ -272,7 +275,7 @@ classificacao = request.form("classificacao")
 							</div>
 							<div class="col-md-4">
 								<label>Classificação de risco</label>
-								<select class="form-control" name="classificacao">
+								<select class="form-control" name="classificacao"  required>
 									<option value="">Selecione a classificação de risco</option>
 									<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
 									<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
@@ -285,19 +288,19 @@ classificacao = request.form("classificacao")
 						<div class="row">
 							<div class="col-md-12">
 								<label>Observações</label>
-								<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+								<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-md-12">
 								<label>Alergias</label>
-								<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+								<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-md-12">
 								<label>Medicações em uso</label>
-								<textarea class="form-control" name="medicacao" placeholder="Medicações em uso" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+								<textarea class="form-control" name="medicacao" placeholder="Medicações em uso" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 							</div>
 						</div>
 					</div>

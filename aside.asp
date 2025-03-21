@@ -14,7 +14,7 @@
           <img src="dist/img/avatar<%response.write session("avatar")%>.png" class="img-circle elevation-2" alt="User Image">
         </div>
         <div class="info">
-          <a href="#" class="d-block"><%response.write session("nome")%></a>
+          <a class="d-block"><%response.write session("nome")%></a>
         </div>
       </div>
 

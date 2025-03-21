@@ -137,7 +137,11 @@ abre_conexao()
             <td><%response.write rsquery("responsavel")%></td>
             <td><%response.write rsquery("nome_mae")%></td>
 				    <td><%response.write Formata(rsquery("telefone"))%></td> <!-- Aplica a formatação do telefone -->
-            <td><a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
+            <td>
+              <a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+							<a class=" fas fa-procedures" href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"></a>
+						</div>
+            </td>
 					</tr>
 				  <%
 				  rsquery.movenext
