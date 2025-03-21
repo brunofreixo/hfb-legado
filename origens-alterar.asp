@@ -57,12 +57,12 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Alterar Queixas</h1>
+            <h1>Alterar Origens</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">origem</li>
+              <li class="breadcrumb-item active">origens</li>
 			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>

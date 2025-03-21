@@ -54,12 +54,12 @@ abre_conexao()
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Incluir Saída</h1>
+            <h1>Incluir Saídas</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Saida</li>
+              <li class="breadcrumb-item active">Saídas</li>
 			  <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
@@ -81,7 +81,7 @@ abre_conexao()
 				  <div class="col-md-12 colum">
 						<div class="row">
                             <div class="col-md-6">
-                               <label>Saida</label><br>
+                               <label>Saída</label><br>
                               <input  type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="saida" required>							
                             </div>
 							<div class="col-md-6" style="top: 30px;" align="right">

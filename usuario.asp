@@ -41,7 +41,7 @@
                 <div class="col-sm-3">
                   <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item">Home</li>
-                    <li class="breadcrumb-item active">Usuário</li>
+                    <li class="breadcrumb-item active">Usuários</li>
                   </ol>
                 </div>
                 <div class="col-sm-12" align="right">
@@ -64,7 +64,7 @@
                     <div class="card card-success">
                       
 						<div class="card-header">
-						  <h3 class="card-title">Usuário</h3>
+						  <h3 class="card-title">Usuários</h3>
 						</div>
 						<!-- /.card-header -->
 						<div class="card-body">

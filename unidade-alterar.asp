@@ -62,7 +62,7 @@ set rsquery = conn.execute(sqlstmt)
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Unidade</li>
+              <li class="breadcrumb-item active">Unidades</li>
 			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>

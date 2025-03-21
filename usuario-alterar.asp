@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Alterar Usuário </title>
+  <title>HFB WEB | Alterar Usuários </title>
 
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
@@ -64,13 +64,13 @@ set rsquery = conn.execute(sqlstmt)
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1> Alterar Usuário</h1>
+            <h1> Alterar Usuários</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
            <li class="breadcrumb-item">Home</li>
 
-              <li class="breadcrumb-item active">Usuário</li>
+              <li class="breadcrumb-item active">Usuários</li>
 			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>

@@ -57,12 +57,12 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Alterar Saidas</h1>
+            <h1>Alterar Saídas</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Saidas</li>
+              <li class="breadcrumb-item active">Saídas</li>
 			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
@@ -85,7 +85,7 @@
               <div class="col-md-12">
                 <div class="row">
                   <div class="col-md-3">
-                    <label>Saida</label>
+                    <label>Saída</label>
                     <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a saida" name="saida" value="<%response.write rsquery("saida")%>" />
                   </div>
                   <div class="col-md-1" style="top: 30px;"  align="right">
