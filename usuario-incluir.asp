@@ -66,7 +66,7 @@ abre_conexao()
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Usuário</li>
+              <li class="breadcrumb-item active">Usuários</li>
 			  <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
