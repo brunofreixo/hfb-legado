@@ -72,7 +72,7 @@
           <li class="nav-item">
             <a href="queixa.asp" class="nav-link">
               <i class="nav-icon fas fa-heartbeat"></i>
-              <p>Queixa</p>
+              <p>Queixas</p>
             </a>
           </li>
           <li class="nav-item">
