@@ -309,9 +309,6 @@ end if
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						
-						<!-- /.row -->
-
 						<div class="callout callout-success">
 							<div class="row">
 								<div class="col-md-12">
@@ -420,7 +417,8 @@ end if
 							</div>
 						</div>
 						<!-- /.row -->
-						 <div class="row">
+						
+						<div class="row">
 							<div class="col-md-2">
 								<label>Destino:</label>
 								<%response.write rsquery("unidade")%>
@@ -433,15 +431,9 @@ end if
 								<label>CID:</label>
 								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
 							 </div>
-						       </div>
-				                </div>
-					             
-                            </body>
-                         </html>
+						</div>
+				    </div>
 								  
-					</div>
-					<!-- /.12 -->
-					
 				</div>
 				<!-- /.card-body -->
 			</div>
@@ -455,7 +447,7 @@ end if
 						<i class="fas fa-minus"></i>
 					  </button>
 					</div>
-				  </div>
+				</div>
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
@@ -492,34 +484,22 @@ end if
 									response.write replace(desfecho,chr(13),"<br>")
 								end if
 								%>
-								<br>
-								<br>
-								<br>
-								<br>
-								 <br>
-								  <br>
-								   <br>
-								    <br>
-							         </div>
-							          </div>
-							           </div>
-									    </div>
-						                 <form style="display: flex; justify-content: space-evenly; align-items: center; flex-wrap: wrap; width: 100%; margin-top: 20px; padding: 0 10px;">
-                                          <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
-                                          <hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
-                                           <label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
-                                          </div>  
-                                        <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
-                                       <hr style="width: 350%; max-width: 500px; border: 1px solid black; margin: 0;">
-                                      <label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
-                                    </div>
-							       </div>
-								</div>
-                              </form>				
-						  </div>
-					  </div>
-				  </div>
-			  </div>
+								<br><br><br><br><br>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-md-6" align="center">
+								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+								<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
+							</div>
+							<div class="col-md-6" align="center">
+								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+								<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
 
 			<!--
 			<div class="card card-success">
