@@ -187,6 +187,7 @@ classificacao = request.form("classificacao")
 			<%
 			if cint(paciente) > 0 then
 			%>
+			<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
 		
 			<div class="card card-success">
 				<div class="card-header">
