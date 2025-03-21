@@ -419,7 +419,7 @@ tipo = request.form("tipo")
 											</thead>
 											<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
 											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
@@ -431,7 +431,7 @@ tipo = request.form("tipo")
 												<tr>
 													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-													<td><%response.write rsqueryL("nome")%></td>
+													<td><%response.write rsqueryL("nome") & " " & rsqueryL("coren")%></td>
 												</tr>
 											<%
 											rsqueryL.movenext
