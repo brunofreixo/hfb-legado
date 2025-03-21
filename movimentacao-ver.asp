@@ -450,14 +450,13 @@ end if
 			<div class="card card-success">
 				<div class="card-header">
 					<h3 class="card-title">Dados de desfecho</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+					 <div class="card-tools">
+					   <button type="button" class="btn btn-tool" data-card-widget="collapse">
 						<i class="fas fa-minus"></i>
 					  </button>
 					</div>
-				</div>
+				  </div>
 				<!-- /.card-header -->
-
 				<div class="card-body">
 					<div class="col-md-12">
 						<div class="row">
@@ -493,27 +492,33 @@ end if
 									response.write replace(desfecho,chr(13),"<br>")
 								end if
 								%>
-							</div>
-						
-						        <form style="display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: 20px; padding: 0 10px;">
-                                  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                                   <label for="assinatura_medico" style="margin-bottom: 10px;">MÉDICO(A)</label>
-                                    <!-- Linha para assinatura -->
-                                     <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
-                                      <input type="text" name="assinatura_medico" id="assinatura_medico" style="width: 200px; border: none; text-align: center;">
-                                      </div>
-                                       <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                                       <label for="assinatura_enfermeira" style="margin-bottom: 10px;">ENFERMEIRO(A)</label>
-                                      <!-- Linha para assinatura -->
-                                      <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
-                                    <input type="text" name="assinatura_enfermeira" id="assinatura_enfermeira" style="width: 200px; border: none; text-align: center;">
-                                  </div>
-                                </form>
-						
-						</div>
-					</div>
-				</div>
-			</div>
+								<br>
+								<br>
+								<br>
+								 <br>
+								  <br>
+								   <br>
+								    <br>
+							         </div>
+							          </div>
+							           </div>
+									    </div>
+						                 <form style="display: flex; justify-content: space-evenly; align-items: center; flex-wrap: wrap; width: 100%; margin-top: 20px; padding: 0 10px;">
+                                          <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+                                          <hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+                                           <label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
+                                          </div>  
+                                        <div style="display: flex; flex-direction: column; align-items: center; gap: 5px;">
+                                       <hr style="width: 350%; max-width: 500px; border: 1px solid black; margin: 0;">
+                                      <label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
+                                    </div>
+							       </div>
+								</div>
+                              </form>				
+						  </div>
+					  </div>
+				  </div>
+			  </div>
 
 			<!--
 			<div class="card card-success">
