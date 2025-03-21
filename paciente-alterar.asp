@@ -75,7 +75,6 @@ set rsquery = conn.execute(sqlstmt)
       <div class="container-fluid">
         <div class="card card-default">
           <div class="card card-success">
-
           <div class="card-header">
             <h3 class="card-title">Alterar</h3>
           </div>
@@ -131,14 +130,20 @@ set rsquery = conn.execute(sqlstmt)
               <label>Prontuário</label>
               <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>" readonly>
             </div>
-						<div class="col-md-3">
+              <div class="col-md-1">
+              <label>Boletim</label>
+              <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required  oninput="limite(this)"  value="<%response.write rsquery("boletim")%>">
+            </div>
+            		<div class="col-md-5">
 							<label>Paciente</label><br>
 							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
 						</div>
-            <div class="col-md-3">
+            <div class="col-md-5">
 							<label>Nome Social</label><br>
 							<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" required name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
 						</div>
+          </div>
+          <div class="row">
             <div class="col-md-2">
 							<label>Nascimento</label><br>
 							<div class="input-group">
@@ -158,14 +163,13 @@ set rsquery = conn.execute(sqlstmt)
 						</div>   
 						<div class="col-md-2">
 							<label>CNS</label>
-							<input  type="text"  class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
+							<input  type="text" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
 						</div>
 					</div>
           <div class="row" style="margin-top: 35px;">
             <div class="col-md-3">
               <label>Nome Da Mãe</label><br>
-              <input  id="inputQuantidade" type="text" class="rcbfocus form-control" 
-              oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
+              <input  id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
            </div>
 						<div class="col-md-3">
               <label>Responsável</label><br>
@@ -175,11 +179,8 @@ set rsquery = conn.execute(sqlstmt)
 							<label>Telefone de contato</label><br>
 							<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
 						</div>
-            <div class="col-md-2">
-              <label>Boletim</label>
-              <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required  oninput="limite(this)"  value="<%response.write rsquery("boletim")%>">
-            </div>
           </div>
+        </div>
           <div class="row" style="margin-top: 35px;">
             <div class="col-md-3">
               <label>Endereço</label><br>
@@ -208,7 +209,7 @@ set rsquery = conn.execute(sqlstmt)
               <label>CEP</label><br>
               <input type="text" class="rcbfocus form-control" id="cep" name="cep" required placeholder="12345-678" oninput="formatarCEP(this)" value="<%response.write rsquery("cep")%>" >
             </div>
-            <div class="col-md-5">
+            <div class="col-md-3">
               <label>UF</label><br>
               <select class="form-control select2" name="uf" style="width: 30%;">
                 <option <% if rsquery("uf") = "AC" then response.write "selected" end if %>>AC</option>
