@@ -322,33 +322,33 @@ classificacao = request.form("classificacao")
 						<div class="row">
 							<div class="col-md-4">
 								<label>PA</label>
-								<input type="text" class="form-control" name="pa" placeholder="mmHg" required>
+								<input type="text" class="form-control" name="pa" placeholder="mmHg">
 							</div>
 							<div class="col-md-4">
 								<label>FC</label>
-								<input type="text" class="form-control" name="fc" placeholder="bpm" required>
+								<input type="text" class="form-control" name="fc" placeholder="bpm">
 							</div>
 							<div class="col-md-4">
 								<label>FR</label>
-								<input type="text" class="form-control" name="fr" placeholder="mrpm" required>
+								<input type="text" class="form-control" name="fr" placeholder="mrpm">
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-md-3">
 								<label>TAx</label>
-								<input type="text" class="form-control" name="tax" placeholder="ºC" required>
+								<input type="text" class="form-control" name="tax" placeholder="ºC">
 							</div>
 							<div class="col-md-3">
 								<label>SaO2</label>
-								<input type="text" class="form-control" name="sao2" placeholder="%" required>
+								<input type="text" class="form-control" name="sao2" placeholder="%">
 							</div>
 							<div class="col-md-3">
 								<label>HGT</label>
-								<input type="text" class="form-control" name="hgt" placeholder="mg/dL" required>
+								<input type="text" class="form-control" name="hgt" placeholder="mg/dL">
 							</div>
 							<div class="col-md-3">
 								<label>DOR</label>
-								<input type="text" class="form-control" name="dor" required>
+								<input type="text" class="form-control" name="dor">
 							</div>
 						</div>
 					</div>
