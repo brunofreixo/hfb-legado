@@ -616,9 +616,9 @@ tipo = request.form("tipo")
 																			</div>
 																		</div>
 																	</div>
-																	<div class="modal-footer justify-content-between">
+																	<div class="modal-footer">
 																	  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-																	  <a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-info" style="margin:10px;" target="_blank">IMPRIMIR</a>
+																	  <a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
 																	  <button type="submit" class="btn btn-primary">Salvar</button>
 																	</div>
 																</form>
