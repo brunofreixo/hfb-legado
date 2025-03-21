@@ -102,22 +102,13 @@ abre_conexao()
                             </div>
                             <div class="col-md-3">
                                 <label>STATUS</label>
-                                <%
-                                  sqlstmt = "select distinct status from leitos order by status"
-                                  set rsquery1 = conn.execute(sqlstmt)
-                                %>
-                                <select id="status" class="form-control campoDefault select2" style="width: 100%;" name="status">
-                                  <option value="">-- Selecione o Status --</option>
-                                  <%
-                                  ' Loop para exibir todos os status no select
-                                  Do While Not rsquery1.EOF
-                                  %>
-                                    <option value="<%= rsquery1("status") %>"><%= rsquery1("status") %></option>
-                                  <%
-                                    rsquery1.MoveNext
-                                  Loop
-                                  %>
-                                </select>
+                                 <select type="text" class="rcbfocus form-control" id="status"  name="status" required > 
+                                <option>-- Selecione o Status --</option>
+                                <option>LIVRE</option>
+                                <option>OCUPADO</option>
+                                <option>RESERVADO</option>
+                                <option>INDISPONIVEL</option>
+                              </select>
 							</div>
                             <div class="col-md-2" style="top: 20px;" align="right">
 								<button onclick="lancarleito();" class="btn btn-info">Incluir</button>

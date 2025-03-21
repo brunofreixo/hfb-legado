@@ -97,6 +97,10 @@ classificacao = request.form("classificacao")
 						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>
+				 <div class="col-sm-12" align="right">
+			     <form action="paciente-incluir.asp" method="post">
+				<button type="submit" class="btn btn-info">Incluir Paciente</button>
+			</form>
 			</div>
 		</div><!-- /.container-fluid -->
 	</section>
@@ -187,6 +191,7 @@ classificacao = request.form("classificacao")
 			<%
 			if cint(paciente) > 0 then
 			%>
+			<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
 		
 			<div class="card card-success">
 				<div class="card-header">
@@ -317,33 +322,33 @@ classificacao = request.form("classificacao")
 						<div class="row">
 							<div class="col-md-4">
 								<label>PA</label>
-								<input type="text" class="form-control" name="pa" placeholder="mmHg">
+								<input type="text" class="form-control" name="pa" placeholder="mmHg" required>
 							</div>
 							<div class="col-md-4">
 								<label>FC</label>
-								<input type="text" class="form-control" name="fc" placeholder="bpm">
+								<input type="text" class="form-control" name="fc" placeholder="bpm" required>
 							</div>
 							<div class="col-md-4">
 								<label>FR</label>
-								<input type="text" class="form-control" name="fr" placeholder="mrpm">
+								<input type="text" class="form-control" name="fr" placeholder="mrpm" required>
 							</div>
 						</div>
 						<div class="row">
 							<div class="col-md-3">
 								<label>TAx</label>
-								<input type="text" class="form-control" name="tax" placeholder="ºC">
+								<input type="text" class="form-control" name="tax" placeholder="ºC" required>
 							</div>
 							<div class="col-md-3">
 								<label>SaO2</label>
-								<input type="text" class="form-control" name="sao2" placeholder="%">
+								<input type="text" class="form-control" name="sao2" placeholder="%" required>
 							</div>
 							<div class="col-md-3">
 								<label>HGT</label>
-								<input type="text" class="form-control" name="hgt" placeholder="mg/dL">
+								<input type="text" class="form-control" name="hgt" placeholder="mg/dL" required>
 							</div>
 							<div class="col-md-3">
 								<label>DOR</label>
-								<input type="text" class="form-control" name="dor">
+								<input type="text" class="form-control" name="dor" required>
 							</div>
 						</div>
 					</div>

@@ -127,7 +127,17 @@ end if
 							</div>
 							<div class="col-md-3">
 								<label>Data de Nascimento:</label>
+								<span id="dataNascimento" data-nasc="<% response.write rsquery("data_nasc") %>">
 								<%response.write rsquery("data_nasc")%>
+							</div>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"), 7, 4) 
+							ano_atual = mid(wDataAtual, 7, 4)
+							idade = ano_atual - ano_nasc
+							%>
+							<div id="idade" class="col-md-3">
+								<label>Idade:</label>
+								<% response.write idade %> anos 
 							</div>
 							<div class="col-md-3">
 								<label>Telefone:</label>
@@ -137,10 +147,19 @@ end if
 								<label>Nome mãe:</label>
 								<%response.write rsquery("nome_mae")%>
 							</div>
-							<div class="col-md-6">
-								<label>Responsável:</label>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"),7,4)
+							ano_atual = mid(wDataAtual,7,4)
+
+							idade = ano_atual - ano_nasc
+
+							if idade < 18 then
+							%>
+							<div id="responsavel" class="col-md-3">
+								<label >Responsável:</label>
 								<%response.write rsquery("responsavel")%>
 							</div>
+							<%end if%> 
 						</div>
 						<!-- /.row -->
 					</div>
@@ -309,9 +328,6 @@ end if
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						
-						<!-- /.row -->
-
 						<div class="callout callout-success">
 							<div class="row">
 								<div class="col-md-12">
@@ -420,7 +436,8 @@ end if
 							</div>
 						</div>
 						<!-- /.row -->
-						 <div class="row">
+						
+						<div class="row">
 							<div class="col-md-2">
 								<label>Destino:</label>
 								<%response.write rsquery("unidade")%>
@@ -433,15 +450,9 @@ end if
 								<label>CID:</label>
 								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
 							 </div>
-						       </div>
-				                </div>
-					             
-                            </body>
-                         </html>
+						</div>
+				    </div>
 								  
-					</div>
-					<!-- /.12 -->
-					
 				</div>
 				<!-- /.card-body -->
 			</div>
@@ -450,14 +461,13 @@ end if
 			<div class="card card-success">
 				<div class="card-header">
 					<h3 class="card-title">Dados de desfecho</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
+					 <div class="card-tools">
+					   <button type="button" class="btn btn-tool" data-card-widget="collapse">
 						<i class="fas fa-minus"></i>
 					  </button>
 					</div>
 				</div>
 				<!-- /.card-header -->
-
 				<div class="card-body">
 					<div class="col-md-12">
 						<div class="row">
@@ -493,23 +503,18 @@ end if
 									response.write replace(desfecho,chr(13),"<br>")
 								end if
 								%>
+								<br><br><br><br><br>
 							</div>
-						
-						        <form style="display: flex; justify-content: space-around; align-items: center; width: 100%; margin-top: 20px; padding: 0 10px;">
-                                  <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                                   <label for="assinatura_medico" style="margin-bottom: 10px;">MÉDICO(A)</label>
-                                    <!-- Linha para assinatura -->
-                                     <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
-                                      <input type="text" name="assinatura_medico" id="assinatura_medico" style="width: 200px; border: none; text-align: center;">
-                                      </div>
-                                       <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
-                                       <label for="assinatura_enfermeira" style="margin-bottom: 10px;">ENFERMEIRO(A)</label>
-                                      <!-- Linha para assinatura -->
-                                      <hr style="width: 200px; border: 1px solid black; margin-top: 0;">
-                                    <input type="text" name="assinatura_enfermeira" id="assinatura_enfermeira" style="width: 200px; border: none; text-align: center;">
-                                  </div>
-                                </form>
-						
+						</div>
+						<div class="row">
+							<div class="col-md-6" align="center">
+								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+								<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
+							</div>
+							<div class="col-md-6" align="center">
+								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+								<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
+							</div>
 						</div>
 					</div>
 				</div>

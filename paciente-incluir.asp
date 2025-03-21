@@ -87,53 +87,51 @@
                     <form name="form" method="post">
                       <div class="col-md-12 colum">
                         <div class="row">
-                          <div class="col-md-2">
+                          <div class="col-md-1">
                             <label>Prontuário</label>
                             <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required oninput="limite(this)">
                           </div>
-                          <div class="col-md-2">
+                          <div class="col-md-1">
                             <label>Boletim</label>
                             <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required oninput="limite(this)">
                           </div>
-                          <div class="col-md-2">
-                            <label>CNS</label><br>
-                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required  oninput="formatarCNS(this)">
-                          </div>
-                        </div>
-                        <div class="row" style="margin-top: 35px;">
-					      	        <div class="col-md-3">
+                               <div class="col-md-5">
                             <label>Paciente</label><br>
                             <input type="text" class="rcbfocus form-control"  required oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="nome" >
                           </div> 
-                          <div class="col-md-3">
+                          <div class="col-md-5">
                             <label>Nome Social</label><br>
                             <input type="text" class="rcbfocus form-control"   oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome social" name="nomesocial" >
                           </div>
+                        </div>
+                        <div class="row">
                           <div class="col-md-2">
                             <label>Nascimento</label><br>
                             <div class="input-group">
                               <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                               </div>
-                              <input type="text" id="data" class="form-control" required name="data_nasc" oninput="formataDATA(this)" />
+                              <input id="data" class="form-control" required name="data_nasc" oninput="formataDATA(this)" />
                             </div>
                           </div>
                           <div class="col-md-2">
                             <label>Idade</label>
                             <input type="text" id="idade" class="form-control" readonly>
                           </div>
-                
                           <div class="col-md-2">
                             <label for="cpf">CPF:</label><br>
                             <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
                           </div>
-                          <div class="col-md-5">
-                            <label>Nome Da Mãe</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"
-                              oninput="this.value = this.value.toUpperCase() " required placeholder="Digite o Nome da Mãe"
-                              name="nome_mae">
+                             <div class="col-md-2">
+                            <label>CNS</label><br>
+                            <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required  oninput="formatarCNS(this)">
                           </div>
-                          <div class="col-md-5">
+                          </div> 
+                        <div class="row" style="margin-top: 35px;">
+                          <div class="col-md-3">
+                            <label>Nome Da Mãe</label><br> <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " required placeholder="Digite o Nome da Mãe" name="nome_mae">
+                          </div>
+                          <div class="col-md-3">
                             <label>Responsável</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"name="responsavel">
                           </div>
@@ -142,8 +140,9 @@
                             <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div><br>
                         </div>
+                        </div>
                         <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-4">
+                          <div class="col-md-3">
                             <label>Endereço</label><br>
                             <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua"  oninput="permitirLetrasESpeciais(this)">
                           </div>
