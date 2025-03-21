@@ -37,7 +37,7 @@
 		
 
 		
-		'response.redirect "movimentacao-andamento.asp?pid=" & codmovimentacao
+		response.redirect "movimentacao-andamento.asp?pid=" & codmovimentacao
 
 	fecha_conexao()
 %>
