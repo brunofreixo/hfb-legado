@@ -97,6 +97,10 @@ classificacao = request.form("classificacao")
 						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>
+				<div class="col-sm-12" align="right">
+			<form action="paciente-incluir.asp" method="post">
+				<button type="submit" class="btn btn-info">Incluir Paciente</button>
+			</form>
 			</div>
 		</div><!-- /.container-fluid -->
 	</section>
