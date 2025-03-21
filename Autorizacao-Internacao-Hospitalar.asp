@@ -29,21 +29,28 @@
 <style>
         @media print {
             body {
-                zoom: 80%;
+                zoom: 60%;
             }
             form {
                 width: 100%;
-                font-size: 20px;
+                font-size: 14px;
+				margin: 5px;
             }
             input, select, textarea {
-                font-size: 19px;
+                font-size: 13px;
+				margin: 5px;
             }
             .no-print {
                 display: none;
             }
+			fieldset {
+				margin: 5px;
+				padding: 5px;
+			}
         }
         form {
             margin: auto;
+			font-size: 14px;
         }
 </style>
 
@@ -101,10 +108,10 @@ set rsquery = conn.execute(sqlstmt)
         <p></p>
         <form>
             <fieldset class="border p-3 mb-3">
-                <legend class="w-auto">Identificação do Estabelecimento de Saúde</legend>
+                <legend class="w-auto">IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label>1 - Nome do Estabelecimento Solicitante</label>
+                        <label>1 - NOME DO ESTABELECIMENTO SOLICITANTE</label>
                         <input type="text" class="form-control" name="estabelecimento_solicitante" >
                     </div>
                     <div class="col-md-6">
@@ -128,10 +135,10 @@ set rsquery = conn.execute(sqlstmt)
             
 
             <fieldset class="border p-3 mb-3">
-                <legend class="w-auto">Identificação do Paciente</legend>
+                <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label>5 - *Nome do Paciente*</label>
+                        <label>5 - *NOME DO PACIENTE*</label>
                         <input type="text" class="rcbfocus form-control"name="nome"  value="<%response.write rsquery("nome")%>" readonly>
                     </div>
                     <div class="col-md-6">
@@ -139,15 +146,15 @@ set rsquery = conn.execute(sqlstmt)
                         <input type="text" class="rcbfocus form-control"   name="prontuario" value="<%response.write rsquery("prontuario")%>" readonly>
                     </div>
                     <div class="col-md-3">
-                        <label>7 -  (CNS)</label>
+                        <label>7 - (CNS)</label>
                         <input  type="text" maxlength="15" class="rcbfocus form-control" name="cns" oninput="formatarCNS(this)" value="<%response.write FormatCNS(rsquery("cns"))%>" readonly>							
                     </div>
                     <div class="col-md-3">
-                        <label>8 - Data de Nascimento</label>
+                        <label>8 - DATA DE NASCIMENTO</label>
                         <input  id="data" class="form-control" name="data_nasc" oninput="formataDATA(this)"  value="<%response.write rsquery("data_nasc")%>" readonly> 
                 </div>
                    <div class="col-md-3">
-                        <label>9 - Sexo</label>
+                        <label>9 - SEXO</label>
                         <input  id="data" class="form-control" placeholder="Masc:               Fem:" readonly> 
                 </div>
                     <div class="col-md-3">
@@ -199,7 +206,7 @@ set rsquery = conn.execute(sqlstmt)
                 <textarea class="form-control" rows="5" name="sintomas" ></textarea>
                 
 
-                <label>21 - Condiçoes que justificam a INTERNAÇÃO</label>
+                <label>21 - CONDIÇÕES QUE JUSTIFICAM A INTERNAÇÃO</label>
                 <textarea class="form-control" rows="3" name="sintomas" ></textarea>
                 <label>22 - PRINCIPAIS RESULTADOS DE PROVAS DIAGNÓSTICAS (RESULTADOS DE EXAMES REALIZADOS)</label>
                 <textarea class="form-control" rows="3" name="sintomas" ></textarea>
@@ -225,14 +232,14 @@ set rsquery = conn.execute(sqlstmt)
             </fieldset>
 
             <fieldset class="border p-3 mb-3">
-                <legend class="w-auto">ProcedimeAnto Solicitado</legend>
+                <legend class="w-auto">PROCEDIMENTO SOLICITADO</legend>
                 <div class="row">
                     <div class="col-md-8">
-                        <label>27 - Descrição do Procedimento Solicitado</label>
+                        <label>27 - DESCRIÇÃO DO PROCEDIMENTO SOLICITADO</label>
                         <input type="text" class="form-control">
                     </div>
                     <div class="col-md-4">
-                        <label>28 - Código do Procedimento</label>
+                        <label>28 - CÓDIGO DO PROCEDIMENTO</label>
                         <input type="text" class="form-control">
                     </div>
                        <div class="col-md-3">
@@ -339,7 +346,7 @@ set rsquery = conn.execute(sqlstmt)
                     </div>    
             </fieldset>
             <fieldset class="border p-3 mb-3">
-                 <div class="col-md-12"  align="right">
+                 <div class="col-md-12"  align="center">
                         <form>
                             <button onclick="window.print();  return false;">Imprimir</button> 
                         </form>
