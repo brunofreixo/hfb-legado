@@ -138,9 +138,18 @@ end if
 								<label>CNS:</label>
 								<%response.write rsquery("cns")%>
 							</div>
-							<div class="col-md-3">
+							<div id="data" name="data_nasc" class="col-md-3">
 								<label>Data de Nascimento:</label>
 								<%response.write rsquery("data_nasc")%>
+							</div>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"), 7, 4) 
+							ano_atual = mid(wDataAtual, 7, 4)
+							idade = ano_atual - ano_nasc
+							%>
+							<div id="idade" class="col-md-3">
+								<label>Idade:</label>
+								<% response.write idade %> anos 
 							</div>
 							<div class="col-md-3">
 								<label>Telefone:</label>
@@ -150,11 +159,19 @@ end if
 								<label>Nome mãe:</label>
 								<%response.write rsquery("nome_mae")%>
 							</div>
-							<div class="col-md-6">
-								<label>Responsável:</label>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"),7,4)
+							ano_atual = mid(wDataAtual,7,4)
+
+							idade = ano_atual - ano_nasc
+
+							if idade < 18 then
+							%>
+							<div id="responsavel" class="col-md-3">
+								<label >Responsável:</label>
 								<%response.write rsquery("responsavel")%>
 							</div>
-						</div>
+							<%end if%> 
 						<!-- /.row -->
 					</div>
 					<!-- /.12 -->
@@ -534,7 +551,7 @@ end if
 									</select>
 								</div>
 								<div class="col-md-2" style="top: 23px;"  align="center">
-									<a href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;" target="_blank"> Autorização de Internação Hospitalar</a>
+									<a href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
 								</div>
 								<div class="col-md-12">
 									<label>Observações</label>
@@ -548,6 +565,7 @@ end if
 					</div>
 				</form>
 			</div>
+
 			<!--
 			<div class="card card-success">
 				<div class="card-body">
@@ -632,6 +650,8 @@ $( "#dataini" ).datepicker();
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
 </script>
+<script>
+
 <%
 fecha_conexao()
 %>

@@ -127,7 +127,17 @@ end if
 							</div>
 							<div class="col-md-3">
 								<label>Data de Nascimento:</label>
+								<span id="dataNascimento" data-nasc="<% response.write rsquery("data_nasc") %>">
 								<%response.write rsquery("data_nasc")%>
+							</div>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"), 7, 4) 
+							ano_atual = mid(wDataAtual, 7, 4)
+							idade = ano_atual - ano_nasc
+							%>
+							<div id="idade" class="col-md-3">
+								<label>Idade:</label>
+								<% response.write idade %> anos 
 							</div>
 							<div class="col-md-3">
 								<label>Telefone:</label>
@@ -137,10 +147,19 @@ end if
 								<label>Nome mãe:</label>
 								<%response.write rsquery("nome_mae")%>
 							</div>
-							<div class="col-md-6">
-								<label>Responsável:</label>
+							<%
+							ano_nasc = mid(rsquery("data_nasc"),7,4)
+							ano_atual = mid(wDataAtual,7,4)
+
+							idade = ano_atual - ano_nasc
+
+							if idade < 18 then
+							%>
+							<div id="responsavel" class="col-md-3">
+								<label >Responsável:</label>
 								<%response.write rsquery("responsavel")%>
 							</div>
+							<%end if%> 
 						</div>
 						<!-- /.row -->
 					</div>
