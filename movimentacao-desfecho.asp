@@ -572,7 +572,7 @@ end if
 										%>
 									</select>
 								</div>
-								<div class="col-md-2" style="top: 23px;"  align="center">
+								<div class="col-md-6" style="top: 23px;">
 									<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
 								</div>
 								<div class="col-md-12">
