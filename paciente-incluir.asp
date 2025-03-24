@@ -669,13 +669,14 @@ function formatarCEP(campo) {
     }
 }
 
-    function preencherForaDeClinica() {
+     function preencherForaDeClinica() {
     let checkbox = document.getElementById("foraDeClinica");
 
     let prontuario = document.getElementsByName("prontuario")[0];
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
     let nome = document.getElementsByName("nome")[0];
+    let nomesocial = document.getElementsByName("nomesocial")[0];
     let dataNasc = document.getElementsByName("data_nasc")[0];
     let idade = document.getElementById("idade");
     let cpf = document.getElementsByName("cpf")[0];
@@ -694,7 +695,7 @@ function formatarCEP(campo) {
         prontuario.value = "0";
         boletim.value = "0";
         cns.value = "0";
-        nome.value = "Fora de Clinica <%= identificador %>"; // Insere o contador vindo do ASP
+        nome.value = "Fora De Clinica <%= identificador %>"; // Insere o contador vindo do ASP
         nomesocial.value = "-";
         dataNasc.value = "00/00/0000";
         idade.value = "";
@@ -747,7 +748,6 @@ function formatarCEP(campo) {
         uf.value = "";
     }
 }
-
   </script>
     <% fecha_conexao() %>
   </body>
