@@ -56,7 +56,7 @@ abre_conexao()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-    sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+    sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data,  U2.crm, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
     sqlstmt = sqlstmt & " FROM movimentacao_parecer MP "
     sqlstmt = sqlstmt & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
     sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
@@ -125,13 +125,18 @@ set rsquery2 = conn.execute(sqlstmt)
 
   <hr>
 
-
     <h4 >Parecer Médico</h4>
     <form name="parecer<%response.write rsquery("codigo")%>">
         <input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
         <input type="hidden" name="codparecer" value="<%response.write rsquery("codigo")%>">
         <div class="informacoes">
             <div class="row">
+                  <div class="col-md-6">
+                    <label><strong>Nome:</strong></label> <%response.write rsquery("nomemedico")%>
+                </div>
+                  <div class="col-md-6">
+                    <label><strong>CRM:</strong></label> <%response.write rsquery("crm")%>
+                </div>
                 <div class="col-md-6">
                     <label><strong>Especialidade:</strong></label> <%response.write rsquery("especialidade")%>
                 </div>
