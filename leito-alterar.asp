@@ -105,26 +105,16 @@ set rsquery = conn.execute(sqlstmt)
 							<label>Leito</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control"  name="Leito" value="<%response.write rsquery("leito")%>"  />                
                         </div>
-                        <div class="col-md-3">
-                            <label>Status</label>
-                            <%
-                            sqlstmt = "select distinct status from leitos order by status"
-                            set rsquery1 = conn.execute(sqlstmt)
-                            %>
-                            <select id="" class="form-control campoDefault select2" style="width: 100%;" name="status" 
-                                    <% if rsquery("status") = "OCUPADO" then response.write "disabled" end if %>>
-                                <%
-                                while not rsquery1.eof
-                                %>
-                                <option <% if rsquery("status") = rsquery1("status") then response.write "selected" end if %>>
-                                    <% response.write rsquery1("status") %>
-                                </option>
-                                <%
-                                rsquery1.movenext
-                                wend
-                                %>
-                            </select>
-                        </div>
+                     <div class="col-md-3">
+                                <label>STATUS</label>
+                                 <select type="text" class="rcbfocus form-control" id="status"  name="status" required > 
+                                <option>-- Selecione o Status --</option>
+                                <option>LIVRE</option>
+                                <option>OCUPADO</option>
+                                <option>RESERVADO</option>
+                                <option>INDISPONIVEL</option>
+                              </select>
+							</div>
 						<div class="col-md-1" style="top: 30px;" align="right">
 							<button onclick="lancarLeito();" class="btn btn-info">Alterar</button>
 						</div>
