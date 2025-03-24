@@ -127,7 +127,7 @@ set rsquery = conn.execute(sqlstmt)
 								<div class="row">
 									<div class="col-md-1">
 									  <label>Prontuário</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>" readonly>
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>">
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
