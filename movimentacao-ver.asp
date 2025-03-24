@@ -336,18 +336,24 @@ end if
 											<tr>
 												<th>Evolução</th>
 												<th>Data</th>
+												<th>Usuário</th>
 											</tr>
 										</thead>
 										<tbody>
 										<%
-										sqlstmtL = "select evolucao, data, hora from movimentacao_evolucao where cod_movimentacao=" & codigo
-										set rsqueryL = conn.execute(sqlstmtL)
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren " 
+											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
+											'response.write sqlstmtL & "<br>"
+											set rsqueryL = conn.execute(sqlstmtL)
 										  
 										while not rsqueryL.eof
 										%>
 											<tr>
 												<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 												<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+												<td><%response.write rsqueryL("nome")%></td>
 											</tr>
 										<%
 										rsqueryL.movenext
@@ -371,11 +377,19 @@ end if
 														<th>Especialidade</th>
 														<th>Justificativa</th>
 														<th>Data</th>
+														<th>Usuário</th>
 													</tr>
 												</thead>
 												<tbody>
 												<%
-												sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
+												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
+												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+												sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
 												set rsqueryL = conn.execute(sqlstmtL)
 												  
 												while not rsqueryL.eof
@@ -384,6 +398,7 @@ end if
 														<td><%response.write rsqueryL("especialidade")%></td>
 														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														<td><%response.write rsqueryL("nome")%></td>
 													</tr>
 												<%
 												rsqueryL.movenext
@@ -409,19 +424,26 @@ end if
 														<th>Tipo</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
+														<th>Usuário</th>
 													</tr>
 												</thead>
 												<tbody>
 												<%
-												sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-												set rsqueryL = conn.execute(sqlstmtL)
-												  
+													'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
+													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao, U.nome as usuario "
+													sqlstmtL = sqlstmtL & " FROM procedimentos P "
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+														
 												while not rsqueryL.eof
 												%>
 													<tr>
 														<td><%response.write rsqueryL("tipo")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
+														<td><%response.write rsqueryL("usuario")%></td>
 													</tr>
 													
 												<%
