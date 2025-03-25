@@ -728,7 +728,7 @@ tipo = request.form("tipo")
 													<tbody>
 													<%
 													'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-													sqlstmtL = "SELECT P.codigo, P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario "
+													sqlstmtL = "SELECT P.codigo, P.tipo, P.nome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario "
 													sqlstmtL = sqlstmtL & " FROM procedimentos P "
 													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
@@ -754,9 +754,9 @@ tipo = request.form("tipo")
 																	<span aria-hidden="true">&times;</span>
 																  </button>
 																</div>
-																<form name="parecer<%response.write rsqueryLM("codigo")%>" method="post" action="movimentacao-andamento-parecer-medico.asp">
+																<form name="procedimento<%response.write rsqueryLM("codigo")%>" method="post" action="movimentacao-andamento-procedimento-medico.asp">
+																	<input type="hidden" name="codigo" value="<%response.write rsqueryLM("codmp")%>">
 																	<input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
-																	<input type="hidden" name="codparecer" value="<%response.write rsqueryLM("codigo")%>">
 																	<div class="modal-body">
 																		<div class="row">
 																			<div class="col-md-6">
@@ -774,56 +774,56 @@ tipo = request.form("tipo")
 																				<label>Data solicitação:</label> <%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%>
 																			</div>
 																			<div class="col-md-6">
-																			<label>Data Finalização</label>
-																			<%
-																			if rsqueryLM("data_resultado") = "" or isnull(rsqueryLM("data_resultado")) then
-																			%>
-																			<div class="input-group">
-																				<div class="input-group-prepend">
-																				<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-																				</div>
-																				<input type="text" id="dataevo" class="form-control" name="data_resultado" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
-																			</div>
-																		<%
-																			else
-																				response.write rsqueryLM("data_resultado")
-																				%>
-																				<style>
-																					#sumir { display: none; } /* Oculta o botão */
-																				</style>
+																				<label>Data Resultado</label>
 																				<%
-																			end if
-																			%>
-																		</div>
-																		<div class="col-md-6">
-																			<label>Hora Finalização</label>
-																			<%
-																			if rsqueryLM("hora_resultado") = "" or isnull(rsqueryLM("hora_resultado")) then
-																			%>
-																			<div class="input-group">
-																				<div class="input-group-prepend">
-																				<span class="input-group-text"><i class="far fa-clock"></i></span>
-																				</div>
-																				<input type="text" class="form-control" placeholder="hh:mm" name="hora_resultado" value="<%response.write wHoraAtual%>" required/>
-																			</div>
-																			<%
-																			else
-																				response.write rsqueryLM("hora_resultado")
-																				
-																				
+																				if rsqueryLM("data_resultado") = "" or isnull(rsqueryLM("data_resultado")) then
 																				%>
-																				<style>
-																					#sumir { display: none; } /* Oculta o botão */
-																				</style>
+																				<div class="input-group">
+																					<div class="input-group-prepend">
+																					<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+																					</div>
+																					<input type="text" id="dataevo" class="form-control" name="data_resultado" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+																				</div>
 																				<%
-																			end if
-																			%>
-																		</div>
+																				else
+																					response.write rsqueryLM("data_resultado")
+																					%>	
+																					<style>
+																						#esconde { display: none; } /* Oculta o botão */
+																					</style>																	
+																					<%
+																				end if
+																				%>
+																			</div>
+																			<div class="col-md-6">
+																				<label>Hora Resultado</label>
+																				<%
+																				if rsqueryLM("hora_resultado") = "" or isnull(rsqueryLM("hora_resultado")) then
+																				%>
+																				<div class="input-group">
+																					<div class="input-group-prepend">
+																						<span class="input-group-text"><i class="far fa-clock"></i></span>
+																					</div>
+																					<input type="text" class="form-control" placeholder="hh:mm" name="hora_resultado" value="<%response.write wHoraAtual%>" required/>
+																				</div>
+																				<%
+																				else
+																					response.write rsqueryLM("hora_resultado")
+
+																					%>	
+																					<style>
+																						#esconde { display: none; } /* Oculta o botão */
+																					</style>															
+																					<%
+																				end if
+																				%>
+																			</div>
 																		</div>
 																		<hr>
-																	<div class="modal-footer">
-																	  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-																	  <button type="submit" id ="sumir" class="btn btn-primary">Salvar</button>
+																		<div class="modal-footer">
+																			<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+																			<button type="submit" id ="esconde" class="btn btn-primary">Salvar</button>
+																		</div>
 																	</div>
 																</form>
 															  </div>

@@ -345,13 +345,11 @@ set rsquery = conn.execute(sqlstmt)
                        
                     </div>    
             </fieldset>
-            <fieldset class="border p-3 mb-3">
                  <div class="col-md-12"  align="center">
                         <form>
                             <button onclick="window.print();  return false;">Imprimir</button> 
                         </form>
                    </div >      
-            </fieldset>
         </form> 
     </div>
    <head>

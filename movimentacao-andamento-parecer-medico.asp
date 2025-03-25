@@ -22,14 +22,6 @@
 		codparecer = request.form("codparecer")
 		observacao = request.form("observacao")
 		parecer_medico = request.form("parecer_medico")
-		data_resultado = request.form("data_resultado")
-		hora_resultado = request.form("hora_resultado")
-		cod_usuario_resultado = request.form("cod_usuario_resultado")
-		
-
-		sqlstmt = "UPDATE movimentacao_procedimentos SET data_resultado='" & data_resultado & "', hora_resultado='" & hora_resultado & "', cod_usuario_resultado=" & session("codigo") & " WHERE codigo=" & codparecer
-		set rsquery = conn.execute(sqlstmt)
-
 		
 		if observacao <> "" then
 			sqlstmt = "UPDATE movimentacao_parecer SET observacao='" & observacao & "', data_parecer='" & wDataAtual & "', hora_parecer='" & wHoraAtual & "', cod_usuario_parecer=" & session("codigo") & " WHERE codigo=" & codparecer
