@@ -8,22 +8,28 @@
         <title>HFB WEB | Paciente Alterar</title>
 
         <!-- Google Font: Source Sans Pro -->
-        <link rel="stylesheet"href="plugins/fonts-googleapis/fonts.googleapis.css">
+        <link rel="stylesheet"
+            href="plugins/fonts-googleapis/fonts.googleapis.css">
         <!-- Font Awesome -->
         <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
         <!-- Select2 -->
         <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-        <link rel="stylesheet"href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+        <link rel="stylesheet"
+            href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
         <!-- BS Stepper -->
         <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
         <!-- Theme style -->
         <link rel="stylesheet" href="dist/css/adminlte.min.css">
         <link rel="stylesheet" href="dist/css/hfb.css">
         <!-- DataTables -->
-        <link rel="stylesheet"href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-        <link rel="stylesheet"href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-        <link rel="stylesheet"href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-        <link rel="stylesheet"href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+        <link rel="stylesheet"
+            href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+        <link rel="stylesheet"
+            href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+        <link rel="stylesheet"
+            href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+        <link rel="stylesheet"
+            href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
         <link rel="stylesheet" href="dist/css/hfb.css">
 
         <style>
@@ -108,372 +114,376 @@
                       %>
 
             <fieldset class="border p-3 mb-3">
-               <div class="container-fluid">
+                <div class="container-fluid">
                     <div class="row header-section">
-                    <fieldset class=" col-md-6 border p-3 mb-3">
-                        <div class=" row col-md-12 left-header">
-                            <div class="col-md-4 sus-logo">
-                            <!--#INCLUDE file="sus.asp" -->
+                        <fieldset class=" col-md-6 border p-3 mb-3">
+                            <div class=" row col-md-12 left-header">
+                                <div class="col-md-4 sus-logo">
+                                    <!--#INCLUDE file="sus.asp" -->
+                                </div>
+                                <div class=" col-md-8 row ">
+                                    <div class="col-md-4"><h2>SISTEMA ÚNICO DE
+                                            SAÚDE</h2></div>
+                                    <div class="col-md-4"><h2
+                                            style="text-aling:center;">MINISTÉRIO
+                                            DA<br> SAÚDE</h2></div>
+                                </div>
                             </div>
-                            <div class=" col-md-8 row ">
-                                <div class="col-md-4"><h2>SISTEMA ÚNICO DE SAÚDE</h2></div>
-                                <div class="col-md-4"><h2 style="text-aling:center;">MINISTÉRIO DA<br> SAÚDE</h2></div>
+                        </fieldset>
+                        <fieldset style="left:15px;"
+                            class=" col-md-5 border p-3 mb-3">
+                            <!-- Segunda coluna com o título do laudo -->
+                            <div class=" right-header">
+                                <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE
+                                    INTERNAÇÃO HOSPITALAR</h2>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <form>
+                    <fieldset class="border p-3 mb-3">
+                        <legend class="w-auto">IDENTIFICAÇÃO DO
+                            ESTABELECIMENTO DE SAÚDE</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>1 - NOME DO ESTABELECIMENTO
+                                    SOLICITANTE</label>
+                                <input type="text" class="form-control"
+                                    name="estabelecimento_solicitante">
+                            </div>
+                            <div class="col-md-6">
+                                <label>2 - CNES</label>
+                                <input type="text" class="form-control"
+                                    name="cnes_solicitante">
+
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>3 - Nome do Estabelecimento
+                                    EXECUTANTE</label>
+                                <input type="text" class="form-control"
+                                    name="estabelecimento_solicitante">
+                            </div>
+                            <div class="col-md-6">
+                                <label>4 - CNES</label>
+                                <input type="text" class="form-control"
+                                    name="cnes_solicitante">
                             </div>
                         </div>
                     </fieldset>
-                            <fieldset style="left:15px;" class=" col-md-5 border p-3 mb-3">
-                            <!-- Segunda coluna com o título do laudo -->
-                            <div class=" right-header">
-                            <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE INTERNAÇÃO HOSPITALAR</h2>
+
+                    <fieldset class="border p-3 mb-3">
+                        <legend class="w-auto">IDENTIFICAÇÃO DO
+                            PACIENTE</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label>5 - *NOME DO PACIENTE*</label>
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    name="nome"
+                                    value="<%response.write rsquery("nome")%>"
+                                readonly>
                             </div>
-                            </fieldset>
-                    </div>
-                </div>
-                    <form>
+                            <div class="col-md-6">
+                                <label>6 - PRONTUARIO</label>
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    name="prontuario"
+                                    value="<%response.write rsquery("prontuario")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label>7 - (CNS)</label>
+                                <input type="text" maxlength="15"
+                                    class="rcbfocus form-control" name="cns"
+                                    oninput="formatarCNS(this)"
+                                    value="<%response.write FormatCNS(rsquery("cns"))%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label>8 - DATA DE NASCIMENTO</label>
+                                <input id="data" class="form-control"
+                                    name="data_nasc"
+                                    oninput="formataDATA(this)"
+                                    value="<%response.write rsquery("data_nasc")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label>9 - SEXO</label>
+                                <input id="data" class="form-control"
+                                    placeholder="Masc:               Fem:"
+                                    readonly>
+                            </div>
+                            <div class="col-md-3">
+                                <label>10 - RAÇA/COR</label>
+                                <input id="data" class="form-control"
+                                    readonly>
+                            </div>
+
+                            <div class="col-md-8">
+                                <label>11 - NOME DA MÃE</label>
+                                <input id="inputQuantidade" type="text"
+                                    class="rcbfocus form-control"
+                                    oninput="this.value = this.value.toUpperCase() "
+                                    name="nome_mae"
+                                    value="<%response.write rsquery("nome_mae")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-4">
+                                <label>12 - TELEFONE</label>
+                                <input type="number"
+                                    class="rcbfocus form-control" name="nm"
+                                    value="<%response.write rsquery("numero")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label>13 - NOME DO RESPONSAVEL</label>
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    name="responsavel" id="responsavel"
+                                    value="<%response.write rsquery("responsavel")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label>14 - TELEFONE DE CONTATO</label>
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    name="prontuario"
+                                    value="<%response.write rsquery("prontuario")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-12">
+                                <label>15 - ENDEREÇO (RUA, N,
+                                    BAIRRO)</label>
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    oninput="permitirLetrasESpeciais(this)"
+                                    value="<%response.write rsquery("endereco")%>"
+                                readonly>
+                            </div>
+                            <div class="col-md-6">
+                                <label>16 - CIDADE DE RESIDÊNCIA</label>
+                                <input type="text"
+                                    class="rcbfocus form-control">
+                            </div>
+                            <div class="col-md-3">
+                                <label>17 - CÓD . IBGE MUNICIPIO</label>
+                                <input type="text"
+                                    class="rcbfocus form-control">
+                            </div>
+                            <div class="col-md-1">
+                                <label>18 - UF</label>
+                                <input type="text"
+                                    class="rcbfocus form-control" id="cep"
+                                    name="cep" oninput="formatarCEP(this)"
+                                    value="<%response.write rsquery("uf")%>"
+                                readonly >
+                            </div>
+                            <div class="col-md-2">
+                                <label>19 - CEP</label>
+                                <input type="text"
+                                    class="rcbfocus form-control" id="cep"
+                                    name="cep" oninput="formatarCEP(this)"
+                                    value="<%response.write rsquery("cep")%>"
+                                readonly>
+                            </div>
+                        </fieldset>
+
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">IDENTIFICAÇÃO DO
-                                ESTABELECIMENTO DE SAÚDE</legend>
+                            <legend class="w-auto">Justificativa da
+                                Internação</legend>
+                            <label>20 - Principais Sinais e Sintomas
+                                Clínicos</label>
+                            <textarea class="form-control" rows="5"
+                                name="sintomas"></textarea>
+
+                            <label>21 - CONDIÇÕES QUE JUSTIFICAM A
+                                INTERNAÇÃO</label>
+                            <textarea class="form-control" rows="3"
+                                name="sintomas"></textarea>
+                            <label>22 - PRINCIPAIS RESULTADOS DE PROVAS
+                                DIAGNÓSTICAS (RESULTADOS DE EXAMES
+                                REALIZADOS)</label>
+                            <textarea class="form-control" rows="3"
+                                name="sintomas"></textarea>
                             <div class="row">
-                                <div class="col-md-6">
-                                    <label>1 - NOME DO ESTABELECIMENTO
-                                        SOLICITANTE</label>
-                                    <input type="text" class="form-control"
-                                        name="estabelecimento_solicitante">
-                                </div>
-                                <div class="col-md-6">
-                                    <label>2 - CNES</label>
-                                    <input type="text" class="form-control"
-                                        name="cnes_solicitante">
+                                <div class="col-md-5">
+                                    <label>23 - DIAGNÓSTICO INICIAL</label>
+                                    <input type="text"
+                                        class="rcbfocus form-control">
                                     <p></p>
                                 </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label>3 - Nome do Estabelecimento
-                                        EXECUTANTE</label>
-                                    <input type="text" class="form-control"
-                                        name="estabelecimento_solicitante">
+                                <div class="col-md-2">
+                                    <label>24 - CID 10 PRINCIPAL</label>
+                                    <input type="text"
+                                        class="rcbfocus form-control">
                                 </div>
-                                <div class="col-md-6">
-                                    <label>4 - CNES</label>
-                                    <input type="text" class="form-control"
-                                        name="cnes_solicitante">
-                                    <p></p>
+                                <div class="col-md-2">
+                                    <label>25 - CID 10 SECUNDÁRIO</label>
+                                    <input type="text"
+                                        class="rcbfocus form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>26 - CID 10 CAUSAS
+                                        ASSOCIADAS</label>
+                                    <input type="text"
+                                        class="rcbfocus form-control">
                                 </div>
                             </div>
                         </fieldset>
 
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">IDENTIFICAÇÃO DO
-                                PACIENTE</legend>
+                            <legend class="w-auto">PROCEDIMENTO
+                                SOLICITADO</legend>
                             <div class="row">
-                                <div class="col-md-6">
-                                    <label>5 - *NOME DO PACIENTE*</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control"
-                                        name="nome"
-                                        value="<%response.write rsquery("nome")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label>6 - PRONTUARIO</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control"
-                                        name="prontuario"
-                                        value="<%response.write rsquery("prontuario")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-3">
-                                    <label>7 - (CNS)</label>
-                                    <input type="text" maxlength="15"
-                                        class="rcbfocus form-control" name="cns"
-                                        oninput="formatarCNS(this)"
-                                        value="<%response.write FormatCNS(rsquery("cns"))%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-3">
-                                    <label>8 - DATA DE NASCIMENTO</label>
-                                    <input id="data" class="form-control"
-                                        name="data_nasc"
-                                        oninput="formataDATA(this)"
-                                        value="<%response.write rsquery("data_nasc")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-3">
-                                    <label>9 - SEXO</label>
-                                    <input id="data" class="form-control"
-                                        placeholder="Masc:               Fem:"
-                                        readonly>
-                                </div>
-                                <div class="col-md-3">
-                                    <label>10 - RAÇA/COR</label>
-                                    <input id="data" class="form-control"
-                                        readonly>
-                                </div>
-
                                 <div class="col-md-8">
-                                    <label>11 - NOME DA MÃE</label>
-                                    <input id="inputQuantidade" type="text"
-                                        class="rcbfocus form-control"
-                                        oninput="this.value = this.value.toUpperCase() "
-                                        name="nome_mae"
-                                        value="<%response.write rsquery("nome_mae")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-4">
-                                    <label>12 - TELEFONE</label>
-                                    <input type="number"
-                                        class="rcbfocus form-control" name="nm"
-                                        value="<%response.write rsquery("numero")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label>13 - NOME DO RESPONSAVEL</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control"
-                                        name="responsavel" id="responsavel"
-                                        value="<%response.write rsquery("responsavel")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label>14 - TELEFONE DE CONTATO</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control"
-                                        name="prontuario"
-                                        value="<%response.write rsquery("prontuario")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-12">
-                                    <label>15 - ENDEREÇO (RUA, N,
-                                        BAIRRO)</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control"
-                                        oninput="permitirLetrasESpeciais(this)"
-                                        value="<%response.write rsquery("endereco")%>"
-                                    readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label>16 - CIDADE DE RESIDÊNCIA</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
-                                </div>
-                                <div class="col-md-3">
-                                    <label>17 - CÓD . IBGE MUNICIPIO</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
-                                </div>
-                                <div class="col-md-1">
-                                    <label>18 - UF</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control" id="cep"
-                                        name="cep" oninput="formatarCEP(this)"
-                                        value="<%response.write rsquery("uf")%>"
-                                    readonly >
-                                </div>
-                                <div class="col-md-2">
-                                    <label>19 - CEP</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control" id="cep"
-                                        name="cep" oninput="formatarCEP(this)"
-                                        value="<%response.write rsquery("cep")%>"
-                                    readonly>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="border p-3 mb-3">
-                                <legend class="w-auto">Justificativa da
-                                    Internação</legend>
-                                <label>20 - Principais Sinais e Sintomas
-                                    Clínicos</label>
-                                <textarea class="form-control" rows="5"
-                                    name="sintomas"></textarea>
-
-                                <label>21 - CONDIÇÕES QUE JUSTIFICAM A
-                                    INTERNAÇÃO</label>
-                                <textarea class="form-control" rows="3"
-                                    name="sintomas"></textarea>
-                                <label>22 - PRINCIPAIS RESULTADOS DE PROVAS
-                                    DIAGNÓSTICAS (RESULTADOS DE EXAMES
-                                    REALIZADOS)</label>
-                                <textarea class="form-control" rows="3"
-                                    name="sintomas"></textarea>
-                                <div class="row">
-                                    <div class="col-md-5">
-                                        <label>23 - DIAGNÓSTICO INICIAL</label>
-                                        <input type="text"
-                                            class="rcbfocus form-control">
-                                        <p></p>
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label>24 - CID 10 PRINCIPAL</label>
-                                        <input type="text"
-                                            class="rcbfocus form-control">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label>25 - CID 10 SECUNDÁRIO</label>
-                                        <input type="text"
-                                            class="rcbfocus form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>26 - CID 10 CAUSAS
-                                            ASSOCIADAS</label>
-                                        <input type="text"
-                                            class="rcbfocus form-control">
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="border p-3 mb-3">
-                                <legend class="w-auto">PROCEDIMENTO
-                                    SOLICITADO</legend>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <label>27 - DESCRIÇÃO DO PROCEDIMENTO
-                                            SOLICITADO</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>28 - CÓDIGO DO
-                                            PROCEDIMENTO</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>29 - CLINICA</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>30 - CARÁTER DA
-                                            INTERNAÇÃO</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label>31 - DOCUMENTO</label>
-                                        <input type="text"
-                                            placeholder=" (  )CNS  (  )CPF"
-                                            class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>32 - N DOCUMENTO (CNS/CPF) DO
-                                            PROFISSIONAL
-                                            SOLICITANTE/ASSISTENTE</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label>33 - NOME DO PROFISSIONAL
-                                            SOLICITANTE/ASSISTENTE</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-2">
-                                        <label>34 - DATA DA SOLICITAÇÃO</label>
-                                        <input type="text"
-                                            placeholder="                  /                          /                              "
-                                            class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>35 - ASSINATURA E CARIMBO(N DO
-                                            REGISTRO DO CONSELHO)</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="border p-3 mb-3">
-                                <legend class="w-auto">PREENCHER EM CASO DE
-                                    CAUSAS EXTERNAS (ACIDENTES OU
-                                    VIOLÊNCIAS)</legend>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <label>36 - ( ) ACIDENTE DE TRÂNSITO
-                                        </label>
-                                        <label> 37 - ( ) ACIDENTE TRABALHO
-                                            TÍPICO </label>
-                                        <label>38 - ( ) ACIDENTE TRABALHO
-                                            TRAJETO </label>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>39 - CNPJ DA SEGURADORA</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>40 - Nº DO BILHETE</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>41 - SÉRIE</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>42 - CNPJ EMPRESA</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>43 - CNAE DA EMPRESA</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>44 - CBOR</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="col-md-12">
-                                    <label>45 - VÍNCULO COM A
-                                        PREVIDÊNCIA</label>
+                                    <label>27 - DESCRIÇÃO DO PROCEDIMENTO
+                                        SOLICITADO</label>
                                     <input type="text" class="form-control">
                                 </div>
-                            </fieldset>
-                            <fieldset class="border p-3 mb-3">
-                                <legend class="w-auto">AUTORIZAÇÃO</legend>
-                                <div class="row">
-                                    <div class="col-md-8">
-                                        <label>46 - NOME DO PROFISSIONAL
-                                            AUTORIZADOR</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>47 - CÓD. ÓRGÃO EMISSOR</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label>48 - DOCUMENTO</label>
-                                        <input type="text"
-                                            placeholder="(   )CNS (   )CPF"
-                                            class="form-control">
-                                    </div>
-                                    <div class="col-md-8">
-                                        <label>49 - Nº DOCUMENTO (CNS/CPF) DO
-                                            PROFISSIONAL AUTORIZADOR</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>50-DATA DA AUTORIZAÇÃO</label>
-                                        <input type="text"
-                                            placeholder="                            /                           /"
-                                            class="form-control">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label>51 - ASSINATURA E CARIMBO (Nº DO
-                                            REGISTRO DO CONSELHO)</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label>52 - NOME DO PROFISSIONAL
-                                            AUTORIZADOR</label>
-                                        <input type="text" class="form-control">
-                                    </div>
-
+                                <div class="col-md-4">
+                                    <label>28 - CÓDIGO DO
+                                        PROCEDIMENTO</label>
+                                    <input type="text" class="form-control">
                                 </div>
-                            </fieldset>
-                            <div class="col-md-12" align="center">
-                                <form>
-                                    <button
-                                        onclick="window.print();  return false;">Imprimir</button>
-                                </form>
+                                <div class="col-md-3">
+                                    <label>29 - CLINICA</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>30 - CARÁTER DA
+                                        INTERNAÇÃO</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>31 - DOCUMENTO</label>
+                                    <input type="text"
+                                        placeholder=" (  )CNS  (  )CPF"
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>32 - N DOCUMENTO (CNS/CPF) DO
+                                        PROFISSIONAL
+                                        SOLICITANTE/ASSISTENTE</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>33 - NOME DO PROFISSIONAL
+                                        SOLICITANTE/ASSISTENTE</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>34 - DATA DA SOLICITAÇÃO</label>
+                                    <input type="text"
+                                        placeholder="                  /                          /                              "
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>35 - ASSINATURA E CARIMBO(N DO
+                                        REGISTRO DO CONSELHO)</label>
+                                    <input type="text" class="form-control">
+                                </div>
                             </div>
-                        </form>
-                    </div>
-                </fieldset>
+                        </fieldset>
 
-                <style>
+                        <fieldset class="border p-3 mb-3">
+                            <legend class="w-auto">PREENCHER EM CASO DE
+                                CAUSAS EXTERNAS (ACIDENTES OU
+                                VIOLÊNCIAS)</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>36 - ( ) ACIDENTE DE TRÂNSITO
+                                    </label>
+                                    <label> 37 - ( ) ACIDENTE TRABALHO
+                                        TÍPICO </label>
+                                    <label>38 - ( ) ACIDENTE TRABALHO
+                                        TRAJETO </label>
+                                </div>
+                                <div class="col-md-4">
+                                    <label>39 - CNPJ DA SEGURADORA</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>40 - Nº DO BILHETE</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>41 - SÉRIE</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>42 - CNPJ EMPRESA</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>43 - CNAE DA EMPRESA</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>44 - CBOR</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <label>45 - VÍNCULO COM A
+                                    PREVIDÊNCIA</label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </fieldset>
+                        <fieldset class="border p-3 mb-3">
+                            <legend class="w-auto">AUTORIZAÇÃO</legend>
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label>46 - NOME DO PROFISSIONAL
+                                        AUTORIZADOR</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>47 - CÓD. ÓRGÃO EMISSOR</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-4">
+                                    <label>48 - DOCUMENTO</label>
+                                    <input type="text"
+                                        placeholder="(   )CNS (   )CPF"
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-8">
+                                    <label>49 - Nº DOCUMENTO (CNS/CPF) DO
+                                        PROFISSIONAL AUTORIZADOR</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>50-DATA DA AUTORIZAÇÃO</label>
+                                    <input type="text"
+                                        placeholder="                            /                           /"
+                                        class="form-control">
+                                </div>
+                                <div class="col-md-6">
+                                    <label>51 - ASSINATURA E CARIMBO (Nº DO
+                                        REGISTRO DO CONSELHO)</label>
+                                    <input type="text" class="form-control">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>52 - NOME DO PROFISSIONAL
+                                        AUTORIZADOR</label>
+                                    <input type="text" class="form-control">
+                                </div>
+
+                            </div>
+                        </fieldset>
+                        <div class="col-md-12" align="center">
+                            <form>
+                                <button
+                                    onclick="window.print();  return false;">Imprimir</button>
+                            </form>
+                        </div>
+                    </form>
+                </div>
+            </fieldset>
+
+            <style>
 
              /* Estilo Padrão */
             body {
