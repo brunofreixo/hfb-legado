@@ -57,12 +57,12 @@ set rsquery = conn.execute(sqlstmt)
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Alterar Pacientes</h1>
+            <h1>Alterar Paciente</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Pacientes</li>
+              <li class="breadcrumb-item active">Paciente</li>
 			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
@@ -131,7 +131,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required  oninput="limite(this)"  value="">
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -139,7 +139,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									<div class="col-md-5">
 										<label>Nome Social</label><br>
-										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" required name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
+										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
 									</div>
 								</div>
 								<div class="row">
