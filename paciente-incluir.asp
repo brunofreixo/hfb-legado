@@ -50,7 +50,7 @@
             <div class="container-fluid">
               <div class="row mb-2">
                 <div class="col-sm-6">
-                  <h1>Incluir Pacientes</h1>
+                  <h1>Incluir Paciente</h1>
                 </div>
                 <div class="col-sm-6">
                   <ol class="breadcrumb float-sm-right">
@@ -93,7 +93,7 @@
                           </div>
                           <div class="col-md-1">
                             <label>Boletim</label>
-                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Digite o Boletim" required oninput="limite(this)">
+                            <input type="text" class="rcbfocus form-control" name="boletim"  placeholder="Número" required oninput="limite(this)">
                           </div>
                                <div class="col-md-5">
                             <label>Paciente</label><br>
@@ -153,7 +153,7 @@
                           <div class="col-md-3">
                             <label>Complemento</label><br>
                             <input type="text" class="rcbfocus form-control"
-                              placeholder="Digite o complemento" name="cp" required oninput="permitirLetrasESpeciais(this)">
+                              placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)">
                           </div>
                           <div class="col-md-3">
                             <label>Bairro</label><br>
