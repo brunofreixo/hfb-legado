@@ -115,27 +115,23 @@
 
             <fieldset class="border p-3 mb-3">
                 <div class="container-fluid">
-                    <div class="row header-section">
-                        <fieldset class=" col-md-6 border p-3 mb-3">
+                    <div class="header-section">
+                        <fieldset class=" col-md-12 border p-3 mb-3">
                             <div class=" row col-md-12 left-header">
-                                <div class="col-md-4 sus-logo">
+                                <div class="col-md-6 row">
+                                    <div style="top:30px;"class="col-md-4">
                                     <!--#INCLUDE file="sus.asp" -->
+                                    </div>
+                                    <div  class="col-md-4">
+                                    <!--#INCLUDE file="ministerio.asp" -->
+                                    </div>
+                                    <div class="col-md-4">
+                                    <!--#INCLUDE file="govfederal.asp" -->
+                                    </div>
                                 </div>
-                                <div class=" col-md-8 row ">
-                                    <div class="col-md-4"><h2>SISTEMA ÚNICO DE
-                                            SAÚDE</h2></div>
-                                    <div class="col-md-4"><h2
-                                            style="text-aling:center;">MINISTÉRIO
-                                            DA<br> SAÚDE</h2></div>
+                                <div style="top:30px;" class="col-md-6 right-header">
+                                    <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE INTERNAÇÃO HOSPITALAR</h2>
                                 </div>
-                            </div>
-                        </fieldset>
-                        <fieldset style="left:15px;"
-                            class=" col-md-5 border p-3 mb-3">
-                            <!-- Segunda coluna com o título do laudo -->
-                            <div class=" right-header">
-                                <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE
-                                    INTERNAÇÃO HOSPITALAR</h2>
                             </div>
                         </fieldset>
                     </div>
