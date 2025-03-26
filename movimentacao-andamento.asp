@@ -73,7 +73,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+sqlstmt = "SELECT M.data_saida, M.classificacao, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -626,6 +626,7 @@ tipo = request.form("tipo")
 																	  <a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
 																	  <button type="submit" id ="sumir" class="btn btn-primary">Salvar</button>
 																	</div>
+																	
 																</form>
 															  </div>
 															  <!-- /.modal-content -->
@@ -909,8 +910,18 @@ tipo = request.form("tipo")
 										%>
 									</select>
 								</div>
-								<div class="col-md-12" align="center">
+								<div style ="top:5px; left:300px;" class="col-md-6" align="center">
 									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
+								</div>
+								<div style ="top:5px;" class="col-md-3" style="top: 23px;">
+									<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
+								</div>
+								<div style ="top:20px; right:100px;" class="col-md-3 row">
+									<div style ="padding-left:50px;">     
+									<input type="checkbox" name="impresso" <% if rsquery("aih") = "S" then response.Write "checked disabled" end if %> value="SIM"/>
+									</div>
+								<label style ="padding-left:10px;" for="impresso">foi impresso</label>
+									
 								</div>
 							</div>
 						</form>
