@@ -131,7 +131,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="">  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -252,30 +252,34 @@ set rsquery = conn.execute(sqlstmt)
 				<!-- /.card -->
 				<div class="card card-success">
 					<div class="card-header">
-						<h3 class="card-title">Boletim</h3>
+						<h3 class="card-title">Registro de Boletim</h3>
 					</div>
 					<div class="card-body">
 						<div class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
+						sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
 						set rsquery = conn.execute(sqlstmt)
+					
 						%>
 							<table class="table table-sm">
 								<tr>
 									<th>Boletim</th>
-									<th>Data</th>
-									<th>Hora</th>
+									<th>Data e Hora de Entrada</th>
+									<th>Data e Hora do Desfecho</th>
 								</tr>
 								<%
 								while not rsquery.eof
 								%>
 								<tr>
 									<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
-									<td><%response.write rsquery("data_entrada")%></td>
-									<td><%response.write rsquery("hora_entrada")%></td>
+									<td><%response.write rsquery("data_entrada") & " " & rsquery("hora_entrada")%></td>
+									<td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
 								</tr>
 								<%
-								rsquery.movenext
+								    ultimaDataSaida = rsquery("data_saida")
+								    ultimaHoraSaida = rsquery("hora_saida")
+
+									rsquery.movenext
 								wend
 								%>
 							</table>
