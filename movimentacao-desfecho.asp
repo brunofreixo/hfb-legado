@@ -44,7 +44,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.hora_saida, M.data_desfecho, M.hora_desfecho, M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao "
+sqlstmt = "SELECT M.data_saida, M.hora_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -58,7 +58,11 @@ sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
 set rsquery = conn.execute(sqlstmt)
 
 if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then
-	response.redirect "movimentacao-ver.asp?pid=" & codigo
+	data_saida = rsquery("data_saida")
+	hora_saida = rsquery("hora_saida")
+else
+	data_saida = wDataAtual
+	hora_saida = wHoraAtual
 end if
 
 if cint(mid(wHoraAtual,1,2)) >= 7 and cint(mid(wHoraAtual,1,2)) < 19 then
@@ -504,7 +508,7 @@ end if
 										<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 										</div>
-										<input type="text" id="dataini" class="form-control" name="data_desfecho" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+										<input type="text" id="dataini" class="form-control" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
 									</div>
 								</div>
 								<div class="col-md-2">
@@ -513,7 +517,7 @@ end if
 										<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-clock"></i></span>
 										</div>
-										<input type="text" class="form-control" placeholder="hh:mm" name="hora_desfecho" value="<%response.write wHoraAtual%>" required/>
+										<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
 									</div>
 								</div>
 								<div class="col-md-6">
@@ -542,7 +546,7 @@ end if
 								</div>
 								<div class="col-md-3">
 									<label>Desfecho</label>
-									<select class="form-control" name="saida">
+									<select class="form-control" name="saida" id="saida" onchange="verificarTransferencia()">
 										<option></option>
 										<%
 										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' order by saida"
@@ -557,9 +561,9 @@ end if
 										%>
 									</select>
 								</div>
-								<div class="col-md-3">
+								<div style="display:none;" name="uti" class="col-md-3" id="unidade-transferencia-container">
 									<label>Unidade (transferência interna)</label>
-									<select name="unidade" class="form-control select2" style="width:100%;">
+									<select name="unidade" required class="form-control select2" id="saida"style="width:100%;">
 										<option value="0"></option>
 										<%
 										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
@@ -574,35 +578,43 @@ end if
 										%>
 									</select>
 								</div>
-								<div class="col-md-6" style="top: 23px;">
-									<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
+								<div style="display:none;" class="row col-md-12" id="data-transferencia-container">
+									<div class="col-md-2">
+										<label>Data FIM</label>
+										
+										<div class="input-group">
+											<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="dataini" class="form-control"  name="data_fim" placeholder="dd/mm/aaaa" />
+										</div>
+									</div>
+								
+									<div class="col-md-2">
+										<label>Hora FIM</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-clock"></i></span>
+											</div>
+											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  />
+										</div>
+									</div>
 								</div>
 								<div class="col-md-12">
 									<label>Observações</label>
-									<textarea class="form-control" name="desfecho" placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+									<textarea class="form-control" name="desfecho"  placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 								</div>
-								<div class="col-md-12" align="center">
-									<button type="submit" class="btn btn-info" onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+								
+								
+								<div class="col-md-12" id="btnFinalizar" align="center">
+									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 								</div>
+								
 							</div>
 						</div>
 					</div>
 				</form>
 			</div>
-
-			<!--
-			<div class="card card-success">
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12"  align="center">
-								<button onclick="incluiMovimenta();" class="btn btn-info">Incluir</button>
-							</div>						
-						</div>
-					</div>
-				</div>
-			</div>
-			-->
 		</div>
 		<!-- /.container-fluid -->
 	</section>
@@ -675,6 +687,34 @@ $( "#dataini" ).datepicker();
 	$('#c').CardWidget('toggle');
 </script>
 <script>
+function verificarTransferencia() {
+    let saidaSelect = document.getElementById("saida");
+    let unidadeContainer = document.getElementById("unidade-transferencia-container");
+	let dataContainer = document.getElementById("data-transferencia-container");
+    
+    // Pegar o texto da opção selecionada (em maiúsculas para comparação)
+    let selectedText = saidaSelect.options[saidaSelect.selectedIndex].text.toUpperCase();
+    
+    if (selectedText === "TRANSFERÊNCIA INTERNA") {
+        unidadeContainer.style.display = "block"; // Mostra o campo
+		dataContainer.style.display = "block"; // Mostra o campo
+
+    } else {
+        unidadeContainer.style.display = "none"; // Oculta o campo
+        // Opcional: Resetar o valor do select quando escondido
+		dataContainer.style.display = "none"; // Oculta o campo
+
+        unidadeContainer.getElementsByTagName("select")[0].value = "0";
+		unidadeContainer.getElementsByTagName("select")[0].value = "0";
+
+    }
+}
+
+// Verificar ao carregar a página se já tem um valor selecionado
+window.onload = function() {
+    verificarTransferencia();
+};
+</script>
 
 <%
 fecha_conexao()
