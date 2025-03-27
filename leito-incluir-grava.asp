@@ -16,7 +16,7 @@
 		codigo = request.form("codigo")
 		cod_unidade = request.form("cod_unidade")
 		leito = request.form("leito")
-		status = request.form("status")
+		statu = request.form("status")
 
 		if leito = "" then
 
@@ -43,7 +43,7 @@
 		End if
 			
 		
-		sqlstmt = "insert into leitos (leito, cod_unidade, status) values ('" & leito & "', '" & cod_unidade & "', '" & status & "')"
+		sqlstmt = "insert into leitos (leito, cod_unidade, status) values ('" & leito & "', '" & cod_unidade & "', '" & statu & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		showAlertAndGoTo "Inserido com sucesso!", "leito.asp"

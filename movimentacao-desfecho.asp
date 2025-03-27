@@ -44,7 +44,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.hora_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao "
+sqlstmt = "SELECT M.data_saida, M.hora_saida, M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -522,7 +522,7 @@ end if
 								</div>
 								<div class="col-md-6">
 									<label>CID</label>
-									<select name="cid" class="form-control select2" style="width:100%;">
+									<select name="cid" required class="form-control select2" style="width:100%;">
 										<option value="0"></option>
 										<%
 										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
@@ -530,7 +530,7 @@ end if
 										
 										while not rsqueryL.eof
 										%>
-											<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_cid_saida") then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
 										<%
 										rsqueryL.movenext
 										wend
@@ -546,7 +546,7 @@ end if
 								</div>
 								<div class="col-md-3">
 									<label>Desfecho</label>
-									<select class="form-control" name="saida" id="saida" onchange="verificarTransferencia()">
+									<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia()">
 										<option></option>
 										<%
 										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' order by saida"
@@ -554,24 +554,25 @@ end if
 										
 										while not rsqueryL.eof
 										%>
-											<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("saida")%></option>
+											<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
 										<%
 										rsqueryL.movenext
 										wend
 										%>
 									</select>
 								</div>
-								<div style="display:none;" name="uti" class="col-md-3" id="unidade-transferencia-container">
+								<div style="display:none;" class="col-md-3" id="unidade-transferencia-container">
 									<label>Unidade (transferência interna)</label>
-									<select name="unidade" required class="form-control select2" id="saida"style="width:100%;">
-										<option value="0"></option>
+									<select name="unidade"  class="form-control campoDefault select2" id="unidade"style="width:100%;">
+										<option>-- Selecione a unidade --</option>
 										<%
 										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
 										set rsqueryL = conn.execute(sqlstmtL)
 										
+										
 										while not rsqueryL.eof
 										%>
-											<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("unidade")%></option>
+											<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_unidade_saida") then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
 										<%
 										rsqueryL.movenext
 										wend
@@ -589,7 +590,6 @@ end if
 											<input type="text" id="dataini" class="form-control"  name="data_fim" placeholder="dd/mm/aaaa" />
 										</div>
 									</div>
-								
 									<div class="col-md-2">
 										<label>Hora FIM</label>
 										<div class="input-group">
@@ -604,8 +604,6 @@ end if
 									<label>Observações</label>
 									<textarea class="form-control" name="desfecho"  placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 								</div>
-								
-								
 								<div class="col-md-12" id="btnFinalizar" align="center">
 									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 								</div>

@@ -19,19 +19,35 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		desfecho = request.form("desfecho")
 		turno = request.form("turno")
 		cid = request.form("cid")
-		data = request.form("data_desfecho")
-		hora = request.form("hora_desfecho")
+		data = request.form("data_saida")
+		hora = request.form("hora_saida")
 		unidade = request.form("unidade")
+		if unidade = "" then
+			unidade = 0
+		end if
 		saida = request.form("saida")
-		
-		sqlstmt = "UPDATE movimentacoes SET data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", data_desfecho='" & wDataAtual & "', hora_desfecho='" & wHoraAtual & "', cod_usuario_desfecho=" & session("codigo") & ", cod_saida=" & saida & " WHERE codigo=" & codigo
-		'response.write sqlstmt & "<br>"
+		datafim = request.form("data_fim")
+		horafim = request.form("hora_fim")
+
+
+		if saida <> 5 then
+
+		datafim = data
+		horafim = hora
+		cod_usuario_fim_log = session("codigo")
+
+		end if
+
+		sqlstmt = "UPDATE movimentacoes SET data_fim='"& datafim &"', hora_fim='"& horafim &"', data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & ", cod_saida=" & saida & " WHERE codigo=" & codigo
 		set rsquery = conn.execute(sqlstmt)
 		
-		showAlertAndGoTo "Finalizado com sucesso!", "movimentacao-ver.asp?pid=" & codigo
+		if datafim = "" then
+				showAlertAndGoTo "Salvo com sucesso!", "movimentacao-desfecho.asp?pid=" & codigo
+		else
+				showAlertAndGoTo "Finalizado com sucesso!", "movimentacao-ver.asp?pid=" & codigo
+		end if
 
 	fecha_conexao()
 %>

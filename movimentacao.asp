@@ -278,7 +278,7 @@ classificacao = request.form("classificacao")
                   <tbody>
 				  <%
 				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.prontuario, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
-				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
+				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
@@ -296,10 +296,10 @@ classificacao = request.form("classificacao")
 				  if desfecho = "s, n" or desfecho = "" then
 				  else
 					  if instr(desfecho,"s") > 0 then 
-						sqlstmt = sqlstmt & " and (M.data_saida <> '' or not isnull(M.data_saida)) "
+						sqlstmt = sqlstmt & " and (M.data_fim <> '' or not isnull(M.data_fim)) "
 					  end if
 					  if instr(desfecho,"n") > 0  then
-						sqlstmt = sqlstmt & " and (M.data_saida = '' or isnull(M.data_saida)) "
+						sqlstmt = sqlstmt & " and (M.data_fim = '' or isnull(M.data_fim)) "
 					  end if
 				  end if
 				  
@@ -318,12 +318,12 @@ classificacao = request.form("classificacao")
 				  while not rsquery.eof
 					x=1
 					
-					if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then
+					if rsquery("data_fim") = "" or isnull(rsquery("data_fim")) then
 						diadif = DateDiff("d",rsquery("data_entrada"),wDataAtual)
 						aba = "add"
 						horachek = wDataHora
 					else
-						diadif = DateDiff("d",rsquery("data_entrada"),rsquery("data_saida"))
+						diadif = DateDiff("d",rsquery("data_entrada"),rsquery("data_fim"))
 						aba = "sai"
 						horacheck = rsquery("hora_saida")
 					end if
@@ -377,7 +377,7 @@ classificacao = request.form("classificacao")
 						  <td><%response.write mid(rsquery("data_entrada"),7,4)&"-"&mid(rsquery("data_entrada"),4,2)&"-"&mid(rsquery("data_entrada"),1,2)%></td>
 						  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
 						<%else%>
-						  <td><%response.write mid(rsquery("data_saida"),7,4)&"-"&mid(rsquery("data_saida"),4,2)&"-"&mid(rsquery("data_saida"),1,2)%></td>
+						  <td><%response.write mid(rsquery("data_fim"),7,4)&"-"&mid(rsquery("data_fim"),4,2)&"-"&mid(rsquery("data_fim"),1,2)%></td>
 						  <td><%response.write rsquery("hora_saida") & "(" & rsquery("turno_saida") & ")"%></td>
 						<%end if%>
 						  <td><%response.write rsquery("nome")%></td>
@@ -396,9 +396,9 @@ classificacao = request.form("classificacao")
 								<div class="tooltip-container">
 									<input class="custom-control-input custom-control-input-<%response.write cor%>" type="radio" checked>
 									<label class="custom-control-label"></label>
-									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_saida") & " " & rsquery("hora_saida")%></span>
+									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")%></span>
 								</div>
-								<%if rsquery("data_saida")= "" or isnull(rsquery("data_saida")) then%>
+								<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
 									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
 									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
 								<%end if%>
