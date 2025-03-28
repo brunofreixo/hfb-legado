@@ -403,7 +403,7 @@ end if
 														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
-														<td><a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"  target="_blank"></a></td>
+														<td><a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
 													</tr>
 												<%
 												rsqueryL.movenext

@@ -459,7 +459,7 @@ tipo = request.form("tipo")
 													<option>Não</option>
 												</select>
 											</div>
-											<div class="col-md-8">
+											<div class="col-md-6">
 												<label>Especialidade</label>
 												<select name="especialidade" class="form-control" required>
 													<option></option>
@@ -474,6 +474,15 @@ tipo = request.form("tipo")
 													rsqueryL.movenext
 													wend
 													%>
+												</select>
+											</div>
+											<div class="col-md-2">
+												<label>Prioridade</label>
+												<select name="Prioridade" class="form-control" required>
+													<option></option>
+													<option>P1 (1 hora)</option>
+													<option>P3 (3 horas)</option>
+													<option>P6 (6 horas)</option>
 												</select>
 											</div>
 											<div class="col-md-12">
@@ -618,7 +627,8 @@ tipo = request.form("tipo")
 																		</div>
 																	</div>																
 																		<% 
-																		If (rsqueryL("data_parecer") <> "" And Not IsNull(rsqueryL("data_parecer"))) And (rsqueryL("data_medico") <> "" And Not IsNull(rsqueryL("data_medico"))) Then			
+																		If (rsqueryL("data_parecer") <> "" And Not IsNull(rsqueryL("data_parecer"))) And _
+																		(rsqueryL("data_medico") <> "" And Not IsNull(rsqueryL("data_medico"))) Then			
 																		%>
 																			<style> #sumir<%response.write rsqueryL("codigo")%> { display: none; } </style>
 																		<%
