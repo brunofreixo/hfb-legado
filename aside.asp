@@ -36,6 +36,12 @@
               <p>Movimentações</p>
             </a>
           </li>
+          <li class="nav-item">
+            <a href="parecer.asp" class="nav-link">
+              <i class="nav-icon fas fa-medkit"></i>
+              <p>Pareceres</p>
+            </a>
+          </li>
 		  <li class="nav-item">
             <a href="logout.asp" class="nav-link">
               <i class="nav-icon fas fa-times"></i>
