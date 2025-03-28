@@ -379,6 +379,8 @@ end if
 														<th>Justificativa</th>
 														<th>Data</th>
 														<th>Usuário</th>
+														<th>Parecer</th>
+
 													</tr>
 												</thead>
 												<tbody>
@@ -401,6 +403,7 @@ end if
 														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
+														<td><a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"  target="_blank"></a></td>
 													</tr>
 												<%
 												rsqueryL.movenext
@@ -426,16 +429,18 @@ end if
 														<th>Tipo</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
-														<th>Usuário</th>
+														<th>Usuário solicitação</th>
+														<th>Data Resultado</th>
+														<th>Usuário Resultado</th>
 													</tr>
 												</thead>
 												<tbody>
 												<%
-													'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao, U.nome as usuario "
+													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
 													sqlstmtL = sqlstmtL & " FROM procedimentos P "
 													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
 													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
 													set rsqueryL = conn.execute(sqlstmtL)
 														
@@ -446,6 +451,8 @@ end if
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
 														<td><%response.write rsqueryL("usuario")%></td>
+														<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
+														<td><%response.write rsqueryL("usuarioresult")%></td>
 													</tr>
 													
 												<%

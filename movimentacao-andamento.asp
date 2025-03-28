@@ -574,11 +574,7 @@ tipo = request.form("tipo")
 																			dataparecer = rsqueryL("data_parecer")
 																			horaparecer = rsqueryL("hora_parecer")
 																			usuarioparecer = rsqueryL("nomeparecer")
-																		%>
-																		<style>
-																			#sumir { display: none; } /* Oculta o botão */
-																		</style>
-																		<%
+																	
 																			response.write replace(rsqueryL("observacao"),chr(13),"<br>")
 																		end if
 																		%>
@@ -620,11 +616,18 @@ tipo = request.form("tipo")
 																				<label>Usuário:</label> <%response.write usuariomedico%>
 																			</div>
 																		</div>
-																	</div>
+																	</div>																
+																		<% 
+																		If (rsqueryL("data_parecer") <> "" And Not IsNull(rsqueryL("data_parecer"))) And (rsqueryL("data_medico") <> "" And Not IsNull(rsqueryL("data_medico"))) Then			
+																		%>
+																			<style> #sumir<%response.write rsqueryL("codigo")%> { display: none; } </style>
+																		<%
+																		End If
+																		%>
 																	<div class="modal-footer">
 																	  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
 																	  <a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
-																	  <button type="submit" id ="sumir" class="btn btn-primary">Salvar</button>
+																	  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
 																	</div>
 																	
 																</form>
