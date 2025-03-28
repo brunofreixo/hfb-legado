@@ -295,7 +295,7 @@ end if
                               </div>
                           </div>
                           <small>
-                              <%response.write int(hespera) & "h" & mespera & "m " & formatnumber(porcent,0)%>
+                              <%response.write int(hespera) & "h" & mespera & "m "%>
                           </small>
                         </td>
 						<td><%response.write rsquery("data_medico")%></td>
