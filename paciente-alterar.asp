@@ -131,7 +131,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="">  
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -239,6 +239,12 @@ set rsquery = conn.execute(sqlstmt)
 										<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
 									  </select>
 									</div>
+									
+									  <div id="sumir" class="col-md-8">
+											<label>caracteristica</label>
+											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
+									 </div>
+									
 									<div class="col-md-1" style="top: 30px;" align="right">
 										<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
 									</div>
@@ -506,6 +512,23 @@ $( "#data" ).datepicker();
     }
 }
 </script>
+<script>
+
+  document.addEventListener("DOMContentLoaded", 
+  
+  function () {
+    var campoTexto = document.getElementById("campoTexto");
+    var Sumir = document.getElementById("sumir");
+
+    // Verifica se o campo está vazio
+    if (!campoTexto.value.trim()) {
+      Sumir.style.display = "none";
+    } else {
+      Sumir.style.display = "block";
+    }
+  });
+</script>
+
 <script>
   function formatarCEP(campo) {
       // Remove todos os caracteres não numéricos
