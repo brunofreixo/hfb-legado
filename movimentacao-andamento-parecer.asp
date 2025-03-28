@@ -24,18 +24,17 @@
 		justificativa = request.form("justificativa")
 		data = request.form("data_parecer")
 		hora = request.form("hora_parecer")
-		prioridade = request.foem("prioridade")
+		prioridade = request.form("prioridade")
 
 		Select Case prioridade
 			Case "P1 (1 hora)"
 			prioridade = 1
-			Case "P3 (3 hora)"
+			Case "P3 (3 horas)"
 			prioridade = 3
-			Case "P6 (6 hora)"
+			Case "P6 (6 horas)"
 			prioridade = 6
 		End Select
 
-		
 		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, parecer, cod_especialidade, justificativa, data, hora, prioridade, cod_usuario) VALUES (" & codigo & ", 'Sim', " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', '" & prioridade & "', " & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)

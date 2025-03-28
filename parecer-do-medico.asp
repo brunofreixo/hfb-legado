@@ -56,7 +56,7 @@ abre_conexao()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-    sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data,  U2.crm, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+    sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.prioridade,  U2.crm, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
     sqlstmt = sqlstmt & " FROM movimentacao_parecer MP "
     sqlstmt = sqlstmt & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
     sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
@@ -139,6 +139,9 @@ set rsquery2 = conn.execute(sqlstmt)
                 </div>
                 <div class="col-md-6">
                     <label><strong>Especialidade:</strong></label> <%response.write rsquery("especialidade")%>
+                </div>
+                   <div class="col-md-6">
+                    <label><strong>prioridade:</strong></label> <%response.write rsquery("prioridade")%>
                 </div>
                 <div class="col-md-6">
                     <label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>

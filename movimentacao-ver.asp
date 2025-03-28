@@ -426,7 +426,7 @@ end if
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Tipo</th>
+														<th>Laboratório</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
 														<th>Usuário solicitação</th>

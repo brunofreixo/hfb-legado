@@ -525,13 +525,14 @@ tipo = request.form("tipo")
 														<th>Justificativa</th>
 														<th>Data</th>
 														<th>Usuário</th>
+														<th>Prioridade</th>
 														<th>Parecer</th>
 													</tr>
 												</thead>
 												<tbody>
 												<%
 												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
+												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.prioridade, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
 												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
 												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
 												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
@@ -547,6 +548,7 @@ tipo = request.form("tipo")
 														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
+														<td><%response.write rsqueryL("prioridade")%></td>
 														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
 													</tr>
 														<div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
@@ -666,10 +668,10 @@ tipo = request.form("tipo")
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
 											<div class="col-md-4">
-												<label>Tipo</label>
+												<label>Laboratório</label>
 												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
-													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
+													<option <%if tipo = "LABORATORIO DE EXAME" then response.write "selected" end if%>>LABORATORIO DE EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
 													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
 												</select>
@@ -733,7 +735,7 @@ tipo = request.form("tipo")
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Tipo</th>
+														<th>Laboratório</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
 														<th>Usuário</th>
