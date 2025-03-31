@@ -671,7 +671,7 @@ tipo = request.form("tipo")
 												<label>Laboratório</label>
 												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
-													<option <%if tipo = "LABORATORIO DE EXAME" then response.write "selected" end if%>>LABORATORIO DE EXAME</option>
+													<option <%if tipo = "LABORATÓRIO / EXAME" then response.write "selected" end if%>>LABORATÓRIO / EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
 													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
 												</select>

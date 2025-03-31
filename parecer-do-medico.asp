@@ -157,7 +157,7 @@ set rsquery2 = conn.execute(sqlstmt)
                 horaparecer = ""
                 usuarioparecer = "-"
             %>
-                <textarea class="form-control" name="observacao" placeholder="Observações adicionais a serem inseridas" rows="6" readonly><%response.write rsquery("observacao")%></textarea>
+                <%response.write rsquery("observacao")%>
             <%
             else
                 dataparecer = rsquery("data_parecer")
@@ -187,8 +187,8 @@ set rsquery2 = conn.execute(sqlstmt)
                 datamedico = "-"
                 horamedico = ""
                 usuariomedico = "-"
-            %>
-                <textarea class="form-control" name="parecer_medico" placeholder="Parecer com informações do médico responsável" rows="6" readonly><%response.write rsquery("parecer_medico")%></textarea>
+            %> 
+               <%response.write rsquery("parecer_medico")%>
             <%
             else
                 datamedico = rsquery("data_medico")
