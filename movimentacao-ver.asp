@@ -32,7 +32,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.classificacao, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida "
+sqlstmt = "SELECT M.classificacao, M.data_entrada, M.peso, M.altura, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -194,14 +194,25 @@ end if
 								<label>Origem:</label>
 								<%response.write rsquery("origem")%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-4">
 								<label>Turno:</label>
 								<%response.write rsquery("turno_entrada")%>
 							</div>
-							<div class="col-md-8">
+							<div class="col-md-2">
 								<label>Queixa principal:</label>
 								<%response.write rsquery("queixa")%>
 							</div>
+
+							<div class="col-md-2">
+								<label>Peso (Kg):</label>
+								<%response.write rsquery("peso")%>
+							</div>
+
+							<div class="col-md-4">
+								<label>Altura (m):</label>
+								<%response.write rsquery("altura")%>
+							</div>
+
 							<div class="col-md-4">
 								<label>Classificação de Risco:</label>
 								<%
