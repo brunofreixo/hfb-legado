@@ -78,24 +78,27 @@ set rsquery = conn.execute(sqlstmt)
 						<h3 class="card-title">Alteração</h3>
 					</div>
 
-					<%
-					' Função para formatar o telefone
+				   <%
+				 ' Função para formatar o telefone
 					Function formata(telefone)
-					  
-						telefone = Replace(telefone, " ", "")
+                   ' Se telefone for Null, transforma em string vazia para evitar erro
+                   If IsNull(telefone) Then telefone = ""
 
-						' Verifica se o telefone tem o formato correto (contando os números)
-						If Len(telefone) = 11 Then
-							' Formata o telefone como (DDD) XXXXX-XXXX
-							formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
-						ElseIf Len(telefone) = 10 Then
-							' Formata o telefone como (DDD) XXXX-XXXX
-							formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
-						Else
-							' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
-							formata = telefone
-						End If
-					End Function
+                   ' Remove espaços extras
+                   telefone = Replace(telefone, " ", "")
+
+                  ' Verifica se o telefone tem o formato correto (contando os números)
+                  If Len(telefone) = 11 Then
+                  ' Formata o telefone como (DDD) XXXXX-XXXX
+                  formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+                   ElseIf Len(telefone) = 10 Then
+                 ' Formata o telefone como (DDD) XXXX-XXXX
+                   formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
+                  Else
+                ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
+                   formata = telefone
+                  End If
+                  End Function
 
 					' Função para formatar o CPF
 					Function FormatCPF(cpf)
