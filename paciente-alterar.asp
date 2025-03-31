@@ -131,7 +131,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="">  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -177,9 +177,15 @@ set rsquery = conn.execute(sqlstmt)
 									<div class="col-md-2">
 										<label>Telefone de contato</label><br>
 										<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
-									</div>
-								</div>
-								<div class="row" style="margin-top: 35px;">
+    								 
+									     </div><br>
+                                       <div class="col-md-2">
+                                      <label>Telefone do Responsavel</label><br>
+                                    <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
+                                      </div><br>
+                                       </div>                 
+									 </div>								     
+								  <div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
 									  <label>Endereço</label><br>
 									  <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>">
@@ -239,12 +245,6 @@ set rsquery = conn.execute(sqlstmt)
 										<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
 									  </select>
 									</div>
-									
-									  <div id="sumir" class="col-md-8">
-											<label>caracteristica</label>
-											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
-									 </div>
-									
 									<div class="col-md-1" style="top: 30px;" align="right">
 										<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
 									</div>
@@ -263,7 +263,7 @@ set rsquery = conn.execute(sqlstmt)
 					<div class="card-body">
 						<div class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
+						sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida  FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
 						set rsquery = conn.execute(sqlstmt)
 					
 						%>
@@ -512,23 +512,6 @@ $( "#data" ).datepicker();
     }
 }
 </script>
-<script>
-
-  document.addEventListener("DOMContentLoaded", 
-  
-  function () {
-    var campoTexto = document.getElementById("campoTexto");
-    var Sumir = document.getElementById("sumir");
-
-    // Verifica se o campo está vazio
-    if (!campoTexto.value.trim()) {
-      Sumir.style.display = "none";
-    } else {
-      Sumir.style.display = "block";
-    }
-  });
-</script>
-
 <script>
   function formatarCEP(campo) {
       // Remove todos os caracteres não numéricos

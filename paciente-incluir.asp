@@ -139,6 +139,10 @@
                             <label>Telefone de contato</label><br>
                             <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div><br>
+                           <div class="col-md-2">
+                            <label>Telefone do Responsável</label><br>
+                            <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)">
+                          </div><br>
                         </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
@@ -203,21 +207,15 @@
                               <option value="EX">EX</option>
                           </select>
                         </div>  
-
-                        <div  style="display: none;"id="sumir" class="col-md-12">
-												<label>caracteristica</label>
-												<textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
-											  </div>
-
                        <div class="col-md-2" style=" top: 30px;" >
                             <div>
                                 <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
                                 <label for="semIdentificacao">Sem Identificação</label>
-                            </div>
-                            <div>
+                              </div>
+                              <div>
                                <input type="checkbox" id="foraDeClinica" onchange="preencherForaDeClinica()">  
                                 <label for="foraDeClinica">Fora de clinica</label>
-                            </div>
+                              </div>
                          </div>
 
                           <div class="col-md-1" style="top: 30px;" align="right">
@@ -597,8 +595,7 @@ function formatarCEP(campo) {
 
     function preencherSemIdentificacao() {
     let checkbox = document.getElementById("semIdentificacao");
-    const elementoSumir = document.getElementById('sumir');
-    const campoTexto = document.getElementById("campoTexto");
+
     let prontuario = document.getElementsByName("prontuario")[0];
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
@@ -637,10 +634,8 @@ function formatarCEP(campo) {
         cd.value = "-";
         cep.value = "00000-000";
         uf.value = "RJ";
-       
-        elementoSumir.style.display = 'block';
-        campoTexto.required = true; // Torna o textarea obrigatório
 
+      
         // Desabilitar os campos para evitar edições
         let inputs = document.querySelectorAll("input, select");
         inputs.forEach(input => {
@@ -650,8 +645,6 @@ function formatarCEP(campo) {
         });
 
     } else {
-       elementoSumir.style.display = 'none';
-       campoTexto.required = false; // Torna o textarea obrigatório
         // Habilitar os campos novamente
         let inputs = document.querySelectorAll("input, select");
         inputs.forEach(input => {
