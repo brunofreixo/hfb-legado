@@ -84,7 +84,7 @@ abre_conexao()
                               <label >Tipo</label><br>
                               <select type="text" class="rcbfocus form-control" placeholder="Escolha o Tipo"  name="tipo" required > 
                                 <option></option>
-                                <option>EXAME</option>
+                                <option>LABORATÓRIO / EXAME</option>
                                 <option>IMAGEM</option>
                                 <option>PROCEDIMENTO</option>
                               </select>
