@@ -20,7 +20,8 @@
 	pega_data()
 
 		paciente = request.form("paciente")
-
+		peso = request.form("peso") 
+		altura = request.form("altura") 
 		data_entrada = request.form("data_entrada")
 		hora_entrada = request.form("hora_entrada")
 		origem = request.form("origem")
@@ -45,7 +46,7 @@
 		
 		boletim = request.form("boletim")
 		
-		sqlstmt = "insert into movimentacoes (cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, cod_queixa, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao, boletim) values (" & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', " & queixa & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "', '" & boletim & "')"
+		sqlstmt = "insert into movimentacoes (cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, cod_queixa, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao, boletim, altura, peso) values (" & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', " & queixa & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "', '" & boletim & "','" & altura & "','" & peso & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

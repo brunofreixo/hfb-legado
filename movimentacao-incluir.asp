@@ -175,7 +175,7 @@ classificacao = request.form("classificacao")
 									<label>CNS:</label>
 									<%response.write rsquery("cns")%>
 								</div>
-								<div class="col-md-4">
+								<div id="datanasc" class="col-md-4">
 									<label>Data de Nascimento:</label>
 									<%response.write rsquery("data_nasc")%>
 								</div>
@@ -253,6 +253,19 @@ classificacao = request.form("classificacao")
 							</div>
 						</div>
 						<div class="row">
+							<!-- Peso -->
+							<div class="col-md-2">
+							  <label>Peso (kg)</label>
+							  <input type="text" class="form-control" name="peso" id="peso" oninput="formatarPESO(this)" placeholder="Ex: 70.5">
+							</div>
+						  
+							<!-- Altura -->
+							<div class="col-md-2">
+							  <label>Altura (m)</label>
+							  <input type="text" class="form-control" name="altura" id="altura" oninput="formatarALTURA(this)" placeholder="Ex: 1.75">
+							</div>
+						  </div>
+						<div class="row">
 							<div class="col-md-4">
 								<label>Queixa principal</label>
 								<select class="form-control" name="queixa"  required>
@@ -285,16 +298,6 @@ classificacao = request.form("classificacao")
 								</select>
 							</div>
 						</div>
-						<div class="row">
-							<div class="col-md-12">
-								<label>Peso</label>
-								<textarea class="form-control" name="peso" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-							</div>
-							<div class="row">
-							<div class="col-md-12">
-								<label>Altura</label>
-								<textarea class="form-control" name="altura" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-							</div>
 						<div class="row">
 							<div class="col-md-12">
 								<label>Observações</label>
@@ -453,6 +456,68 @@ $( "#datafim" ).datepicker();
     $(function () {
       $('.select2').select2()
     });
+</script>
+<script>
+function formatarPESO(campo) {
+    let peso = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
+    
+    if (peso.length > 3) {
+        peso = peso.substring(0,3);
+    }
+    
+    campo.value = peso;
+}
+
+function formatarALTURA(campo) {
+    let altura = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
+    
+    if (altura.length > 1) {
+        altura = altura.substring(0, 1) + "." + altura.substring(1, 3);
+    }
+    
+    campo.value = altura;
+}
+</script>
+<script>
+	document.addEventListener("DOMContentLoaded", function () {
+    // Seleciona a div pelo ID
+    const dataNascimentoElemento = document.getElementById("datanasc");
+    let dataNascimentoTexto = dataNascimentoElemento ? dataNascimentoElemento.innerText.replace("Data de Nascimento:", "").trim() : "";
+    
+    if (dataNascimentoTexto) {
+        let idade = calcularIdade(dataNascimentoTexto);
+        let pesoInput = document.getElementById("peso");
+        let alturaInput = document.getElementById("altura");
+        
+        if (idade < 16) {
+            pesoInput.setAttribute("required", "true");
+            alturaInput.setAttribute("required", "true");
+        } else {
+            pesoInput.removeAttribute("required");
+            alturaInput.removeAttribute("required");
+        }
+    }
+});
+
+function calcularIdade(dataNascimento) {
+    let partesData = dataNascimento.split("/"); // Supondo formato DD/MM/YYYY
+    if (partesData.length !== 3) return 0; // Validação
+    
+    let dia = parseInt(partesData[0], 10);
+    let mes = parseInt(partesData[1], 10) - 1;
+    let ano = parseInt(partesData[2], 10);
+    
+    let dataNasc = new Date(ano, mes, dia);
+    let hoje = new Date();
+    let idade = hoje.getFullYear() - dataNasc.getFullYear();
+    let mesAtual = hoje.getMonth() - dataNasc.getMonth();
+    
+    if (mesAtual < 0 || (mesAtual === 0 && hoje.getDate() < dataNasc.getDate())) {
+        idade--;
+    }
+    return idade;
+}
+
 </script>
 <%
 fecha_conexao()
