@@ -208,6 +208,10 @@
                               <option value="EX">EX</option>
                           </select>
                         </div>  
+                         <div  style="display: none;"id="sumir" class="col-md-12">
+												<label>caracteristica</label>
+												<textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+											  </div>
                        <div class="col-md-2" style=" top: 30px;" >
                             <div>
                                 <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
@@ -595,6 +599,8 @@ function formatarCEP(campo) {
   <script>
 
     function preencherSemIdentificacao() {
+    const elementoSumir = document.getElementById('sumir');
+    const campoTexto = document.getElementById("campoTexto");
     let checkbox = document.getElementById("semIdentificacao");
     let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
     let prontuario = document.getElementsByName("prontuario")[0];
@@ -637,6 +643,10 @@ function formatarCEP(campo) {
         cep.value = "00000-000";
         uf.value = "RJ";
 
+
+        elementoSumir.style.display = 'block';
+        campoTexto.required = true; // Torna o textarea obrigatório
+
       
         // Desabilitar os campos para evitar edições
         let inputs = document.querySelectorAll("input, select");
@@ -647,6 +657,9 @@ function formatarCEP(campo) {
         });
 
     } else {
+
+      elementoSumir.style.display = 'none';
+       campoTexto.required = false; // Torna o textarea obrigatório
         // Habilitar os campos novamente
         let inputs = document.querySelectorAll("input, select");
         inputs.forEach(input => {

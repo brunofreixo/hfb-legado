@@ -37,6 +37,7 @@
 	cep = request.form("cep")
 	prontuario = request.form("prontuario")
 	boletim = request.form("boletim")
+	caracteristica = request.form("caracteristica")
 
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
@@ -53,7 +54,7 @@
 
 
 	'if rsquery.eof then
-	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, responsavel_telefone) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "' , '" & boletim & "' , '" & responsavel_telefone & "')"
+	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, responsavel_telefone, caracteristica) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "' , '" & boletim & "' , '" & responsavel_telefone & "', '" & caracteristica & "')"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"

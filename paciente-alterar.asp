@@ -79,8 +79,8 @@ set rsquery = conn.execute(sqlstmt)
 					</div>
 
 				   <%
-				 
-			   Function formata(telefone)
+				 ' Função para formatar o telefone
+					Function formata(telefone)
                    ' Se telefone for Null, transforma em string vazia para evitar erro
                    If IsNull(telefone) Then telefone = ""
 
@@ -90,15 +90,15 @@ set rsquery = conn.execute(sqlstmt)
                   ' Verifica se o telefone tem o formato correto (contando os números)
                   If Len(telefone) = 11 Then
                   ' Formata o telefone como (DDD) XXXXX-XXXX
-                   formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+                  formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
                    ElseIf Len(telefone) = 10 Then
                  ' Formata o telefone como (DDD) XXXX-XXXX
                    formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
-                   Else
+                  Else
                 ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
                    formata = telefone
                   End If
-             End Function
+                  End Function
 
 					' Função para formatar o CPF
 					Function FormatCPF(cpf)
@@ -134,7 +134,7 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									  <div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="">  
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -166,14 +166,13 @@ set rsquery = conn.execute(sqlstmt)
 									<div class="col-md-2">
 										<label>CNS</label>
 										<input  type="text" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
-									
 									</div>
-									<div class="col-md-2">
+                  	<div class="col-md-2">
 										<label>Telefone de contato</label><br>
-										<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							    								 
-									</div>
-								   </div>
-								   <div class="row" style="margin-top: 35px;">
+										<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
+									     </div>
+								</div>
+								<div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
 									  <label>Nome Da Mãe</label><br>
 									  <input  id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  value="<%response.write rsquery("nome_mae")%>"> 
@@ -181,13 +180,12 @@ set rsquery = conn.execute(sqlstmt)
 									<div class="col-md-3">
 										<label>Responsável</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel" value="<%response.write rsquery("responsavel")%>">
-																
-									     </div>
-                                       <div class="col-md-2">
-                                      <label>Telefone do Responsavel</label><br>
-                                    <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
-                                      </div><br>
-                                       </div>                 
+									</div>
+                        <div class="col-md-2">
+                        <label>Telefone do Responsavel</label><br>
+                      <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
+                      </div><br>
+                     </div>                 
 									 </div>								     
 								  <div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
@@ -249,6 +247,10 @@ set rsquery = conn.execute(sqlstmt)
 										<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
 									  </select>
 									</div>
+                  <div id="sumir" class="col-md-8">
+											<label>caracteristica</label>
+											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
+									 </div>
 									<div class="col-md-1" style="top: 30px;" align="right">
 										<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
 									</div>
@@ -568,6 +570,38 @@ $( "#data" ).datepicker();
       }
   }
   </script>
+  <script>
+
+  document.addEventListener("DOMContentLoaded", 
+  
+  function () {
+    var campoTexto = document.getElementById("campoTexto");
+    var Sumir = document.getElementById("sumir");
+
+    // Verifica se o campo está vazio
+    if (!campoTexto.value.trim()) {
+      Sumir.style.display = "none";
+    } else {
+      Sumir.style.display = "block";
+    }
+  });
+</script>
+<script>
+
+  document.addEventListener("DOMContentLoaded", 
+  
+  function () {
+    var campoTexto = document.getElementById("campoTexto");
+    var Sumir = document.getElementById("sumir");
+
+    // Verifica se o campo está vazio
+    if (!campoTexto.value.trim()) {
+      Sumir.style.display = "none";
+    } else {
+      Sumir.style.display = "block";
+    }
+  });
+</script>
 
 <%
 fecha_conexao()
