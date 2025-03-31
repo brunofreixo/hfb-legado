@@ -426,11 +426,12 @@ tipo = request.form("tipo")
 													<th>Evolução</th>
 													<th>Data</th>
 													<th>Usuário</th>
+													
 												</tr>
 											</thead>
 											<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren, U.crm " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
 											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
@@ -442,7 +443,18 @@ tipo = request.form("tipo")
 												<tr>
 													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-													<td><%response.write rsqueryL("nome") & " " & rsqueryL("coren")%></td>
+													<td>
+														<% response.write rsqueryL("nome") %><br>
+														<% 
+															if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
+																response.write "COREN: " & rsqueryL("coren") & "<br>"
+															end if
+									
+															if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
+																response.write "CRM: " & rsqueryL("crm")
+															end if
+														%>
+													</td>
 												</tr>
 											<%
 											rsqueryL.movenext
