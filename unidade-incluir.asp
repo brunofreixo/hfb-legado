@@ -1,5 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -89,6 +90,7 @@ abre_conexao()
 								<select id="" type="text" class="rcbfocus form-control" placeholder="Digite o tipo" name="tipo"/>
 									<option>ENTRADA</option>
 									<option>SAÍDA</option>
+									<option>FILA</option>
 								</select>
 							</div>
 							<div class="col-md-1" style="top: 30px;"  align="right">

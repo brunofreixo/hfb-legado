@@ -51,3 +51,22 @@ textarea {
     max-width: 600px;
 }
 
+.triagem-actions-container
+{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+
+.triagem-actions-button
+{
+    height: 90px;
+    width: 135px;
+}
+
+.painel-acolhimento-background{
+    background-image: url("dist/img/emergencia.jpg");
+}
+

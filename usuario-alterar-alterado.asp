@@ -25,6 +25,7 @@
 	crm = request.form("crm")
 	senhanova = request.form("senhanova")
 	isAdmFormValue = request.form("adm")
+	codigo_perfil = request.form("codigo_perfil")
 
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
@@ -60,7 +61,14 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' "
+		sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & _
+		"', coren= '"& coren & _ 
+		"', crm= '"& crm & _ 
+		"', adm='" & adm & _ 
+		"', nome='" & nome & _ 
+		"', usuario='" & usuario & _ 
+		"', email='" & email & _ 
+		"', codigo_perfil='" & codigo_perfil & "'"
 		
 		if senha <> ""  then
 			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"

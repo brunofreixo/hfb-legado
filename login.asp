@@ -46,48 +46,49 @@ end if
 
 if erro <> "sim" then
 
-Abre_conexao()
+	Abre_conexao()
 
-pUsuario = replace(pUsuario,"select","")
-pUsuario = replace(pUsuario,"insert","")
-pUsuario = replace(pUsuario,"update","")
-pUsuario = replace(pUsuario,"delete","")
-pSenha = replace(pSenha,"select","")
-pSenha = replace(pSenha,"insert","")
-pSenha = replace(pSenha,"update","")
-pSenha = replace(pSenha,"delete","")
+	pUsuario = replace(pUsuario,"select","")
+	pUsuario = replace(pUsuario,"insert","")
+	pUsuario = replace(pUsuario,"update","")
+	pUsuario = replace(pUsuario,"delete","")
+	pSenha = replace(pSenha,"select","")
+	pSenha = replace(pSenha,"insert","")
+	pSenha = replace(pSenha,"update","")
+	pSenha = replace(pSenha,"delete","")
 
-sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "'"
-'response.write sqlstmt
-'response.write "<BR>" & md5(pSenha)
-set rsquery = conn.execute(sqlstmt) 
+	sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "'"
+	'response.write sqlstmt
+	'response.write "<BR>" & md5(pSenha)
+	set rsquery = conn.execute(sqlstmt) 
 
-if rsquery.eof then
-	erro = "sim"
-%> 
-	<script language="javascript">      
-		window.alert ("Usuário e/ou senha não encontrada!");
-		window.history.go(-1);
-	</script>
-<%
-else
+	if rsquery.eof then
+		erro = "sim"
+	%> 
+		<script language="javascript">      
+			window.alert ("Usuário e/ou senha não encontrada!");
+			window.history.go(-1);
+		</script>
+	<%
+	else
 
-	Session.Timeout = 880
-	Session("codigo") = rsquery("codigo")
-	Session("nome") = rsquery("nome")
-	Session("email") = rsquery("email")
-	Session("usuario") = rsquery("usuario")
-	Session("avatar") = rsquery("avatar")
-	Session("adm") = rsquery("adm")
-	Session("acesso") = rsquery("acesso")
+		Session.Timeout = 880
+		Session("codigo") = rsquery("codigo")
+		Session("nome") = rsquery("nome")
+		Session("email") = rsquery("email")
+		Session("usuario") = rsquery("usuario")
+		Session("avatar") = rsquery("avatar")
+		Session("adm") = rsquery("adm")
+		Session("acesso") = rsquery("acesso")
+		Session("codigo_perfil") = rsquery("codigo_perfil")
 
-	if Session("acesso")<>1 then 
-		response.redirect("alterar-senha.asp")
+		if Session("acesso")<>1 then 
+			response.redirect("alterar-senha.asp")
+		end if
+		if erro <> "sim" then
+			response.redirect("home.asp")
+		end if
 	end if
-	if erro <> "sim" then
-		response.redirect("home.asp")
-	end if
-end if
 end if
 fecha_conexao()
 %>

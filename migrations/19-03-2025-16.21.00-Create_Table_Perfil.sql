@@ -1,0 +1,4 @@
+CREATE TABLE perfil (
+    codigo INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL
+);

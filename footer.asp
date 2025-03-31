@@ -3,5 +3,5 @@
       <b>Version</b> 1.0 
       <b> | Enviroment</b> <% response.Write(environment)%> 
     </div>
-    <strong>Copyright &copy; 2024 <a href="#">HFBWEB</a>.</strong> Todos os direitos reservados.
+    <strong>Copyright &copy; <% response.Write(Year(Date())) %> <a href="#">HFBWEB</a>.</strong> Todos os direitos reservados.
   </footer>

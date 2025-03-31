@@ -1,0 +1,8 @@
+<script language="VBScript" runat="Server">
+' Função para verificar se uma variável foi declarada
+Function IsDeclared(variableName)
+    On Error Resume Next
+    IsDeclared = (CInt(Eval("TypeName(" & variableName & ")")) <> 0) Or (Err.Number = 0)
+    Err.Clear
+End Function
+</script>

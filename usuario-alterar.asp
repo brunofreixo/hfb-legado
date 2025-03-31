@@ -132,9 +132,34 @@ set rsquery = conn.execute(sqlstmt)
                 <label for="adm">Sim</label> 
               </div>
             </div>
-					</div>
-				  </div>
-				  <!-- /.col -->
+            <div class="col-md-3 column">
+              <label for="codigo_perfil">Perfil</label>
+              <select class="form-control" id="codigo_perfil" name="codigo_perfil" required>
+                  <%
+                    Dim rsPerfil
+                    Set rsPerfil = Server.CreateObject("ADODB.Recordset")
+
+                    rsPerfil.Open "SELECT * FROM Perfil", Conn
+
+                    If Not rsPerfil.EOF Then
+                        Do While Not rsPerfil.EOF
+                            if rsquery("codigo_perfil") = rsPerfil("codigo") Then
+                              Response.Write "<option value='" & rsPerfil("codigo") & "' selected>" & rsPerfil("nome") & "</option>"
+                            Else
+                              Response.Write "<option value='" & rsPerfil("codigo") & "'>" & rsPerfil("nome") & "</option>"
+                            End If
+                            rsPerfil.MoveNext
+                        Loop
+                    End If
+
+                    rsPerfil.Close
+                    Set rsPerfil = Nothing
+                  %>
+              </select>
+          </div>
+        </div>
+        </div>
+        <!-- /.col -->
 
 				</div>
 				
