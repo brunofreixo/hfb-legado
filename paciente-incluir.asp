@@ -126,23 +126,24 @@
                             <label>CNS</label><br>
                             <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required  oninput="formatarCNS(this)">
                           </div>
-                          </div> 
+                        <div class="col-md-2">
+                            <label>Telefone de contato</label><br>
+                            <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
+                          </div>
+                       
                         <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-3">
+                          <div class="col-md-4">
                             <label>Nome Da Mãe</label><br> <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " required placeholder="Digite o Nome da Mãe" name="nome_mae">
                           </div>
-                          <div class="col-md-3">
+                          <div class="col-md-4">
                             <label>Responsável</label><br>
                             <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"name="responsavel">
                           </div>
-                          <div class="col-md-2">
-                            <label>Telefone de contato</label><br>
-                            <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
-                          </div><br>
-                           <div class="col-md-2">
-                            <label>Telefone do Responsável</label><br>
+                          
+                           <div class="col-md-4">
+                            <label>Telefone do Responsável</label>
                             <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)">
-                          </div><br>
+                          </div>
                         </div>
                         </div>
                         <div class="row" style="margin-top: 35px;">
@@ -595,7 +596,7 @@ function formatarCEP(campo) {
 
     function preencherSemIdentificacao() {
     let checkbox = document.getElementById("semIdentificacao");
-
+    let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
     let prontuario = document.getElementsByName("prontuario")[0];
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
@@ -616,6 +617,7 @@ function formatarCEP(campo) {
     let uf = document.getElementsByName("uf")[0];
 
     if (checkbox.checked) {
+        responsavel_telefone.value="00000000000"
         prontuario.value = "0";
         boletim.value = "0";
         cns.value = "0";
@@ -664,6 +666,7 @@ function formatarCEP(campo) {
         responsavel.value = "";
         telefone.value = "";
         rua.value = "";
+        responsavel_telefone.value = "";
         nm.value = "";
         cp.value = "";
         br.value = "";
@@ -675,7 +678,7 @@ function formatarCEP(campo) {
 
      function preencherForaDeClinica() {
     let checkbox = document.getElementById("foraDeClinica");
-
+    let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
     let prontuario = document.getElementsByName("prontuario")[0];
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
@@ -696,6 +699,7 @@ function formatarCEP(campo) {
     let uf = document.getElementsByName("uf")[0];
 
     if (checkbox.checked) {
+        responsavel_telefone.value="00000000000"
         prontuario.value = "0";
         boletim.value = "0";
         cns.value = "0";
@@ -743,6 +747,7 @@ function formatarCEP(campo) {
         nomeMae.value = "";
         responsavel.value = "";
         telefone.value = "";
+        responsavel_telefone.value = "";
         rua.value = "";
         nm.value = "";
         cp.value = "";
