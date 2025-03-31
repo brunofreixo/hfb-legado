@@ -287,6 +287,16 @@ classificacao = request.form("classificacao")
 						</div>
 						<div class="row">
 							<div class="col-md-12">
+								<label>Peso</label>
+								<textarea class="form-control" name="peso" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+							</div>
+							<div class="row">
+							<div class="col-md-12">
+								<label>Altura</label>
+								<textarea class="form-control" name="altura" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+							</div>
+						<div class="row">
+							<div class="col-md-12">
 								<label>Observações</label>
 								<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 							</div>

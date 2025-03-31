@@ -569,7 +569,7 @@ function formatarCEP(campo) {
     // Remove todos os caracteres não numéricos   
     let data = campo.value.replace(/\D/g, "");
 
-    if (data.length > 18) {
+    if (data.length > 5) {
         data = data.substring(0, 8);
     }
 

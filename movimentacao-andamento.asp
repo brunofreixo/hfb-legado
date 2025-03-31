@@ -390,7 +390,7 @@ tipo = request.form("tipo")
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataevo" class="form-control" name="data_evolucao" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_evolucao" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -495,7 +495,7 @@ tipo = request.form("tipo")
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataevo" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -709,7 +709,7 @@ tipo = request.form("tipo")
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataevo" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -1028,6 +1028,32 @@ $( "#datapar" ).datepicker();
     $(function () {
       $('.select2').select2()
     });
+</script>
+<script>
+  function formataDATA(campo) {
+    // Remove todos os caracteres não numéricos   
+    let data = campo.value.replace(/\D/g, "");
+
+    if (data.length > 5) {
+        data = data.substring(0, 8);
+    }
+
+    if (data.length > 11) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
+    } else if (data.length > 7) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
+    } else if (data.length > 3) {
+        data = data.substring(0, 2) + "/" + data.substring(2);
+    }
+
+    campo.value = data;
+
+    if (data.length === 10) {
+        document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
+    }
+}
 </script>
 <%
 fecha_conexao()

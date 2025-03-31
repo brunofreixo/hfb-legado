@@ -515,7 +515,7 @@ end if
 										<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 										</div>
-										<input type="text" id="dataini" class="form-control" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
+										<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
 									</div>
 								</div>
 								<div class="col-md-2">
@@ -594,7 +594,7 @@ end if
 											<div class="input-group-prepend">
 											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 											</div>
-											<input type="text" id="dataini" class="form-control"  name="data_fim" placeholder="dd/mm/aaaa" />
+											<input type="text" id="dataini" class="form-control"  name="data_fim" oninput="formataDATA(this)" placeholder="dd/mm/aaaa" />
 										</div>
 									</div>
 									<div class="col-md-2">
@@ -719,6 +719,32 @@ function verificarTransferencia() {
 window.onload = function() {
     verificarTransferencia();
 };
+</script>
+<script>
+  function formataDATA(campo) {
+    // Remove todos os caracteres não numéricos   
+    let data = campo.value.replace(/\D/g, "");
+
+    if (data.length > 5) {
+        data = data.substring(0, 8);
+    }
+
+    if (data.length > 11) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
+    } else if (data.length > 7) {
+        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
+    } else if (data.length > 3) {
+        data = data.substring(0, 2) + "/" + data.substring(2);
+    }
+
+    campo.value = data;
+
+    if (data.length === 10) {
+        document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
+    } else {
+        document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
+    }
+}
 </script>
 
 <%
