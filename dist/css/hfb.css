@@ -70,3 +70,8 @@ textarea {
     background-image: url("dist/img/emergencia.jpg");
 }
 
+.tempo-espera {
+    font-family: monospace;
+    font-weight: bold;
+    color: black;
+}

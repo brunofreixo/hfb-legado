@@ -3,6 +3,7 @@
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
 <!--#INCLUDE file="crud/crud-triagem.asp" -->
 <!--#INCLUDE file="crud/db-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/db-pacientes.asp" -->
 <!DOCTYPE HTML>
 <html>
 	<head>
@@ -10,6 +11,9 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>HFB WEB | Movimentação Consulta</title>
 		<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+        <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+        <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
 		<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
 		<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
 		<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
@@ -17,50 +21,6 @@
 		<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
 		<link rel="stylesheet" href="dist/css/adminlte.min.css">
 		<link rel="stylesheet" href="dist/css/hfb.css">
-        <script>
-
-            // function chamarPacienteAtual() //TODO: Esse algoritmo serve para a classificação de risco, não para a recepção
-            // {
-            //     var data = $("#AtendimentoTable").DataTable().row('.selected').data();
-            //     var payload = {
-            //             id: data[0],
-            //             name: data[1],
-            //             entrada: new Date()
-            //     };
-
-            //     NotificarPainelDeSenhas(
-            //         "<%=configData("HttpEndpoint")%>", 
-            //         <%= codigo_perfil %>,
-            //         payload);
-            // }
-
-            function iniciarAtendimentoPaciente()
-            {
-
-            }
-
-            function encerrarAtendimentoPaciente()
-            {
-
-            }
-
-            function onTriagemClick(event)
-            {
-                const dataTable = $("#AtendimentoTable").DataTable();
-                selectSingleRow(event, dataTable);
-
-                var selectedRowData = $("#AtendimentoTable").DataTable().row('.selected').data();
-                var selectedRowCodigoDoAtendimento = selectedRowData[0]; 
-                $('#selectedAtendimentoCodigo').val(selectedRowCodigoDoAtendimento);
-            }
-
-            function selectSingleRow(event, dataTable)
-            {
-                dataTable.rows(".selected").nodes().each((row) => row.classList.remove("selected"));
-                event.currentTarget.classList.toggle("selected");
-            }
-
-        </script>
 	</head>
 	<body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 
@@ -70,11 +30,15 @@
 		<div class="content-wrapper">
             <form name="callPaciente" type="post">
                 <input type="hidden" name="formAction" value="chamarPaciente">
-                 <input type="hidden" name="selectedAtendimentoCodigo" id="selectedAtendimentoCodigo">
+                <input type="hidden" name="selectedAtendimentoCodigo" id="selectedAtendimentoCodigo">
             </form>
             <!--#INCLUDE file="helpers/modals.asp" -->
             <%
                 ShowModal "atendimentoModal", "Atendimento", "<p>Esta página permite visualizar as <b>filas</b> que você pode manipular.</p><p>Também permite chamar os pacientes das filas.</p>"
+
+                Dim perfil_logado
+                perfil_logado = Session("codigo_perfil")
+            
             %>
 
 			<section class="content-header">
@@ -99,9 +63,13 @@
                     <div class="row">
                         <div class="col-12">
                             <div class="card card-success">
+                                <div class='card-header'>
+                                    <h3 class='card-title'> Atendimento </h3>
+                                    <i class='fas fa-question-circle ml-2' style='cursor: pointer; font-size: 1.1rem; position: relative; top: 1px;' data-toggle='modal' data-target='#atendimentoModal'></i>
+                                </div>
                                 <div class="card-body">
                                     <div class="col-md-12 triagem-actions-container">
-                                        <button onclick="chamarPacienteAtual();" class="btn btn-success triagem-actions-button" tooltip="Chamar proxímo"> <!-- Ao pressionar esse botão, o próximo paciente deve aparecer na tela e ir até o guiche da recepção -->
+                                        <button onclick='ChamarProximoPaciente("<%=configData("HttpEndpoint")%>", <%=perfil_logado%>);' class="btn btn-success triagem-actions-button" tooltip="Chamar próximo">
                                             <i class="fa fa-4x fa-chevron-right"></i>
                                         </button>
                                         <button onclick="iniciarAtendimentoPaciente();" class="btn btn-info triagem-actions-button"> <!-- Ao pressionar esse botão, a recepção inicia o cadastro do paciente -->
@@ -110,6 +78,55 @@
                                         <button onclick="encerrarAtendimentoPaciente();" class="btn btn-danger triagem-actions-button"> <!-- Ao pressionar esse botão, o paciente é direcionado para a próxima fila -->
                                             <i class="fa fa-3x fa-stop"></i>
                                         </button>
+                                    </div>
+                                    <!-- Área expandível para seleção de paciente -->
+                                    <div id="selecaoPacienteContainer" class="card card-info mt-3">
+                                        <div class="card-header">
+                                            <h3 class="card-title">Selecionar Paciente para Atendimento</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label>Paciente</label>
+                                                    <select id="selectPaciente" class="form-control campoDefault select2" style="width: 100%;" name="paciente">
+                                                        <option value=""></option>
+                                                        <%
+                                                            Dim pacientes
+                                                            pacientes = Pacientes_List_All()
+
+                                                            ' indice das colunas: codigo (0), nome (1), prontuario (16)
+                                                            Sub HTML_Criar_Opcoes_Selecao_Pacientes(resultSet, index)
+                                                                Response.Write("<option value=""" & resultSet(0, index) & """")
+                                                                
+                                                                If cint(paciente) = cint(resultSet(0, index)) Then 
+                                                                    Response.Write(" selected>")
+                                                                Else
+                                                                    Response.Write(">")
+                                                                End If
+
+                                                                Response.Write resultSet(1, index) & " - " & resultSet(16, index)
+                                                                Response.Write "</option>"
+                                                            End Sub
+
+                                                            ForEachRow pacientes, GetRef("HTML_Criar_Opcoes_Selecao_Pacientes") ' Passando a função
+                                                        %>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div id="infoPaciente" class="row mt-3" style="display: none;">
+                                                <!-- Aqui serão exibidas as informações do paciente selecionado -->
+                                            </div>
+                                            <div class="row mt-3">
+                                                <div class="col-md-12 text-right">
+                                                    <button id="btnNovoPaciente" class="btn btn-warning mr-2" style="display: none;">
+                                                        <i class="fas fa-user-plus"></i> Cadastrar Novo Paciente
+                                                    </button>
+                                                    <button id="btnConfirmarAtendimento" class="btn btn-success">
+                                                        <i class="fas fa-check"></i> Confirmar Atendimento
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -120,11 +137,14 @@
                                 <%
                                     ' Função para exibir uma linha de tabela
                                     Sub ExibirTriagens(resultSet, index)
-                                        Response.Write "<tr>"
+                                        Response.Write "<tr data-timestamp='" & _
+                                        Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & _ 
+                                        "'>"
                                         Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_triagem
                                         Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
                                         Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
                                         Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
+                                        Response.Write "    <td class='tempo-espera'>Calculando...</td>" 'tempo de espera
                                         Response.Write "    <td>" & resultSet(8, index) & "</td>" 'nome_fila
                                         Response.Write "    <td>" & resultSet(9, index) & "</td>" 'fila_status
                                         Response.Write "</tr>"
@@ -151,6 +171,7 @@
                                         Response.Write "                    <th>Nome do paciente</th>"
                                         Response.Write "                    <th>Data</th>"
                                         Response.Write "                    <th>Hora</th>"
+                                        Response.Write "                    <th>Tempo de Espesa</th>"
                                         Response.Write "                    <th>Fila Atual</th>"
                                         Response.Write "                    <th>Status na fila</th>"
                                         Response.Write "                </tr>"
@@ -160,11 +181,12 @@
                                         Dim triagens_da_fila
                                         triagens_da_fila = Listar_Triagens_Por_Fila(resultSet(0, index))
 
-                                        If IsArrayEmpty(triagens_da_fila) Then
-                                            Response.Write "<tr><td colspan='7'>Nenhum dado disponível</td></tr>"
-                                        Else
-                                            ForEachRow triagens_da_fila, GetRef("ExibirTriagens")
-                                        End If
+                                        ' If IsArrayEmpty(triagens_da_fila) Then
+                                            ' Response.Write "<tr><td colspan='6'>Nenhum dado disponível</td></tr>"
+                                        ' Else
+
+                                        ForEachRow triagens_da_fila, GetRef("ExibirTriagens")
+                                        ' End If
 
                                         Response.Write "            </tbody>"
                                         Response.Write "        </table>"
@@ -172,8 +194,9 @@
                                         Response.Write "</div>"
                                     End Sub
 
-                                    Dim filas, coluna, perfil_logado
-                                    perfil_logado = Session("codigo_perfil")
+                                    ' Dim filas, coluna, perfil_logado
+                                    Dim filas, coluna
+                                    ' perfil_logado = Session("codigo_perfil")
                                     filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
 
                                     ' Loop para chamar ExibirFilas para cada fila
@@ -221,12 +244,15 @@
         <script src="plugins/jszip/jszip.min.js"></script>
         <script src="plugins/pdfmake/pdfmake.min.js"></script>
         <script src="plugins/pdfmake/vfs_fonts.js"></script>
+        <script src="plugins/select2/js/select2.full.min.js"></script>
         <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
         <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
         <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
         <script src="dist/js/adminlte.min.js"></script>
-        <script src="js/notification_service.js"></script>
+        <script src="dist/js/notification_service.js"></script>
         <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+        <script src="dist/js/common-service.js"></script>
+        <script src="dist/js/triagem/triagem-atendimento.js"></script>
         <script>
             $(document).ready(function () 
             {
@@ -262,7 +288,23 @@
                     .appendTo("#example1_wrapper .col-md-6:eq(0)");
 
                 tableElement.on("click", "tbody tr", (event) => onTriagemClick(event));
+
+                $('.select2').select2({
+                     language: 
+                     {
+                        noResults: function() {
+                            return '<button id="addNovo" onclick="showAlert()" class="btn btn-success btn-sm">Adicionar Novo</button>';
+                        }
+                    },
+                    escapeMarkup: function(markup) {
+                        return markup; // Permite renderizar HTML
+                    }
+                });
             });
+
+            function showAlert(){
+            }
+
         </script>
 
 		<!--#INCLUDE file="footer.asp" -->

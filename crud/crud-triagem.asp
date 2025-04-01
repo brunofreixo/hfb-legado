@@ -13,28 +13,16 @@ triagem_table_name = "triagem"
 
 ' ------------------------------------------
 ' Método: CarregarDB
-' Responsabilidade: Carrega a conexão com o banco
+' Responsabilidade: Carrega o arquivo de conexão
 ' ------------------------------------------
 Sub CarregarDB()
     On Error Resume Next
+    Server.Execute("db.asp")
     
-    ' Tenta usar conexão existente da Application
-    If IsObject(Application("DBConnection")) Then
-        Set conn = Application("DBConnection")
-        Exit Sub
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao carregar db.asp: " & Err.Description
+        Err.Clear
     End If
-    
-    ' Se não existir, carrega via db.asp
-    Server.Execute("../db.asp")
-    
-    ' Se ainda não tiver conexão, cria manualmente
-    If Not IsObject(conn) Then
-        Set conn = Server.CreateObject("ADODB.Connection")
-        conn.Open "Provider=MSDASQL;Driver={MySQL ODBC 3.51 Driver};Server=10.21.88.12;Database=hfbmovimentacao;Uid=hfbmovimentacao;Pwd=HFBmov@2025;Option=3;"
-    End If
-    
-    ' Armazena na Application para reuso
-    Set Application("DBConnection") = conn
     On Error GoTo 0
 End Sub
 
@@ -46,24 +34,28 @@ End Sub
 Function List_Triagens()
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
-    Dim sql, rs
+    Dim sql, rs, result
     sql = "SELECT * FROM " & triagem_table_name
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
+        Response.Write "Erro ao listar triagens: " & Err.Description
         List_Triagens = Array()
-        Exit Function
-    End If
-    
-    If Not rs.EOF Then
-        List_Triagens = rs.GetRows()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        List_Triagens = result
     Else
         List_Triagens = Array()
     End If
     
-    rs.Close
-    Set rs = Nothing
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
 End Function
 
 ' ------------------------------------------
@@ -74,6 +66,7 @@ End Function
 Function Get_Triagem_By_Codigo(codigo)
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
     Dim sql, rs
     Set Get_Triagem_By_Codigo = Nothing
@@ -81,19 +74,23 @@ Function Get_Triagem_By_Codigo(codigo)
     sql = "SELECT * FROM " & triagem_table_name & " WHERE cod_triagem = " & codigo
     Set rs = conn.Execute(sql)
     
-    If Err.Number <> 0 Or rs.EOF Then
-        Exit Function
+    If Err.Number = 0 And Not rs.EOF Then
+        Set Get_Triagem_By_Codigo = CreateObject("Scripting.Dictionary")
+        
+        Dim field
+        For Each field In rs.Fields
+            Get_Triagem_By_Codigo.Add field.Name, field.Value
+        Next
+    ElseIf Err.Number <> 0 Then
+        Response.Write "Erro ao buscar triagem: " & Err.Description
     End If
     
-    Set Get_Triagem_By_Codigo = CreateObject("Scripting.Dictionary")
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
     
-    Dim field
-    For Each field In rs.Fields
-        Get_Triagem_By_Codigo.Add field.Name, field.Value
-    Next
-    
-    rs.Close
-    Set rs = Nothing
+    fecha_conexao()
 End Function
 
 ' ------------------------------------------
@@ -104,6 +101,7 @@ End Function
 Function Insert_Triagem(dados)
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
     Dim sql, fields, values, key
     fields = ""
@@ -127,7 +125,14 @@ Function Insert_Triagem(dados)
     sql = "INSERT INTO " & triagem_table_name & " (" & fields & ") VALUES (" & values & ")"
     conn.Execute sql
     
-    Insert_Triagem = (Err.Number = 0)
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao inserir triagem: " & Err.Description
+        Insert_Triagem = False
+    Else
+        Insert_Triagem = True
+    End If
+    
+    fecha_conexao()
 End Function
 
 ' ------------------------------------------
@@ -138,6 +143,7 @@ End Function
 Function Update_Triagem(codigo, dados)
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
     Dim sql, updates, key
     updates = ""
@@ -157,7 +163,14 @@ Function Update_Triagem(codigo, dados)
     sql = "UPDATE " & triagem_table_name & " SET " & updates & " WHERE cod_triagem = " & codigo
     conn.Execute sql
     
-    Update_Triagem = (Err.Number = 0)
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao atualizar triagem: " & Err.Description
+        Update_Triagem = False
+    Else
+        Update_Triagem = True
+    End If
+    
+    fecha_conexao()
 End Function
 
 ' ------------------------------------------
@@ -168,12 +181,20 @@ End Function
 Function Delete_Triagem(codigo)
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
     Dim sql
     sql = "DELETE FROM " & triagem_table_name & " WHERE cod_triagem = " & codigo
     conn.Execute sql
     
-    Delete_Triagem = (Err.Number = 0)
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao deletar triagem: " & Err.Description
+        Delete_Triagem = False
+    Else
+        Delete_Triagem = True
+    End If
+    
+    fecha_conexao()
 End Function
 
 ' ------------------------------------------
@@ -184,28 +205,34 @@ End Function
 Function Listar_Triagens_Por_Fila(cod_fila)
     On Error Resume Next
     CarregarDB()
+    Abre_conexao()
     
-    Dim sql, rs
-    sql = "SELECT t.*, p.nome as nome_paciente " & _
+    Dim sql, rs, result
+    sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
           "FROM triagem t " & _
           "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
+          "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+          "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
           "WHERE t.cod_fila_atual = " & cod_fila & " " & _
           "ORDER BY t.data DESC, t.hora DESC"
     
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
+        Response.Write "Erro ao listar triagens por fila: " & Err.Description
         Listar_Triagens_Por_Fila = Array()
-        Exit Function
-    End If
-    
-    If Not rs.EOF Then
-        Listar_Triagens_Por_Fila = rs.GetRows()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        Listar_Triagens_Por_Fila = result
     Else
         Listar_Triagens_Por_Fila = Array()
     End If
     
-    rs.Close
-    Set rs = Nothing
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
 End Function
 %>

@@ -37,6 +37,8 @@ function NotificarPainelDeSenhas(serverPath, fila, data, onSucess, onError)
     });
 }
 
+
+
 function inserirTriagem(dadosTriagem) {
     const params = new URLSearchParams();
     for (const key in dadosTriagem) {

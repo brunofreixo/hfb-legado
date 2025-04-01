@@ -74,7 +74,7 @@
                       <%
                         End Sub
                         If IsArrayEmpty(permissoes) Then
-                            Response.Write "<tr><td colspan='3'>Nenhum dado disponível</td></tr>"
+                            ' Response.Write "<tr><td colspan='3'>Nenhum dado disponível</td></tr>"
                         Else
                             ForEachRow permissoes, GetRef("ExibirPermissoes")
                         End If

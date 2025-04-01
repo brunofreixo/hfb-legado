@@ -73,7 +73,7 @@
                       <%
                         End Sub
                         If IsArrayEmpty(perfis) Then
-                            Response.Write "<tr><td colspan='3'>Nenhum dado disponível</td></tr>"
+                            ' Response.Write "<tr><td colspan='3'>Nenhum dado disponível</td></tr>"
                         Else
                             ForEachRow perfis, GetRef("ExibirPerfis")
                         End If

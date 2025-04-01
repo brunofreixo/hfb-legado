@@ -110,7 +110,7 @@
 
 							' Se a lista de triagens estiver vazia, exibe a linha informando que não há registros
 							If IsArrayEmpty(triagens_por_fila) Then
-								Response.Write "<tr><td colspan='5'>Nenhum dado disponível</td></tr>"
+								' Response.Write "<tr><td colspan='5'>Nenhum dado disponível</td></tr>"
 							Else
 								' Se houver dados, chama a função normalmente
 								ForEachRow triagens_por_fila, GetRef("Exibir_triagens_da_fila")

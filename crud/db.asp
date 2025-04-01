@@ -1,0 +1,44 @@
+<!--#INCLUDE file="environment.asp" -->
+
+<%
+Dim conn
+Dim wDataAtual, wHoraAtual, wDataAtualInvertida, wIPAtual
+
+function abre_conexao()
+
+set conn = server.createobject("adodb.connection") '- abre a conexao com a DLL de acesso aos dados
+	conn.Open "Driver={MySQL ODBC 3.51 Driver};" & _
+	"DATABASE=" + configData("DATABASE") & _
+	";SERVER=" + configData("server") & _
+	";UID=" + configData("UID") & _
+	";PASSWORD=" + configData("password")
+Conn.CommandTimeout = 2000
+
+end function
+
+
+function fecha_conexao()
+Conn.close
+set Conn = nothing
+end function
+
+
+sub pega_data()
+	Data = Now()
+	Hora = Hour(Data)
+	Hora = Right("0" & Hora, 2)
+	Min = Minute(Data)
+	Min = Right("0" & Min, 2)
+	wHoraAtual = Hora & ":" & Min
+	Segundo = Second(Data)
+
+	sData = Date()
+	sData = Split(sData, "/", -1, 1)
+	sData(0) = Right("0" & sData(0), 2)
+	sData(1) = Right("0" & sData(1), 2)
+	wDataAtual = sData(0) & "/" & sData(1) & "/" & sData(2)
+	wDataAtualInvertida = sData(2) & "/" & sData(1)& "/" & sData(0)
+	
+	wIPAtual=Request.ServerVariables("REMOTE_ADDR")
+end sub	
+%>

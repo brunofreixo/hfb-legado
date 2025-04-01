@@ -26,7 +26,20 @@
     <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
     <link rel="stylesheet" href="dist/css/hfb.css">
 
+    <%
+      sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+      set rsquery = conn.execute(sqlstmt)
+
+      contador = cint(rsquery("contador"))+1
+
+      sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+      set rsquery = conn.execute(sqlstmt)
+
+      identificador = cint(rsquery("identificador"))+1
+    %>
+
     <script language="JavaScript">
+
 
       function lancarpaciente() {
         if (confirm('Deseja finalizar essa operação?'))
@@ -63,17 +76,7 @@
             </div><!-- /.container-fluid -->
           </section>
 
-          <%
-          sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
-          set rsquery = conn.execute(sqlstmt)
 
-          contador = cint(rsquery("contador"))+1
-
-          sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
-          set rsquery = conn.execute(sqlstmt)
-
-          identificador = cint(rsquery("identificador"))+1
-          %>
           <!-- Main content -->
           <section class="content">
             <div class="container-fluid">
@@ -243,7 +246,7 @@
         <!-- /.control-sidebar -->
     </div>
     <!-- ./wrapper -->
-     <script>
+<script>
       if (dataNasc.value !== "00/00/0000") {
     validarData(dataNasc.value);
 }
@@ -435,30 +438,30 @@
 
 
 <script>
-function formatarCEP(campo) {
-    // Remove todos os caracteres não numéricos
-    let cep = campo.value.replace(/\D/g, "");
+  function formatarCEP(campo) {
+      // Remove todos os caracteres não numéricos
+      let cep = campo.value.replace(/\D/g, "");
 
-    // Limita o CEP a 8 dígitos
-    if (cep.length > 8) {
-        cep = cep.substring(0, 8);
-    }
+      // Limita o CEP a 8 dígitos
+      if (cep.length > 8) {
+          cep = cep.substring(0, 8);
+      }
 
-    // Formata o CEP (XXXXX-XXX)
-    if (cep.length > 5) {
-        cep = cep.substring(0, 5) + "-" + cep.substring(5, 8);
-    }
+      // Formata o CEP (XXXXX-XXX)
+      if (cep.length > 5) {
+          cep = cep.substring(0, 5) + "-" + cep.substring(5, 8);
+      }
 
-    // Atualiza o valor do campo
-    campo.value = cep;
+      // Atualiza o valor do campo
+      campo.value = cep;
 
-    // Valida se o CEP está completo
-    if (cep.length === 9) { // 8 dígitos + 1 hífen
-        document.getElementById("erroCEP").textContent = ""; // Limpa a mensagem de erro
-    } else {
-        document.getElementById("erroCEP").textContent = "CEP inválido. Digite 8 dígitos.";
-    }
-}
+      // Valida se o CEP está completo
+      if (cep.length === 9) { // 8 dígitos + 1 hífen
+          document.getElementById("erroCEP").textContent = ""; // Limpa a mensagem de erro
+      } else {
+          document.getElementById("erroCEP").textContent = "CEP inválido. Digite 8 dígitos.";
+      }
+  }
 </script>
 
 <script>
