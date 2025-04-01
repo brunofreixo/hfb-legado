@@ -26,7 +26,7 @@
 
 
 	if rsquery.eof then
-		sqlstmt = "insert into origens (origem) values ('" & origem & "')"
+		sqlstmt = "insert into origens (origem, status) values ('" & origem & "', 'ATIVO')"
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

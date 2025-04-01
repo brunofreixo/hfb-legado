@@ -29,7 +29,7 @@
 	
 
 	if rsquery.eof then
-		sqlstmt = "insert into procedimentos (nome, tipo, prazo) values ('" & nome & "', '" & tipo & "',  " & prazo & ")"
+		sqlstmt = "insert into procedimentos (nome, tipo, prazo, status) values ('" & nome & "', '" & tipo & "',  " & prazo & ", 'ATIVO')"
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

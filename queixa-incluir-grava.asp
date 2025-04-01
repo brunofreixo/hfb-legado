@@ -37,7 +37,7 @@
 	End if
 		
 		if rsquery.eof then
-		sqlstmt = "insert into queixa_principal (queixa) values ('" & queixa & "')"
+		sqlstmt = "insert into queixa_principal (queixa, status) values ('" & queixa & "', 'ATIVO')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

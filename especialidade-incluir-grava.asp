@@ -37,7 +37,7 @@
 	End if
 		
 		if rsquery.eof then
-		sqlstmt = "insert into especialidades (especialidade) values ('" & especialidade & "')"
+		sqlstmt = "insert into especialidades (especialidade, status) values ('" & especialidade & "','ATIVO')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

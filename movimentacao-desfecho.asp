@@ -44,15 +44,17 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida,M.peso, M.altura, M.hora_saida, M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao "
+sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
 sqlstmt = sqlstmt & " LEFT JOIN unidades U ON M.cod_unidade_entrada = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
 sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
 'response.write sqlstmt & "<br>"
 set rsquery = conn.execute(sqlstmt)
@@ -519,6 +521,7 @@ end if
 					<input type="hidden" name="codigo" value="<%response.write codigo%>">
 					<div class="card-body">
 						<div class="col-md-12">
+						<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
 							<div class="row">
 								<div class="col-md-2">
 									<label>Data</label>
@@ -536,12 +539,11 @@ end if
 										  <span class="input-group-text"><i class="far fa-clock"></i></span>
 										</div>
 										<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
-									</div>
+									</div>		
 								</div>
 								<div class="col-md-6">
 									<label>CID</label>
-									<select name="cid" required class="form-control select2" style="width:100%;">
-										<option value="0"></option>
+									<select name="cid"  placeholder="dd/mm/aaaa"required class="form-control select2" style="width:100%;">
 										<%
 										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
 										set rsqueryL = conn.execute(sqlstmtL)
@@ -557,6 +559,7 @@ end if
 								</div>
 								<div class="col-md-2">
 									<label>Turno</label>
+									
 									<select class="form-control" name="turno" required>
 										<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
 										<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
@@ -579,14 +582,13 @@ end if
 										%>
 									</select>
 								</div>
-								<div style="display:none;" class="col-md-3" id="unidade-transferencia-container">
+								<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
 									<label>Unidade (transferência interna)</label>
-									<select name="unidade"  class="form-control campoDefault select2" id="unidade"style="width:100%;">
-										<option>-- Selecione a unidade --</option>
+									<select name="unidade" required  class="form-control campoDefault select2" id="unidade" style="width:100%;">
+										<option ></option>
 										<%
 										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
 										set rsqueryL = conn.execute(sqlstmtL)
-										
 										
 										while not rsqueryL.eof
 										%>
@@ -597,27 +599,6 @@ end if
 										%>
 									</select>
 								</div>
-								<div style="display:none;" class="row col-md-12" id="data-transferencia-container">
-									<div class="col-md-2">
-										<label>Data FIM</label>
-										
-										<div class="input-group">
-											<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-											</div>
-											<input type="text" id="dataini" class="form-control"  name="data_fim" oninput="formataDATA(this)" placeholder="dd/mm/aaaa" />
-										</div>
-									</div>
-									<div class="col-md-2">
-										<label>Hora FIM</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-clock"></i></span>
-											</div>
-											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  />
-										</div>
-									</div>
-								</div>
 								<div class="col-md-12">
 									<label>Observações</label>
 									<textarea class="form-control" name="desfecho"  placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
@@ -625,8 +606,61 @@ end if
 								<div class="col-md-12" id="btnFinalizar" align="center">
 									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 								</div>
-								
 							</div>
+
+							<%
+							else
+							%>
+							<div class="row">
+								<div class="col-md-2">
+									<label>Data</label>
+									<%
+									response.write rsquery("data_saida")
+									%>
+								</div>
+								<div class="col-md-2">
+									<label>Hora</label>
+									<%
+									response.write rsquery("hora_saida")
+									%>
+								</div>
+								<div class="col-md-6">
+									<label>CID</label>
+									<%
+									
+									response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
+									
+									%>
+								</div>
+								<div class="col-md-2">
+									<label>Turno</label>
+										<%
+									response.write rsquery("turno_saida")
+									%>	
+								</div>
+								<div class="col-md-3">
+									<label>Desfecho</label>
+									<%
+									
+									response.write rsquery("cod_saida") & " " & rsquery("saida")
+									
+									%>
+								</div>
+								<div  class="col-md-4" id="unidade-transferencia-container">
+									<label>Unidade (transferência interna)</label>
+									<%
+									response.write rsquery("unidade")
+									%>	
+								</div>
+							
+								<div class="col-md-12">
+									<label>Observações</label>
+									<%
+									response.write rsquery("desfecho")
+									%>								
+									</div>
+							</div>
+							<%End if%>
 						</div>
 					</div>
 				</form>
@@ -763,3 +797,45 @@ fecha_conexao()
 %>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<div style="display:none;" class="row col-md-12" id="data-transferencia-container">
+									<div class="col-md-2">
+										<label>Data FIM</label>
+										
+										<div class="input-group">
+											<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="dataini" class="form-control"  name="data_fim" oninput="formataDATA(this)" placeholder="dd/mm/aaaa" />
+										</div>
+									</div>
+									<div class="col-md-2">
+										<label>Hora FIM</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-clock"></i></span>
+											</div>
+											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  />
+										</div>
+									</div>
+								</div>

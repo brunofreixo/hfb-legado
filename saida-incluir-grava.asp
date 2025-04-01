@@ -26,7 +26,7 @@
 
 
 	if rsquery.eof then
-		sqlstmt = "insert into saidas (saida) values ('" & saida & "')"
+		sqlstmt = "insert into saidas (saida , status) values ('" & saida & "','ATIVO')"
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

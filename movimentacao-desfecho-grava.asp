@@ -19,11 +19,13 @@
 	pega_data()
 
 		codigo = request.form("codigo")
+		desfecho = request.form("desfecho")
 		turno = request.form("turno")
 		cid = request.form("cid")
 		data = request.form("data_saida")
 		hora = request.form("hora_saida")
 		unidade = request.form("unidade")
+		
 		if unidade = "" then
 			unidade = 0
 		end if
