@@ -19,7 +19,7 @@
 <%
 	abre_conexao()
 
-	origem = request.form("saida")
+	saida = request.form("saida")
 
 	sqlstmt = "select codigo from saidas where saida ='"  & saida & "'"
 	set rsquery = conn.execute(sqlstmt)
