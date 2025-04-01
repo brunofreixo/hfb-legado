@@ -127,7 +127,7 @@ abre_conexao()
 											<th>CPF</th>
 											<th>CNS</th>
 											<th>Nascimento</th>
-											<th>Responsável</th>
+											<th>Responsável</th>										
 											<th>Nome Da Mãe</th>
 											<th>Contato</th>
 											<th>Detalhes</th>
@@ -147,7 +147,10 @@ abre_conexao()
 											<td><%response.write rsquery("data_nasc")%></td>
 											<td><%response.write rsquery("responsavel")%></td>
 											<td><%response.write rsquery("nome_mae")%></td>
-											<td><%response.write Formata(rsquery("telefone"))%></td> <!-- Aplica a formatação do telefone -->
+											<td><%response.write Formata(rsquery("telefone"))%></td>
+											
+											 <!-- Aplica a formatação do telefone -->
+											
 											<td>
 												<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
 												<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
