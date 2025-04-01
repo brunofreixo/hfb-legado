@@ -130,22 +130,22 @@
                             <label>Telefone de contato</label><br>
                             <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                           </div>
-                       
-                        <div class="row" style="margin-top: 35px;">
-                          <div class="col-md-4">
-                            <label>Nome Da Mãe</label><br> <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " required placeholder="Digite o Nome da Mãe" name="nome_mae">
                           </div>
-                          <div class="col-md-4">
+                       			<div class="row" style="margin-top: 35px;">
+                          <div class="col-md-3">
+                            <label>Nome Da Mãe</label><br>
+                            <input  id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o Nome da Mãe" required name="nome_mae"  > 
+                          </div>
+                          <div class="col-md-3">
                             <label>Responsável</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Nome Do Responsável"name="responsavel">
+                            <input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel">
                           </div>
-                          
-                           <div class="col-md-4">
-                            <label>Telefone do Responsável</label>
-                            <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)">
-                          </div>
-                        </div>
-                        </div>
+                          <div class="col-md-2">
+                            <label>Telefone do Responsavel</label><br>
+                          <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)">
+                          </div><br>
+                          </div>                 
+                          </div>	
                         <div class="row" style="margin-top: 35px;">
                           <div class="col-md-3">
                             <label>Endereço</label><br>

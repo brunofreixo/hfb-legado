@@ -181,11 +181,11 @@ set rsquery = conn.execute(sqlstmt)
 										<label>Responsável</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel" value="<%response.write rsquery("responsavel")%>">
 									</div>
-                        <div class="col-md-2">
-                        <label>Telefone do Responsavel</label><br>
-                      <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
-                      </div><br>
-                     </div>                 
+		              <div class="col-md-2">
+                    <label>Telefone do Responsavel</label><br>
+                  <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
+                  </div><br>
+                  </div>                 
 									 </div>								     
 								  <div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
@@ -602,7 +602,6 @@ $( "#data" ).datepicker();
     }
   });
 </script>
-
 <%
 fecha_conexao()
 %>
