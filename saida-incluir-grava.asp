@@ -20,14 +20,15 @@
 	abre_conexao()
 
 	saida = request.form("saida")
+	cod_saida = request.form("cod_saida")
 
 	sqlstmt = "select codigo from saidas where saida ='"  & saida & "'"
 	set rsquery = conn.execute(sqlstmt)
 
 
 	if rsquery.eof then
-		sqlstmt = "insert into saidas (saida , status) values ('" & saida & "','ATIVO')"
-		response.write sqlstmt & "<br>"
+		sqlstmt = "insert into saidas (saida, status, cod_saida) values ('" & saida & "','ATIVO'," & cod_saida & ")"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "saida.asp"

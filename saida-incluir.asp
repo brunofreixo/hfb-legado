@@ -75,21 +75,56 @@ abre_conexao()
           <div class="card-header">
             <h3 class="card-title">Inclusão</h3>
           </div>
+          
           <!-- /.card-header -->
-          <div class="card-body">
+          <script language="JavaScript">
+            function lancarSaida() {
+                if (confirm('Deseja finalizar essa operação?')) {
+                    document.form.action = "saida-incluir-grava.asp";
+                    document.form.submit();
+                } else {
+                    return false;
+                }
+            }
+        </script>
+        
+        <div class="card-body">
             <form name="form" method="post">
-				  <div class="col-md-12 colum">
-						<div class="row">
-                            <div class="col-md-6">
-                               <label>Saída</label><br>
-                              <input  type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="saida" required>							
-                            </div>
-							<div class="col-md-6" style="top: 30px;" align="right">
-								<button  onclick="lancarSaida();" class="btn btn-info">Incluir</button>
-							</div>
-            </div>
-          </div>
-			</form>
+                <div class="col-md-12 colum">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Saída</label><br>
+                            <input type="text" class="rcbfocus form-control" 
+                                   oninput="this.value = this.value.toUpperCase()" 
+                                   placeholder="Digite o nome" name="saida" required>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <label>Referência</label><br>
+                            <select class="form-control" name="cod_saida">
+                                <option value="0"></option>
+                                <%
+                                sqlstmt = "select codigo, saida from saidas where cod_saida=0 order by saida"
+                                set rsquery = conn.execute(sqlstmt)
+
+                                while not rsquery.eof
+                                %>
+                                  <option value="<%response.write rsquery("codigo")%>"><%response.write rsquery("saida")%></option>
+                                <%
+                                rsquery.movenext
+                                wend
+                                %>
+                            </select>
+                        </div>
+        
+                        <div class="col-md-4" style="top: 30px;" align="right">
+                            <button type="button" onclick="lancarSaida();" class="btn btn-info">Incluir</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+      </form>
             <!-- /.row -->
 
           </div>
