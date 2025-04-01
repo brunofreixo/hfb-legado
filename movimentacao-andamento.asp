@@ -258,7 +258,7 @@ tipo = request.form("tipo")
 								<label>Turno:</label>
 								<%response.write rsquery("turno_entrada")%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-4">
 								<label>Queixa principal:</label>
 								<%response.write rsquery("queixa")%>
 							</div>
@@ -268,7 +268,7 @@ tipo = request.form("tipo")
 								<%response.write rsquery("peso")%>
 							</div>
 
-							<div class="col-md-4">
+							<div class="col-md-2">
 								<label>Altura (m):</label>
 								<%response.write rsquery("altura")%>
 							</div>
