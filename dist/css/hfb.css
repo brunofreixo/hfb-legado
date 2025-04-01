@@ -47,8 +47,13 @@ textarea {
     color: #FFF;
     background-color: #fd7e14;
 }
-.modal-dialog {
-    max-width: 600px;
+
+.modal-header.modal-success {
+    background-color: #28a745;
+}
+
+.modal-header.modal-success> * {
+    color: white;
 }
 
 .triagem-actions-container

@@ -125,8 +125,7 @@ abre_conexao()
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 <script>
   $(function () {

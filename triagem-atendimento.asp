@@ -34,7 +34,9 @@
             </form>
             <!--#INCLUDE file="helpers/modals.asp" -->
             <%
-                ShowModal "atendimentoModal", "Atendimento", "<p>Esta página permite visualizar as <b>filas</b> que você pode manipular.</p><p>Também permite chamar os pacientes das filas.</p>"
+                ShowModal "atendimentoModal", "Atendimento", "<p>Esta página permite visualizar as <b>filas</b> que você pode manipular.</p><p>Também permite chamar os pacientes das filas.</p>", False
+                
+                ShowModal "pacienteModal", "Incluir Paciente", "paciente-incluir-formulario.asp", true
 
                 Dim perfil_logado
                 perfil_logado = Session("codigo_perfil")
@@ -111,19 +113,6 @@
                                                             ForEachRow pacientes, GetRef("HTML_Criar_Opcoes_Selecao_Pacientes") ' Passando a função
                                                         %>
                                                     </select>
-                                                </div>
-                                            </div>
-                                            <div id="infoPaciente" class="row mt-3" style="display: none;">
-                                                <!-- Aqui serão exibidas as informações do paciente selecionado -->
-                                            </div>
-                                            <div class="row mt-3">
-                                                <div class="col-md-12 text-right">
-                                                    <button id="btnNovoPaciente" class="btn btn-warning mr-2" style="display: none;">
-                                                        <i class="fas fa-user-plus"></i> Cadastrar Novo Paciente
-                                                    </button>
-                                                    <button id="btnConfirmarAtendimento" class="btn btn-success">
-                                                        <i class="fas fa-check"></i> Confirmar Atendimento
-                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
@@ -289,11 +278,16 @@
 
                 tableElement.on("click", "tbody tr", (event) => onTriagemClick(event));
 
-                $('.select2').select2({
+                $('.select2')
+                .select2({
                      language: 
                      {
                         noResults: function() {
-                            return '<button id="addNovo" onclick="showAlert()" class="btn btn-success btn-sm">Adicionar Novo</button>';
+                            return `<button id="addNovoPaciente" 
+                                class="btn btn-success btn-sm"
+                                style="width:100%;"
+                                data-toggle='modal' 
+                                data-target='#pacienteModal'> Adicionar Novo </button>`
                         }
                     },
                     escapeMarkup: function(markup) {
@@ -302,9 +296,7 @@
                 });
             });
 
-            function showAlert(){
-            }
-
+            // $('#formPaciente').CardWidget('toggle');
         </script>
 
 		<!--#INCLUDE file="footer.asp" -->

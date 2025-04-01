@@ -1,28 +1,37 @@
 <%
-    ' Função para mostrar o modal
-    Function ShowModal(id, title, body)
+Sub ShowModal(id, title, bodyOrIncludePath, isInclude)
 %>
-
-    <!-- Modal -->
-    <div class="modal fade" id="<%= id %>" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
+    <div id="<%= id %>" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
             <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel"><%= title %></h5>
+                <div class="modal-header modal-success">
+                    <h5 class="modal-title"><%= title %></h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                    <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <%= body %>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Fechar</button>
+                    <%
+                        Dim bodyContent
+                        If isInclude Then
+                            ' Captura o output do arquivo incluído
+                            On Error Resume Next
+                            Server.Execute(bodyOrIncludePath)
+                            If Err.Number <> 0 Then
+                                bodyContent = "<div class='alert alert-danger'>Erro ao carregar o conteúdo: " & Err.Description & "</div>"
+                                Err.Clear
+                            End If
+                            On Error GoTo 0
+                        Else
+                            bodyContent = bodyOrIncludePath
+                        End If
+
+                        response.write(bodyContent)
+                    %>
                 </div>
             </div>
         </div>
     </div>
-
 <%
-    End Function
+End Sub
 %>

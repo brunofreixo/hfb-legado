@@ -371,8 +371,7 @@ set rsquery = conn.execute(sqlstmt)
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 <script>
   $(function () {
@@ -386,7 +385,7 @@ set rsquery = conn.execute(sqlstmt)
 
   })
 
-  /* Written by Leonildo Costa Silva (leocsilva@gmail.com). *
+  /* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
 
 </script>
 
