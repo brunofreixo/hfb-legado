@@ -208,7 +208,12 @@
                               <option value="EX">EX</option>
                           </select>
                         </div>  
+<<<<<<< Updated upstream
                          <div  style="display: none;"id="sumir" class="col-md-12">
+=======
+                         </div>  
+                        <div  style="display: none;"id="sumir" class="col-md-12">
+>>>>>>> Stashed changes
 												<label>caracteristica</label>
 												<textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 											  </div>
@@ -223,7 +228,7 @@
                               </div>
                          </div>
 
-                          <div class="col-md-1" style="top: 30px;" align="right">
+                          <div class="col-md-6" style="top: 30px;" align="right">
                             <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
                           </div>
                         </div>
@@ -602,7 +607,13 @@ function formatarCEP(campo) {
     const elementoSumir = document.getElementById('sumir');
     const campoTexto = document.getElementById("campoTexto");
     let checkbox = document.getElementById("semIdentificacao");
+<<<<<<< Updated upstream
     let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
+=======
+
+    const elementoSumir = document.getElementById('sumir');
+    const campoTexto = document.getElementById("campoTexto");
+>>>>>>> Stashed changes
     let prontuario = document.getElementsByName("prontuario")[0];
     let boletim = document.getElementsByName("boletim")[0];
     let cns = document.getElementsByName("cns")[0];
@@ -658,8 +669,13 @@ function formatarCEP(campo) {
 
     } else {
 
+<<<<<<< Updated upstream
       elementoSumir.style.display = 'none';
        campoTexto.required = false; // Torna o textarea obrigatório
+=======
+        elementoSumir.style.display = 'none';
+        campoTexto.required = false; // Torna o textarea obrigatório
+>>>>>>> Stashed changes
         // Habilitar os campos novamente
         let inputs = document.querySelectorAll("input, select");
         inputs.forEach(input => {
