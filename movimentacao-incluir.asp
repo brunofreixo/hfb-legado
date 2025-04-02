@@ -142,12 +142,26 @@ classificacao = request.form("classificacao")
 									%>
 								</select>
 							</div>
+							
 							<%
 							if cint(paciente) > 0 then
 								sqlstmt = "select * from pacientes where codigo=" & paciente
 								set rsquery = conn.execute(sqlstmt)
-							%>
+								%>
 								<div class="col-md-6">
+								<%
+									if instr(rsquery("nome"),"Sem Identificação") > 0 then
+									%>
+										<input type="hidden" name="flag" value="Sem Identificação">
+									<%
+									End if
+
+									if instr(rsquery("nome"),"Fora de Clinica") > 0 then
+									%>
+										<input type="hidden" name="flag" value="Fora de Clinica">
+									<%
+									End if
+									%>
 									<label>Prontuário:</label>
 									<%response.write rsquery("prontuario")%>
 								</div>
@@ -298,6 +312,7 @@ classificacao = request.form("classificacao")
 								</select>
 							</div>
 						</div>
+					
 						<div class="row">
 							<div class="col-md-12">
 								<label>Observações</label>

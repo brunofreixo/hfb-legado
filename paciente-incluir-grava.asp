@@ -49,20 +49,20 @@
 
 	
 
-	sqlstmt = "select codigo from pacientes where cpf ='"  & cpf & "'"
-	'set rsquery = conn.execute(sqlstmt)
+	sqlstmt = "select codigo from pacientes where (prontuario = 0 and prontuario <> 0)"
+	set rsquery = conn.execute(sqlstmt)
 
 
-	'if rsquery.eof then
+	if rsquery.eof then
 	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "')"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
-	'else
+	else
 
-	'	showAlertAndGoTo "paciente já cadastrada!", "paciente.asp"
+		showAlertAndGoTo "paciente já cadastrada!", "paciente.asp"
 
-	'end if
+	end if
 
 fecha_conexao()
 %>

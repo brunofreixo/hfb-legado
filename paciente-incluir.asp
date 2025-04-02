@@ -739,7 +739,7 @@ function formatarCEP(campo) {
         prontuario.value = "0";
         boletim.value = "0";
         cns.value = "0";
-        nome.value = "Fora De Clinica <%= identificador %>"; // Insere o contador vindo do ASP
+        nome.value = "Fora De Clinica<%= identificador %>"; // Insere o contador vindo do ASP
         nomesocial.value = "-";
         dataNasc.value = "00/00/0000";
         idade.value = "";
