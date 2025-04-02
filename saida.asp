@@ -23,112 +23,124 @@
   <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
     <div class="wrapper">
       <%
-      abre_conexao()
-      %>
-      <!--#INCLUDE file="nav.asp" -->
-      <!--#INCLUDE file="aside.asp" -->
-      <!-- Content Wrapper. Contains page content -->
-      <div class="content-wrapper">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-          <div class="container-fluid">
-            <div class="row mb-2">
-              <div class="col-sm-9">
-                <h1>Saídas</h1>
-              </div>
-              <div class="col-sm-3">
-                <ol class="breadcrumb float-sm-right">
-                  <li class="breadcrumb-item">Home</li>
-                  <li class="breadcrumb-item active">Saídas</li>
-                </ol>
-              </div>
-              <div class="col-sm-12" align="right">
-                <form action="saida-incluir.asp" method="post">
-                  <button type="submit" class="btn btn-info">Incluir</button>
-                </form>
-              </div>
-            </div>
-          </div><!-- /.container-fluid -->
-        </section>
-
-        <!-- Main content -->
-        <section class="content">
-          <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-
-                <div class="card">
-                  <div class="card card-success">
-
-                    <div class="card-header">
-                      <h3 class="card-title">Saídas</h3>
-                    </div>
-                    <!-- /.card-header -->
-                    <div class="card-body">
-                      <table id="example1"
-                        class="table table-bordered table-striped">
-                        <thead>
-                          <tr>
-                            <th>NOME</th>
-                            <th>DETALHES</th>
-
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <%
-                          sqlstmt = "SELECT status, codigo,  saida  FROM saidas"
-                            set rsquery = conn.execute(sqlstmt)
-
-                          while not rsquery.eof
-
-                          if rsquery("status") = "ATIVO" then
-                              cor = "green"
-                              statu = "INATIVO"
-                          else
-                              cor = "red"
-                              statu = "ATIVO"
-                          end if
-
-                          %>
-                          <tr>
-                            <td><%response.write rsquery("saida")%></td>
-                            <td>
-                              <a
-                                href="saida-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i
-                                  class="fas fa-edit"></i></a>
-                              <a
-                                href="saida-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
-                            </td>
-                          </tr>
-                          <%
-                          rsquery.movenext
-                          Response.Flush
-                          Response.clear
-                          wend
-                          %>
-                        </tbody>
-                      </table>
-                    </div>
-                    <!-- /.card-body -->
-                  </div>
-                  <!-- /.card -->
-                </div>
-              </div>
-              <!-- /.col -->
-            </div>
-            <!-- /.row -->
-          </div>
-          <!-- /.container-fluid -->
-        </section>
-        <!-- /.content -->
+abre_conexao()
+%>
+<!--#INCLUDE file="nav.asp" -->
+<!--#INCLUDE file="aside.asp" -->
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+  <!-- Content Header (Page header) -->
+  <section class="content-header">
+    <div class="container-fluid">
+      <div class="row mb-2">
+        <div class="col-sm-9">
+          <h1>Saídas</h1>
+        </div>
+        <div class="col-sm-3">
+          <ol class="breadcrumb float-sm-right">
+            <li class="breadcrumb-item">Home</li>
+            <li class="breadcrumb-item active">Saídas</li>
+          </ol>
+        </div>
+        <div class="col-sm-12" align="right">
+          <form action="saida-incluir.asp" method="post">
+            <button type="submit" class="btn btn-info">Incluir</button>
+          </form>
+        </div>
       </div>
-      <!-- /.content-wrapper -->
+    </div><!-- /.container-fluid -->
+  </section>
 
-      <!--#INCLUDE file="footer.asp" -->
+  <!-- Main content -->
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card card-success">
+              <div class="card-header">
+                <h3 class="card-title">Saídas</h3>
+              </div>
+              <!-- /.card-header -->
+              <div class="card-body">
+                <table id="example1" class="table table-bordered table-striped">
+                  <thead>
+                    <tr>
+                      <th>NOME</th>
+                      <th>REFERÊNCIA</th>
+                      <th>DETALHES</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <%
+                    ' Modificação: JOIN na própria tabela para obter o nome da referência
+                    sqlstmt = "SELECT s1.status, s1.codigo, s1.saida, s2.saida AS referencia " & _
+                              "FROM saidas s1 " & _
+                              "LEFT JOIN saidas s2 ON s1.cod_saida = s2.codigo " & _
+                              "ORDER BY s1.saida"
 
-      <%
-      fecha_conexao()
-      %>
+                    set rsquery = conn.execute(sqlstmt)
+
+                    while not rsquery.eof
+
+                    if rsquery("status") = "ATIVO" then
+                        cor = "green"
+                        statu = "INATIVO"
+                    else
+                        cor = "red"
+                        statu = "ATIVO"
+                    end if
+                    %>
+                    <tr>
+                      <td><% response.write rsquery("saida") %></td>
+                      <td>
+                        <% 
+                        if not isnull(rsquery("referencia")) then
+                          response.write rsquery("referencia")
+                        else
+                          response.write "-"
+                        end if
+                        %>
+                      </td> <!-- Exibe a referência -->
+                      <td>
+                        <a href="saida-alterar.asp?pid=<% response.write rsquery("codigo") %>">
+                          <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="saida-alterar-alterado.asp?pid=<% response.write rsquery("codigo") %>&status=<% response.write statu %>" style="color:<% response.write cor %>;">
+                          <i class="fas fa-circle"></i>
+                        </a>
+                      </td>
+                    </tr>
+                    <%
+                    rsquery.movenext
+                    Response.Flush
+                    Response.clear
+                    wend
+                    %>
+                  </tbody>
+                </table>
+              </div>
+              <!-- /.card-body -->
+            </div>
+            <!-- /.card -->
+          </div>
+        </div>
+        <!-- /.col -->
+      </div>
+      <!-- /.row -->
+    </div>
+    <!-- /.container-fluid -->
+  </section>
+  <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->
+
+<!--#INCLUDE file="footer.asp" -->
+
+<%
+fecha_conexao()
+%>
+
 
       <!-- Control Sidebar -->
       <aside class="control-sidebar control-sidebar-dark">
