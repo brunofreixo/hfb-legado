@@ -167,10 +167,10 @@ set rsquery = conn.execute(sqlstmt)
 										<label>CNS</label>
 										<input  type="text" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
 									</div>
-                  	<div class="col-md-2">
+									<div class="col-md-2">
 										<label>Telefone de contato</label><br>
 										<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >							
-									     </div>
+									</div>
 								</div>
 								<div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
@@ -181,78 +181,80 @@ set rsquery = conn.execute(sqlstmt)
 										<label>Responsável</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel" value="<%response.write rsquery("responsavel")%>">
 									</div>
-		              <div class="col-md-2">
-                    <label>Telefone do Responsavel</label><br>
-                  <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
-                  </div><br>
-                  </div>                 
-									 </div>								     
-								  <div class="row" style="margin-top: 35px;">
+									<div class="col-md-2">
+										<label>Telefone do Responsavel</label><br>
+										<input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
+									</div>
+								</div>                 
+							</div>
+							<div class="col-md-12 colum" style="margin-top:35px;">
+								<div class="row">
 									<div class="col-md-3">
-									  <label>Endereço</label><br>
-									  <input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>">
+										<label>Endereço</label><br>
+										<input type="text" class="rcbfocus form-control" placeholder="Digite a rua" name="rua" required oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>">
 									</div>
 									<div class="col-md-2">
-									  <label>Número</label><br>
-									  <input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" required name="nm"  value="<%response.write rsquery("numero")%>">
+										<label>Número</label><br>
+										<input type="number" class="rcbfocus form-control" placeholder="Digite o Numero Do endereço" required name="nm"  value="<%response.write rsquery("numero")%>">
 									</div>
 									<div class="col-md-3">
-									  <label>Complemento</label><br>
-									  <input type="text" class="rcbfocus form-control"
-										placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)"  value="<%response.write rsquery("complemento")%>">
+										<label>Complemento</label><br>
+										<input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" oninput="permitirLetrasESpeciais(this)"  value="<%response.write rsquery("complemento")%>">
 									</div>
 									<div class="col-md-3">
-									  <label>Bairro</label><br>
-									  <input type="text" class="rcbfocus form-control"
-										placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("bairro")%>">
+										<label>Bairro</label><br>
+										<input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("bairro")%>">
 									</div>
 									<div class="col-md-3">
-									  <label>Cidade</label><br>
-									  <input type="text" class="rcbfocus form-control"
-										placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("cidade")%>">
+										<label>Cidade</label><br>
+										<input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd"  oninput="permitirLetrasESpeciais(this)" required value="<%response.write rsquery("cidade")%>">
 									</div>
 									<div class="col-md-2">
-									  <label>CEP</label><br>
-									  <input type="text" class="rcbfocus form-control" id="cep" name="cep" required placeholder="12345-678" oninput="formatarCEP(this)" value="<%response.write rsquery("cep")%>" >
+										<label>CEP</label><br>
+										<input type="text" class="rcbfocus form-control" id="cep" name="cep" required placeholder="12345-678" oninput="formatarCEP(this)" value="<%response.write rsquery("cep")%>" >
 									</div>
 									<div class="col-md-3">
-									  <label>UF</label><br>
-									  <select class="form-control select2" name="uf" style="width: 30%;">
-										<option <% if rsquery("uf") = "AC" then response.write "selected" end if %>>AC</option>
-										<option <% if rsquery("uf") = "AL" then response.write "selected" end if %>>AL</option>
-										<option <% if rsquery("uf") = "AP" then response.write "selected" end if %>>AP</option>
-										<option <% if rsquery("uf") = "AM" then response.write "selected" end if %>>AM</option>
-										<option <% if rsquery("uf") = "BA" then response.write "selected" end if %>>BA</option>
-										<option <% if rsquery("uf") = "CE" then response.write "selected" end if %>>CE</option>
-										<option <% if rsquery("uf") = "DF" then response.write "selected" end if %>>DF</option>
-										<option <% if rsquery("uf") = "ES" then response.write "selected" end if %>>ES</option>
-										<option <% if rsquery("uf") = "GO" then response.write "selected" end if %>>GO</option>
-										<option <% if rsquery("uf") = "MA" then response.write "selected" end if %>>MA</option>
-										<option <% if rsquery("uf") = "MT" then response.write "selected" end if %>>MT</option>
-										<option <% if rsquery("uf") = "MS" then response.write "selected" end if %>>MS</option>
-										<option <% if rsquery("uf") = "MG" then response.write "selected" end if %>>MG</option>
-										<option <% if rsquery("uf") = "PA" then response.write "selected" end if %>>PA</option>
-										<option <% if rsquery("uf") = "PB" then response.write "selected" end if %>>PB</option>
-										<option <% if rsquery("uf") = "PR" then response.write "selected" end if %>>PR</option>
-										<option <% if rsquery("uf") = "PE" then response.write "selected" end if %>>PE</option>
-										<option <% if rsquery("uf") = "PI" then response.write "selected" end if %>>PI</option>
-										<option <% if rsquery("uf") = "RJ" then response.write "selected" end if %>>RJ</option>
-										<option <% if rsquery("uf") = "RN" then response.write "selected" end if %>>RN</option>
-										<option <% if rsquery("uf") = "RS" then response.write "selected" end if %>>RS</option>
-										<option <% if rsquery("uf") = "RO" then response.write "selected" end if %>>RO</option>
-										<option <% if rsquery("uf") = "RR" then response.write "selected" end if %>>RR</option>
-										<option <% if rsquery("uf") = "SC" then response.write "selected" end if %>>SC</option>
-										<option <% if rsquery("uf") = "SP" then response.write "selected" end if %>>SP</option>
-										<option <% if rsquery("uf") = "SE" then response.write "selected" end if %>>SE</option>
-										<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
-									  </select>
+										<label>UF</label><br>
+										<select class="form-control select2" name="uf" style="width: 30%;">
+											<option <% if rsquery("uf") = "AC" then response.write "selected" end if %>>AC</option>
+											<option <% if rsquery("uf") = "AL" then response.write "selected" end if %>>AL</option>
+											<option <% if rsquery("uf") = "AP" then response.write "selected" end if %>>AP</option>
+											<option <% if rsquery("uf") = "AM" then response.write "selected" end if %>>AM</option>
+											<option <% if rsquery("uf") = "BA" then response.write "selected" end if %>>BA</option>
+											<option <% if rsquery("uf") = "CE" then response.write "selected" end if %>>CE</option>
+											<option <% if rsquery("uf") = "DF" then response.write "selected" end if %>>DF</option>
+											<option <% if rsquery("uf") = "ES" then response.write "selected" end if %>>ES</option>
+											<option <% if rsquery("uf") = "GO" then response.write "selected" end if %>>GO</option>
+											<option <% if rsquery("uf") = "MA" then response.write "selected" end if %>>MA</option>
+											<option <% if rsquery("uf") = "MT" then response.write "selected" end if %>>MT</option>
+											<option <% if rsquery("uf") = "MS" then response.write "selected" end if %>>MS</option>
+											<option <% if rsquery("uf") = "MG" then response.write "selected" end if %>>MG</option>
+											<option <% if rsquery("uf") = "PA" then response.write "selected" end if %>>PA</option>
+											<option <% if rsquery("uf") = "PB" then response.write "selected" end if %>>PB</option>
+											<option <% if rsquery("uf") = "PR" then response.write "selected" end if %>>PR</option>
+											<option <% if rsquery("uf") = "PE" then response.write "selected" end if %>>PE</option>
+											<option <% if rsquery("uf") = "PI" then response.write "selected" end if %>>PI</option>
+											<option <% if rsquery("uf") = "RJ" then response.write "selected" end if %>>RJ</option>
+											<option <% if rsquery("uf") = "RN" then response.write "selected" end if %>>RN</option>
+											<option <% if rsquery("uf") = "RS" then response.write "selected" end if %>>RS</option>
+											<option <% if rsquery("uf") = "RO" then response.write "selected" end if %>>RO</option>
+											<option <% if rsquery("uf") = "RR" then response.write "selected" end if %>>RR</option>
+											<option <% if rsquery("uf") = "SC" then response.write "selected" end if %>>SC</option>
+											<option <% if rsquery("uf") = "SP" then response.write "selected" end if %>>SP</option>
+											<option <% if rsquery("uf") = "SE" then response.write "selected" end if %>>SE</option>
+											<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
+										</select>
 									</div>
-                  <div id="sumir" class="col-md-8">
-											<label>caracteristica</label>
-											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
-									 </div>
-									<div class="col-md-1" style="top: 30px;" align="right">
-										<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
+									<div id="sumir" class="col-md-8">
+										<label>caracteristica</label>
+										<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12" style="margin-top:35px;">
+										<div class="modal-footer">
+											<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
+										</div>
 									</div>
 								</div>
 							</div>
