@@ -54,11 +54,7 @@
 
 
 	'if rsquery.eof then
-<<<<<<< Updated upstream
 	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "')"
-=======
-	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, responsavel_telefone , caracteristica) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "' , '" & boletim & "' , '" & responsavel_telefone & "', '" & caracteristica & "')"
->>>>>>> Stashed changes
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
