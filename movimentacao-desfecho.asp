@@ -24,15 +24,31 @@
 
   <script language="JavaScript">
 
-    function finalizaMovimenta()
-    {
-      if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.'))
-        document.desfecho.action = "movimentacao-desfecho-grava.asp";
-      else
-        return false;
+function finalizaMovimenta() {
+    // Exibe caixa de confirmação
+    if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
+        // Referencia o formulário pelo nome "desfecho" e define a ação
+        document.forms['desfecho'].action = "movimentacao-desfecho-grava.asp";
+        // Submete o formulário
+        document.forms['desfecho'].submit();
+        return true; // Permite o envio do formulário
+    } else {
+        return false; // Cancela a operação
     }
+}
+function finalizaMovimenta1() {
+    // Exibe caixa de confirmação
+    if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
+        // Referencia o formulário pelo nome "desfecho" e define a ação
+        document.forms['movimentacao'].action = "movimentacao-desfecho-grava.asp";
+        // Submete o formulário
+        document.forms['movimentacao'].submit();
+        return true; // Permite o envio do formulário
+    } else {
+        return false; // Cancela a operação
+    }
+}
     </script>
-
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
@@ -44,7 +60,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
+sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
@@ -52,6 +68,8 @@ sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
 sqlstmt = sqlstmt & " LEFT JOIN unidades U ON M.cod_unidade_entrada = U.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN unidades U2 ON M.cod_unidade_saida = U2.codigo "
+
 sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
@@ -178,6 +196,7 @@ end if
 								<%response.write rsquery("responsavel")%>
 							</div>
 							<%end if%> 
+							</div>
 						<!-- /.row -->
 					</div>
 					<!-- /.12 -->
@@ -215,7 +234,7 @@ end if
 								<label>Turno:</label>
 								<%response.write rsquery("turno_entrada")%>
 							</div>
-							<div class="col-md-4">
+							<div class="col-md-2">
 								<label>Queixa principal:</label>
 								<%response.write rsquery("queixa")%>
 							</div>
@@ -225,7 +244,7 @@ end if
 								<%response.write rsquery("peso")%>
 							</div>
 
-							<div class="col-md-2">
+							<div class="col-md-4">
 								<label>Altura (m):</label>
 								<%response.write rsquery("altura")%>
 							</div>
@@ -284,7 +303,7 @@ end if
 					<h3 class="card-title">Sinais vitais</h3>
 					<div class="card-tools">
 					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-plus"></i>
+						<i class="fas fa-minus"></i>
 					  </button>
 					</div>
 				</div>
@@ -518,27 +537,28 @@ end if
 			</div>
 			<!-- /.card -->
 			
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Dados de desfecho</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Dados de desfecho</h3>
+						<div class="card-tools">
+						<button type="button" class="btn btn-tool" data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
+						</div>
 					</div>
-				</div>
-				<!-- /.card-header -->
-				
-				<form name="desfecho" method="post">
-					<input type="hidden" name="codigo" value="<%response.write codigo%>">
+					<!-- /.card-header -->
 					<div class="card-body">
 						<div class="col-md-12">
-						<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
-							<div class="row">
-								<div class="col-md-2">
-									<label>Data</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
+							<form name="desfecho" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
+
+								<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
+
+								<div class="row">
+									<div class="col-md-2">
+										<label>Data</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
 										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 										</div>
 										<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
@@ -556,6 +576,7 @@ end if
 								<div class="col-md-6">
 									<label>CID</label>
 									<select name="cid"  placeholder="dd/mm/aaaa"required class="form-control select2" style="width:100%;">
+										<option></option>
 										<%
 										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
 										set rsqueryL = conn.execute(sqlstmtL)
@@ -582,7 +603,7 @@ end if
 									<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia()">
 										<option></option>
 										<%
-										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' order by saida"
+										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
 										set rsqueryL = conn.execute(sqlstmtL)
 										
 										while not rsqueryL.eof
@@ -596,7 +617,7 @@ end if
 								</div>
 								<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
 									<label>Unidade (transferência interna)</label>
-									<select name="unidade" required  class="form-control campoDefault select2" id="unidade" style="width:100%;">
+									<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
 										<option ></option>
 										<%
 										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
@@ -616,13 +637,14 @@ end if
 									<textarea class="form-control" name="desfecho"  placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 								</div>
 								<div class="col-md-12" id="btnFinalizar" align="center">
-									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
 								</div>
 							</div>
 
-							<%
-							else
-							%>
+								<%
+								else
+								%>
+
 							<div class="row">
 								<div class="col-md-2">
 									<label>Data</label>
@@ -661,7 +683,7 @@ end if
 								<div  class="col-md-4" id="unidade-transferencia-container">
 									<label>Unidade (transferência interna)</label>
 									<%
-									response.write rsquery("unidade")
+									response.write rsquery("cod_unidade_saida")& " " & rsquery("unidade")
 									%>	
 								</div>
 							
@@ -670,28 +692,91 @@ end if
 									<%
 									response.write rsquery("desfecho")
 									%>								
-									</div>
+								</div>
 							</div>
-							<%End if%>
+							
+							</form>
+						</div>
+					  </div>
+			        </div>
+				</div>
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Dados de movimentação</h3>
+						<div class="card-tools">
+						<button type="button" class="btn btn-tool" data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
 						</div>
 					</div>
-				</form>
-			</div>
-		</div>
-		<!-- /.container-fluid -->
+						<!-- /.card-header -->
+					<div class="card-body">
+						<div class="col-md-12">
+							<form name="movimentacao" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
+								<input type="hidden" name="flag" value="sim">
+
+								<div class="row">
+									<div class="col-md-2">
+										<label>Data Fim</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+										</div>
+										<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" placeholder="dd/mm/aaaa" required/>
+									</div>
+								</div>
+								<div class="col-md-2">
+									<label>Hora Fim</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+										  <span class="input-group-text"><i class="far fa-clock"></i></span>
+										</div>
+										<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  required/>
+									</div>		
+								</div>
+								<div class="col-md-3">
+									<label>Movimentação</label>
+									<select class="form-control" required name="codmovimentacao">
+										<option></option>
+										<%
+										sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
+										set rsqueryL = conn.execute(sqlstmtL)
+										
+										while not rsqueryL.eof
+										%>
+											<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
+										<%
+										rsqueryL.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-12">
+									<label>Observação</label>
+									<textarea class="form-control" name="movimentacao" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+								</div>
+								<div class="col-md-12" id="btnFinalizar" align="center">
+									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta1();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			<%End if%>
+			
+	 	<!-- /.container-fluid -->
 	</section>
 	<!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
-
-<!--#INCLUDE file="footer.asp" -->
+			
 
 	<!-- Control Sidebar -->
 	<aside class="control-sidebar control-sidebar-dark">
 		<!-- Control sidebar content goes here -->
 	</aside>
 	<!-- /.control-sidebar -->
-</div>
+
 <!-- ./wrapper -->
 
 <!-- jQuery -->
@@ -809,45 +894,3 @@ fecha_conexao()
 %>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-	<div style="display:none;" class="row col-md-12" id="data-transferencia-container">
-									<div class="col-md-2">
-										<label>Data FIM</label>
-										
-										<div class="input-group">
-											<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-											</div>
-											<input type="text" id="dataini" class="form-control"  name="data_fim" oninput="formataDATA(this)" placeholder="dd/mm/aaaa" />
-										</div>
-									</div>
-									<div class="col-md-2">
-										<label>Hora FIM</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-clock"></i></span>
-											</div>
-											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  />
-										</div>
-									</div>
-								</div>
