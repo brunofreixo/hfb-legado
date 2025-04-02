@@ -15,8 +15,8 @@
 <body>
 <div class="wrapper">
 <%
-	abre_conexao()
-	pega_data()
+		abre_conexao()
+		pega_data()
 
 		codigo = request.form("codigo")
 		desfecho = request.form("desfecho")
@@ -32,18 +32,20 @@
 		saida = request.form("saida")
 		datafim = request.form("data_fim")
 		horafim = request.form("hora_fim")
+		movimentacao = request.form("movimentacao")
+		codmovimentacao = request.form("codmovimentacao")
+
+		flag = request.form("flag")
 
 
-		if saida <> 5 then
-
-		datafim = data
-		horafim = hora
-		cod_usuario_fim_log = session("codigo")
-
+		if flag <> "sim" then
+			sqlstmt = "UPDATE movimentacoes SET  data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", cod_saida=" & saida & " WHERE codigo=" & codigo
+		else
+			sqlstmt = "UPDATE movimentacoes SET  data_fim='"& datafim &"', hora_fim='"& horafim &"', cod_movimentacao=" & codmovimentacao & ", obs_movimentacao='" & movimentacao & "', data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & " WHERE codigo=" & codigo
 		end if
-
-		sqlstmt = "UPDATE movimentacoes SET data_fim='"& datafim &"', hora_fim='"& horafim &"', data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & ", cod_saida=" & saida & " WHERE codigo=" & codigo
+		response.write sqlstmt
 		set rsquery = conn.execute(sqlstmt)
+		
 		
 		if datafim = "" then
 				showAlertAndGoTo "Salvo com sucesso!", "movimentacao-desfecho.asp?pid=" & codigo
