@@ -25,6 +25,34 @@
   <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
   <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
+  
+<style>
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+}
+
+.tooltip-container .tooltip {
+    visibility: hidden;
+    background-color: black;
+    color: #fff;
+    text-align: right;
+    padding: 5px;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 125%; 
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+}
+
+.tooltip-container:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+</style>
 
 
 <script language="JavaScript">
@@ -245,10 +273,26 @@ set rsquery = conn.execute(sqlstmt)
 											<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
 										</select>
 									</div>
-									<div id="sumir" class="col-md-8">
-										<label>caracteristica</label>
-										<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
-									</div>
+									<%
+									caracteristica = rsquery("caracteristica")
+									if caracteristica <> "" then
+										if instr(rsquery("nome"),"Sem Identificação") > 0 then
+									%>
+										<div class="col-md-8">
+											<label>Características</label>
+											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write caracteristica%></textarea>
+										</div>
+									<%
+										else
+									%>
+										<div class="tooltip-container" style="margin-top:30px;">
+											<i class="nav-icon fas fa-question"></i>
+											<span class="tooltip"><%response.write caracteristica%></span>
+										</div>
+									<%
+										end if
+									end if
+									%>
 								</div>
 								<div class="row">
 									<div class="col-md-12" style="margin-top:35px;">
@@ -572,38 +616,6 @@ $( "#data" ).datepicker();
       }
   }
   </script>
-  <script>
-
-  document.addEventListener("DOMContentLoaded", 
-  
-  function () {
-    var campoTexto = document.getElementById("campoTexto");
-    var Sumir = document.getElementById("sumir");
-
-    // Verifica se o campo está vazio
-    if (!campoTexto.value.trim()) {
-      Sumir.style.display = "none";
-    } else {
-      Sumir.style.display = "block";
-    }
-  });
-</script>
-<script>
-
-  document.addEventListener("DOMContentLoaded", 
-  
-  function () {
-    var campoTexto = document.getElementById("campoTexto");
-    var Sumir = document.getElementById("sumir");
-
-    // Verifica se o campo está vazio
-    if (!campoTexto.value.trim()) {
-      Sumir.style.display = "none";
-    } else {
-      Sumir.style.display = "block";
-    }
-  });
-</script>
 <%
 fecha_conexao()
 %>
