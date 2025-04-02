@@ -134,12 +134,8 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 									<div class="col-md-1">
 									  <label>Boletim</label>
-<<<<<<< Updated upstream
 									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
 									</div>
-=======
-                    <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  				
->>>>>>> Stashed changes
 									<div class="col-md-5">
 										<label>Paciente</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
@@ -185,23 +181,11 @@ set rsquery = conn.execute(sqlstmt)
 										<label>Responsável</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Nome Do Responsável" name="responsavel" id="responsavel" value="<%response.write rsquery("responsavel")%>">
 									</div>
-<<<<<<< Updated upstream
 		              <div class="col-md-2">
                     <label>Telefone do Responsavel</label><br>
                   <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
                   </div><br>
                   </div>                 
-=======
-									<div class="col-md-2">
-										<label>Telefone de contato</label><br>
-										<input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero De Contato" required name="telefone" oninput="formatarTelefone(this)" value="<%response.write Formata(rsquery("telefone"))%>" >
-									</div><br>
-                                       <div class="col-md-2">
-                                      <label>Telefone do Responsavel</label><br>
-                                    <input  type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="formatarTelefone(this)"value="<%response.write Formata(rsquery("responsavel_telefone"))%>">
-                                      </div><br>
-                                       </div>                 
->>>>>>> Stashed changes
 									 </div>								     
 								  <div class="row" style="margin-top: 35px;">
 									<div class="col-md-3">
@@ -263,11 +247,7 @@ set rsquery = conn.execute(sqlstmt)
 										<option <% if rsquery("uf") = "TO" then response.write "selected" end if %>>TO</option>
 									  </select>
 									</div>
-<<<<<<< Updated upstream
                   <div id="sumir" class="col-md-8">
-=======
-                    <div id="sumir" class="col-md-8">
->>>>>>> Stashed changes
 											<label>caracteristica</label>
 											<textarea id="campoTexto"  class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"><%response.write rsquery("caracteristica")%></textarea>
 									 </div>
@@ -591,24 +571,6 @@ $( "#data" ).datepicker();
   }
   </script>
   <script>
-<<<<<<< Updated upstream
-=======
-
-  document.addEventListener("DOMContentLoaded", 
-  
-  function () {
-    var campoTexto = document.getElementById("campoTexto");
-    var Sumir = document.getElementById("sumir");
-
-    // Verifica se o campo está vazio
-    if (!campoTexto.value.trim()) {
-      Sumir.style.display = "none";
-    } else {
-      Sumir.style.display = "block";
-    }
-  });
-</script>
->>>>>>> Stashed changes
 
   document.addEventListener("DOMContentLoaded", 
   
