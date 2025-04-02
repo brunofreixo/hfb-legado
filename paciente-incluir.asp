@@ -254,73 +254,99 @@
     validarData(dataNasc.value);
 }
 </script>
-    <script>
+   <script>
+  // Função para calcular a idade completa
   function calcularIdade(dataNasc) {
-    if (!dataNasc) return ''; // Se não houver data, retorna vazio
-
-    let dataAtual = new Date();
-    let partesData = dataNasc.split('/'); // Divide a data no formato dd/mm/aaaa
-    let dia = parseInt(partesData[0], 10);
-    let mes = parseInt(partesData[1], 10) - 1; // Meses no JS começam do zero
-    let ano = parseInt(partesData[2], 10);
-
-    let dataNascimento = new Date(ano, mes, dia);
-
-    let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
-    let idadeMes = dataAtual.getMonth() - mes;
-    let idadeDia = dataAtual.getDate() - dia;
-
-    // Ajuste para meses negativos
-    if (idadeMes < 0) {
-      idadeMes += 12;
-      idadeAno--;
-    }
-
-    // Ajuste para dias negativos
-    if (idadeDia < 0) {
-      let ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
-      idadeDia += ultimoDiaDoMes;
-      idadeMes--;
-    }
-
-    return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
-  }
-
-  function verificarResponsavel() {
-    let idadeInput = document.getElementById("idade").value;
-    let responsavelInput = document.getElementsByName("responsavel")[0]; // Pegando o input pelo nome
-
-    if (idadeInput) {
-      let idadeNumerica = parseInt(idadeInput.split(" ")[0], 10); // Pegando apenas o número de anos
-
-      if (idadeNumerica < 17) {
-        responsavelInput.setAttribute("required", "required");
-      } else {
-        responsavelInput.removeAttribute("required");
+    // Verifica se a data está vazia ou é inválida
+    if (!dataNasc || dataNasc === "00/00/0000") return null;
+    
+   
+      let dataAtual = new Date();
+      let partes = dataNasc.split('/');
+      
+      // Verifica o formato da data
+      if (partes.length !== 3) return null;
+      
+      let dia = parseInt(partes[0], 10);
+      let mes = parseInt(partes[1], 10) - 1; // Ajuste para meses JavaScript (0-11)
+      let ano = parseInt(partes[2], 10);
+      
+      // Valida os valores da data
+      if (isNaN(dia) || isNaN(mes) || isNaN(ano)) return null;
+      
+      let dataNascObj = new Date(ano, mes, dia);
+      
+      // Verifica se a data é válida
+      if (isNaN(dataNascObj.getTime())) return null;
+      
+      // Cálculo da diferença
+      let idadeAno = dataAtual.getFullYear() - dataNascObj.getFullYear();
+      let diffMes = dataAtual.getMonth() - dataNascObj.getMonth();
+      let diffDia = dataAtual.getDate() - dataNascObj.getDate();
+      
+      // Ajustes para valores negativos
+      if (diffMes < 0 || (diffMes === 0 && diffDia < 0)) {
+        idadeAno--;
+        diffMes += 12;
       }
-    }
+      
+      if (diffDia < 0) {
+        let ultimoDiaMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
+        diffDia += ultimoDiaMes;
+        diffMes--;
+      }
+      
+      return {
+        anos: idadeAno,
+        meses: diffMes,
+        dias: diffDia
+      };
+  
   }
 
+  // Função para atualizar a exibição da idade
   function atualizarIdade() {
-    let dataNasc = document.getElementById("data").value;
-
-    // Verificar se a data é "00/00/0000" antes de calcular a idade
-    if (dataNasc === "00/00/0000") {
-      return; // Não faz nada se a data for inválida
+    let dataInput = document.getElementById("data").value;
+    let resultado = calcularIdade(dataInput);
+    let idadeInput = document.getElementById("idade");
+    
+    if (resultado) {
+      idadeInput.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
+      validarResponsavel(resultado.anos);
+    } else {
+      idadeInput.value = "";
+      validarResponsavel(null);
     }
-
-    let idadeCalculada = calcularIdade(dataNasc);
-    document.getElementById("idade").value = idadeCalculada;
-    verificarResponsavel(); // Verifica se o campo "Responsável" deve ser obrigatório
   }
 
-  // Atualiza a idade ao carregar a página e quando o usuário clicar ou alterar a data
-  window.onload = atualizarIdade;
-  window.onclick = atualizarIdade;
-  document.getElementById("data").addEventListener("change", atualizarIdade);
+  // Função para validar se o campo responsável é obrigatório
+  function validarResponsavel(idade) {
+    let responsavel = document.getElementById("responsavel");
+    if (!responsavel) return;
+    
+    if (idade !== null && idade < 18) {
+      responsavel.setAttribute("required", "required");
+    } else {
+      responsavel.removeAttribute("required");
+    }
+  }
 
+  // Inicialização
+  document.addEventListener("DOMContentLoaded", function() {
+    // Atualiza a idade ao carregar a página
+    atualizarIdade();
+    
+    // Atualiza quando o campo perde o foco (opcional)
+    document.getElementById("data").addEventListener("blur", atualizarIdade);
+    
+    // Atualiza ao clicar em qualquer lugar da página
+    document.addEventListener("click", function(e) {
+      if (e.target.id !== "data") {
+        atualizarIdade();
+      }
+    });
+  });
 </script>
-
 
     <!-- jQuery -->
     <script src="plugins/jquery/jquery.min.js"></script>
