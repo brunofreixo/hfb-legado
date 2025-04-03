@@ -32,7 +32,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.classificacao, M.data_entrada, M.peso, M.altura, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida "
+sqlstmt = "SELECT M.data_fim, M.obs_movimentacao, M.hora_fim, M.classificacao, M.data_entrada, M.peso, M.altura, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -550,6 +550,40 @@ end if
 									response.write replace(desfecho,chr(13),"<br>")
 								end if
 								%>
+								<br><br><br><br><br>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Dados de desfecho</h3>
+					 <div class="card-tools">
+					   <button type="button" class="btn btn-tool" data-card-widget="collapse">
+						<i class="fas fa-minus"></i>
+					  </button>
+					</div>
+				</div>
+				<!-- /.card-header -->
+				<div class="card-body">
+					<div class="col-md-12">
+						<div class="row">
+							<div class="col-md-2">
+								<label>Data Fim:</label>
+								<%response.write rsquery("data_fim")%>
+							</div>
+							<div class="col-md-2">
+								<label>Hora Fim:</label>
+								<%response.write rsquery("hora_fim")%>
+							</div>
+							<div class="col-md-2">
+								<label>Movimentação:</label>
+								<%response.write rsquery("saida")%>
+							</div>
+							<div class="col-md-4">
+								<label>Observação:</label>
+								<%response.write rsquery("obs_movimentacao")%>
 								<br><br><br><br><br>
 							</div>
 						</div>

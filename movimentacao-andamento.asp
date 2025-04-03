@@ -949,16 +949,7 @@ tipo = request.form("tipo")
 								<div style ="top:5px; left:300px;" class="col-md-6" align="center">
 									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
 								</div>
-								<div style ="top:5px;" class="col-md-3" style="top: 23px;">
-									<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
-								</div>
-								<div style ="top:20px; right:100px;" class="col-md-3 row">
-									<div style ="padding-left:50px;">     
-									<input type="checkbox" name="impresso" <% if rsquery("aih") = "S" then response.Write "checked disabled" end if %> value="SIM"/>
-									</div>
-								<label style ="padding-left:10px;" for="impresso">foi impresso</label>
-									
-								</div>
+							
 							</div>
 						</form>
 					

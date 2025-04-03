@@ -28,10 +28,7 @@ function finalizaMovimenta() {
     // Exibe caixa de confirmação
     if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
         // Referencia o formulário pelo nome "desfecho" e define a ação
-        document.forms['desfecho'].action = "movimentacao-desfecho-grava.asp";
-        // Submete o formulário
-        document.forms['desfecho'].submit();
-        return true; // Permite o envio do formulário
+        document.desfecho.action = "movimentacao-desfecho-grava.asp";
     } else {
         return false; // Cancela a operação
     }
@@ -40,10 +37,7 @@ function finalizaMovimenta1() {
     // Exibe caixa de confirmação
     if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
         // Referencia o formulário pelo nome "desfecho" e define a ação
-        document.forms['movimentacao'].action = "movimentacao-desfecho-grava.asp";
-        // Submete o formulário
-        document.forms['movimentacao'].submit();
-        return true; // Permite o envio do formulário
+        document.movimentacao.action = "movimentacao-desfecho-grava.asp";
     } else {
         return false; // Cancela a operação
     }
@@ -60,7 +54,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
+sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, aih, data_aih, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
@@ -549,222 +543,236 @@ end if
 					<!-- /.card-header -->
 					<div class="card-body">
 						<div class="col-md-12">
-							<form name="desfecho" method="post">
-								<input type="hidden" name="codigo" value="<%response.write codigo%>">
 
-								<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
+							<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
+								<form name="desfecho" method="post">
+									<input type="hidden" name="codigo" value="<%response.write codigo%>">
+
+									<div class="row">
+										<div class="col-md-2">
+											<label>Data</label>
+											<div class="input-group">
+												<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
+										</div>
+									</div>
+									<div class="col-md-2">
+										<label>Hora</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-clock"></i></span>
+											</div>
+											<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
+										</div>		
+									</div>
+									<div class="col-md-6">
+										<label>CID</label>
+										<select name="cid"  placeholder="dd/mm/aaaa" required class="form-control select2" style="width:100%;">
+											<option></option>
+											<%
+											sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_cid_saida") then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
+									</div>
+									<div class="col-md-2">
+										<label>Turno</label>
+										
+										<select class="form-control" name="turno" required>
+											<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
+											<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
+										</select>
+									</div>
+									<div class="col-md-3">
+										<label>Desfecho</label>
+										<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia();">
+											<option></option>
+											<%
+											sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
+									</div>
+									<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
+										<label>Unidade (transferência interna)</label>
+										<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
+											<option ></option>
+											<%
+											sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_unidade_saida") then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
+									</div>
+									<div style ="top:22px;" class="col-md-3">
+										<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
+									</div>
+									<div class="col-md-2 row">
+										<label>O (AIH) FOI IMPRESSO</label>
+										<select name="impresso" class=" form-control" required>
+											<option ></option>
+											<option>SIM</option>
+											<option>NÃO</option>
+										</select>
+									</div>
+									<div class="col-md-12">
+										<label>Observações</label>
+										<textarea class="form-control" name="desfecho" required placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+									</div>
+									<div class="col-md-12" id="btnFinalizar" align="center">
+										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
+									</div>
+								</form>
+
+							<%
+							else
+							%>
 
 								<div class="row">
 									<div class="col-md-2">
 										<label>Data</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-										</div>
-										<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
+										<%
+										response.write rsquery("data_saida")
+										%>
+									</div>
+									<div class="col-md-2">
+										<label>Hora</label>
+										<%
+										response.write rsquery("hora_saida")
+										%>
+									</div>
+									<div class="col-md-6">
+										<label>CID</label>
+										<%
+										
+										response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
+										
+										%>
+									</div>
+									<div class="col-md-2">
+										<label>Turno</label>
+											<%
+										response.write rsquery("turno_saida")
+										%>	
+									</div>
+									<div class="col-md-3">
+										<label>Desfecho</label>
+										<%
+										
+										response.write rsquery("saida")
+										
+										%>
+									</div>
+									<div  class="col-md-4" id="unidade-transferencia-container">
+										<label>Unidade (transferência interna)</label>
+										<%
+										response.write rsquery("unidade")
+										%>	
+									</div>
+								
+									<div class="col-md-12">
+										<label>Observações</label>
+										<%
+										response.write rsquery("desfecho")
+										%>								
 									</div>
 								</div>
-								<div class="col-md-2">
-									<label>Hora</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-clock"></i></span>
-										</div>
-										<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
-									</div>		
-								</div>
-								<div class="col-md-6">
-									<label>CID</label>
-									<select name="cid"  placeholder="dd/mm/aaaa"required class="form-control select2" style="width:100%;">
-										<option></option>
-										<%
-										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_cid_saida") then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-2">
-									<label>Turno</label>
-									
-									<select class="form-control" name="turno" required>
-										<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
-										<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
-									</select>
-								</div>
-								<div class="col-md-3">
-									<label>Desfecho</label>
-									<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia()">
-										<option></option>
-										<%
-										sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
-									<label>Unidade (transferência interna)</label>
-									<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
-										<option ></option>
-										<%
-										sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_unidade_saida") then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-12">
-									<label>Observações</label>
-									<textarea class="form-control" name="desfecho"  placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
-								</div>
-								<div class="col-md-12" id="btnFinalizar" align="center">
-									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
-								</div>
-							</div>
 
-								<%
-								else
-								%>
+							<%End if%>
 
-							<div class="row">
-								<div class="col-md-2">
-									<label>Data</label>
-									<%
-									response.write rsquery("data_saida")
-									%>
-								</div>
-								<div class="col-md-2">
-									<label>Hora</label>
-									<%
-									response.write rsquery("hora_saida")
-									%>
-								</div>
-								<div class="col-md-6">
-									<label>CID</label>
-									<%
-									
-									response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
-									
-									%>
-								</div>
-								<div class="col-md-2">
-									<label>Turno</label>
-										<%
-									response.write rsquery("turno_saida")
-									%>	
-								</div>
-								<div class="col-md-3">
-									<label>Desfecho</label>
-									<%
-									
-									response.write rsquery("cod_saida") & " " & rsquery("saida")
-									
-									%>
-								</div>
-								<div  class="col-md-4" id="unidade-transferencia-container">
-									<label>Unidade (transferência interna)</label>
-									<%
-									response.write rsquery("cod_unidade_saida")& " " & rsquery("unidade")
-									%>	
-								</div>
-							
-								<div class="col-md-12">
-									<label>Observações</label>
-									<%
-									response.write rsquery("desfecho")
-									%>								
-								</div>
-							</div>
-							
-							</form>
 						</div>
-					  </div>
 			        </div>
 				</div>
-				<div class="card card-success">
-					<div class="card-header">
-						<h3 class="card-title">Dados de movimentação</h3>
-						<div class="card-tools">
-						<button type="button" class="btn btn-tool" data-card-widget="collapse">
-							<i class="fas fa-minus"></i>
-						</button>
-						</div>
-					</div>
-						<!-- /.card-header -->
-					<div class="card-body">
-						<div class="col-md-12">
-							<form name="movimentacao" method="post">
-								<input type="hidden" name="codigo" value="<%response.write codigo%>">
-								<input type="hidden" name="flag" value="sim">
 
-								<div class="row">
+				<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
+					<div class="card card-success">
+						<div class="card-header">
+							<h3 class="card-title">Dados de movimentação</h3>
+							<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-minus"></i>
+							</button>
+							</div>
+						</div>
+							<!-- /.card-header -->
+						<div class="card-body">
+							<div class="col-md-12">
+								<form name="movimentacao" method="post">
+									<input type="hidden" name="codigo" value="<%response.write codigo%>">
+									<input type="hidden" name="flag" value="sim">
+
+									<div class="row">
+										<div class="col-md-2">
+											<label>Data Fim</label>
+											<div class="input-group">
+												<div class="input-group-prepend">
+											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
+										</div>
+									</div>
 									<div class="col-md-2">
-										<label>Data Fim</label>
+										<label>Hora Fim</label>
 										<div class="input-group">
 											<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-										</div>
-										<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" placeholder="dd/mm/aaaa" required/>
+											<span class="input-group-text"><i class="far fa-clock"></i></span>
+											</div>
+											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
+										</div>		
 									</div>
-								</div>
-								<div class="col-md-2">
-									<label>Hora Fim</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-clock"></i></span>
-										</div>
-										<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim"  required/>
-									</div>		
-								</div>
-								<div class="col-md-3">
-									<label>Movimentação</label>
-									<select class="form-control" required name="codmovimentacao">
-										<option></option>
-										<%
-										sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
-										<%
-										rsqueryL.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-12">
-									<label>Observação</label>
-									<textarea class="form-control" name="movimentacao" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-								</div>
-								<div class="col-md-12" id="btnFinalizar" align="center">
-									<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta1();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
-								</div>
-							</form>
+									<div class="col-md-3">
+										<label>Movimentação</label>
+										<select class="form-control" required name="codmovimentacao">
+											<option></option>
+											<%
+											sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
+									</div>
+									<div class="col-md-12">
+										<label>Observação</label>
+										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+									</div>
+									<div class="col-md-12" id="btnFinalizar" align="center">
+										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta1();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+									</div>
+								</form>
+							</div>
 						</div>
 					</div>
-				</div>
-			<%End if%>
+				<%End if%>
 			
+		</div>
 	 	<!-- /.container-fluid -->
 	</section>
 	<!-- /.content -->
@@ -837,22 +845,15 @@ $( "#dataini" ).datepicker();
 function verificarTransferencia() {
     let saidaSelect = document.getElementById("saida");
     let unidadeContainer = document.getElementById("unidade-transferencia-container");
-	let dataContainer = document.getElementById("data-transferencia-container");
-    
+	
     // Pegar o texto da opção selecionada (em maiúsculas para comparação)
     let selectedText = saidaSelect.options[saidaSelect.selectedIndex].text.toUpperCase();
     
-    if (selectedText === "TRANSFERÊNCIA INTERNA") {
+    if (selectedText === "INTERNAÇÃO") {
         unidadeContainer.style.display = "block"; // Mostra o campo
-		dataContainer.style.display = "block"; // Mostra o campo
-
+	
     } else {
         unidadeContainer.style.display = "none"; // Oculta o campo
-        // Opcional: Resetar o valor do select quando escondido
-		dataContainer.style.display = "none"; // Oculta o campo
-
-        unidadeContainer.getElementsByTagName("select")[0].value = "0";
-		unidadeContainer.getElementsByTagName("select")[0].value = "0";
 
     }
 }

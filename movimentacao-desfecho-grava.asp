@@ -25,6 +25,14 @@
 		data = request.form("data_saida")
 		hora = request.form("hora_saida")
 		unidade = request.form("unidade")
+		impresssao = request.form("impresso")
+
+		
+		data_aih = wDataAtual
+		hora_aih = wHoraAtual
+		cod_usuario_aih = session("codigo")
+		aih = impressao
+	
 		
 		if unidade = "" then
 			unidade = 0
@@ -32,14 +40,16 @@
 		saida = request.form("saida")
 		datafim = request.form("data_fim")
 		horafim = request.form("hora_fim")
-		movimentacao = request.form("movimentacao")
+		movimentacao = request.form("dados")
 		codmovimentacao = request.form("codmovimentacao")
 
 		flag = request.form("flag")
 
 
 		if flag <> "sim" then
-			sqlstmt = "UPDATE movimentacoes SET  data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", cod_saida=" & saida & " WHERE codigo=" & codigo
+			sqlstmt = "UPDATE movimentacoes SET  data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", cod_saida=" & saida 
+			sqlstmt = sqlstmt & " , aih = '" & aih & "', data_aih = '" &data_aih &  "', hora_aih = '" & hora_aih & "', cod_usuario_aih = " & cod_usuario_aih & " WHERE codigo=" & codigo
+		
 		else
 			sqlstmt = "UPDATE movimentacoes SET  data_fim='"& datafim &"', hora_fim='"& horafim &"', cod_movimentacao=" & codmovimentacao & ", obs_movimentacao='" & movimentacao & "', data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & " WHERE codigo=" & codigo
 		end if
