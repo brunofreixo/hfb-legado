@@ -55,6 +55,8 @@
 abre_conexao()
 pega_data()
 
+paciente = request.form("paciente")
+
 dataini = request.form("dataini")
 if dataini = "" then
 	dataini = dateadd("m",-1,wDataAtual)
@@ -137,8 +139,7 @@ end if
 								<div class="col-md-2">
 									<label>Paciente</label>
 									<input type="text" class="form-control" name="paciente" 
-										value="<%= Server.HTMLEncode(paciente) %>" 
-										oninput="this.value = this.value.toUpperCase();" />
+										value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
 								</div>
 								<div class="col-md-2">
 									<label>Especialidade</label>

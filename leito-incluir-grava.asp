@@ -30,7 +30,7 @@
 		Response.End
 		End if
 	
-		if status = "" then
+		if statu = "" then
 	
 		%>
 	

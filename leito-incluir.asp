@@ -109,7 +109,7 @@ abre_conexao()
                                 <option>RESERVADO</option>
                                 <option>INDISPONIVEL</option>
                               </select>
-							</div>
+							              </div>
                             <div class="col-md-2" style="top: 20px;" align="right">
 								<button onclick="lancarleito();" class="btn btn-info">Incluir</button>
 							</div>
