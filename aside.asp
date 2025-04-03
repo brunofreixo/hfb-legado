@@ -42,12 +42,13 @@
               <p>Pareceres</p>
             </a>
           </li>
-		  <li class="nav-item">
-            <a href="logout.asp" class="nav-link">
-              <i class="nav-icon fas fa-times"></i>
-              <p>Sair</p>
-            </a>
-		  </li>
+        <li class="nav-item">
+              <a href="logout.asp" class="nav-link">
+                <i class="nav-icon fas fa-times"></i>
+                <p>Sair</p>
+              </a>
+        </li>
+          
 		  <li class="nav-header">PARÂMETROS</li>
     
           <li class="nav-item">
@@ -94,6 +95,12 @@
               <p>Unidades</p>
             </a>
           </li>
+           <li class="nav-item">
+              <a href="perfil.asp" class="nav-link">
+                <i class="nav-icon fas fa-user"></i>
+                <p>Perfil</p>
+              </a>
+        </li>
            <%if session("adm") = "S" then%>
             <li class="nav-item">
               <a href="usuario.asp" class="nav-link">
