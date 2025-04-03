@@ -959,20 +959,7 @@ tipo = request.form("tipo")
 				<!-- /.card-body -->
 			</div>
 			<!-- /.card -->
-			
-			<!--
-			<div class="card card-success">
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12"  align="center">
-								<button onclick="incluiMovimenta();" class="btn btn-info">Incluir</button>
-							</div>						
-						</div>
-					</div>
-				</div>
-			</div>
-			-->
+	
 		</div>
 		<!-- /.container-fluid -->
 	</section>

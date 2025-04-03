@@ -711,9 +711,9 @@ end if
 						<div class="card-header">
 							<h3 class="card-title">Dados de movimentação</h3>
 							<div class="card-tools">
-							<button type="button" class="btn btn-tool" data-card-widget="collapse">
-								<i class="fas fa-minus"></i>
-							</button>
+								<button type="button" class="btn btn-tool" data-card-widget="collapse">
+									<i class="fas fa-minus"></i>
+								</button>
 							</div>
 						</div>
 							<!-- /.card-header -->
@@ -728,18 +728,18 @@ end if
 											<label>Data Fim</label>
 											<div class="input-group">
 												<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+												<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 											</div>
-											<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
+												<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
 										</div>
 									</div>
 									<div class="col-md-2">
 										<label>Hora Fim</label>
 										<div class="input-group">
 											<div class="input-group-prepend">
-											<span class="input-group-text"><i class="far fa-clock"></i></span>
+												<span class="input-group-text"><i class="far fa-clock"></i></span>
 											</div>
-											<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
+												<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
 										</div>		
 									</div>
 									<div class="col-md-3">
@@ -771,7 +771,6 @@ end if
 						</div>
 					</div>
 				<%End if%>
-			
 		</div>
 	 	<!-- /.container-fluid -->
 	</section>
@@ -845,16 +844,13 @@ $( "#dataini" ).datepicker();
 function verificarTransferencia() {
     let saidaSelect = document.getElementById("saida");
     let unidadeContainer = document.getElementById("unidade-transferencia-container");
-	
     // Pegar o texto da opção selecionada (em maiúsculas para comparação)
     let selectedText = saidaSelect.options[saidaSelect.selectedIndex].text.toUpperCase();
     
     if (selectedText === "INTERNAÇÃO") {
         unidadeContainer.style.display = "block"; // Mostra o campo
-	
     } else {
         unidadeContainer.style.display = "none"; // Oculta o campo
-
     }
 }
 

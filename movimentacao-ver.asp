@@ -571,35 +571,35 @@ end if
 						<div class="row">
 							<div class="col-md-2">
 								<label>Data Fim:</label>
-								<%response.write rsquery("data_fim")%>
+									<%response.write rsquery("data_fim")%>
+										</div>
+											<div class="col-md-2">
+												<label>Hora Fim:</label>
+												<%response.write rsquery("hora_fim")%>
+											</div>
+											<div class="col-md-2">
+												<label>Movimentação:</label>
+												<%response.write rsquery("saida")%>
+											</div>
+											<div class="col-md-4">
+												<label>Observação:</label>
+												<%response.write rsquery("obs_movimentacao")%>
+												<br><br><br><br><br>
+											</div>
 							</div>
-							<div class="col-md-2">
-								<label>Hora Fim:</label>
-								<%response.write rsquery("hora_fim")%>
-							</div>
-							<div class="col-md-2">
-								<label>Movimentação:</label>
-								<%response.write rsquery("saida")%>
-							</div>
-							<div class="col-md-4">
-								<label>Observação:</label>
-								<%response.write rsquery("obs_movimentacao")%>
-								<br><br><br><br><br>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-6" align="center">
-								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
-								<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
-							</div>
-							<div class="col-md-6" align="center">
-								<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
-								<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
+							<div class="row" >
+								<div class="col-md-6" align="center">
+									<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+									<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
+								</div>
+								<div class="col-md-6"  align="center">
+									<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+									<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
 
 		</div>
 		<!-- /.container-fluid -->

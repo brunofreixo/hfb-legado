@@ -174,9 +174,9 @@ tipo = request.form("tipo")
 						  </li>
 						</ul>
 					  </div>
-					  <div class="card-body">
-						<div class="tab-content" id="custom-tabs-one-tabContent">
-						  <div class="tab-pane fade" id="custom-tabs-one-home" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
+				<div class="card-body">
+					<div class="tab-content" id="custom-tabs-one-tabContent">
+						<div class="tab-pane fade" id="custom-tabs-one-home" role="tabpanel" aria-labelledby="custom-tabs-one-home-tab">
 
 							<div class="card-body">
 								<div class="col-md-12">
@@ -478,7 +478,7 @@ tipo = request.form("tipo")
 								</div>
 							</div>
 						  </div>
-						  <div class="tab-pane fade <%if request("aba") = "sai" then response.write "active show" end if%>" id="custom-tabs-one-messages" role="tabpanel" aria-labelledby="custom-tabs-one-messages-tab">
+						<div class="tab-pane fade <%if request("aba") = "sai" then response.write "active show" end if%>" id="custom-tabs-one-messages" role="tabpanel" aria-labelledby="custom-tabs-one-messages-tab">
 							<form name="saida" method="post">
 								<input type="hidden" name="codigo" value="<%response.write codigo%>">
 								<input type="hidden" name="cod_leito" value="<%response.write rsquery("cod_leito")%>">
@@ -582,37 +582,16 @@ tipo = request.form("tipo")
 											</div>						
 										</div>
 										<%end if%>
-									</div>
-									<!-- /.12 -->
-								</div>
-								<!-- /.card-body -->
-							 
-							 </form>
-						  </div>
+									</div><!-- /.12 -->
+								</div><!-- /.card-body -->
+							</form>
 						</div>
-					  </div>
-					  <!-- /.card -->
 					</div>
+				</div>	  <!-- /.card -->
+			</div>
 				  </div>
 				</div>
-
-			
-
 			</div>
-			<!-- /.card -->
-			<!--
-			<div class="card card-success">
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12"  align="center">
-								<button onclick="incluiMovimenta();" class="btn btn-info">Incluir</button>
-							</div>						
-						</div>
-					</div>
-				</div>
-			</div>
-			-->
 		</div>
 		<!-- /.container-fluid -->
 	</section>
