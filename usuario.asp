@@ -146,6 +146,54 @@
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <script src="dist/js/adminlte.min.js"></script>
 <!-- Page specific script -->
+ <script>
+  $(function () {
+    var table = $("#example1")
+    .DataTable({
+      "columnDefs":[
+        {
+        targets: 6,
+        },
+    ],
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+	  "order": [[1, "asc"], [0, "asc"]],
+    })
+    .buttons()
+    .container()
+    .appendTo('#example1_wrapper .col-md-6:eq(0)');
+    
+    $('#example1 tfoot th')
+    .each(function (i) 
+    {
+        var el = $(this);
+        
+        var title = $('#example1 thead th')
+            .eq($(this).index())
+            .text();
+        
+        var filtrable = el.attr('filtrable') === "true";
+        
+        if(filtrable)
+        {
+          $(this).html(
+            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
+          );
+        }
+    });
+
+    console.log($('#example1 tfoot input'));
+
+    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
+
+      $("#example1").DataTable()
+        .column($(this).data('index'))
+        .search(this.value)
+        .draw();
+    });
+
+  });
+</script>
 
 <%
 Function FormatCPF(cpf)

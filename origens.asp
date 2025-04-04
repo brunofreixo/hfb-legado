@@ -28,9 +28,7 @@
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
     <section class="content-header">
       <div class="container-fluid">
         <div class="row mb-2">
@@ -49,7 +47,7 @@
             </form>
           </div>
         </div>
-      </div><!-- /.container-fluid -->
+      </div>
     </section>
       <!-- Main content -->
     <section class="content">
@@ -107,7 +105,7 @@
       </div>
     </section> 
   </div>
-  <!-- /.content-wrapper -->
+ 
   
   <!--#INCLUDE file="footer.asp" -->
 

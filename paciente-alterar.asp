@@ -302,10 +302,10 @@ function lancarPaciente()
 						</form>
 					</div>
 				</div>
-				<div class="card card-success">
-					<div class="card-header">
-						<h3 class="card-title">Registro de Boletim</h3>
-					</div>
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">Registro de Boletim</h3>
+            </div>
 					  <div class="card-body">
 						  <div class="col-md-12 colum">
                 <%
@@ -341,7 +341,7 @@ function lancarPaciente()
 		    </div>
       </section>
     </div>
-  </div>  
+  
 
   <!--#INCLUDE file="footer.asp" -->
   <aside class="control-sidebar control-sidebar-dark"></aside>

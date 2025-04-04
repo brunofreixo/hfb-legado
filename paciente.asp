@@ -25,26 +25,28 @@
 	<%
 	abre_conexao()
 	%>
-	<!--#INCLUDE file="nav.asp" -->
-	<!--#INCLUDE file="aside.asp" -->
+	
+ <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
+	
 
 	<div class="content-wrapper">
 		<section class="content-header">
 			<div class="container-fluid">
 				<div class="row mb-2">
 					<div class="col-sm-9">
-					<h1>Pacientes</h1>
+						<h1>Pacientes</h1>
 					</div>
 					<div class="col-sm-3">
-					<ol class="breadcrumb float-sm-right">
-						<li class="breadcrumb-item">Home</li>
-						<li class="breadcrumb-item active">Pacientes</li>
-					</ol>
+						<ol class="breadcrumb float-sm-right">
+							<li class="breadcrumb-item">Home</li>
+							<li class="breadcrumb-item active">Pacientes</li>
+						</ol>
 					</div>
 					<div class="col-sm-12" align="right">
-					<form action="paciente-incluir.asp" method="post">
-						<button type="submit" class="btn btn-info">Incluir</button>
-					</form>
+						<form action="paciente-incluir.asp" method="post">
+							<button type="submit" class="btn btn-info">Incluir</button>
+						</form>
 					</div>
 				</div>
 			</div>
@@ -64,8 +66,8 @@
 								<div class="row">
 									<div class="col-2">
 										<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
-										<i class="fas fa-edit"></i> Alterar dados<br>
-										<i class="fas fa-procedures"></i> Incluir movimentação
+											<i class="fas fa-edit"></i> Alterar dados<br>
+											<i class="fas fa-procedures"></i> Incluir movimentação
 										</fieldset>
 									</div>
 								</div>
@@ -158,7 +160,6 @@
 									</tbody>
 								</table>
 							</div>
-						</div>
 						</div>
 					</div>
 				</div>

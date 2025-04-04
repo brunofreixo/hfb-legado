@@ -113,6 +113,7 @@
   fecha_conexao()
   %>
 
+    <!--#INCLUDE file="footer.asp" -->
  
   <aside class="control-sidebar control-sidebar-dark"></aside>
   
