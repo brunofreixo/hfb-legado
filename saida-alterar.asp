@@ -70,32 +70,72 @@
     </section>
 
     <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="card card-success">
-          <div class="card-header">
-            <h3 class="card-title">Alterar</h3>
-          </div>
-          <!-- /.card-header -->
-          <div class="card-body">
-            <form name="form" method="post">
-              <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-                <div class="col-md-12">
-                  <div class="row">
-                    <div class="col-md-3">
-                      <label>Saída</label>
-                      <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a saida" name="saida" value="<%response.write rsquery("saida")%>" />
-                    </div>
-                    <div class="col-md-1" style="top: 30px;"  align="right">
-                      <button onclick="lancarSaida();" class="btn btn-info">Alterar</button>
-                    </div>
-                  </div>
-                </div>
-            </form>
-          </div>
-        </div>
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-success">
+      <div class="card-header">
+        <h3 class="card-title">Alterar</h3>
       </div>
-    </section>
+      <!-- /.card-header -->
+      <script language="JavaScript">
+        function lancarSaida() {
+          if (confirm('Deseja salvar as alterações?')) {
+            document.form.action = "saida-alterar-alterado.asp";
+            document.form.submit();
+          } else {
+            return false;
+          }
+        }
+      </script>
+      <div class="card-body">
+        <form name="form" method="post">
+          <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-4">
+                <label>Saída</label>
+                <input rcbmed type="text" 
+                  oninput="this.value = this.value.toUpperCase()" 
+                  class="rcbfocus form-control" 
+                  placeholder="Digite a saída" 
+                  name="saida" 
+                  value="<%response.write rsquery("saida")%>" />
+              </div>
+
+              <div class="col-md-4">
+                <label>Referência</label>
+                <select class="form-control" name="cod_saida">
+                  <option value="0"></option>
+                  <%
+                    sqlstmt = "select codigo, saida from saidas where cod_saida=0 order by saida"
+                    set rsref = conn.execute(sqlstmt)
+
+                    while not rsref.eof
+                      selected = ""
+                      if rsref("codigo") = rsquery("cod_saida") then
+                        selected = "selected"
+                      end if
+                  %>
+                    <option value="<%=rsref("codigo")%>" <%=selected%>><%=rsref("saida")%></option>
+                  <%
+                      rsref.movenext
+                    wend
+                  %>
+                </select>
+              </div>
+
+              <div class="col-md-4" style="top: 30px;" align="right">
+                <button type="button" onclick="lancarSaida();" class="btn btn-info">Alterar</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
   </div>
 
   <!--#INCLUDE file="footer.asp" -->
