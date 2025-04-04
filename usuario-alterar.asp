@@ -134,8 +134,7 @@ set rsquery = conn.execute(sqlstmt)
                     
                     <div class="row mt-3">
                        <div class="col-md-12" align="right">
-                            <button type="submit" class="btn btn-info">Alterar</button>
-                        </div>
+                        <button onclick="lancarDispensacao();" class="btn btn-info">Alterar</button>
                     </div>
                 </form>
             </div>

@@ -124,7 +124,7 @@ set rsquery = conn.execute(sqlstmt)
                             <label>prazo</label><br>
                              <input id="inputQuantidade" type="number" class="rcbfocus form-control" placeholder="Digite o prazo em horas" name="prazo" value="<%response.write rsquery("prazo")%>"  />                
                         </div>			
-						<div class="col-md-3" style="top: 20px;" align="right">
+						   <div class="col-md-3" style="top: 20px;" align="right">
 							<button onclick="lancarProcedimentos();" class="btn btn-info">Alterar</button>
 						</div>
 					</div>
