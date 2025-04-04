@@ -61,7 +61,7 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' , codigo_perfil='" & codigo_perfil & "'
+		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' , codigo_perfil='" & codigo_perfil & "' " 
 		
 		
 		if senha <> ""  then
