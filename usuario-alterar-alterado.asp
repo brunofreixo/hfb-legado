@@ -14,7 +14,8 @@
 <div class="wrapper">
 <%
 	abre_conexao()
-
+    
+	codigo_perfil = request.form("codigo_perfil")
 	codigo = request.form("codigo")
 	nome = request.form("nome")
 	usuario = request.form("usuario")
@@ -60,13 +61,14 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' "
+		sqlstmt = "UPDATE usuarios SET cpf= '"& cpf &"', coren= '"& coren &"', crm= '"& crm &"', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "' , codigo_perfil='" & codigo_perfil & "'
+		
 		
 		if senha <> ""  then
 			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
 		end if
 		
-		sqlstmt = sqlstmt & " WHERE codigo= " & codigo
+		sqlstmt = sqlstmt & " WHERE codigo_perfil= " & codigo
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

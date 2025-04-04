@@ -36,7 +36,7 @@
   
   <script language="JavaScript">
 
-  function lancarDispensacao() 
+  function lancarUsuario() 
   {
 	  if(confirm('Deseja finalizar essa operação?'))
 	  	document.form.action = "usuario-incluir-grava.asp";
@@ -62,92 +62,129 @@ abre_conexao()
         <div class="row mb-2">
           <div class="col-sm-6">
             <h1>Incluir Usuários</h1>
-          </div>
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
+            </div>
+              <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Usuários</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
+			        <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
         </div>
       </div><!-- /.container-fluid -->
     </section>
-
-    <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="card card-default">
-            <div class="card card-success">
-          <div class="card-header">
-            <h3 class="card-title">Inclusão</h3>
-          </div>
-          <!-- /.card-header -->
-          <div class="card-body">
-			<form name="form" method="post">
-				<div class="row">
-				  <div class="col-md-12">
-					<div class="form-group">
-            <div>
-					  <label>NOME</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome"/>
-					  </div>
-            <label>CPF</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control"  name="cpf"placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)"/>
-					  </div>
-            <label>COREN</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren"  oninput="formatarCOREN(this)"/>
-					  </div>
-            <label>CRM</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm"  oninput="formatarCRM(this)"/>
-					  </div>
-					  <label>USÚARIO</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario"/>
-					  </div>
-					  <label>EMAIL</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite seu email" name="email"/>
-					  </div>
-					  <label>SENHA</label>
-					  <div class="col-md-3">
-					 	<input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
-					  </div>
-					  <div class="col-md-3 column">
-              <label for="adm">ADMINISTRADOR</label>
-                <div>     
-                   <input type="checkbox" name="adm"  /> <label for="adm">SIM</label>
-                </div>
-            </div>
-            </div>
-					</div>
-				  </div>
-				  <!-- /.col -->
-				</div>
-				<div class="row">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12" align="right">
-								<button onclick="lancarDispensacao();" class="btn btn-info">Incluir</button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</form>
-            <!-- /.row -->
-
-          </div>
-          <!-- /.card-body -->
+   <!-- Main content -->
+<section class="content">
+  <div class="container-fluid">
+    <div class="card card-default">
+      <div class="card card-success">
+        <div class="card-header">
+          <h3 class="card-title">Inclusão</h3>
         </div>
-        <!-- /.card -->
+        <!-- /.card-header -->
+        <div class="card-body">
+          <form name="form" method="post">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="nome">NOME</label>
+                  <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required/>
+                </div>
+              </div>
+          
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label for="cpf">CPF</label>
+                  <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" required/>
+                </div>
+              </div>
+              
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label for="coren">COREN</label>
+                  <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" required/>
+                </div>
+              </div>
+              <!-- Campo CRM -->
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label for="crm">CRM</label>
+                  <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" required/>
+                </div>
+              </div>
+            </div>
+            
+            <div class="row">
+              <!-- Campo USUÁRIO -->
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="usuario">USUÁRIO</label>
+                  <input id="usuario" type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" required/>
+                </div>
+              </div>
+              
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="email">EMAIL</label>
+                  <input id="email" type="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" required/>
+                </div>
+              </div>
+             
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label for="senha">SENHA</label>
+                  <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha" required/>
+                </div>
+              </div>
+              <!-- Campo PERFIL -->
+              <div class="col-md-2">
+                <div class="form-group">
+                  <label for="perfil">PERFIL</label><br>
+                   <select class="form-control" name="codigo_perfil">
+                      <option></option>
+                      <%
+                      sqlstmt = "select codigo, perfil from usuario_perfil order by perfil"
+                      set rsquery1 = conn.execute(sqlstmt)
+                      
+                      while not rsquery1.eof
+                      %>
+                        <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("perfil")%></option>
+                      <%
+                      rsquery1.movenext
+                      wend
+                      %>
+									</select>       
+               </div>
+             </div>
+          </div>
+            
+            <div class="row" >
+              <!-- Campo ADMINISTRADOR -->
+              <div style="top:30px;" class="col-md-2">
+                <div class="form-group">
+                  <input type="checkbox" name="adm" id="adm" />
+                  <label for="adm">ADMINISTRADOR</label>                
+                </div>
+              </div>
+            </div>
 
+            <!-- Botão de Inclusão -->
+            <div class="row">
+              <div class="col-md-12" align="right">
+                <button onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+              </div>
+            </div>
+          </form>
+          <!-- /.row -->
+        </div>
+        <!-- /.card-body -->
       </div>
-      <!-- /.container-fluid -->
-    </section>
+      <!-- /.card -->
+    </div>
+    <!-- /.container-fluid -->
+  </div>
+</section>
+
     <!-- /.content -->
   </div>
   <!-- /.content-wrapper -->
