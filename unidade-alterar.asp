@@ -41,16 +41,16 @@ function lancarUnidade()
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
+  <%
+  abre_conexao()
 
-sqlstmt = "select * from unidades where codigo=" & request("pid")
-set rsquery = conn.execute(sqlstmt)
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  sqlstmt = "select * from unidades where codigo=" & request("pid")
+  set rsquery = conn.execute(sqlstmt)
+  %>
 
-  <!-- Content Wrapper. Contains page content -->
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
+
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -63,18 +63,17 @@ set rsquery = conn.execute(sqlstmt)
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Unidades</li>
-			  <li class="breadcrumb-item active">Alterar</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
-      </div><!-- /.container-fluid -->
+      </div>
     </section>
 
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
+        <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Alterar</h3>
           </div>
@@ -82,58 +81,48 @@ set rsquery = conn.execute(sqlstmt)
           <div class="card-body">
             <form name="form" method="post">
 				      <div class="col-md-12">
-                    <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-                  <div class="row">
-                        <div class="col-md-4">
-                          <label>Unidade</label><br>
-                        <input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="unidade" value="<%response.write rsquery("unidade")%>"  />                
-                        </div>
-                        <div class="col-md-4">
-                          <label>Tipos</label>
-                          <%
-                          sqlstmt = "select distinct tipo from unidades order by tipo"
-                          set rsquery1 = conn.execute(sqlstmt)
-                          %>
-                          <select id="selectedMedicamento" class="form-control campoDefault select2" style="width: 100%;" name="tipo">
-                          <option></option>
-                          <%
-                          while not rsquery1.eof
-                          %>
-                          <option <% if rsquery("tipo") = rsquery1("tipo")  then response.write "selected" end if%>><%response.write rsquery1("tipo")%></option>
-                          <%
-                          rsquery1.movenext
-                          wend
-                          %>
-                          </select>
-                        </div>					
-              
-                        <div class="col-md-1" style="top: 20px;" align="right">
-                            <button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
-                          </div>
-                    </div>
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                <div class="row">
+                  <div class="col-md-4">
+                    <label>Unidade</label><br>
+                  <input id="inputQuantidade" type="text" class="rcbfocus form-control" placeholder="Digite o nome" name="unidade" value="<%response.write rsquery("unidade")%>"  />                
+                  </div>
+                  <div class="col-md-4">
+                    <label>Tipos</label>
+                    <%
+                    sqlstmt = "select distinct tipo from unidades order by tipo"
+                    set rsquery1 = conn.execute(sqlstmt)
+                    %>
+                    <select id="selectedMedicamento" class="form-control campoDefault select2" style="width: 100%;" name="tipo">
+                    <option></option>
+                    <%
+                    while not rsquery1.eof
+                    %>
+                    <option <% if rsquery("tipo") = rsquery1("tipo")  then response.write "selected" end if%>><%response.write rsquery1("tipo")%></option>
+                    <%
+                    rsquery1.movenext
+                    wend
+                    %>
+                    </select>
+                  </div>					
+        
+                  <div class="col-md-1" style="top: 20px;" align="right">
+                      <button onclick="lancarUnidade();" class="btn btn-info">Alterar</button>
+                  </div>
                 </div>
+              </div>
             </form>
-               <!-- /.row -->
-        </div>
-          <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
           </div>
+        </div>
       </div>
-      <!-- /.container-fluid -->
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -143,10 +132,8 @@ set rsquery = conn.execute(sqlstmt)
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->

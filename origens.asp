@@ -22,12 +22,11 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
@@ -44,28 +43,24 @@ abre_conexao()
               <li class="breadcrumb-item active">Origens</li>
             </ol>
           </div>
-		  <div class="col-sm-12" align="right">
-			<form action="origens-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir</button>
-			</form>
-		  </div>
+          <div class="col-sm-12" align="right">
+            <form action="origens-incluir.asp" method="post">
+              <button type="submit" class="btn btn-info">Incluir</button>
+            </form>
+          </div>
         </div>
       </div><!-- /.container-fluid -->
     </section>
-
-    <!-- Main content -->
+      <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
         <div class="row">
           <div class="col-12">
-
-            <div class="card">
-              <div class="card card-success">
-
+            <div class="card card-success">
               <div class="card-header">
                 <h3 class="card-title">Origens</h3>
               </div>
-              <!-- /.card-header -->
+                  <!-- /.card-header -->
               <div class="card-body">
                 <table id="example1" class="table table-bordered table-striped">
                   <thead>
@@ -75,65 +70,55 @@ abre_conexao()
                     </tr>
                   </thead>
                   <tbody>
-				  <%
-				  sqlstmt = "SELECT status, codigo,  origem  FROM origens"
-				  set rsquery = conn.execute(sqlstmt)
-				  
-				  while not rsquery.eof
-				  
-				  if rsquery("status") = "ATIVO" then
-					cor = "green"
-					statu = "INATIVO"
-				  else
-				    cor = "red"
-					statu = "ATIVO"
-				  end if
-				  
-				  %>
-					<tr>
-					<td><%response.write rsquery("origem")%></td>
-          <td>
-            <a href="origens-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-            <a href="origens-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
-          </td>
-					</tr>
-				  <%
-				  rsquery.movenext
-				  Response.Flush
-				  Response.clear
-				  wend
-				  %>
-        </tbody>
+                    <%
+                    sqlstmt = "SELECT status, codigo,  origem  FROM origens"
+                    set rsquery = conn.execute(sqlstmt)
+                    
+                    while not rsquery.eof
+                    
+                    if rsquery("status") = "ATIVO" then
+                    cor = "green"
+                    statu = "INATIVO"
+                    else
+                      cor = "red"
+                    statu = "ATIVO"
+                    end if
+                    
+                    %>
+                    <tr>
+                      <td><%response.write rsquery("origem")%></td>
+                      <td>
+                        <a href="origens-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+                        <a href="origens-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
+                      </td>
+                    </tr>
+                    <%
+                    rsquery.movenext
+                    Response.Flush
+                    Response.clear
+                    wend
+                    %>
+                  </tbody>
                 </table>
               </div>
-              <!-- /.card-body -->
-            </div>
-            <!-- /.card -->
-             </div>
+            </div> 
           </div>
-          <!-- /.col -->
         </div>
-        <!-- /.row -->
       </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
+    </section> 
   </div>
   <!-- /.content-wrapper -->
   
-<!--#INCLUDE file="footer.asp" -->
+  <!--#INCLUDE file="footer.asp" -->
 
-<%
-fecha_conexao()
-%>
+  <%
+  fecha_conexao()
+  %>
 
   <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
+  <aside class="control-sidebar control-sidebar-dark"></aside>
   <!-- /.control-sidebar -->
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -202,15 +187,6 @@ fecha_conexao()
         .draw();
     });
 
-    // $('#example2').DataTable({
-    //   "paging": true,
-    //   "lengthChange": false,
-    //   "searching": true,
-    //   "ordering": true,
-    //   "info": true,
-    //   "autoWidth": false,
-    //   "responsive": true,
-    // });
   });
 </script>
 </body>

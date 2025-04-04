@@ -22,12 +22,11 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
@@ -44,11 +43,11 @@ abre_conexao()
               <li class="breadcrumb-item active">Leitos</li>
             </ol>
           </div>
-		  <div class="col-sm-12" align="right">
-			<form action="leito-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir</button>
-			</form>
-		  </div>
+          <div class="col-sm-12" align="right">
+            <form action="leito-incluir.asp" method="post">
+              <button type="submit" class="btn btn-info">Incluir</button>
+            </form>
+          </div>
         </div>
       </div><!-- /.container-fluid -->
     </section>
@@ -58,8 +57,7 @@ abre_conexao()
       <div class="container-fluid">
         <div class="row">
           <div class="col-12">
-            <div class="card">
-              <div class="card card-success">
+            <div class="card card-success">
               <div class="card-header">
                 <h3 class="card-title">Leitos</h3>
               </div>
@@ -75,58 +73,45 @@ abre_conexao()
                     </tr>
                   </thead>
                   <tbody>
-              
-				  <%
-          sqlstmt = "SELECT  U.unidade, L.codigo, L.leito, L.status FROM leitos L LEFT JOIN unidades U ON L.cod_unidade = U.codigo ORDER BY U.unidade"
-          set rsquery = conn.execute(sqlstmt)
-          
-				  
-				  while not rsquery.eof
-				  %>
-					<tr>
-						<td><%response.write rsquery("unidade")%></td>
-						<td><%response.write rsquery("leito")%></td>
-						<td><%response.write rsquery("status")%></td>
-						<td><a href="leito-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
-					</tr>
-          
-				  <%
-				  rsquery.movenext
-				  Response.Flush
-				  Response.clear
-				  wend
-				  %>
-        </tbody>
+                    <%
+                    sqlstmt = "SELECT  U.unidade, L.codigo, L.leito, L.status FROM leitos L LEFT JOIN unidades U ON L.cod_unidade = U.codigo ORDER BY U.unidade"
+                    set rsquery = conn.execute(sqlstmt)
+                    
+                    while not rsquery.eof
+                    %>
+                    <tr>
+                      <td><%response.write rsquery("unidade")%></td>
+                      <td><%response.write rsquery("leito")%></td>
+                      <td><%response.write rsquery("status")%></td>
+                      <td><a href="leito-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
+                    </tr>
+                    
+                    <%
+                    rsquery.movenext
+                    Response.Flush
+                    Response.clear
+                    wend
+                    %>
+                  </tbody>
                 </table>
-              </div>
-              <!-- /.card-body -->
-               </div>
-            </div>
-            <!-- /.card -->
-          </div>
-          <!-- /.col -->
-        </div>
-        <!-- /.row -->
-      </div>
-      <!-- /.container-fluid -->
+              </div> 
+            </div> 
+          </div> 
+        </div> 
+      </div> 
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
-  
-<!--#INCLUDE file="footer.asp" -->
 
-<%
-fecha_conexao()
-%>
+  <!--#INCLUDE file="footer.asp" -->
 
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <%
+  fecha_conexao()
+  %>
+ 
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+
 </div>
-<!-- ./wrapper -->
+
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>

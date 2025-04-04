@@ -8,7 +8,7 @@
   <title>HFB WEB | Perfil Incluir</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -37,17 +37,15 @@
     }
     </script>
 
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -60,18 +58,17 @@ abre_conexao()
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Perfil</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
+			        <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
         </div>
-      </div><!-- /.container-fluid -->
+      </div>
     </section>
 
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
+        <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Inclusão</h3>
           </div>
@@ -84,35 +81,23 @@ abre_conexao()
                      <label for="queixa">Perfil</label>
                       <input id="queixa" type="text" class="rcbfocus form-control" placeholder="Digite o perfil" name="perfil" 
                         oninput="this.value = this.value.replace(/[a-z]/g, c => c.toUpperCase())">
-                        </div>
-                        
-                      <div class="col-md-1" style="top: 30px;"  align="right">
+                  </div>
+                  <div class="col-md-1" style="top: 30px;"  align="right">
                     <button onclick="lancarPerfil();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>
               </div>
             </div>
-          </form>
-            <!-- /.row -->
+          </form> 
         </div>
-        <!-- /.card -->
-          </div>
-      </div>
-      <!-- /.container-fluid -->
+      </div> 
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+ 
 </div>
-<!-- ./wrapper -->
-
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
@@ -121,10 +106,8 @@ abre_conexao()
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->

@@ -31,8 +31,6 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
-
-
   
   <script language="JavaScript">
 
@@ -48,13 +46,13 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
+  
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -73,130 +71,121 @@ abre_conexao()
         </div>
       </div><!-- /.container-fluid -->
     </section>
-   <!-- Main content -->
-<section class="content">
-  <div class="container-fluid">
-    <div class="card card-default">
-      <div class="card card-success">
-        <div class="card-header">
-          <h3 class="card-title">Inclusão</h3>
-        </div>
-        <!-- /.card-header -->
-        <div class="card-body">
-          <form name="form" method="post">
-            <div class="row">
-              <div class="col-md-6">
-                <div class="form-group">
-                  <label for="nome">NOME</label>
-                  <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required/>
-                </div>
-              </div>
-          
-              <div class="col-md-2">
-                <div class="form-group">
-                  <label for="cpf">CPF</label>
-                  <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" required/>
-                </div>
-              </div>
-              
-              <div class="col-md-2">
-                <div class="form-group">
-                  <label for="coren">COREN</label>
-                  <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" required/>
-                </div>
-              </div>
-              <!-- Campo CRM -->
-              <div class="col-md-2">
-                <div class="form-group">
-                  <label for="crm">CRM</label>
-                  <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" required/>
-                </div>
-              </div>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+        <div class="card card-default">
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">Inclusão</h3>
             </div>
-            
-            <div class="row">
-              <!-- Campo USUÁRIO -->
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="usuario">USUÁRIO</label>
-                  <input id="usuario" type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" required/>
-                </div>
-              </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <form name="form" method="post">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="nome">NOME</label>
+                      <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required/>
+                    </div>
+                  </div>
               
-              <div class="col-md-4">
-                <div class="form-group">
-                  <label for="email">EMAIL</label>
-                  <input id="email" type="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" required/>
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="cpf">CPF</label>
+                      <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" required/>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="coren">COREN</label>
+                      <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" required/>
+                    </div>
+                  </div>
+                  <!-- Campo CRM -->
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="crm">CRM</label>
+                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" required/>
+                    </div>
+                  </div>
                 </div>
-              </div>
-             
-              <div class="col-md-2">
-                <div class="form-group">
-                  <label for="senha">SENHA</label>
-                  <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha" required/>
+                
+                <div class="row">
+                  <!-- Campo USUÁRIO -->
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="usuario">USUÁRIO</label>
+                      <input id="usuario" type="text" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" required/>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="email">EMAIL</label>
+                      <input id="email" type="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" required/>
+                    </div>
+                  </div>
+                
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="senha">SENHA</label>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha" required/>
+                    </div>
+                  </div>
+                  <!-- Campo PERFIL -->
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="perfil">PERFIL</label><br>
+                      <select class="form-control" name="codigo_perfil">
+                          <option></option>
+                          <%
+                          sqlstmt = "select codigo, perfil from usuario_perfil order by perfil"
+                          set rsquery1 = conn.execute(sqlstmt)
+                          
+                          while not rsquery1.eof
+                          %>
+                            <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("perfil")%></option>
+                          <%
+                          rsquery1.movenext
+                          wend
+                          %>
+                      </select>       
+                    </div>
+                  </div>
                 </div>
-              </div>
-              <!-- Campo PERFIL -->
-              <div class="col-md-2">
-                <div class="form-group">
-                  <label for="perfil">PERFIL</label><br>
-                   <select class="form-control" name="codigo_perfil">
-                      <option></option>
-                      <%
-                      sqlstmt = "select codigo, perfil from usuario_perfil order by perfil"
-                      set rsquery1 = conn.execute(sqlstmt)
-                      
-                      while not rsquery1.eof
-                      %>
-                        <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("perfil")%></option>
-                      <%
-                      rsquery1.movenext
-                      wend
-                      %>
-									</select>       
-               </div>
-             </div>
+                  
+                <div class="row" >
+                  <!-- Campo ADMINISTRADOR -->
+                  <div style="top:30px;" class="col-md-2">
+                    <div class="form-group">
+                      <input type="checkbox" name="adm" id="adm" />
+                      <label for="adm">ADMINISTRADOR</label>                
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Botão de Inclusão -->
+                <div class="row">
+                  <div class="col-md-12" align="right">
+                    <button onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+                  </div>
+                </div>
+              </form>
+            </div>
           </div>
-            
-            <div class="row" >
-              <!-- Campo ADMINISTRADOR -->
-              <div style="top:30px;" class="col-md-2">
-                <div class="form-group">
-                  <input type="checkbox" name="adm" id="adm" />
-                  <label for="adm">ADMINISTRADOR</label>                
-                </div>
-              </div>
-            </div>
-
-            <!-- Botão de Inclusão -->
-            <div class="row">
-              <div class="col-md-12" align="right">
-                <button onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
-              </div>
-            </div>
-          </form>
-          <!-- /.row -->
         </div>
-        <!-- /.card-body -->
-      </div>
-      <!-- /.card -->
-    </div>
-    <!-- /.container-fluid -->
+      </div>  
+   </section>
   </div>
-</section>
-
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  
+  <!--#INCLUDE file="footer.asp" -->
+ 
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+ 
 </div>
-<!-- ./wrapper -->
+
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -223,7 +212,6 @@ abre_conexao()
 <script src="plugins/dropzone/min/dropzone.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->
@@ -357,8 +345,6 @@ abre_conexao()
       }
   }
 </script>
-
-
 
 <%
 fecha_conexao()

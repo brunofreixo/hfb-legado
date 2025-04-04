@@ -8,7 +8,7 @@
   <title>HFB WEB | Origens Incluir</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">  
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">  
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -37,15 +37,14 @@
     }
     </script>
 
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
@@ -60,7 +59,7 @@ abre_conexao()
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Origem</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
+			        <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
         </div>
@@ -70,48 +69,35 @@ abre_conexao()
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
+        <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Inclusão</h3>
           </div>
           <!-- /.card-header -->
           <div class="card-body">
-            <form name="form" method="post">
-				  <div class="col-md-12 colum">
-						<div class="row">
-                            <div class="col-md-6">
-                               <label>Origens</label><br>
-                              <input  type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="origem" required>							
-                            </div>
-							<div class="col-md-6" style="top: 30px;" align="right">
-								<button  onclick="lancarOrigens();" class="btn btn-info">Incluir</button>
-							</div>
+          <form name="form" method="post">
+            <div class="col-md-12 colum">
+              <div class="row">
+                <div class="col-md-6">
+                    <label>Origens</label><br>
+                  <input  type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="origem" required>							
+                </div>
+                <div class="col-md-6" style="top: 30px;" align="right">
+                  <button  onclick="lancarOrigens();" class="btn btn-info">Incluir</button>
+                </div>
+              </div>
             </div>
-          </div>
-			</form>
-            <!-- /.row -->
-
-          </div>
-          <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
-</div>
-      </div>
-      <!-- /.container-fluid -->
+			    </form>
+        </div> 
+      </div> 
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -121,7 +107,6 @@ abre_conexao()
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
@@ -177,25 +162,19 @@ function validarData() {
         return false;
     }
 
-    
     // Extrai o dia, mês e ano da Data 
     var partesData = dataInput.split('/');
     var dia = parseInt(partesData[0], 10);
     var mes = parseInt(partesData[1], 10) - 1;  // Meses começam do 0 (janeiro)
     var ano = parseInt(partesData[2], 10);
-
     // Cria objetos Date para Data Início e Data 
     var data = new Date(ano, mes, dia);
-
-  
 
     // Verifica se a Data  é válida
     if (data.getDate() !== dia || data.getMonth() !== mes || data.getFullYear() !== ano) {
         alert("Data inválida.");
         return false;
     }
-
-
 
     return true; // Se tudo estiver ok, retorna true para continuar com o envio do formulário
 }
@@ -219,7 +198,6 @@ document.querySelector("form[name='form']").onsubmit = function(event) {
             }
             return cpf;
         }
-
         function aplicarMascaraCPF(input) {
             input.value = formatarCPF(input.value);
         }

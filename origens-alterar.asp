@@ -8,7 +8,7 @@
   <title>HFB WEB | Queixas Alterar</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -37,7 +37,6 @@
     }
     </script>
 
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
@@ -47,8 +46,8 @@
     sqlstmt = "select * from origens where codigo=" & request("pid")
     set rsquery = conn.execute(sqlstmt)
     %>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
@@ -63,22 +62,18 @@
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">origens</li>
-			  <li class="breadcrumb-item active">Alterar</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
       </div><!-- /.container-fluid -->
     </section>
-
-    <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
+        <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Alterar</h3>
           </div>
-          <!-- /.card-header -->
           <div class="card-body">
           <form name="form" method="post">
             <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
@@ -93,27 +88,17 @@
                   </div>
                 </div>
               </div>
-            </div>
-          </form>
-            <!-- /.row -->
+          </form> 
         </div>
-        <!-- /.card -->
-          </div>
       </div>
-      <!-- /.container-fluid -->
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>

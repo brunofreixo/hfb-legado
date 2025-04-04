@@ -22,14 +22,13 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-<!--#INCLUDE file="aside.asp" -->
-
-  <!-- Content Wrapper. Contains page content -->
+  
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -37,7 +36,6 @@ abre_conexao()
         <div class="row mb-2">
           <div class="col-sm-9">
             <h1>Especialidades</h1>
-           
           </div>
           <div class="col-sm-3">
             <ol class="breadcrumb float-sm-right">
@@ -45,24 +43,21 @@ abre_conexao()
               <li class="breadcrumb-item active">Especialidades</li>
             </ol>
           </div>
-		  <div class="col-sm-12" align="right">
-			<form action="especialidade-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir</button>
-			</form>
-		  </div>
+          <div class="col-sm-12" align="right">
+            <form action="especialidade-incluir.asp" method="post">
+              <button type="submit" class="btn btn-info">Incluir</button>
+            </form>
+          </div>
         </div>
-      </div><!-- /.container-fluid -->
-    </section>
+      </div>
+    </section>'
 
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
         <div class="row">
           <div class="col-12">
-
-            <div class="card">
-              <div class="card card-success">
-
+            <div class="card card-success">
               <div class="card-header">
                 <h3 class="card-title">Especialidades</h3>
               </div>
@@ -76,65 +71,53 @@ abre_conexao()
                     </tr>
                   </thead>
                   <tbody>
-				  <%
-				  sqlstmt = "SELECT status, codigo, especialidade  FROM especialidades ORDER BY especialidade "
-				  set rsquery = conn.execute(sqlstmt)
-				  
-				   while not rsquery.eof
-				  
-				  if rsquery("status") = "ATIVO" then
-					cor = "green"
-					statu = "INATIVO"
-				  else
-				    cor = "red"
-					statu = "ATIVO"
-				  end if
-				  
-				  %>
-					<tr>
-					  <td><%response.write rsquery("especialidade")%></td>
-            <td>
-              <a href="especialidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-              <a href="especialidade-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
-            </td>
-					</tr>
-				  <%
-				  rsquery.movenext
-				  Response.Flush
-				  Response.clear
-				  wend
-				  %>
-        </tbody>
+                    <%
+                    sqlstmt = "SELECT status, codigo, especialidade  FROM especialidades ORDER BY especialidade "
+                    set rsquery = conn.execute(sqlstmt)
+                    
+                    while not rsquery.eof
+                    
+                    if rsquery("status") = "ATIVO" then
+                    cor = "green"
+                    statu = "INATIVO"
+                    else
+                      cor = "red"
+                    statu = "ATIVO"
+                    end if
+                    
+                    %>
+                    <tr>
+                      <td><%response.write rsquery("especialidade")%></td>
+                      <td>
+                        <a href="especialidade-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+                        <a href="especialidade-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
+                      </td>
+                    </tr>
+                    <%
+                    rsquery.movenext
+                    Response.Flush
+                    Response.clear
+                    wend
+                    %>
+                  </tbody>
                 </table>
-              </div>
-              <!-- /.card-body -->
-            </div>
-            <!-- /.card -->
-             </div>
+              </div> 
+            </div> 
           </div>
-          <!-- /.col -->
         </div>
-        <!-- /.row -->
       </div>
-      <!-- /.container-fluid -->
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
   
-<!--#INCLUDE file="footer.asp" -->
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
+</div>
 
 <%
 fecha_conexao()
 %>
-
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
-</div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -202,16 +185,6 @@ fecha_conexao()
         .search(this.value)
         .draw();
     });
-
-    // $('#example2').DataTable({
-    //   "paging": true,
-    //   "lengthChange": false,
-    //   "searching": true,
-    //   "ordering": true,
-    //   "info": true,
-    //   "autoWidth": false,
-    //   "responsive": true,
-    // });
   });
 </script>
 </body>

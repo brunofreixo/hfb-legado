@@ -48,115 +48,104 @@ function lancarDispensacao()
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
+    <%
+    abre_conexao()
 
-sqlstmt = "select * from usuarios where codigo=" & request("pid")
-set rsquery = conn.execute(sqlstmt)
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+    sqlstmt = "select * from usuarios where codigo=" & request("pid")
+    set rsquery = conn.execute(sqlstmt)
+    %>
+    <!--#INCLUDE file="nav.asp" -->
+    <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-   <section class="content">
-    <div class="container-fluid">
-        <div class="card card-success">
-            <div class="card-header">
-                <h3 class="card-title">Alteração</h3>
+    <div class="content-wrapper">
+        <section class="content">
+            <div class="container-fluid">
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h3 class="card-title">Alteração</h3>
+                    </div>
+                    <div class="card-body">
+                        <form name="form" method="post">
+                            <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                            
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <label for="nome">Nome</label>
+                                    <input type="text" id="nome" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="cpf">CPF</label>
+                                    <input type="text" id="cpf" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="coren">COREM</label>
+                                    <input type="text" id="coren" class="rcbfocus form-control" placeholder="Digite seu COREM" name="coren" oninput="formatarCOREN(this)" value="<%response.write FormatCOREN(rsquery("coren"))%>"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="crm">CRM</label>
+                                    <input type="text" id="crm" class="rcbfocus form-control" placeholder="Digite seu CRM" name="crm" oninput="formatarCRM(this)" value="<%response.write FormatCRM(rsquery("crm"))%>"/>
+                                </div>
+                            </div>
+                            
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-4">
+                                    <label for="usuario">Usuário</label>
+                                    <input type="text" id="usuario" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" value="<%response.write rsquery("usuario")%>"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="email">Email</label>
+                                    <input type="text" id="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" value="<%response.write rsquery("email")%>"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="senha">Nova Senha</label>
+                                    <input type="password" id="senha" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="senhanova">Confirme Senha</label>
+                                    <input type="password" id="senhanova" class="rcbfocus form-control" placeholder="Confirme sua senha" name="senhanova"/>
+                                </div>
+                            </div>
+                            <div class="row g-3 mt-2">
+                                <div class="col-md-2">
+                                    <label for="perfil">Perfil</label>
+                                        <select class="form-control" name="cod_perfil">
+                                        <option value="0"></option>
+                                        <%
+                                        sqlstmt = "select * from usuario_perfil"
+                                        set rsquery1 = conn.execute(sqlstmt)
+
+                                        while not rsquery1.eof
+                                        %>
+                                        <option <% if rsquery("codigo_perfil") = rsquery1("codigo")  then response.write "selected" end if%>><%response.write rsquery1("perfil")%></option>
+                                        <%
+                                        rsquery1.movenext
+                                        wend
+                                        %>
+                                    </select>
+                                </div>
+                                <div style="top:30px;" class="col-md-3  ">
+                                    <input type="checkbox" id="adm" name="adm" <% if rsquery("adm") = "S" then response.Write "checked" end if %> />
+                                    <label for="adm" class="ms-2">Administrador</label>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-12" align="right">
+                                    <button type="submit" class="btn btn-info">Alterar</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
-            <div class="card-body">
-                <form name="form" method="post">
-                    <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-                    
-                    <div class="row g-3">
-                        <div class="col-md-5">
-                            <label for="nome">Nome</label>
-                            <input type="text" id="nome" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>"/>
-                        </div>
-                        <div class="col-md-2">
-                            <label for="cpf">CPF</label>
-                            <input type="text" id="cpf" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
-                        </div>
-                        <div class="col-md-2">
-                            <label for="coren">COREM</label>
-                            <input type="text" id="coren" class="rcbfocus form-control" placeholder="Digite seu COREM" name="coren" oninput="formatarCOREN(this)" value="<%response.write FormatCOREN(rsquery("coren"))%>"/>
-                        </div>
-                        <div class="col-md-2">
-                            <label for="crm">CRM</label>
-                            <input type="text" id="crm" class="rcbfocus form-control" placeholder="Digite seu CRM" name="crm" oninput="formatarCRM(this)" value="<%response.write FormatCRM(rsquery("crm"))%>"/>
-                        </div>
-                    </div>
-                    
-                    <div class="row g-3 mt-2">
-                        <div class="col-md-4">
-                            <label for="usuario">Usuário</label>
-                            <input type="text" id="usuario" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" value="<%response.write rsquery("usuario")%>"/>
-                        </div>
-                        <div class="col-md-4">
-                            <label for="email">Email</label>
-                            <input type="text" id="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" value="<%response.write rsquery("email")%>"/>
-                        </div>
-                        <div class="col-md-2">
-                            <label for="senha">Nova Senha</label>
-                            <input type="password" id="senha" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
-                        </div>
-                        <div class="col-md-2">
-                            <label for="senhanova">Confirme Senha</label>
-                            <input type="password" id="senhanova" class="rcbfocus form-control" placeholder="Confirme sua senha" name="senhanova"/>
-                        </div>
-                    </div>
-                    <div class="row g-3 mt-2">
-                        <div class="col-md-2">
-                            <label for="perfil">Perfil</label>
-                                <select class="form-control" name="cod_perfil">
-                                <option value="0"></option>
-                                <%
-                                sqlstmt = "select * from usuario_perfil"
-                                set rsquery1 = conn.execute(sqlstmt)
-
-                                while not rsquery1.eof
-                                %>
-                                 <option <% if rsquery("codigo_perfil") = rsquery1("codigo")  then response.write "selected" end if%>><%response.write rsquery1("perfil")%></option>
-                                <%
-                                rsquery1.movenext
-                                wend
-                                %>
-                            </select>
-                        
-                        </div>
-                        <div style="top:30px;" class="col-md-3  ">
-                            <input type="checkbox" id="adm" name="adm" <% if rsquery("adm") = "S" then response.Write "checked" end if %> />
-                            <label for="adm" class="ms-2">Administrador</label>
-                        </div>
-                    </div>
-                    
-                    <div class="row mt-3">
-                       <div class="col-md-12" align="right">
-                            <button type="submit" class="btn btn-info">Alterar</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
+        </section>
     </div>
-</section>
 
+    <!--#INCLUDE file="footer.asp" -->
 
+  <aside class="control-sidebar control-sidebar-dark"></aside>
 
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
 </div>
-<!-- ./wrapper -->
+
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>

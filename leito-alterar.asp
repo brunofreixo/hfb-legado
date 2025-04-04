@@ -8,7 +8,7 @@
   <title>HFB WEB | Leito Alterar</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -41,16 +41,16 @@ function lancarLeito()
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
+  <%
+  abre_conexao()
 
-sqlstmt = "select * from leitos where codigo=" & request("pid")
-set rsquery = conn.execute(sqlstmt)
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  sqlstmt = "select * from leitos where codigo=" & request("pid")
+  set rsquery = conn.execute(sqlstmt)
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
+
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->
     <section class="content-header">
@@ -63,7 +63,7 @@ set rsquery = conn.execute(sqlstmt)
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Leitos</li>
-			  <li class="breadcrumb-item active">Alterar</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
@@ -73,74 +73,63 @@ set rsquery = conn.execute(sqlstmt)
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
+        <div class="card card-success">
           <div class="card-header">
             <h3 class="card-title">Alterar</h3>
           </div>
           <!-- /.card-header -->
           <div class="card-body">
             <form name="form" method="post">
-				<div class="col-md-12">
-					<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-					<div class="row">
-						<div class="col-md-4">
-							<label>UNIDADE</label><br>
-							<select class="form-control campoDefault select2" style="width: 100%;" name="cod_unidade">
-								<option value="">-- Selecione o Status --</option>
-								<%
-								sqlstmt1 = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
-								set rsquery1 = conn.execute(sqlstmt1)
-								
-								While Not rsquery1.EOF
-								%>
-									<option value="<%= rsquery1("codigo") %>" <% if rsquery("cod_unidade") = rsquery1("codigo") then response.write "selected" end if %>><%= rsquery1("unidade") %></option>
-								<%
-								rsquery1.MoveNext
-								wend
-								%>
-							</select>	
-						</div>
-						<div class="col-md-4">
-							<label>Leito</label><br>
-                            <input id="inputQuantidade" type="text" class="rcbfocus form-control"  name="Leito" value="<%response.write rsquery("leito")%>"  />                
-                        </div>
-                     <div class="col-md-3">
-                                <label>STATUS</label>
-                                 <select type="text" class="rcbfocus form-control" id="status"  name="status" required > 
-                                <option>-- Selecione o Status --</option>
-                                <option>LIVRE</option>
-                                <option>OCUPADO</option>
-                                <option>RESERVADO</option>
-                                <option>INDISPONIVEL</option>
-                              </select>
-							</div>
-						<div class="col-md-1" style="top: 30px;" align="right">
-							<button onclick="lancarLeito();" class="btn btn-info">Alterar</button>
-						</div>
-					</div>
-				</div>
-			</form>
-            <!-- /.row -->
-
-          </div>
-          <!-- /.card-body -->
-        </div>
-        <!-- /.card -->
-          </div>
-      </div>
-      <!-- /.container-fluid -->
+              <div class="col-md-12">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                <div class="row">
+                  <div class="col-md-4">
+                    <label>UNIDADE</label><br>
+                    <select class="form-control campoDefault select2" style="width: 100%;" name="cod_unidade">
+                      <option value="">-- Selecione o Status --</option>
+                      <%
+                      sqlstmt1 = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
+                      set rsquery1 = conn.execute(sqlstmt1)
+                      
+                      While Not rsquery1.EOF
+                      %>
+                        <option value="<%= rsquery1("codigo") %>" <% if rsquery("cod_unidade") = rsquery1("codigo") then response.write "selected" end if %>><%= rsquery1("unidade") %></option>
+                      <%
+                      rsquery1.MoveNext
+                      wend
+                      %>
+                    </select>	
+                  </div>
+                  <div class="col-md-4">
+                    <label>Leito</label><br>
+                    <input id="inputQuantidade" type="text" class="rcbfocus form-control"  name="Leito" value="<%response.write rsquery("leito")%>"  />                
+                  </div>
+                  <div class="col-md-3">
+                    <label>STATUS</label>
+                    <select type="text" class="rcbfocus form-control" id="status"  name="status" required > 
+                      <option>-- Selecione o Status --</option>
+                      <option>LIVRE</option>
+                      <option>OCUPADO</option>
+                      <option>RESERVADO</option>
+                      <option>INDISPONIVEL</option>
+                    </select>
+                  </div>
+                  <div class="col-md-1" style="top: 30px;" align="right">
+                    <button onclick="lancarLeito();" class="btn btn-info">Alterar</button>
+                  </div>
+                </div>
+              </div>
+			      </form>   
+          </div> 
+        </div> 
+      </div> 
     </section>
-    <!-- /.content -->
   </div>
-  <!-- /.content-wrapper -->
-
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
 </div>
 <!-- ./wrapper -->
 
@@ -152,10 +141,8 @@ set rsquery = conn.execute(sqlstmt)
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->

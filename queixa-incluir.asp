@@ -41,75 +41,65 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1>Incluir Queixas</h1>
-          </div>
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Queixas</li>
-			  <li class="breadcrumb-item active">Inclusão</li>
-            </ol>
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+      <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1>Incluir Queixas</h1>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item">Home</li>
+                <li class="breadcrumb-item active">Queixas</li>
+                <li class="breadcrumb-item active">Inclusão</li>
+              </ol>
+            </div>
           </div>
         </div>
-      </div><!-- /.container-fluid -->
-    </section>
+      </section>
 
-    <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="card card-default">
+      <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
           <div class="card card-success">
-          <div class="card-header">
-            <h3 class="card-title">Inclusão</h3>
-          </div>
-          <!-- /.card-header -->
-          <form name="form" method="post">
-            <div class="card-body">
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-md-3">
-                     <label for="queixa">Queixa</label>
-                      <input id="queixa" type="text" class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" 
-                        oninput="this.value = this.value.replace(/[a-z]/g, c => c.toUpperCase())">
-                        </div>
-                        
-                      <div class="col-md-1" style="top: 30px;"  align="right">
-                    <button onclick="lancarQueixa();" class="btn btn-info">Incluir</button>
+            <div class="card-header">
+              <h3 class="card-title">Inclusão</h3>
+            </div>
+            <!-- /.card-header -->
+            <form name="form" method="post">
+              <div class="card-body">
+                <div class="col-md-12">
+                  <div class="row">
+                    <div class="col-md-3">
+                      <label for="queixa">Queixa</label>
+                        <input id="queixa" type="text" class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" 
+                          oninput="this.value = this.value.replace(/[a-z]/g, c => c.toUpperCase())">
+                    </div>
+                    <div class="col-md-1" style="top: 30px;"  align="right">
+                      <button onclick="lancarQueixa();" class="btn btn-info">Incluir</button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </form>
-            <!-- /.row -->
-        </div>
-        <!-- /.card -->
+            </form>
           </div>
-      </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
+        </div>
+      </section>
+    </div>
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+  
 </div>
 <!-- ./wrapper -->
 
@@ -121,7 +111,6 @@ abre_conexao()
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 

@@ -8,7 +8,7 @@
   <title>HFB WEB | Queixas Alterar</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -47,73 +47,62 @@
     sqlstmt = "select * from queixa_principal where codigo=" & request("pid")
     set rsquery = conn.execute(sqlstmt)
     %>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+    <!--#INCLUDE file="nav.asp" -->
+    <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-6">
-            <h1>Alterar Queixas</h1>
-          </div>
-          <div class="col-sm-6">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Queixas</li>
-			  <li class="breadcrumb-item active">Alterar</li>
-            </ol>
-          </div>
-        </div>
-      </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="card card-default">
-          <div class="card card-success">
-          <div class="card-header">
-            <h3 class="card-title">Alterar</h3>
-          </div>
-          <!-- /.card-header -->
-          <div class="card-body">
-          <form name="form" method="post">
-            <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-md-3">
-                    <label>Queixa</label>
-                    <input  type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" value="<%response.write rsquery("queixa")%>" />
-                  </div>
-                  <div class="col-md-1" style="top: 30px;"  align="right">
-                    <button onclick="lancarQueixa();" class="btn btn-info">Alterar</button>
-                  </div>
-                </div>
-              </div>
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1>Alterar Queixas</h1>
             </div>
-          </form>
-            <!-- /.row -->
-        </div>
-        <!-- /.card -->
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item">Home</li>
+                <li class="breadcrumb-item active">Queixas</li>
+                <li class="breadcrumb-item active">Alterar</li>
+              </ol>
+            </div>
           </div>
-      </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
+        </div><!-- /.container-fluid -->
+      </section>
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+      <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">Alterar</h3>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <form name="form" method="post">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <label>Queixa</label>
+                        <input  type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a queixa" name="queixa" value="<%response.write rsquery("queixa")%>" />
+                      </div>
+                      <div class="col-md-1" style="top: 30px;"  align="right">
+                        <button onclick="lancarQueixa();" class="btn btn-info">Alterar</button>
+                      </div>
+                    </div>
+                  </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -123,7 +112,6 @@
 <script src="plugins/select2/js/select2.full.min.js"></script>
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
-
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 

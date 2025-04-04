@@ -22,122 +22,107 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-<!--#INCLUDE file="aside.asp" -->
-
-  <!-- Content Wrapper. Contains page content -->
-  <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
-    <section class="content-header">
-      <div class="container-fluid">
-        <div class="row mb-2">
-          <div class="col-sm-9">
-            <h1>Procedimentos</h1>
-          </div>
-          <div class="col-sm-3">
-            <ol class="breadcrumb float-sm-right">
-              <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Procedimentos</li>
-            </ol>
-          </div>
-		  <div class="col-sm-12" align="right">
-			<form action="procedimento-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir</button>
-			</form>
-		  </div>
-        </div>
-      </div><!-- /.container-fluid -->
-    </section>
-
-    <!-- Main content -->
-    <section class="content">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-12">
-
-            <div class="card">
-              <div class="card card-success">
-
-              <div class="card-header">
-                <h3 class="card-title">Procedimentos</h3>
-              </div>
-              <!-- /.card-header -->
-              <div class="card-body">
-                <table id="example1" class="table table-bordered table-striped">
-                  <thead>
-                    <tr>
-                      <th>TIPO</th>
-                      <th>NOME</th>
-                      <th>PRAZO</th>
-                      <th>DETALHES</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-				  <%
-          sqlstmt = "SELECT status, codigo, nome, tipo, prazo FROM procedimentos "
-				  set rsquery = conn.execute(sqlstmt)
-				  
-				   while not rsquery.eof
-				  
-				  if rsquery("status") = "ATIVO" then
-					cor = "green"
-					statu = "INATIVO"
-				  else
-				    cor = "red"
-					statu = "ATIVO"
-				  end if
-				  
-				  %>
-					<tr>
-            <td><%response.write rsquery("tipo")%></td>
-					  <td><%response.write rsquery("nome")%></td>
-            <td><%response.write rsquery("prazo")%>  Hora(s)</td>
-            <td>
-              <a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-              <a href="procedimento-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
-            </td>
-					</tr>
-				  <%
-				  rsquery.movenext
-				  Response.Flush
-				  Response.clear
-				  wend
-				  %>
-        </tbody>
-                </table>
-              </div>
-              <!-- /.card-body -->
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+      <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-9">
+              <h1>Procedimentos</h1>
             </div>
-            <!-- /.card -->
-             </div>
+            <div class="col-sm-3">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item">Home</li>
+                <li class="breadcrumb-item active">Procedimentos</li>
+              </ol>
+            </div>
+            <div class="col-sm-12" align="right">
+              <form action="procedimento-incluir.asp" method="post">
+                <button type="submit" class="btn btn-info">Incluir</button>
+              </form>
+            </div>
           </div>
-          <!-- /.col -->
-        </div>
-        <!-- /.row -->
-      </div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
-  
-<!--#INCLUDE file="footer.asp" -->
+        </div><!-- /.container-fluid -->
+      </section>
 
-<%
-fecha_conexao()
-%>
+      <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-12">
+              <div class="card card-success">
+                <div class="card-header">
+                  <h3 class="card-title">Procedimentos</h3>
+                </div>
+                <!-- /.card-header -->
+                <div class="card-body">
+                  <table id="example1" class="table table-bordered table-striped">
+                    <thead>
+                      <tr>
+                        <th>TIPO</th>
+                        <th>NOME</th>
+                        <th>PRAZO</th>
+                        <th>DETALHES</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <%
+                      sqlstmt = "SELECT status, codigo, nome, tipo, prazo FROM procedimentos "
+                      set rsquery = conn.execute(sqlstmt)
+                      
+                      while not rsquery.eof
+                      
+                      if rsquery("status") = "ATIVO" then
+                      cor = "green"
+                      statu = "INATIVO"
+                      else
+                        cor = "red"
+                      statu = "ATIVO"
+                      end if
+                      
+                      %>
+                      <tr>
+                        <td><%response.write rsquery("tipo")%></td>
+                        <td><%response.write rsquery("nome")%></td>
+                        <td><%response.write rsquery("prazo")%>  Hora(s)</td>
+                        <td>
+                          <a href="procedimento-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+                          <a href="procedimento-alterar-alterado.asp?pid=<%response.write rsquery("codigo")%>&status=<%response.write statu%>" style="color:<%response.write cor%>;"><i class="fas fa-circle"></i></a>
+                        </td>
+                      </tr>
+                      <%
+                      rsquery.movenext
+                      Response.Flush
+                      Response.clear
+                      wend
+                      %>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  
+  <!--#INCLUDE file="footer.asp" -->
+
+  <%
+  fecha_conexao()
+  %>
 
   <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
+  <aside class="control-sidebar control-sidebar-dark"></aside>
   <!-- /.control-sidebar -->
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -206,15 +191,6 @@ fecha_conexao()
         .draw();
     });
 
-    // $('#example2').DataTable({
-    //   "paging": true,
-    //   "lengthChange": false,
-    //   "searching": true,
-    //   "ordering": true,
-    //   "info": true,
-    //   "autoWidth": false,
-    //   "responsive": true,
-    // });
   });
 </script>
 </body>
