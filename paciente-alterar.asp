@@ -8,7 +8,7 @@
   <title>HFB WEB | Paciente Alterar</title>
 
     <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
@@ -69,18 +69,16 @@ function lancarPaciente()
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
+  <%
+  abre_conexao()
 
-sqlstmt = "select * from pacientes where codigo=" & request("pid")
-set rsquery = conn.execute(sqlstmt)
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  sqlstmt = "select * from pacientes where codigo=" & request("pid")
+  set rsquery = conn.execute(sqlstmt)
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
-    <!-- Content Header (Page header) -->
     <section class="content-header">
       <div class="container-fluid">
         <div class="row mb-2">
@@ -91,42 +89,41 @@ set rsquery = conn.execute(sqlstmt)
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Paciente</li>
-			  <li class="breadcrumb-item active">Alterar</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
-      </div><!-- /.container-fluid -->
+      </div>
     </section>
 
     <!-- Main content -->
     <section class="content">
-		<div class="container-fluid">
+		  <div class="container-fluid">
 				<div class="card card-success">
 					<div class="card-header">
 						<h3 class="card-title">Alteração</h3>
 					</div>
-
 				   <%
 				 ' Função para formatar o telefone
 					Function formata(telefone)
-                   ' Se telefone for Null, transforma em string vazia para evitar erro
-                   If IsNull(telefone) Then telefone = ""
+          ' Se telefone for Null, transforma em string vazia para evitar erro
+          If IsNull(telefone) Then telefone = ""
 
-                   ' Remove espaços extras
-                   telefone = Replace(telefone, " ", "")
+          ' Remove espaços extras
+          telefone = Replace(telefone, " ", "")
 
-                  ' Verifica se o telefone tem o formato correto (contando os números)
-                  If Len(telefone) = 11 Then
-                  ' Formata o telefone como (DDD) XXXXX-XXXX
-                  formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
-                   ElseIf Len(telefone) = 10 Then
-                 ' Formata o telefone como (DDD) XXXX-XXXX
-                   formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
-                  Else
-                ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
-                   formata = telefone
-                  End If
-                  End Function
+          ' Verifica se o telefone tem o formato correto (contando os números)
+          If Len(telefone) = 11 Then
+          ' Formata o telefone como (DDD) XXXXX-XXXX
+          formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+            ElseIf Len(telefone) = 10 Then
+          ' Formata o telefone como (DDD) XXXX-XXXX
+            formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
+          Else
+          ' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
+            formata = telefone
+          End If
+          End Function
 
 					' Função para formatar o CPF
 					Function FormatCPF(cpf)
@@ -302,63 +299,54 @@ set rsquery = conn.execute(sqlstmt)
 									</div>
 								</div>
 							</div>
-							<!-- /.row -->
 						</form>
 					</div>
-					<!-- /.card-body -->
 				</div>
-				<!-- /.card -->
 				<div class="card card-success">
 					<div class="card-header">
 						<h3 class="card-title">Registro de Boletim</h3>
 					</div>
-					<div class="card-body">
-						<div class="col-md-12 colum">
-						<%
-						sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida  FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
-						set rsquery = conn.execute(sqlstmt)
-					
-						%>
-							<table class="table table-sm">
-								<tr>
-									<th>Boletim</th>
-									<th>Data e Hora de Entrada</th>
-									<th>Data e Hora do Desfecho</th>
-								</tr>
-								<%
-								while not rsquery.eof
-								%>
-								<tr>
-									<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
-									<td><%response.write rsquery("data_entrada") & " " & rsquery("hora_entrada")%></td>
-									<td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
-								</tr>
-								<%
-								    ultimaDataSaida = rsquery("data_saida")
-								    ultimaHoraSaida = rsquery("hora_saida")
+					  <div class="card-body">
+						  <div class="col-md-12 colum">
+                <%
+                sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida  FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
+                set rsquery = conn.execute(sqlstmt)
+              
+                %>
+                <table class="table table-sm">
+                  <tr>
+                    <th>Boletim</th>
+                    <th>Data e Hora de Entrada</th>
+                    <th>Data e Hora do Desfecho</th>
+                  </tr>
+                  <%
+                  while not rsquery.eof
+                  %>
+                  <tr>
+                    <td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
+                    <td><%response.write rsquery("data_entrada") & " " & rsquery("hora_entrada")%></td>
+                    <td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
+                  </tr>
+                  <%
+                      ultimaDataSaida = rsquery("data_saida")
+                      ultimaHoraSaida = rsquery("hora_saida")
 
-									rsquery.movenext
-								wend
-								%>
-							</table>
-						</div>
-					</div>
-				</div>
-		</div>
-      <!-- /.container-fluid -->
-    </section>
-    <!-- /.content -->
-  </div>
-  <!-- /.content-wrapper -->
+                    rsquery.movenext
+                  wend
+                  %>
+							  </table>
+						  </div>
+					  </div>
+				  </div>
+		    </div>
+      </section>
+    </div>
+  </div>  
 
-<!--#INCLUDE file="footer.asp" -->
-  <!-- Control Sidebar -->
-  <aside class="control-sidebar control-sidebar-dark">
-    <!-- Control sidebar content goes here -->
-  </aside>
-  <!-- /.control-sidebar -->
+  <!--#INCLUDE file="footer.asp" -->
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+
 </div>
-<!-- ./wrapper -->
 
 <script>
   // Função para calcular a idade completa
@@ -478,15 +466,12 @@ set rsquery = conn.execute(sqlstmt)
 
   })
 
-  /* Written by Leonildo Costa Silva (leocsilva@gmail.com). *
-
 </script>
 
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
+
 jQuery(function($){
 	$.datepicker.regional['pt-BR'] = {
 		closeText: 'Fechar',
