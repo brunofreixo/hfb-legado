@@ -29,8 +29,8 @@
       	if(confirm('Deseja finalizar essa operação? Esta operação é irreversível.'))
 		{
 			debugger;
-			document.getElementById("fromTriagemAtendimento").value = localStorage.getItem('fromTriagemAtendimento');
-			document.getElementById("triagemSelecionada").value = localStorage.getItem('triagemSelecionada');
+			document.getElementById("fromAtendimentoAtendimento").value = localStorage.getItem('fromAtendimentoAtendimento');
+			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
 
 			document.form.action = "movimentacao-incluir-grava.asp";
 		}
@@ -202,8 +202,8 @@ classificacao = request.form("classificacao")
 				if cint(paciente) > 0 then
 				%>
 				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
-				<input type="hidden" id="fromTriagemAtendimento" name="fromTriagemAtendimento">
-				<input type="hidden" id="triagemSelecionada" name="triagemSelecionada">
+				<input type="hidden" id="fromAtendimentoAtendimento" name="fromAtendimentoAtendimento">
+				<input type="hidden" id="AtendimentoSelecionada" name="AtendimentoSelecionada">
 			
 				<div class="card card-success">
 					<div class="card-header">

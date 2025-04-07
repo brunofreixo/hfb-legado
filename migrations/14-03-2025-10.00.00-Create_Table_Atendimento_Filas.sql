@@ -1,11 +1,11 @@
-CREATE TABLE triagem_fila_metadados (
+CREATE TABLE atendimento_fila_metadados (
   codigo INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
   nome VARCHAR(255) NOT NULL,
   peso INT NOT NULL,
   codigo_fila_pai INT DEFAULT NULL,
   codigo_unidade_destino INT NOT NULL,
   perfil_de_atendimento INT NOT NULL,
-  FOREIGN KEY (codigo_fila_pai) REFERENCES triagem_fila_metadados(codigo),
+  FOREIGN KEY (codigo_fila_pai) REFERENCES atendimento_fila_metadados(codigo),
   FOREIGN KEY (codigo_unidade_destino) REFERENCES unidades(codigo),
   FOREIGN KEY (perfil_de_atendimento) REFERENCES perfil(codigo)
 );

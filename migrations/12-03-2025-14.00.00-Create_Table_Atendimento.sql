@@ -1,14 +1,14 @@
 -- Tabela que armazena todos os registros de cada MOVIMENTAÇÃO que um paciente nas FILAS.
-CREATE TABLE triagem (
+CREATE TABLE atendimento (
     codigo INT AUTO_INCREMENT PRIMARY KEY,
-    cod_triagem VARCHAR(255), -- codigo do atendimento/triagem
+    cod_atendimento VARCHAR(255), -- codigo do atendimento/atendimento
     cod_paciente INT NOT NULL,
     data VARCHAR(10) NOT NULL, -- dd-MM-YYYY
     hora VARCHAR(8) NOT NULL, -- HH:mm:ss
     cod_fila_atual INT NOT NULL,
     status_na_fila INT NOT NULL DEFAULT 1,
-    FOREIGN KEY (cod_fila_atual) REFERENCES triagem_fila_metadados(codigo),
-    FOREIGN KEY (status_na_fila) REFERENCES triagem_status(codigo)
+    FOREIGN KEY (cod_fila_atual) REFERENCES atendimento_fila_metadados(codigo),
+    FOREIGN KEY (status_na_fila) REFERENCES atendimento_status(codigo)
 );
 
 -- 0 | xpto | 12 | 18-03-2025 | 08:56:00 | 0 | Aguardando            | -- Insert feito quando o paciente chegou no hospital e gerou uma senha no totem

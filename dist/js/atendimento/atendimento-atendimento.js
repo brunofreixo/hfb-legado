@@ -82,7 +82,7 @@ function OnSelectPaciente(){
     if(status_na_fila == "Em Andamento")
     {
         const dadosRegistro = {
-            cod_triagem: atendimentoSelecionado[0],
+            cod_atendimento: atendimentoSelecionado[0],
             cod_paciente: selectedPaciente.id,
             data: pegarDataAtual(),
             hora: pegarHoraAtual(),
@@ -110,7 +110,7 @@ function OnCreatePaciente()
         const atendimentoSelecionado = $("#AtendimentoTable").DataTable().row('.selected').data();
 
         const dadosRegistro = {
-            cod_triagem: atendimentoSelecionado[0],
+            cod_atendimento: atendimentoSelecionado[0],
             cod_paciente: response.data.cod_paciente,
             data: pegarDataAtual(),
             hora: pegarHoraAtual(),
@@ -227,7 +227,7 @@ function initModal() {
 
 // Manipuladores de eventos
 function initEventHandlers() {
-    $('#AtendimentoTable').on("click", "tbody tr", onTriagemClick);
+    $('#AtendimentoTable').on("click", "tbody tr", onatendimentoClick);
     $(document).on('click', '#addNovoPaciente', onAddNewPatientClick);
     $(document).on('click', '#btnVoltarSelecao', onBackToSelectionClick);
 }
@@ -318,7 +318,7 @@ function AtendimentoRecepcao(selecionado) {
     var status = selecionado.data()[6];
     if (status != "Em Andamento") {
         const dadosRegistro = {
-            cod_triagem: selecionado.data()[0],
+            cod_atendimento: selecionado.data()[0],
             data: pegarDataAtual(),
             hora: pegarHoraAtual(),
             cod_fila_atual: 1,
@@ -329,7 +329,7 @@ function AtendimentoRecepcao(selecionado) {
         .then(() => {
             // Armazena os flags para restaurar após recarregar
             localStorage.setItem('abrirModalPaciente', 'true');
-            localStorage.setItem('triagemSelecionada', selecionado.data()[0]);
+            localStorage.setItem('atendimentoSelecionada', selecionado.data()[0]);
             
             window.location.reload();
         })
@@ -345,7 +345,7 @@ function AtendimentoAvaliacaoRisco(selecionado)
     const codPaciente = $(selecionado.node()).data('cod-paciente');
 
     const dadosRegistro = {
-        cod_triagem: selecionado.data()[0],
+        cod_atendimento: selecionado.data()[0],
         cod_paciente: codPaciente,
         data: pegarDataAtual(),
         hora: pegarHoraAtual(),
@@ -356,8 +356,8 @@ function AtendimentoAvaliacaoRisco(selecionado)
     inserirRegistroDeChamada(dadosRegistro)
     .then(() => {
         // Armazena os flags para restaurar após recarregar
-        localStorage.setItem('fromTriagemAtendimento', 'true');
-        localStorage.setItem('triagemSelecionada', selecionado.data()[0]);
+        localStorage.setItem('fromatendimentoAtendimento', 'true');
+        localStorage.setItem('atendimentoSelecionada', selecionado.data()[0]);
 
         window.location.href = 'movimentacao-incluir.asp?pid=' + codPaciente;
     })
@@ -378,7 +378,7 @@ function encerrarAtendimento() { //Esse aqui é para a recepção
       return;
     }
   
-    const cod_triagem = selectedRow.data()[0];
+    const cod_atendimento = selectedRow.data()[0];
     const codPaciente = $(selectedRow.node()).data('cod-paciente');
     const selectedFila = $('#selectProximaFila').select2('data')[0]?.id;
   
@@ -393,7 +393,7 @@ function encerrarAtendimento() { //Esse aqui é para a recepção
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        cod_triagem: cod_triagem,
+        cod_atendimento: cod_atendimento,
         cod_paciente: codPaciente,
         cod_fila_atual: selectedFila
       })
@@ -417,7 +417,7 @@ function encerrarAtendimento() { //Esse aqui é para a recepção
 }
 
 // Funções auxiliares
-function onTriagemClick(event) {
+function onatendimentoClick(event) {
     const dataTable = $("#AtendimentoTable").DataTable();
     selectSingleRow(event, dataTable);
     
@@ -527,14 +527,14 @@ function restaurarSelecaoEAbrirModal() {
     if (localStorage.getItem('abrirModalPaciente') === 'true') {
         localStorage.removeItem('abrirModalPaciente');
         
-        const codTriagem = localStorage.getItem('triagemSelecionada');
-        if (codTriagem) {
-            localStorage.removeItem('triagemSelecionada');
+        const codatendimento = localStorage.getItem('atendimentoSelecionada');
+        if (codatendimento) {
+            localStorage.removeItem('atendimentoSelecionada');
             
             // Seleciona a linha usando a função existente
             const table = $("#AtendimentoTable").DataTable();
             const row = table.rows().nodes().to$().filter(function() {
-                return $(this).find('td:first').text() === codTriagem;
+                return $(this).find('td:first').text() === codatendimento;
             });
             
             if (row.length) {

@@ -1,8 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
-<!--#INCLUDE file="crud/crud-triagem.asp" -->
-<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="crud/db-pacientes.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
     <link rel="stylesheet" href="dist/css/hfb.css">
-    <link rel="stylesheet" href="dist/css/triagem/triagem-atendimento.css">
+    <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
 
 </head>
@@ -55,7 +55,7 @@
                             <div class="col-sm-3">
                                 <ol class="breadcrumb float-sm-right">
                                     <li class="breadcrumb-item">Home</li>
-                                    <li class="breadcrumb-item">Triagem</li>
+                                    <li class="breadcrumb-item">Atendimento</li>
                                     <li class="breadcrumb-item active">Atendimento</li>
                                 </ol>
                             </div>
@@ -185,7 +185,7 @@
                                         Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & "'" & _
                                         " data-cod-paciente='" & resultSet(2, index) & "'" & _
                                         " data-cod-status='" & resultSet(6, index) & "'>"
-                                        Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_triagem
+                                        Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_Atendimento
                                         Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
                                         Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
                                         Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
@@ -247,10 +247,10 @@
                                         If UBound(filas, 2) >= 0 Then
                                             ForEachRow filas, GetRef("ExibirFilas")
                                         Else
-                                            Response.Write("<div class='alert alert-warning'>Nenhuma fila cadastrada. Cadastre filas na página '<b><a href='triagem-configuracoes.asp'/>Configurações</b>'.</div>")
+                                            Response.Write("<div class='alert alert-warning'>Nenhuma fila cadastrada. Cadastre filas na página '<b><a href='Atendimento-configuracoes.asp'/>Configurações</b>'.</div>")
                                         End If
                                     Else
-                                        Response.Write("<div class='alert alert-warning'>Seu usuário não possui acesso as filas de Triagem.</div>")
+                                        Response.Write("<div class='alert alert-warning'>Seu usuário não possui acesso as filas de Atendimento.</div>")
                                     End If
                                 %>
                             </div>
@@ -281,9 +281,9 @@
             <script src="dist/js/adminlte.min.js"></script>
             <script src="dist/js/notification_service.js"></script>
             <script src="dist/js/common-service.js"></script>
-            <script src="dist/js/triagem/triagem-common.js"></script>
+            <script src="dist/js/Atendimento/atendimento-common.js"></script>
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
-            <script src="dist/js/triagem/triagem-atendimento.js"></script>
+            <script src="dist/js/Atendimento/atendimento.js"></script>
             
             <!--#INCLUDE file="footer.asp" -->
         </div>

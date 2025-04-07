@@ -6,7 +6,7 @@
     <title>Emissão de Senha</title>
     <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
-    <link rel="stylesheet" href="dist/css/triagem/triagem-painel-acolhimento.css">
+    <link rel="stylesheet" href="dist/css/atendimento/atendimento-painel-acolhimento.css">
     <script src="plugins/jquery/jquery.min.js"></script>
 </head>
 <body>
@@ -42,8 +42,8 @@
         });
     </script>
     <script src="dist/js/common-service.js"></script>
-    <script src="dist/js/triagem/triagem-common.js"></script>
-    <script src="dist/js/triagem/triagem-painel-acolhimento.js"></script>
+    <script src="dist/js/atendimento/atendimento-common.js"></script>
+    <script src="dist/js/atendimento/atendimento-painel-acolhimento.js"></script>
     <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

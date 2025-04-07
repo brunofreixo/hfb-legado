@@ -1,6 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="crud/crud-triagem.asp" -->
-<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
@@ -36,7 +36,7 @@
 				<div class="col-sm-3">
 					<ol class="breadcrumb float-sm-right">
 					<li class="breadcrumb-item">Home</li>
-					<li class="breadcrumb-item">Triagem</li>
+					<li class="breadcrumb-item">Atendimento</li>
 					<li class="breadcrumb-item active">Atendimento</li>
 					</ol>
 				</div>

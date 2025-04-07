@@ -1,4 +1,4 @@
-async function inserirRegistroDeChamada(dadosTriagem) 
+async function inserirRegistroDeChamada(dadosatendimento) 
 {
     try 
     {
@@ -9,7 +9,7 @@ async function inserirRegistroDeChamada(dadosTriagem)
             Object.entries(obj).filter(([_, value]) => isValueValid(value))
           );
         
-        const dadosFiltrados = filterEmptyValues(dadosTriagem);
+        const dadosFiltrados = filterEmptyValues(dadosatendimento);
 
         const response = await fetch('http://localhost:3000/api/triagens/create', {
             method: 'POST',
@@ -35,7 +35,7 @@ async function inserirRegistroDeChamada(dadosTriagem)
 
         return jsonResponse;
     } catch (error) {
-        console.error('Falha ao enviar triagem:', error);
+        console.error('Falha ao enviar atendimento:', error);
         throw error;
     }
 }

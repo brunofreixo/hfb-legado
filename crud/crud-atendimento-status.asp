@@ -1,7 +1,7 @@
 
 <%
-Dim triagem_status_table_name
-triagem_status_table_name = "triagem_status"
+Dim atendimento_status_table_name
+atendimento_status_table_name = "atendimento_status"
 
 Function Insert(data)
     abre_conexao()
@@ -28,7 +28,7 @@ Function Insert(data)
         End If
     Next
 
-    SQL_Statement = "INSERT INTO " & triagem_status_table_name & " (" & columns & ") VALUES (" & values & ")"
+    SQL_Statement = "INSERT INTO " & atendimento_status_table_name & " (" & columns & ") VALUES (" & values & ")"
 
     ' Somente exibe SQL no modo debug
     Dim DEBUG_MODE

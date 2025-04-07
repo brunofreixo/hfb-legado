@@ -17,7 +17,7 @@
         <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
         <link rel="stylesheet" href="dist/css/adminlte.min.css">
         <link rel="stylesheet" href="dist/css/hfb.css">
-        <link rel="stylesheet" href="dist/css/triagem/triagem-painel-senhas.css">
+        <link rel="stylesheet" href="dist/css/atendimento/atendimento-painel-senhas.css">
 
 
         <script language="JavaScript">

@@ -1,5 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -27,8 +27,8 @@
                 Dim sql
                 sql = "SELECT tfm.codigo, tfm.nome, tfm.peso, tfm.codigo_fila_pai, tfm.codigo_unidade_destino, " & _
                             "tfm.perfil_de_atendimento, fp.nome as nome_fila_pai, p.nome as nome_perfil_atendimento " & _
-                            "FROM triagem_fila_metadados tfm " & _ 
-                            "LEFT JOIN triagem_fila_metadados fp ON tfm.codigo_fila_pai = fp.codigo " & _
+                            "FROM atendimento_fila_metadados tfm " & _ 
+                            "LEFT JOIN atendimento_fila_metadados fp ON tfm.codigo_fila_pai = fp.codigo " & _
                             "LEFT JOIN Perfil p ON tfm.perfil_de_atendimento = p.codigo"
 
                 rsquery.Open sql, Conn
@@ -47,7 +47,7 @@
                             <div class="col-sm-3">
                                 <ol class="breadcrumb float-sm-right">
                                 <li class="breadcrumb-item">Home</li>
-                                <li class="breadcrumb-item">Triagem</li>
+                                <li class="breadcrumb-item">Atendimento</li>
                                 <li class="breadcrumb-item active">Paineis</li>
                                 </ol>
                             </div>
@@ -87,7 +87,7 @@
                                                         response.write("<td>" & rsquery("nome_fila_pai") & "</td>")
                                                         response.write("<td>" & rsquery("nome_perfil_atendimento") & "</td>")
                                                         Response.Write "<td>"
-                                                        Response.Write "    <a href=""triagem-painel-senhas.asp?perfil_atendimento=" & rsquery("perfil_de_atendimento") & """>"
+                                                        Response.Write "    <a href=""atendimento-painel-senhas.asp?perfil_atendimento=" & rsquery("perfil_de_atendimento") & """>"
                                                         Response.Write "        <i class=""fas fa-edit""></i>"
                                                         Response.Write "    </a>"
                                                         Response.Write "</td>"

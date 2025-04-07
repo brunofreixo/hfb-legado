@@ -1,7 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
-<!--#INCLUDE file="crud/db-triagem-core.asp" -->
+<!--#INCLUDE file="crud/db-atendimento-core.asp" -->
 <!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="alert.asp" -->
 
@@ -34,7 +34,7 @@
     }),
     success: function(response) {
       console.log("Paciente notificado com sucesso:", response);
-      window.location.href='triagem-identificacao.asp';
+      window.location.href='atendimento-identificacao.asp';
     },
     error: function(xhr, status, error) {
       console.log("Erro na requisição:", error);
@@ -55,24 +55,24 @@
           codigo_fila_pai = NULL
       End If
 
-      data.Add "cod_triagem", GerarID(codigo_paciente)
+      data.Add "cod_atendimento", GerarID(codigo_paciente)
       data.add "cod_paciente", codigo_paciente
       data.add "data", PegarDataAtual() 
       data.add "hora", PegarHoraAtual() 
       data.add "cod_fila_atual", 1 'TODO: pegar do banco código da primeira fila
       data.add "status_na_fila", 1 'TODO: pegar do banco status da fila
 
-      If Insert_Triagem(data) Then 'TODO: Usar o sweetAlert para mensagem mais amigável.
+      If Insert_Atendimento(data) Then 'TODO: Usar o sweetAlert para mensagem mais amigável.
                               ' verificar a abordagem do chatgpt para não precisar fazer redirect
-          showAlertAndGoTo "Sucesso na inserção!", "triagem-identificacao.asp"
+          showAlertAndGoTo "Sucesso na inserção!", "atendimento-identificacao.asp"
       Else
-          showAlertAndGoTo "Erro na inserção!", "triagem-identificacao.asp"
+          showAlertAndGoTo "Erro na inserção!", "atendimento-identificacao.asp"
       End If
     End If
 
     '   abre_conexao()
         
-    '     sqlstmt = "insert into triagem (cod_paciente, data_hora) values (" & cod_paciente & ", '" & data_hora & "')"
+    '     sqlstmt = "insert into atendimento (cod_paciente, data_hora) values (" & cod_paciente & ", '" & data_hora & "')"
     '     response.write sqlstmt & "<br>"
     '     set rsquery = conn.execute(sqlstmt)
 

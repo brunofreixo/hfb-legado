@@ -27,7 +27,6 @@
   <link rel="stylesheet" href="dist/css/hfb.css">
 
   <script language="JavaScript">
-
     function lancarpaciente() 
     {
       if(confirm('Deseja finalizar essa operação?'))
@@ -35,7 +34,7 @@
       else
         return false;
     }
-    </script>
+  </script>
 
 
 </head>

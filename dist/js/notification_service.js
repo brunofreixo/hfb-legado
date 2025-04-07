@@ -39,13 +39,13 @@ function NotificarPainelDeSenhas(serverPath, fila, data, onSucess, onError)
 
 
 
-function inserirTriagem(dadosTriagem) {
+function inseriratendimento(dadosatendimento) {
     const params = new URLSearchParams();
-    for (const key in dadosTriagem) {
-        params.append(key, dadosTriagem[key]);
+    for (const key in dadosatendimento) {
+        params.append(key, dadosatendimento[key]);
     }
 
-    return fetch('crud/api-triagem.asp?acao=inserir', {
+    return fetch('crud/api-atendimento.asp?acao=inserir', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'

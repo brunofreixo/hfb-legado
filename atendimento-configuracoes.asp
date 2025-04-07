@@ -1,5 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -25,8 +25,8 @@
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
                 rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, p.nome AS perfil_de_atendimento " & _
-                "FROM triagem_fila_metadados f " & _ 
-                "LEFT JOIN triagem_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
+                "FROM atendimento_fila_metadados f " & _ 
+                "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
                 "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo" , Conn
             %>
 
@@ -43,7 +43,7 @@
                             <div class="col-sm-3">
                                 <ol class="breadcrumb float-sm-right">
                                 <li class="breadcrumb-item">Home</li>
-                                <li class="breadcrumb-item">Triagem</li>
+                                <li class="breadcrumb-item">Atendimento</li>
                                 <li class="breadcrumb-item active">Configurações</li>
                                 </ol>
                             </div>
@@ -141,7 +141,7 @@
                                                         response.write("<td>" & rsquery("nome_fila_pai") & "</td>")
                                                         response.write("<td>" & rsquery("perfil_de_atendimento") & "</td>")
                                                         Response.Write "<td>"
-                                                        Response.Write "    <a href=""triagem-configuracoes-editar-fila.asp?id=" & rsquery("codigo") & """>"
+                                                        Response.Write "    <a href=""atendimento-configuracoes-editar-fila.asp?id=" & rsquery("codigo") & """>"
                                                         Response.Write "        <i class=""fas fa-edit""></i>"
                                                         Response.Write "    </a>"
                                                         Response.Write "</td>"
@@ -189,9 +189,9 @@
 
                 If Fila_Metadados_Insert(data) Then 'TODO: Usar o sweetAlert para mensagem mais amigável.
                                         ' verificar a abordagem do chatgpt para não precisar fazer redirect
-                    ' showAlertAndGoTo "Sucesso na inserção!", "triagem-configuracoes.asp"
+                    ' showAlertAndGoTo "Sucesso na inserção!", "atendimento-configuracoes.asp"
                 Else
-                    ' showAlertAndGoTo "Erro na inserção!", "triagem-configuracoes.asp"
+                    ' showAlertAndGoTo "Erro na inserção!", "atendimento-configuracoes.asp"
                 End If
             End If
         %>

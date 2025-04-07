@@ -17,15 +17,15 @@ function ChangeButtonToLoading(){
 
 function processarFilaRecepcao(senhagerada) 
 {
-    const dadosTriagem = {
-        cod_triagem: senhagerada,
+    const dadosatendimento = {
+        cod_atendimento: senhagerada,
         data: pegarDataAtual(),
         hora: pegarHoraAtual(),
         cod_fila_atual: 1, //TODO: Pegar o codigo da fila pelas configs do usuario
         status_na_fila: 1 //TODO: Pegar o codigo da fila pelas configs do usuario
     };
 
-    inserirRegistroDeChamada(dadosTriagem)
+    inserirRegistroDeChamada(dadosatendimento)
     .then(data => {
         alert("Senha Gerada!"); //TODO: USAR O SWEET ALERT!
         iniciarContagemRegressiva();

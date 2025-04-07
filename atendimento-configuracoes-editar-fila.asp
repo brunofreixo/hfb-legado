@@ -1,7 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001" %>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
-<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="crud/crud-perfil.asp" -->
 
 <!DOCTYPE HTML>
@@ -35,8 +35,8 @@
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
                 rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento " & _
-                "FROM triagem_fila_metadados f " & _ 
-                "LEFT JOIN triagem_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
+                "FROM atendimento_fila_metadados f " & _ 
+                "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
                 "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo " & _ 
                 "WHERE f.codigo = " & codigo_fila_selecionada , Conn
 
@@ -124,7 +124,7 @@
                                             </div>
                                         <br>
                                         <button type="submit" class="btn btn-primary">Salvar</button>
-                                        <a href="triagem-configuracoes.asp" class="btn btn-secondary">Cancelar</a>
+                                        <a href="atendimento-configuracoes.asp" class="btn btn-secondary">Cancelar</a>
                                     </form>
                                 </div>
                             </div>
@@ -160,7 +160,7 @@
             If Not sucesso Then
                 Response.Write "<div class='alert alert-danger'>Erro ao salvar fila. Por favor, tente novamente.</div>"
             Else
-                response.redirect("triagem-configuracoes.asp")
+                response.redirect("atendimento-configuracoes.asp")
             End If
             
             Set dadosFila = Nothing

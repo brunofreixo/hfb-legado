@@ -21,14 +21,14 @@
 
 	<script language="JavaScript">
 
-	function incluirTriagem()
+	function incluirAtendimento()
 	{
-		document.form.action = "triagem-identificacao-grava.asp";
+		document.form.action = "atendimento-identificacao-grava.asp";
 		document.form.submit();
 	}
 	function selectPaciente() // TODO: Fazer a lógica de selecionar o paciente JÁ CADASTRADO ou CARREGAR A PÁGINA DE CADASTRO DE PACIENTE.
 	{
-		document.form.action = "triagem-identificacao.asp";
+		document.form.action = "atendimento-identificacao.asp";
 		document.form.submit();
 	}
 	</script>
@@ -59,7 +59,7 @@
 						<div class="col-sm-6">
 							<ol class="breadcrumb float-sm-right">
 								<li class="breadcrumb-item">Home</li>
-								<li class="breadcrumb-item active">Triagem</li>
+								<li class="breadcrumb-item active">Atendimento</li>
 								<li class="breadcrumb-item active">Identificação</li>
 							</ol>
 						</div>
@@ -161,7 +161,7 @@
 								<div class="col-md-12">
 									<div class="row">
 										<div class="col-md-12" align="center">
-											<button onclick="incluirTriagem();" class="btn btn-info" 
+											<button onclick="incluirAtendimento();" class="btn btn-info" 
 												<% 	if paciente = 0 then 
 														response.write("disabled")
 													end if

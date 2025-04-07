@@ -1,15 +1,15 @@
 <%
 ' ================================================================================
-' Arquivo: crud-triagem-fila-metadados.asp (Refatorado)
-' Responsável: Operações CRUD para a tabela triagem_fila_metadados
-' Padrão seguido: crud-triagem.asp
+' Arquivo: crud-atendimento-fila-metadados.asp (Refatorado)
+' Responsável: Operações CRUD para a tabela atendimento_fila_metadados
+' Padrão seguido: crud-atendimento.asp
 ' ================================================================================
 
 ' ------------------------------------------
 ' Configurações
 ' ------------------------------------------
-Dim triagem_fila_metadados_table_name
-triagem_fila_metadados_table_name = "triagem_fila_metadados"
+Dim atendimento_fila_metadados_table_name
+atendimento_fila_metadados_table_name = "atendimento_fila_metadados"
 
 ' ------------------------------------------
 ' Método: CarregarDB
@@ -38,8 +38,8 @@ Function Fila_Metadados_List_All()
     
     Dim sql, rs, result
     sql = "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, f.perfil_de_atendimento " & _
-          "FROM " & triagem_fila_metadados_table_name & " f " & _
-          "LEFT JOIN " & triagem_fila_metadados_table_name & " fp ON f.codigo_fila_pai = fp.codigo"
+          "FROM " & atendimento_fila_metadados_table_name & " f " & _
+          "LEFT JOIN " & atendimento_fila_metadados_table_name & " fp ON f.codigo_fila_pai = fp.codigo"
     
     Set rs = conn.Execute(sql)
     
@@ -74,7 +74,7 @@ Function Fila_Metadados_Get_By_Codigo(codigo)
     Dim sql, rs
     Set Fila_Metadados_Get_By_Codigo = Nothing
     
-    sql = "SELECT * FROM " & triagem_fila_metadados_table_name & " WHERE codigo = " & codigo
+    sql = "SELECT * FROM " & atendimento_fila_metadados_table_name & " WHERE codigo = " & codigo
     Set rs = conn.Execute(sql)
     
     If Err.Number = 0 And Not rs.EOF Then
@@ -105,7 +105,7 @@ Function Fila_Metadados_Get_By_Codigo_Perfil(codigo)
     abre_conexao()
     
     Dim sql, rs
-    sql =   "SELECT * FROM " & triagem_fila_metadados_table_name & " WHERE perfiL_de_atendimento = " & codigo
+    sql =   "SELECT * FROM " & atendimento_fila_metadados_table_name & " WHERE perfiL_de_atendimento = " & codigo
     
     Set rs = conn.Execute(sql)
     
@@ -152,7 +152,7 @@ Function Fila_Metadados_Insert(dados)
         End If
     Next
     
-    sql = "INSERT INTO " & triagem_fila_metadados_table_name & " (" & fields & ") VALUES (" & values & ")"
+    sql = "INSERT INTO " & atendimento_fila_metadados_table_name & " (" & fields & ") VALUES (" & values & ")"
     conn.Execute sql
     
     If Err.Number <> 0 Then
@@ -190,7 +190,7 @@ Function Fila_Metadados_Update(codigo, dados)
         End If
     Next
     
-    sql = "UPDATE " & triagem_fila_metadados_table_name & " SET " & updates & " WHERE codigo = " & codigo
+    sql = "UPDATE " & atendimento_fila_metadados_table_name & " SET " & updates & " WHERE codigo = " & codigo
     conn.Execute sql
     
     If Err.Number <> 0 Then
@@ -214,7 +214,7 @@ Function Fila_Metadados_Delete(codigo)
     Abre_conexao()
     
     Dim sql
-    sql = "DELETE FROM " & triagem_fila_metadados_table_name & " WHERE codigo = " & codigo
+    sql = "DELETE FROM " & atendimento_fila_metadados_table_name & " WHERE codigo = " & codigo
     conn.Execute sql
     
     If Err.Number <> 0 Then

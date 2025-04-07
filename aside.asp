@@ -46,39 +46,39 @@
       <!-- Sidebar Menu -->
       <nav class="mt-2">
         <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-      <li class="nav-header">TRIAGEM</li>
-      <li class="nav-item">
-        <a href="triagem-identificacao.asp" class="nav-link">
+      <li class="nav-header">FILA DE ATENDIMENTO</li>
+      <!--<li class="nav-item">
+        <a href="atendimento-identificacao.asp" class="nav-link">
           <i class="nav-icon fas fa-address-card"></i>
           <p>Identificação</p>
         </a>
-      </li>
+      </li> -->
       <li class="nav-item">
-        <a href="triagem-atendimento.asp" class="nav-link">
+        <a href="atendimento.asp" class="nav-link">
           <i class="nav-icon fas fa-headset"></i>
           <p>Atendimento</p>
         </a>
       </li>
       <li class="nav-item">
-        <a href="triagem-configuracoes.asp" class="nav-link">
+        <a href="atendimento-configuracoes.asp" class="nav-link">
           <i class="nav-icon fa fa-gear"></i>
           <p>Configurações</p>
         </a>
       </li>
       <li class="nav-item">
-        <a href="triagem-acompanhamento.asp" class="nav-link">
+        <a href="atendimento-acompanhamento.asp" class="nav-link">
           <i class="nav-icon fas fa-list-check"></i>
           <p>Acompanhamento</p>
         </a>
       </li>
       <li class="nav-item">
-        <a href="triagem-painel-acolhimento.asp" class="nav-link">
+        <a href="atendimento-painel-acolhimento.asp" class="nav-link">
           <i class="nav-icon fas fa-volume-high"></i>
           <p>Painel de Acolhimento</p>
         </a>
       </li>
       <li class="nav-item">
-        <a href="triagem-paineis-fila.asp" class="nav-link">
+        <a href="atendimento-paineis-fila.asp" class="nav-link">
           <i class="nav-icon fas fa-volume-high"></i>
           <p>Paineis de chamada</p>
         </a>

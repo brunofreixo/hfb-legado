@@ -1,15 +1,15 @@
 <%
 ' ================================================================================
-' Arquivo: crud-triagem.asp (Refatorado)
-' Responsável: Operações CRUD para a tabela triagem
+' Arquivo: crud-atendimento.asp (Refatorado)
+' Responsável: Operações CRUD para a tabela atendimento
 ' Retorno: Dados brutos (RecordSet, Arrays, Boolean) - sem JSON
 ' ================================================================================
  
 ' ------------------------------------------
 ' Configurações
 ' ------------------------------------------
-Dim triagem_table_name
-triagem_table_name = "triagem"
+Dim atendimento_table_name
+atendimento_table_name = "atendimento"
 
 ' ------------------------------------------
 ' Método: CarregarDB
@@ -37,7 +37,7 @@ Function List_Triagens()
     Abre_conexao()
     
     Dim sql, rs, result
-    sql = "SELECT * FROM " & triagem_table_name
+    sql = "SELECT * FROM " & atendimento_table_name
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
@@ -59,30 +59,30 @@ Function List_Triagens()
 End Function
 
 ' ------------------------------------------
-' Método: Get_Triagem_By_Codigo
-' Responsabilidade: Retorna uma triagem específica
+' Método: Get_atendimento_By_Codigo
+' Responsabilidade: Retorna uma atendimento específica
 ' Retorno: Dictionary com os campos ou Nothing
 ' ------------------------------------------
-Function Get_Triagem_By_Codigo(codigo)
+Function Get_atendimento_By_Codigo(codigo)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
     
     Dim sql, rs
-    Set Get_Triagem_By_Codigo = Nothing
+    Set Get_atendimento_By_Codigo = Nothing
     
-    sql = "SELECT * FROM " & triagem_table_name & " WHERE cod_triagem = " & codigo
+    sql = "SELECT * FROM " & atendimento_table_name & " WHERE cod_atendimento = " & codigo
     Set rs = conn.Execute(sql)
     
     If Err.Number = 0 And Not rs.EOF Then
-        Set Get_Triagem_By_Codigo = CreateObject("Scripting.Dictionary")
+        Set Get_atendimento_By_Codigo = CreateObject("Scripting.Dictionary")
         
         Dim field
         For Each field In rs.Fields
-            Get_Triagem_By_Codigo.Add field.Name, field.Value
+            Get_atendimento_By_Codigo.Add field.Name, field.Value
         Next
     ElseIf Err.Number <> 0 Then
-        Response.Write "Erro ao buscar triagem: " & Err.Description
+        Response.Write "Erro ao buscar atendimento: " & Err.Description
     End If
     
     If IsObject(rs) Then
@@ -94,11 +94,11 @@ Function Get_Triagem_By_Codigo(codigo)
 End Function
 
 ' ------------------------------------------
-' Método: Insert_Triagem
-' Responsabilidade: Insere uma nova triagem
+' Método: Insert_atendimento
+' Responsabilidade: Insere uma nova atendimento
 ' Retorno: Boolean (True/False)
 ' ------------------------------------------
-Function Insert_Triagem(dados)
+Function Insert_atendimento(dados)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
@@ -122,25 +122,25 @@ Function Insert_Triagem(dados)
         End If
     Next
     
-    sql = "INSERT INTO " & triagem_table_name & " (" & fields & ") VALUES (" & values & ")"
+    sql = "INSERT INTO " & atendimento_table_name & " (" & fields & ") VALUES (" & values & ")"
     conn.Execute sql
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao inserir triagem: " & Err.Description
-        Insert_Triagem = False
+        Response.Write "Erro ao inserir atendimento: " & Err.Description
+        Insert_atendimento = False
     Else
-        Insert_Triagem = True
+        Insert_atendimento = True
     End If
     
     fecha_conexao()
 End Function
 
 ' ------------------------------------------
-' Método: Update_Triagem
-' Responsabilidade: Atualiza uma triagem existente
+' Método: Update_atendimento
+' Responsabilidade: Atualiza uma atendimento existente
 ' Retorno: Boolean (True/False)
 ' ------------------------------------------
-Function Update_Triagem(codigo, dados)
+Function Update_atendimento(codigo, dados)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
@@ -160,38 +160,38 @@ Function Update_Triagem(codigo, dados)
         End If
     Next
     
-    sql = "UPDATE " & triagem_table_name & " SET " & updates & " WHERE cod_triagem = " & codigo
+    sql = "UPDATE " & atendimento_table_name & " SET " & updates & " WHERE cod_atendimento = " & codigo
     conn.Execute sql
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao atualizar triagem: " & Err.Description
-        Update_Triagem = False
+        Response.Write "Erro ao atualizar atendimento: " & Err.Description
+        Update_atendimento = False
     Else
-        Update_Triagem = True
+        Update_atendimento = True
     End If
     
     fecha_conexao()
 End Function
 
 ' ------------------------------------------
-' Método: Delete_Triagem
-' Responsabilidade: Remove uma triagem
+' Método: Delete_atendimento
+' Responsabilidade: Remove uma atendimento
 ' Retorno: Boolean (True/False)
 ' ------------------------------------------
-Function Delete_Triagem(codigo)
+Function Delete_atendimento(codigo)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
     
     Dim sql
-    sql = "DELETE FROM " & triagem_table_name & " WHERE cod_triagem = " & codigo
+    sql = "DELETE FROM " & atendimento_table_name & " WHERE cod_atendimento = " & codigo
     conn.Execute sql
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao deletar triagem: " & Err.Description
-        Delete_Triagem = False
+        Response.Write "Erro ao deletar atendimento: " & Err.Description
+        Delete_atendimento = False
     Else
-        Delete_Triagem = True
+        Delete_atendimento = True
     End If
     
     fecha_conexao()
@@ -209,16 +209,16 @@ Function Listar_Triagens_Por_Fila(cod_fila)
     
     Dim sql, rs, result
     sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
-      "FROM triagem t " & _
+      "FROM atendimento t " & _
       "INNER JOIN (" & _
-          "SELECT cod_triagem, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
-          "FROM triagem " & _
+          "SELECT cod_atendimento, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
+          "FROM atendimento " & _
           "WHERE cod_fila_atual = " & cod_fila & " " & _
-          "GROUP BY cod_triagem" & _
-      ") ultimo ON t.cod_triagem = ultimo.cod_triagem AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
+          "GROUP BY cod_atendimento" & _
+      ") ultimo ON t.cod_atendimento = ultimo.cod_atendimento AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
       "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
-      "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
-      "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
+      "LEFT JOIN atendimento_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+      "LEFT JOIN atendimento_status ts ON t.status_na_fila = ts.codigo " & _
       "WHERE t.cod_fila_atual = " & cod_fila & " " & _
       "ORDER BY t.data DESC, t.hora DESC, t.status_na_fila ASC"
     
@@ -254,16 +254,16 @@ Function Listar_Triagens_Abertas_Por_Fila(cod_fila)
     
     Dim sql, rs, result
     sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
-      "FROM triagem t " & _
+      "FROM atendimento t " & _
       "INNER JOIN (" & _
-          "SELECT cod_triagem, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
-          "FROM triagem " & _
+          "SELECT cod_atendimento, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
+          "FROM atendimento " & _
           "WHERE cod_fila_atual = " & cod_fila & " " & _
-          "GROUP BY cod_triagem" & _
-      ") ultimo ON t.cod_triagem = ultimo.cod_triagem AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
+          "GROUP BY cod_atendimento" & _
+      ") ultimo ON t.cod_atendimento = ultimo.cod_atendimento AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
       "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
-      "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
-      "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
+      "LEFT JOIN atendimento_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+      "LEFT JOIN atendimento_status ts ON t.status_na_fila = ts.codigo " & _
       "WHERE t.cod_fila_atual = " & cod_fila & " " & _
       " AND (t.status_na_fila = 1 OR t.status_na_fila = 2) " & _
       "ORDER BY t.data DESC, t.hora DESC"
