@@ -146,7 +146,7 @@
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <script src="dist/js/adminlte.min.js"></script>
 <!-- Page specific script -->
- <script>
+<script>
   $(function () {
     var table = $("#example1")
     .DataTable({
@@ -194,7 +194,6 @@
 
   });
 </script>
-
 <%
 Function FormatCPF(cpf)
   If Len(cpf) = 11 Then
