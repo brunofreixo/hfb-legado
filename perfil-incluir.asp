@@ -52,7 +52,7 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Incluir Perfil</h1>
+            <h1>Incluir Perfis</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
