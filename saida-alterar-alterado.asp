@@ -20,11 +20,12 @@
 		end if
 		saida = request.form("saida")
 		statu = request("status")
+		cod_saida = request.form("cod_saida")
 		
 		if statu <> "" then
 			sqlstmt = "UPDATE saidas SET status='" & statu & "' WHERE codigo=" & codigo
 		else
-			sqlstmt = "UPDATE saidas SET saida ='" & saida & "' WHERE codigo= " & codigo
+			sqlstmt = "UPDATE saidas SET saida ='" & saida & "', cod_saida=" & cod_saida & " WHERE codigo= " & codigo
 		end if
 		
 		response.write sqlstmt & "<br>"
