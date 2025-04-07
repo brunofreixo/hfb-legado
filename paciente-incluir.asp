@@ -450,8 +450,7 @@ validarData(dataNasc.value);
       // Converte para maiúsculas e remove números e caracteres indesejados
       input.value = input.value
           .toUpperCase()                         // Converte para maiúsculas
-          .replace(/[0-9]/g, '')                 // Remove todos os números
-          .replace(/[^A-ZÀ-Ÿ\s\.,\-\/()]/g, ""); // Permite letras, acentos, espaços e caracteres especiais específicos
+          .replace(/[^A-ZÀ-Ÿ\s\.,\-\/()]/g,0123456789 ""); // Permite letras, acentos, espaços e caracteres especiais específicos
           }
 </script>
 
