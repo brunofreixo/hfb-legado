@@ -79,7 +79,7 @@
             <div class="col-md-12 colum">
               <div class="row">
                 <div class="col-md-6">
-                    <label>Origens</label><br>
+                    <label>Origem</label><br>
                   <input  type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase() " placeholder="Digite o nome" name="origem" required>							
                 </div>
                 <div class="col-md-6" style="top: 30px;" align="right">

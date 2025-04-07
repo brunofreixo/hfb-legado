@@ -97,14 +97,14 @@
           </li>
            <li class="nav-item">
               <a href="perfil.asp" class="nav-link">
-                <i class="nav-icon fas fa-user"></i>
-                <p>Perfil</p>
+                <i class="nav-icon fas fa-user-cog"></i>
+                <p>Perfis</p>
               </a>
         </li>
            <%if session("adm") = "S" then%>
             <li class="nav-item">
               <a href="usuario.asp" class="nav-link">
-                <i class="nav-icon fas fa-user"></i>
+                <i class="nav-icon fas fa-users"></i>
                 <p>Usuários</p>
               </a>
             </li>

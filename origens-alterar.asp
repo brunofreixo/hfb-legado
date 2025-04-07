@@ -80,7 +80,7 @@
               <div class="col-md-12">
                 <div class="row">
                   <div class="col-md-3">
-                    <label>origens</label>
+                    <label>origem</label>
                     <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite a origem" name="origem" value="<%response.write rsquery("origem")%>" />
                   </div>
                   <div class="col-md-1" style="top: 30px;"  align="right">
