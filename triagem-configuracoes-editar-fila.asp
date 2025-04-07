@@ -1,6 +1,9 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001" %>
 <!--#INCLUDE file="db.asp" -->
-<!--#INCLUDE file="crud/crud-perfil-permissao.asp" -->
+<!--#INCLUDE file="helpers/IterationHelpers.asp" -->
+<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-perfil.asp" -->
+
 <!DOCTYPE HTML>
 <html lang="pt-br">
 <head>
@@ -26,14 +29,23 @@
     <div class="wrapper">
         <% 
                 abre_conexao()
+                Dim codigo_fila_selecionada, nome_fila, peso_fila, cod_fila_pai, cod_perfil_de_atendimento
+
+                codigo_fila_selecionada = Request.QueryString("id")
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
-                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, p.nome AS perfil_de_atendimento " & _
+                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento " & _
                 "FROM triagem_fila_metadados f " & _ 
                 "LEFT JOIN triagem_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
-                "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo" , Conn
-        %>
+                "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo " & _ 
+                "WHERE f.codigo = " & codigo_fila_selecionada , Conn
 
+                cod_fila = rsquery("codigo")
+                nome_fila = rsquery("nome")
+                peso_fila = rsquery("peso")
+                cod_fila_pai = rsquery("codigo_fila_pai")
+                cod_perfil_de_atendimento = rsquery("perfil_de_atendimento")
+        %>
         <div class="content-wrapper">
             <section class="content-header">
                 <div class="container-fluid">
@@ -44,7 +56,6 @@
                     </div>
                 </div>
             </section>
-
             <section class="content">
                 <div class="container-fluid">
                     <div class="row">
@@ -52,59 +63,68 @@
                             <div class="card">
                                 <div class="card-body">
                                     <form method="post">
-                                        <input type="hidden" name="id" value="<%=rsquery("codigo")%>">
-                                        <div class="card-body">
-                                            <form method="post" action="">
-                                                <div class="form-group">
-                                                    <label for="nome">Nome da Fila</label>
-                                                    <input type="text" class="form-control" id="nome" name="nome" value="<%=rsquery("nome")%>" required>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="peso">Peso</label>
-                                                    <input type="number" class="form-control" id="peso" name="peso" value="<%=rsquery("peso")%>" required>
-                                                </div>
-                                                <div class="form-group"> <!-- TODO: fazer o preenchimento da fila pai -->
-                                                    <label for="parent_id">Fila Pai</label>
-                                                    <select class="form-control" id="parent_id" name="parent_id">
-                                                        <option></option>
-                                                        <%
-                                                        If Not rsquery.EOF Then
-                                                            Do While Not rsquery.EOF
-                                                                Response.Write "<option value='" & rsquery("codigo") & "'>" & rsquery("nome") & "</option>"
-                                                                rsquery.MoveNext
-                                                            Loop
-                                                        End If
-                                                        %>
-                                                    </select>
-                                                </div>
-                                                <div class="form-group">
-                                                    <label for="perfil_atendimento">Perfil de Atendimento</label>
-                                                    <select class="form-control" id="perfil_atendimento" name="pperfil_atendimento" required>
-                                                        <%
-                                                        Dim rsPerfil
-                                                        Set rsPerfil = Server.CreateObject("ADODB.Recordset")
+                                        <input type="hidden" name="id" value="<%=cod_fila%>">
+                                            <div class="card-body">
+                                                    <div class="form-group">
+                                                        <label for="nome">Nome da Fila</label>
+                                                        <input type="text" class="form-control" id="nome" name="nome" value="<%=nome_fila%>" required>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="peso">Peso</label>
+                                                        <input type="number" class="form-control" id="peso" name="peso" value="<%=peso_fila%>" required>
+                                                    </div>
+                                                    <div class="form-group"> <!-- TODO: fazer o preenchimento da fila pai -->
+                                                        <label for="codigo_fila_pai">Fila Pai</label>
+                                                        <select class="form-control" id="codigo_fila_pai" name="codigo_fila_pai">
+                                                            <option></option>
+                                                            <%
 
-                                                        rsPerfil.Open "SELECT * FROM Perfil", Conn
+                                                            Dim filas, nome_da_fila
+                                                            filas = Fila_Metadados_List_All()
 
-                                                        If Not rsPerfil.EOF Then
-                                                            Do While Not rsPerfil.EOF
-                                                                Response.Write "<option value='" & rsPerfil("codigo") & "'>" & rsPerfil("nome") & "</option>"
-                                                                rsPerfil.MoveNext
-                                                            Loop
-                                                        End If
+                                                            Sub Exibir_Opcoes_Fila_Pai(resultSet, index)
+                                                                If not IsArrayEmpty(filas) Then
+                                                                    If cint(resultSet(0, index)) = cint(cod_fila_pai) Then
+                                                                        Response.Write "<option value='" & resultSet(0, index) & "' selected >" & resultSet(1, index) & "</option>"
+                                                                    Else
+                                                                        Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                                    End If
+                                                                End If
+                                                            End Sub
 
-                                                        rsPerfil.Close
-                                                        Set rsPerfil = Nothing
-                                                        %>
-                                                    </select>
-                                                </div>
-                                                <button type="submit" class="btn btn-primary">Adicionar Fila</button>
-                                            </form>
-                                        </div>
+                                                            ForEachRow filas, GetRef("Exibir_Opcoes_Fila_Pai")
+                                                            %>
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="perfil_de_atendimento">Perfil de Atendimento</label>
+                                                        <select class="form-control" id="perfil_de_atendimento" name="perfil_de_atendimento" required>
+                                                            <option></option>
+                                                            <%
+                                                                Dim perfis
+                                                                perfis = Perfil_List_All()
 
+                                                                Sub ExibirPerfis(resultSet, index)
+                                                                    response.write "Debug data: " & cint(resultSet(0, index))
+                                                                    If cint(resultSet(0, index)) = cint(cod_perfil_de_atendimento) Then
+                                                                        Response.Write "<option value='" & resultSet(0, index) & "' selected>" & resultSet(1, index) & "</option>"
+                                                                    Else
+                                                                        Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                                    End If
+                                                                End Sub
+
+                                                                response.write "Debug: " & not IsArrayEmpty(perfis)
+
+                                                                If not IsArrayEmpty(perfis) Then
+                                                                    ForEachRow perfis, GetRef("ExibirPerfis")
+                                                                End If
+                                                            %>
+                                                        </select>
+                                                    </div>
+                                            </div>
                                         <br>
                                         <button type="submit" class="btn btn-primary">Salvar</button>
-                                        <a href="perfis-listar-criar.asp" class="btn btn-secondary">Cancelar</a>
+                                        <a href="triagem-configuracoes.asp" class="btn btn-secondary">Cancelar</a>
                                     </form>
                                 </div>
                             </div>
@@ -113,44 +133,37 @@
                 </div>
             </section>
         </div>
-        <% fecha_conexao() %>
     </div>
-
     <%
         If Request.ServerVariables("REQUEST_METHOD") = "POST" Then
-            ' Captura as checkboxes marcadas
-            Dim permissoesMarcadas
-            permissoesMarcadas = Request.Form("permissoes") ' Retorna uma coleção de valores
-
-            ' Converte a coleção em uma string separada por vírgulas
-            Dim permissoesString
-            permissoesString = ""
+            Dim dadosFila
+            Set dadosFila = Server.CreateObject("Scripting.Dictionary")
             
-            ' Verifica se há múltiplos valores
-            If IsArray(permissoesMarcadas) Then
-                ' Se for uma coleção (várias checkboxes marcadas), junta os valores com vírgula
-                permissoesString = Join(permissoesMarcadas, ",")
-            Else
-                ' Se for uma única checkbox marcada, usa o valor diretamente
-                permissoesString = permissoesMarcadas
-            End If
+            dadosFila.Add "nome", Request.Form("nome")
+            dadosFila.Add "peso", Request.Form("peso")
+            ' dadosFila.Add "codigo_fila_pai", Request.Form("peso")
+            dadosFila.Add "perfil_de_atendimento", Request.Form("perfil_de_atendimento")
+            
+            response.write "debug: " & Request.Form("codigo_fila_pai")
 
-            ' Verifica se já existe um registro para o perfil
-            If Perfil_permissao_Existe(codigo_perfil) Then
-                ' Atualiza registro no banco de dados
-                If Perfil_permissao_update(codigo_perfil, permissoesString) Then
-                    Response.Write "<script>alert('Permissões atualizadas com sucesso!'); window.location.href = 'perfis-listar-criar.asp';</script>"
-                Else
-                    Response.Write "<script>alert('Erro ao atualizar permissões.');</script>"
-                End If
+            If Request.Form("codigo_fila_pai") <> "" Then
+                dadosFila.Add "codigo_fila_pai", Request.Form("codigo_fila_pai")
             Else
-                ' Salva no banco de dados
-                If Perfil_permissao_Insert(codigo_perfil, permissoesString) Then
-                    Response.Write "<script>alert('Permissões criadas com sucesso!'); window.location.href = 'perfis-listar-criar.asp';</script>"
-                Else
-                    Response.Write "<script>alert('Erro ao criar permissões.');</script>"
-                End If
+                dadosFila.Add "codigo_fila_pai", Null
             End If
+            
+            Dim idFila, sucesso
+            idFila = Request.Form("id")
+            
+            sucesso = Fila_Metadados_Update(idFila, dadosFila)
+            
+            If Not sucesso Then
+                Response.Write "<div class='alert alert-danger'>Erro ao salvar fila. Por favor, tente novamente.</div>"
+            Else
+                response.redirect("triagem-configuracoes.asp")
+            End If
+            
+            Set dadosFila = Nothing
         End If
     %>
 

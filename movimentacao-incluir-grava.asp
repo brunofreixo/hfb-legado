@@ -18,6 +18,12 @@
 <%
 	abre_conexao()
 	pega_data()
+	pega_data_com_traco()
+
+		requestFromTriagemAtendimento = (LCase(request.form("fromTriagemAtendimento")) = "true")
+		requestTriagemSelecionada = (LCase(request.form("triagemSelecionada")))
+
+		response.write "triagem: " & requestTriagemSelecionada
 
 		paciente = request.form("paciente")
 
@@ -57,7 +63,26 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
+		' Atualizando o status da fila da triagem: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+		sqlstmt = "insert into triagem (cod_triagem, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+		"values ('" & requestTriagemSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 2, 3)"
+
+		set filaQuery = conn.execute(sqlstmt)
+
+
+		' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+		sqlstmt = "insert into triagem (cod_triagem, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+		"values ('" & requestTriagemSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 1)"
+
+		set novaFilaQuery = conn.execute(sqlstmt)
+
+		' response.write "Data: " & wDataAtualTraco & " Hora: " & wHoraAtualTraco
+
+		If requestFromTriagemAtendimento = False then
+			showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
+		Else
+			showAlertAndGoTo "Inserido com sucesso!", "triagem-atendimento.asp"
+		End If
 
 	fecha_conexao()
 %>

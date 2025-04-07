@@ -91,18 +91,6 @@ body {
     padding: 1rem;
 }
 
-.hora-container {
-    height: 20vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 3rem;
-    font-weight: bold;
-    background-color: #495057;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-}
-
 .senhas-recentes {
     flex: 1;
     overflow-y: auto;

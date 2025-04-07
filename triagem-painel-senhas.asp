@@ -46,7 +46,7 @@
             
             <!-- Barra lateral (25%) -->
             <div class="sidebar">
-                <div class="hora-container" id="horaAtual">00:00:00</div>
+                <!--#INCLUDE file="componente-relogio.asp" -->
                 <h3 class="mb-3">Últimas senhas chamadas:</h3>
                 <div class="senhas-recentes" id="senhasRecentes">
                     <!-- Itens serão adicionados dinamicamente -->

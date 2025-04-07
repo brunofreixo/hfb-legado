@@ -16,6 +16,17 @@ function pegarHoraAtual() {
     return `${horas}:${minutos}:${segundos}`;
 }
 
+function compareStrings(str1, str2) {
+    return str1
+        .normalize("NFD") // Decompõe caracteres acentuados
+        .replace(/[\u0300-\u036f]/g, "") // Remove os acentos
+        .toLowerCase() === 
+    str2
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
 // Função para formatar o tempo decorrido
 function formatarTempoDecorrido(dataHoraString) {
     // Converter a string da tabela para um objeto Date

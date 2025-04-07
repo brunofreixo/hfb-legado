@@ -1,3 +1,8 @@
+// Variáveis para controle do sequencial numérico
+let ultimoTimestamp = '';
+let contadorSequencial = 1;
+const MAX_SEQUENCIAL = 99; // Máximo 99 senhas no mesmo segundo
+
 function OnButtonPress()
 {
     ChangeButtonToLoading();
@@ -20,73 +25,13 @@ function processarFilaRecepcao(senhagerada)
         status_na_fila: 1 //TODO: Pegar o codigo da fila pelas configs do usuario
     };
 
-    enviarTriagem(dadosTriagem)
+    inserirRegistroDeChamada(dadosTriagem)
     .then(data => {
         alert("Senha Gerada!"); //TODO: USAR O SWEET ALERT!
         iniciarContagemRegressiva();
     })
     .catch(error => console.error('Erro:', error.message));
 }
-
-// function notificarFila(novaSenha)
-// {
-//     const response = await fetch('http://localhost:3000/api/triagens/create', {
-//         method: 'POST',
-//         headers: {
-//             'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-//         },
-//         body: {
-
-//         }
-//     });
-// }
-
-async function enviarTriagem(dadosTriagem) 
-{
-    try 
-    {
-        const isValueValid = (value) => value != null && value !== '';
-
-        const filterEmptyValues = (obj) => 
-          Object.fromEntries(
-            Object.entries(obj).filter(([_, value]) => isValueValid(value))
-          );
-        
-        const dadosFiltrados = filterEmptyValues(dadosTriagem);
-
-        const response = await fetch('http://localhost:3000/api/triagens/create', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-            },
-            body: new URLSearchParams(dadosFiltrados)
-        });
-
-        if (!response.ok) {
-            throw new Error(`Erro HTTP: ${response.status}`);
-        }
-
-        const jsonResponse = await response.json();
-        
-        if (!jsonResponse || typeof jsonResponse.success === 'undefined') {
-            throw new Error('Resposta da API inválida');
-        }
-
-        if (!jsonResponse.success) {
-            throw new Error(jsonResponse.message || 'Erro na operação');
-        }
-
-        return jsonResponse;
-    } catch (error) {
-        console.error('Falha ao enviar triagem:', error);
-        throw error;
-    }
-}
-
-// Variáveis para controle do sequencial numérico
-let ultimoTimestamp = '';
-let contadorSequencial = 1;
-const MAX_SEQUENCIAL = 99; // Máximo 99 senhas no mesmo segundo
 
 function gerarSenha() {
     const agora = new Date();

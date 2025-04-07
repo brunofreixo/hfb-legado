@@ -1,5 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="crud/db-triagem-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-triagem-fila-metadados.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -90,7 +90,8 @@
                                             </div>
                                             <div class="form-group">
                                                 <label for="perfil_atendimento">Perfil de Atendimento</label>
-                                                <select class="form-control" id="perfil_atendimento" name="pperfil_atendimento" required>
+                                                <select class="form-control" id="perfil_atendimento" name="perfil_atendimento" required>
+                                                    <option></option>
                                                     <%
                                                     Dim rsPerfil
                                                     Set rsPerfil = Server.CreateObject("ADODB.Recordset")

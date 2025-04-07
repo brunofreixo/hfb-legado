@@ -1,0 +1,229 @@
+<%
+' ================================================================================
+' Arquivo: crud-triagem-fila-metadados.asp (Refatorado)
+' Responsável: Operações CRUD para a tabela triagem_fila_metadados
+' Padrão seguido: crud-triagem.asp
+' ================================================================================
+
+' ------------------------------------------
+' Configurações
+' ------------------------------------------
+Dim triagem_fila_metadados_table_name
+triagem_fila_metadados_table_name = "triagem_fila_metadados"
+
+' ------------------------------------------
+' Método: CarregarDB
+' Responsabilidade: Carrega o arquivo de conexão
+' ------------------------------------------
+Sub CarregarDB()
+    On Error Resume Next
+    Server.Execute("db.asp")
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao carregar db.asp: " & Err.Description
+        Err.Clear
+    End If
+    On Error GoTo 0
+End Sub
+
+' ------------------------------------------
+' Método: Fila_Metadados_List_All
+' Responsabilidade: Retorna todas as filas com metadados
+' Retorno: Array de dados
+' ------------------------------------------
+Function Fila_Metadados_List_All()
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, rs, result
+    sql = "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, f.perfil_de_atendimento " & _
+          "FROM " & triagem_fila_metadados_table_name & " f " & _
+          "LEFT JOIN " & triagem_fila_metadados_table_name & " fp ON f.codigo_fila_pai = fp.codigo"
+    
+    Set rs = conn.Execute(sql)
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao listar filas: " & Err.Description
+        Fila_Metadados_List_All = Array()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        Fila_Metadados_List_All = result
+    Else
+        Fila_Metadados_List_All = Array()
+    End If
+    
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
+' Método: Fila_Metadados_Get_By_Codigo
+' Responsabilidade: Retorna uma fila específica
+' Retorno: Dictionary com os campos ou Nothing
+' ------------------------------------------
+Function Fila_Metadados_Get_By_Codigo(codigo)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, rs
+    Set Fila_Metadados_Get_By_Codigo = Nothing
+    
+    sql = "SELECT * FROM " & triagem_fila_metadados_table_name & " WHERE codigo = " & codigo
+    Set rs = conn.Execute(sql)
+    
+    If Err.Number = 0 And Not rs.EOF Then
+        Set Fila_Metadados_Get_By_Codigo = CreateObject("Scripting.Dictionary")
+        
+        Dim field
+        For Each field In rs.Fields
+            Fila_Metadados_Get_By_Codigo.Add field.Name, field.Value
+        Next
+    ElseIf Err.Number <> 0 Then
+        Response.Write "Erro ao buscar fila: " & Err.Description
+    End If
+    
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
+' Método: Fila_Metadados_Get_By_Codigo_Perfil
+' Responsabilidade: Retorna todas as filas atendidas pelo Perfil informado no campo "codigo"
+' Retorno: Dictionary com os campos ou Nothing
+' ------------------------------------------
+Function Fila_Metadados_Get_By_Codigo_Perfil(codigo)
+    abre_conexao()
+    
+    Dim sql, rs
+    sql =   "SELECT * FROM " & triagem_fila_metadados_table_name & " WHERE perfiL_de_atendimento = " & codigo
+    
+    Set rs = conn.Execute(sql)
+    
+    If Not rs.EOF Then
+        Dim resultSet
+        resultSet = rs.GetRows()
+    Else
+        resultSet = Array()
+    End If
+    
+    rs.Close
+    Set rs = Nothing
+    fecha_conexao()
+    
+    Fila_Metadados_Get_By_Codigo_Perfil = resultSet
+End Function
+
+' ------------------------------------------
+' Método: Fila_Metadados_Insert
+' Responsabilidade: Insere uma nova fila
+' Retorno: Boolean (True/False)
+' ------------------------------------------
+Function Fila_Metadados_Insert(dados)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, fields, values, key
+    fields = ""
+    values = ""
+    
+    For Each key In dados.Keys
+        If fields <> "" Then fields = fields & ", "
+        If values <> "" Then values = values & ", "
+        
+        fields = fields & key
+        
+        If IsNull(dados(key)) Or Trim(dados(key)) = "" Then
+            values = values & "NULL"
+        ElseIf IsNumeric(dados(key)) Then
+            values = values & dados(key)
+        Else
+            values = values & "'" & Replace(dados(key), "'", "''") & "'"
+        End If
+    Next
+    
+    sql = "INSERT INTO " & triagem_fila_metadados_table_name & " (" & fields & ") VALUES (" & values & ")"
+    conn.Execute sql
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao inserir fila: " & Err.Description
+        Fila_Metadados_Insert = False
+    Else
+        Fila_Metadados_Insert = True
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
+' Método: Fila_Metadados_Update
+' Responsabilidade: Atualiza uma fila existente
+' Retorno: Boolean (True/False)
+' ------------------------------------------
+Function Fila_Metadados_Update(codigo, dados)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, updates, key
+    updates = ""
+    
+    For Each key In dados.Keys
+        If updates <> "" Then updates = updates & ", "
+        
+        If IsNull(dados(key)) Or Trim(dados(key)) = "" Then
+            updates = updates & key & " = NULL"
+        ElseIf IsNumeric(dados(key)) Then
+            updates = updates & key & " = " & dados(key)
+        Else
+            updates = updates & key & " = '" & Replace(dados(key), "'", "''") & "'"
+        End If
+    Next
+    
+    sql = "UPDATE " & triagem_fila_metadados_table_name & " SET " & updates & " WHERE codigo = " & codigo
+    conn.Execute sql
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao atualizar fila: " & Err.Description
+        Fila_Metadados_Update = False
+    Else
+        Fila_Metadados_Update = True
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
+' Método: Fila_Metadados_Delete
+' Responsabilidade: Remove uma fila
+' Retorno: Boolean (True/False)
+' ------------------------------------------
+Function Fila_Metadados_Delete(codigo)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql
+    sql = "DELETE FROM " & triagem_fila_metadados_table_name & " WHERE codigo = " & codigo
+    conn.Execute sql
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao deletar fila: " & Err.Description
+        Fila_Metadados_Delete = False
+    Else
+        Fila_Metadados_Delete = True
+    End If
+    
+    fecha_conexao()
+End Function
+%>

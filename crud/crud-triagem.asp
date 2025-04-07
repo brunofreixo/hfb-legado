@@ -209,12 +209,18 @@ Function Listar_Triagens_Por_Fila(cod_fila)
     
     Dim sql, rs, result
     sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
-          "FROM triagem t " & _
-          "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
-          "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
-          "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
-          "WHERE t.cod_fila_atual = " & cod_fila & " " & _
-          "ORDER BY t.data DESC, t.hora DESC"
+      "FROM triagem t " & _
+      "INNER JOIN (" & _
+          "SELECT cod_triagem, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
+          "FROM triagem " & _
+          "WHERE cod_fila_atual = " & cod_fila & " " & _
+          "GROUP BY cod_triagem" & _
+      ") ultimo ON t.cod_triagem = ultimo.cod_triagem AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
+      "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
+      "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+      "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
+      "WHERE t.cod_fila_atual = " & cod_fila & " " & _
+      "ORDER BY t.data DESC, t.hora DESC, t.status_na_fila ASC"
     
     Set rs = conn.Execute(sql)
     
@@ -226,6 +232,52 @@ Function Listar_Triagens_Por_Fila(cod_fila)
         Listar_Triagens_Por_Fila = result
     Else
         Listar_Triagens_Por_Fila = Array()
+    End If
+    
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
+' Método: Listar_Triagens_Abertas_Por_Fila
+' Responsabilidade: Retorna triagens filtradas por fila e pelo status 1 ou 2
+' Retorno: Array de dados
+' ------------------------------------------
+Function Listar_Triagens_Abertas_Por_Fila(cod_fila)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, rs, result
+    sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
+      "FROM triagem t " & _
+      "INNER JOIN (" & _
+          "SELECT cod_triagem, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
+          "FROM triagem " & _
+          "WHERE cod_fila_atual = " & cod_fila & " " & _
+          "GROUP BY cod_triagem" & _
+      ") ultimo ON t.cod_triagem = ultimo.cod_triagem AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
+      "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
+      "LEFT JOIN triagem_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+      "LEFT JOIN triagem_status ts ON t.status_na_fila = ts.codigo " & _
+      "WHERE t.cod_fila_atual = " & cod_fila & " " & _
+      " AND (t.status_na_fila = 1 OR t.status_na_fila = 2) " & _
+      "ORDER BY t.data DESC, t.hora DESC"
+    
+    Set rs = conn.Execute(sql)
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao listar triagens por fila: " & Err.Description
+        Listar_Triagens_Abertas_Por_Fila = Array()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        Listar_Triagens_Abertas_Por_Fila = result
+    Else
+        Listar_Triagens_Abertas_Por_Fila = Array()
     End If
     
     If IsObject(rs) Then

@@ -8,17 +8,6 @@ $(document).ready(function () {
     const senhaAtualElement = document.getElementById('senhaAtual');
     const localAtualElement = document.getElementById('localAtual');
     const senhasRecentesElement = document.getElementById('senhasRecentes');
-    
-    // Inicializar relógio
-    function atualizarRelogio() {
-        const now = new Date();
-        const horas = now.getHours().toString().padStart(2, '0');
-        const minutos = now.getMinutes().toString().padStart(2, '0');
-        const segundos = now.getSeconds().toString().padStart(2, '0');
-        document.getElementById('horaAtual').textContent = `${horas}:${minutos}:${segundos}`;
-    }
-    setInterval(atualizarRelogio, 1000);
-    atualizarRelogio();
 
     // Conexão WebSocket
     const socket = new WebSocket(WebSocketUri);

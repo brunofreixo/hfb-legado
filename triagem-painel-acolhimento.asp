@@ -42,6 +42,7 @@
         });
     </script>
     <script src="dist/js/common-service.js"></script>
+    <script src="dist/js/triagem/triagem-common.js"></script>
     <script src="dist/js/triagem/triagem-painel-acolhimento.js"></script>
     <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
