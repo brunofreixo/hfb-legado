@@ -19,7 +19,6 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		parecer = request.form("parecer")
 		especialidade = request.form("especialidade")
 		justificativa = request.form("justificativa")
 		data = request.form("data_parecer")
@@ -35,7 +34,7 @@
 			prioridade = 6
 		End Select
 
-		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, parecer, cod_especialidade, justificativa, data, hora, prioridade, cod_usuario) VALUES (" & codigo & ", 'Sim', " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', '" & prioridade & "', " & session("codigo") & ")"
+		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, cod_especialidade, justificativa, data, hora, prioridade, cod_usuario) VALUES (" & codigo & ", " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', '" & prioridade & "', " & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

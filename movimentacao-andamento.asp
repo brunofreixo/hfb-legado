@@ -474,14 +474,6 @@ tipo = request.form("tipo")
 									<form name="parecer" method="post">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
-											<div class="col-md-4">
-												<label>Parecer</label>
-												<select name="parecer" class="form-control" required>
-													<option></option>
-													<option>Sim</option>
-													<option>Não</option>
-												</select>
-											</div>
 											<div class="col-md-6">
 												<label>Especialidade</label>
 												<select name="especialidade" class="form-control" required>
@@ -499,7 +491,7 @@ tipo = request.form("tipo")
 													%>
 												</select>
 											</div>
-											<div class="col-md-2">
+											<div class="col-md-3">
 												<label>Prioridade</label>
 												<select name="Prioridade" class="form-control" required>
 													<option></option>

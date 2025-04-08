@@ -414,7 +414,6 @@ end if
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Parecer</th>
 														<th>Especialidade</th>
 														<th>Justificativa</th>
 														<th>Data</th>
@@ -437,7 +436,6 @@ end if
 												while not rsqueryL.eof
 												%>
 													<tr>
-														<td>Sim</td>
 														<td><%response.write rsqueryL("especialidade")%></td>
 														<td><%response.write rsqueryL("justificativa")%></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
