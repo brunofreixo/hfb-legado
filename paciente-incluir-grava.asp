@@ -18,6 +18,7 @@
     
 <%
 	abre_conexao()
+	pega_data()
     
 	responsavel_telefone = request.form("responsavel_telefone")
 	nome = request.form("nome")
@@ -54,7 +55,7 @@
 
 
 	if rsquery.eof then
-	sqlstmt = "insert into pacientes (nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim) values ('" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "')"
+	sqlstmt = "insert into pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) values ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"

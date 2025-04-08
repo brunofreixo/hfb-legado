@@ -13,6 +13,7 @@
 <div class="wrapper">
 <%
 	abre_conexao()
+	pega_data()
 
 	responsavel_telefone = request.form("responsavel_telefone")	
 	codigo = request.form("codigo")
@@ -42,7 +43,7 @@
 	telefone = Replace(telefone, ")", "")
 	telefone = Replace(telefone, "-", "")
 	
-		sqlstmt = "UPDATE pacientes SET caracteristica= '"& caracteristica &"', nome='" & nome & "', nome_social='" & nomesocial & "', prontuario="& prontuario &", cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco ='" & endereco & "',numero="& numero &" , complemento='" & complemento & "' , bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "',cep='" & cep & "',boletim= '" & boletim & "' ,responsavel_telefone= '" & responsavel_telefone & "'  WHERE codigo= " & codigo 
+		sqlstmt = "UPDATE pacientes SET caracteristica= '"& caracteristica &"', nome='" & nome & "', nome_social='" & nomesocial & "', prontuario="& prontuario &", cpf=" & cpf & ", cns=" & cns & ", data_nasc ='" & data_nasc  & "', responsavel ='" & responsavel & "',nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco ='" & endereco & "',numero="& numero &" , complemento='" & complemento & "' , bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "',cep='" & cep & "',boletim= '" & boletim & "' ,responsavel_telefone= '" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro =" & session("codigo") & "  WHERE codigo= " & codigo 
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
