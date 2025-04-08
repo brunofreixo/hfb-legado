@@ -829,7 +829,7 @@ tipo = request.form("tipo")
 																				response.write rsqueryLM("data_resultado") & " " & rsqueryLM("hora_resultado")
 																				%>	
 																				<style>
-																					#esconde { display: none; } /* Oculta o botão */
+																					#esconde<%response.write rsqueryLM("codigo")%> { display: none; } /* Oculta o botão */
 																				</style>																	
 																				<%
 																			end if
@@ -859,7 +859,7 @@ tipo = request.form("tipo")
 																	<hr>
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-																		<button type="submit" id ="esconde" class="btn btn-primary">Salvar</button>
+																		<button type="submit" id="esconde<%response.write rsqueryLM("codigo")%>" class="btn btn-primary">Salvar</button>
 																	</div>
 																</div>
 															</form> <!-- FIM FORM CADASTRO PROCEDIMENTO DATA RESULTADO -->
