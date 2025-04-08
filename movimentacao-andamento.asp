@@ -791,7 +791,7 @@ tipo = request.form("tipo")
 														<div class="modal-dialog">
 														  <div class="modal-content">
 															<div class="modal-header">
-															  <h4 class="modal-title">Laboratório</h4>
+															  <h4 class="modal-title">Procedimento</h4>
 															  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
 																<span aria-hidden="true">&times;</span>
 															  </button>
