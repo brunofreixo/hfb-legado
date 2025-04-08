@@ -3,8 +3,7 @@
     width: 100% !important;
 }
 
-#AtendimentoTable tr.selected td, 
-#AtendimentoTable tr.selected td i {
+#AtendimentoTable tr.selected td {
     background-color: #026fcc !important;
     font-weight: bold;
     color:white;
@@ -78,4 +77,29 @@
 
 #pacienteIncluir {
     display: none !important;
+}
+
+.badge-AZUL{
+    color: #fff;
+    background-color: #17a2b8;
+}
+
+.badge-VERDE{
+    color: #fff;
+    background-color: #28a745;
+}
+
+.badge-AMARELO {
+    color: #1f2d3d;
+    background-color: #ffc107;
+}
+
+.badge-LARANJA {
+    color: #FFF;
+    background-color: #fd7e14;
+}
+
+.badge-VERMELHO {
+    color: #fff;
+    background-color: #dc3545;
 }

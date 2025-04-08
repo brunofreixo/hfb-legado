@@ -11,7 +11,7 @@ async function inserirRegistroDeChamada(dadosatendimento)
         
         const dadosFiltrados = filterEmptyValues(dadosatendimento);
 
-        const response = await fetch('http://localhost:3000/api/triagens/create', {
+        const response = await fetch('http://localhost:3000/api/atendimento/create', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'

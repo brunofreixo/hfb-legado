@@ -1,3 +1,4 @@
+<!-- todo: Verificar criação duplicada de filas -->
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->

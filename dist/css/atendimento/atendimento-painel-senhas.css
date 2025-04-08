@@ -156,7 +156,7 @@ body {
 
 /* Ajustes para os elementos de senha */
 #senhaAtual {
-    font-size: 10vw;
+    font-size: 6vw;
     font-weight: bold;
     transition: all 0.3s ease;
 }

@@ -26,11 +26,13 @@
 
 	function exibeLeito(codigo)
 	{
+		document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 		document.cid.action = "movimentacao-andamento.asp?pid="+codigo+"#leito";
 		document.cid.submit();
 	}
     function salvaCID()
     {
+		document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 		document.cid.action = "movimentacao-andamento-cid.asp";
 		document.cid.submit();
     }
@@ -227,7 +229,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success">
 				<div class="card-header">
@@ -309,7 +310,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success">
 				<div class="card-header">
@@ -359,7 +359,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success" id="leito">
 				<div class="card-header">
@@ -818,6 +817,7 @@ tipo = request.form("tipo")
 									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar</button>
 								</div>
 							</div>
+							<input type="hidden" id="fromAtendimento" name="fromAtendimento">
 						</form>
 					
 					</div>
@@ -825,8 +825,8 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
+
 			<!--
 			<div class="card card-success">
 				<div class="card-body">

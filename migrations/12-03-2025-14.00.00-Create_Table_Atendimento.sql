@@ -1,8 +1,8 @@
 -- Tabela que armazena todos os registros de cada MOVIMENTAÇÃO que um paciente nas FILAS.
 CREATE TABLE atendimento (
     codigo INT AUTO_INCREMENT PRIMARY KEY,
-    cod_atendimento VARCHAR(255), -- codigo do atendimento/atendimento
-    cod_paciente INT NOT NULL,
+    cod_atendimento VARCHAR(255) NOT NULL, -- codigo do atendimento/atendimento
+    cod_paciente INT,
     data VARCHAR(10) NOT NULL, -- dd-MM-YYYY
     hora VARCHAR(8) NOT NULL, -- HH:mm:ss
     cod_fila_atual INT NOT NULL,

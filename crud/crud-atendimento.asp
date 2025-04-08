@@ -27,11 +27,11 @@ Sub CarregarDB()
 End Sub
 
 ' ------------------------------------------
-' Método: List_Triagens
-' Responsabilidade: Retorna todas as triagens
+' Método: List_atendimentos
+' Responsabilidade: Retorna todas as atendimentos
 ' Retorno: Array de dados
 ' ------------------------------------------
-Function List_Triagens()
+Function List_atendimentos()
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
@@ -41,13 +41,13 @@ Function List_Triagens()
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao listar triagens: " & Err.Description
-        List_Triagens = Array()
+        Response.Write "Erro ao listar atendimentos: " & Err.Description
+        List_atendimentos = Array()
     ElseIf Not rs.EOF Then
         result = rs.GetRows()
-        List_Triagens = result
+        List_atendimentos = result
     Else
-        List_Triagens = Array()
+        List_atendimentos = Array()
     End If
     
     If IsObject(rs) Then
@@ -198,11 +198,11 @@ Function Delete_atendimento(codigo)
 End Function
 
 ' ------------------------------------------
-' Método: Listar_Triagens_Por_Fila
-' Responsabilidade: Retorna triagens filtradas por fila
+' Método: Listar_atendimentos_Por_Fila
+' Responsabilidade: Retorna atendimentos filtradas por fila
 ' Retorno: Array de dados
 ' ------------------------------------------
-Function Listar_Triagens_Por_Fila(cod_fila)
+Function Listar_atendimentos_Por_Fila(cod_fila)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
@@ -225,13 +225,13 @@ Function Listar_Triagens_Por_Fila(cod_fila)
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao listar triagens por fila: " & Err.Description
-        Listar_Triagens_Por_Fila = Array()
+        Response.Write "Erro ao listar atendimentos por fila: " & Err.Description
+        Listar_atendimentos_Por_Fila = Array()
     ElseIf Not rs.EOF Then
         result = rs.GetRows()
-        Listar_Triagens_Por_Fila = result
+        Listar_atendimentos_Por_Fila = result
     Else
-        Listar_Triagens_Por_Fila = Array()
+        Listar_atendimentos_Por_Fila = Array()
     End If
     
     If IsObject(rs) Then
@@ -243,41 +243,66 @@ Function Listar_Triagens_Por_Fila(cod_fila)
 End Function
 
 ' ------------------------------------------
-' Método: Listar_Triagens_Abertas_Por_Fila
-' Responsabilidade: Retorna triagens filtradas por fila e pelo status 1 ou 2
+' Método: Listar_atendimentos_Abertas_Por_Fila
+' Responsabilidade: Retorna atendimentos filtradas por fila e pelo status 1 ou 2
 ' Retorno: Array de dados
 ' ------------------------------------------
-Function Listar_Triagens_Abertas_Por_Fila(cod_fila)
+Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
     
     Dim sql, rs, result
-    sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
-      "FROM atendimento t " & _
-      "INNER JOIN (" & _
-          "SELECT cod_atendimento, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
-          "FROM atendimento " & _
-          "WHERE cod_fila_atual = " & cod_fila & " " & _
-          "GROUP BY cod_atendimento" & _
-      ") ultimo ON t.cod_atendimento = ultimo.cod_atendimento AND t.data = ultimo.ultima_data AND t.hora = ultimo.ultima_hora " & _
-      "LEFT JOIN pacientes p ON t.cod_paciente = p.codigo " & _
-      "LEFT JOIN atendimento_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
-      "LEFT JOIN atendimento_status ts ON t.status_na_fila = ts.codigo " & _
-      "WHERE t.cod_fila_atual = " & cod_fila & " " & _
-      " AND (t.status_na_fila = 1 OR t.status_na_fila = 2) " & _
-      "ORDER BY t.data DESC, t.hora DESC"
+    sql = "SELECT " & _
+      "    t.*, " & _
+      "    p.nome as nome_paciente, " & _
+      "    tfm.nome as nome_da_fila, " & _
+      "    ts.nome as status_na_fila, " & _
+      "    m.classificacao as classificacao, " & _
+      "    m.codigo as codigo_da_movimentacao " & _
+      "FROM " & _
+      "    atendimento t " & _
+      "INNER JOIN ( " & _
+      "    SELECT " & _
+      "        cod_atendimento, " & _
+      "        MAX(data) as ultima_data, " & _
+      "        MAX(hora) as ultima_hora " & _
+      "    FROM " & _
+      "        atendimento " & _
+      "    WHERE " & _
+      "        cod_fila_atual = " & cod_fila & _
+      "    GROUP BY " & _
+      "        cod_atendimento " & _
+      ") ultimo ON t.cod_atendimento = ultimo.cod_atendimento " & _
+      "        AND t.data = ultimo.ultima_data " & _
+      "        AND t.hora = ultimo.ultima_hora " & _
+      "LEFT JOIN " & _
+      "    pacientes p ON t.cod_paciente = p.codigo " & _
+      "LEFT JOIN " & _
+      "    atendimento_fila_metadados tfm ON t.cod_fila_atual = tfm.codigo " & _
+      "LEFT JOIN " & _
+      "    atendimento_status ts ON t.status_na_fila = ts.codigo " & _
+      "LEFT JOIN " & _
+      "    atendimento_movimentacoes am ON am.codigo_atendimento = t.cod_atendimento " & _
+      "LEFT JOIN " & _
+      "    movimentacoes m ON m.codigo = am.codigo_movimentacao " & _
+      "WHERE " & _
+      "    t.cod_fila_atual = " & cod_fila & _
+      "    AND (t.status_na_fila = 1 OR t.status_na_fila = 2) " & _
+      "ORDER BY " & _
+      "    t.data DESC, " & _
+      "    t.hora DESC"
     
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao listar triagens por fila: " & Err.Description
-        Listar_Triagens_Abertas_Por_Fila = Array()
+        Response.Write "Erro ao listar atendimentos por fila: " & Err.Description
+        Listar_atendimentos_Abertas_Por_Fila = Array()
     ElseIf Not rs.EOF Then
         result = rs.GetRows()
-        Listar_Triagens_Abertas_Por_Fila = result
+        Listar_atendimentos_Abertas_Por_Fila = result
     Else
-        Listar_Triagens_Abertas_Por_Fila = Array()
+        Listar_atendimentos_Abertas_Por_Fila = Array()
     End If
     
     If IsObject(rs) Then

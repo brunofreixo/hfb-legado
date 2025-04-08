@@ -1,8 +1,3 @@
-// Variáveis para controle do sequencial numérico
-let ultimoTimestamp = '';
-let contadorSequencial = 1;
-const MAX_SEQUENCIAL = 99; // Máximo 99 senhas no mesmo segundo
-
 function OnButtonPress()
 {
     ChangeButtonToLoading();
@@ -33,32 +28,45 @@ function processarFilaRecepcao(senhagerada)
     .catch(error => console.error('Erro:', error.message));
 }
 
+// Variáveis globais (deveriam estar em um módulo/closure na implementação real)
+let ultimoTimestamp = '';
+let contadorSequencial = 1;
+const MAX_SEQUENCIAL = 99; // Máximo de 99 senhas no mesmo segundo
+
 function gerarSenha() {
     const agora = new Date();
+    
+    // Formatação da data no padrão ddMMyyyyHHmmss
+    const dia = String(agora.getDate()).padStart(2, '0');
+    const mes = String(agora.getMonth() + 1).padStart(2, '0');
+    const ano = agora.getFullYear();
     const horas = String(agora.getHours()).padStart(2, '0');
     const minutos = String(agora.getMinutes()).padStart(2, '0');
     const segundos = String(agora.getSeconds()).padStart(2, '0');
     
-    const timestampAtual = horas + minutos + segundos;
+    const timestampAtual = `${dia}${mes}${ano}${horas}${minutos}${segundos}`;
     
     // Verifica se é o mesmo timestamp do último gerado
     if (timestampAtual === ultimoTimestamp) {
         contadorSequencial++;
         
-        // Se atingir o máximo, espera 1 segundo
+        // Se atingir o máximo, espera 1 segundo e tenta novamente
         if (contadorSequencial > MAX_SEQUENCIAL) {
-            setTimeout(gerarSenha, 1000);
+            setTimeout(() => {
+                gerarSenha();
+            }, 1000);
             return;
         }
     } else {
+        // Novo timestamp, reinicia o contador
         contadorSequencial = 1;
         ultimoTimestamp = timestampAtual;
     }
     
-    // Formato final da senha: HHMMSS-XX
-    const senha = timestampAtual + '-' + String(contadorSequencial).padStart(2, '0');
+    // Formato final da senha: ddMMyyyyHHmmss-XX
+    const senha = `${timestampAtual}-${String(contadorSequencial).padStart(2, '0')}`;
     
-    // Exibe a senha
+    // Exibe a senha (implementação original)
     $('#senhaDisplay').text(senha);
     $('.instrucao').text('SENHA EMITIDA:');
     $('.btn-emitir').hide();

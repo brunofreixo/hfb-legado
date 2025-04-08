@@ -32,11 +32,11 @@ Response.LCID = 1033
 
 Select Case acao
     Case "listar"
-        Dim triagens
-        triagens = List_Triagens()   ' Retorna um array 2D (via rs.GetRows)
+        Dim atendimentos
+        atendimentos = List_atendimentos()   ' Retorna um array 2D (via rs.GetRows)
         Set json = New JSONobject
         ' Converte o array em JSON iterando sobre os registros
-        json("dados") = ArrayToJson(triagens)
+        json("dados") = ArrayToJson(atendimentos)
         Response.Write json.Serialize()
 
     Case "inserir"

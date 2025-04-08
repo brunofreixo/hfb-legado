@@ -1,7 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
-<!--#INCLUDE file="crud/db-pacientes.asp" -->
+<!--#INCLUDE file="crud/crud-pacientes.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>

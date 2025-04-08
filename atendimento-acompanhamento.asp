@@ -54,8 +54,8 @@
 						Dim filas, nome_da_fila
 						filas = Fila_Metadados_List_All()
 
-						' Definição da sub Exibir_triagens_da_fila fora de qualquer outra sub-rotina
-						Sub Exibir_triagens_da_fila(resultSet, index)
+						' Definição da sub Exibir_atendimentos_da_fila fora de qualquer outra sub-rotina
+						Sub Exibir_atendimentos_da_fila(resultSet, index)
 							Dim codigo_atendimento, nome_paciente, status_na_fila, data, hora
 							codigo_atendimento = resultSet(1, index)
 							nome_paciente = resultSet(7, index)
@@ -104,16 +104,16 @@
 							' Corpo da tabela - iterando por outro dataset
 							Response.Write "            <tbody>"
 
-							Dim triagens_por_fila, codigo_fila_atual
+							Dim atendimentos_por_fila, codigo_fila_atual
 							codigo_fila_atual = resultSet(0, index)
-							triagens_por_fila = Listar_Triagens_Por_Fila(codigo_fila_atual) ' Obtém os dados relacionados à fila
+							atendimentos_por_fila = Listar_atendimentos_Por_Fila(codigo_fila_atual) ' Obtém os dados relacionados à fila
 
-							' Se a lista de triagens estiver vazia, exibe a linha informando que não há registros
-							If IsArrayEmpty(triagens_por_fila) Then
+							' Se a lista de atendimentos estiver vazia, exibe a linha informando que não há registros
+							If IsArrayEmpty(atendimentos_por_fila) Then
 								' Response.Write "<tr><td colspan='5'>Nenhum dado disponível</td></tr>"
 							Else
 								' Se houver dados, chama a função normalmente
-								ForEachRow triagens_por_fila, GetRef("Exibir_triagens_da_fila")
+								ForEachRow atendimentos_por_fila, GetRef("Exibir_atendimentos_da_fila")
 							End If
 
 							Response.Write "            </tbody>"

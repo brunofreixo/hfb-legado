@@ -77,12 +77,13 @@ function OnSelectPaciente(){
     }
     
     const atendimentoSelecionado = $("#AtendimentoTable").DataTable().row('.selected').data();
-    var status_na_fila = atendimentoSelecionado[6];
+    var status_na_fila = atendimentoSelecionado[7];
+    var codigo_atendimento = atendimentoSelecionado[0];
 
     if(status_na_fila == "Em Andamento")
     {
         const dadosRegistro = {
-            cod_atendimento: atendimentoSelecionado[0],
+            cod_atendimento: codigo_atendimento,
             cod_paciente: selectedPaciente.id,
             data: pegarDataAtual(),
             hora: pegarHoraAtual(),
@@ -272,7 +273,7 @@ function chamarProximoPaciente(serverUrl, perfil_de_atendimento) {
         },
         body: JSON.stringify({
             nome:  hasNome ? formatarNome(selecionado[1].toString()) : selecionado[0].toString(), //TODO: Melhorar a lógica de verificação
-            local: selecionado[5].toString()
+            local: selecionado[6].toString()
         }),
     })
     .then(handleResponse)
@@ -296,9 +297,9 @@ function iniciarAtendimento(codigo_perfil)
         return;
     }
 
-    var codigo_perfil_recepcao = 4;
-    var codigo_perfil_avaliacao_risco = 7;
-    var codigo_perfil_atendimento = 5;
+    var codigo_perfil_recepcao = 9;
+    var codigo_perfil_avaliacao_risco = 10;
+    var codigo_perfil_atendimento = 11;
     debugger;
     switch(codigo_perfil)
     {
@@ -315,7 +316,7 @@ function iniciarAtendimento(codigo_perfil)
 }
 
 function AtendimentoRecepcao(selecionado) {
-    var status = selecionado.data()[6];
+    var status = selecionado.data()[7];
     if (status != "Em Andamento") {
         const dadosRegistro = {
             cod_atendimento: selecionado.data()[0],
@@ -356,8 +357,8 @@ function AtendimentoAvaliacaoRisco(selecionado)
     inserirRegistroDeChamada(dadosRegistro)
     .then(() => {
         // Armazena os flags para restaurar após recarregar
-        localStorage.setItem('fromatendimentoAtendimento', 'true');
-        localStorage.setItem('atendimentoSelecionada', selecionado.data()[0]);
+        localStorage.setItem('fromAtendimento', 'true');
+        localStorage.setItem('AtendimentoSelecionada', selecionado.data()[0]);
 
         window.location.href = 'movimentacao-incluir.asp?pid=' + codPaciente;
     })
@@ -368,9 +369,57 @@ function AtendimentoAvaliacaoRisco(selecionado)
 }
 
 function AtendimentoMovimentacao(selecionado){
+    const codPaciente = $(selecionado.node()).data('cod-paciente');
+    const codMovimentacao = $(selecionado.node()).data('codMovimentacao');
+
+    const dadosRegistro = {
+        cod_atendimento: selecionado.data()[0],
+        cod_paciente: codPaciente,
+        data: pegarDataAtual(),
+        hora: pegarHoraAtual(),
+        cod_fila_atual: 3,
+        status_na_fila: 2
+    };
+    
+    inserirRegistroDeChamada(dadosRegistro)
+    .then(() => {
+        // Armazena os flags para restaurar após recarregar
+        localStorage.setItem('fromAtendimento', 'true');
+        localStorage.setItem('AtendimentoSelecionada', selecionado.data()[0]);
+
+        window.location.href = 'movimentacao-andamento.asp?pid=' + codMovimentacao;
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        showAlert('Erro ao iniciar atendimento.', 'error');
+    });
 }
 
-function encerrarAtendimento() { //Esse aqui é para a recepção
+function encerrarAtendimento(codigo_perfil) 
+{
+    debugger;
+    const selecionado = $("#AtendimentoTable").DataTable().row('.selected');
+
+    if (!selecionado) {
+        showAlert('Nenhum paciente selecionado.', 'error');
+        return;
+    }
+
+    var codigo_perfil_recepcao = 9;
+    var codigo_perfil_atendimento = 11;
+    debugger;
+    switch(codigo_perfil)
+    {
+        case codigo_perfil_recepcao:
+            $('#encerramentoModal').modal('toggle');
+            break;
+        case codigo_perfil_atendimento:
+            encerrarAtendimentoMedico(selecionado);
+            break;
+    }
+}
+
+function encerrarRecepcao(){
     const selectedRow = $("#AtendimentoTable").DataTable().row('.selected');
     
     if (!selectedRow || !selectedRow.data()) {
@@ -387,7 +436,7 @@ function encerrarAtendimento() { //Esse aqui é para a recepção
       return;
     }
   
-    fetch('http://localhost:3000/api/triagens/encerrar-atendimento', {
+    fetch('http://localhost:3000/api/atendimento/encerrar-atendimento', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -414,6 +463,16 @@ function encerrarAtendimento() { //Esse aqui é para a recepção
       console.error('Erro:', error);
       showAlert(error.message || 'Erro ao encerrar atendimento', 'error');
     });
+}
+
+function encerrarAtendimentoMedico(selecionado)
+{
+    const codMovimentacao = $(selecionado.node()).data('codMovimentacao');
+
+    localStorage.setItem('fromAtendimento', 'true');
+    localStorage.setItem('AtendimentoSelecionada', selecionado.data()[0]);
+
+    window.location.href = 'movimentacao-desfecho.asp?pid=' + codMovimentacao;
 }
 
 // Funções auxiliares

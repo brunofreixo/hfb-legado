@@ -3,7 +3,7 @@
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
 <!--#INCLUDE file="crud/crud-atendimento.asp" -->
 <!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
-<!--#INCLUDE file="crud/db-pacientes.asp" -->
+<!--#INCLUDE file="crud/crud-pacientes.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -169,7 +169,7 @@
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <button onclick="encerrarAtendimento()" class="btn btn-danger">Encerrar</button>
+                                        <button onclick="encerrarRecepcao()" class="btn btn-danger">Encerrar</button>
                                     </div>
                                 </div>
                             </div>
@@ -180,22 +180,30 @@
                             <div class="col-12">
                                 <%
                                     ' Função para exibir uma linha de tabela
-                                    Sub ExibirTriagens(resultSet, index)
+                                    Sub Exibiratendimentos(resultSet, index)
                                         Response.Write "<tr data-timestamp='" & _ 
                                         Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & "'" & _
+                                        " data-cod-atendimento='" & resultSet(0, index) & "'" & _
                                         " data-cod-paciente='" & resultSet(2, index) & "'" & _
+                                        " data-cod-movimentacao='" & resultSet(11, index) & "'" & _
                                         " data-cod-status='" & resultSet(6, index) & "'>"
                                         Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_Atendimento
                                         Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
                                         Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
                                         Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
                                         Response.Write "    <td class='tempo-espera'>Calculando...</td>" 'tempo de espera
+                                        If not resultSet(10, index) = empty Then ' Classifcação de Risco
+                                        Response.Write "    <td><span class=""badge badge-" & resultSet(10, index) & """>" & resultSet(10, index) & "</span></td>"
+                                        Else 
+                                        Response.Write "    <td></td>"
+                                        End If
                                         Response.Write "    <td>" & resultSet(8, index) & "</td>" 'nome_fila
                                         Response.Write "    <td>" & resultSet(9, index) & "</td>" 'fila_status
                                         Response.Write "    <td class=""text-nowrap"">" 
                                         Response.Write "        <a class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" onclick=""selecionarLinha(this); chamarProximoPaciente('" & configData("HttpEndpoint") & "', " & perfil_logado & "); return false;"" title=""Chamar Próximo Paciente""><i class=""fas fa-volume-high""></i></a>"
                                         Response.Write "        <a class=""btn btn-sm btn-outline-success mx-1 btn-acao"" data-toggle='modal' data-target='#pacienteModal' onclick=""selecionarLinha(this); iniciarAtendimento(" & perfil_logado & "); return false;"" title=""Iniciar Atendimento""><i class=""fas fa-play""></i></a>"
-                                        Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" data-toggle='modal' data-target='#encerramentoModal' onclick=""selecionarLinha(this); return false;"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
+                                        ' Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" data-toggle='modal' data-target='#encerramentoModal' onclick=""selecionarLinha(this); return false;"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
+                                        Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" onclick=""selecionarLinha(this); encerrarAtendimento(" & perfil_logado & ")"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
                                         Response.Write "    </td>"
                                         Response.Write "</tr>"
                                     End Sub
@@ -222,6 +230,7 @@
                                         Response.Write "                    <th>Data</th>"
                                         Response.Write "                    <th>Hora</th>"
                                         Response.Write "                    <th>Tempo de Espera</th>"
+                                        Response.Write "                    <th>Classificação</th>"
                                         Response.Write "                    <th>Fila</th>"
                                         Response.Write "                    <th>Status</th>"
                                         Response.Write "                    <th>Ações</th>"
@@ -229,10 +238,10 @@
                                         Response.Write "            </thead>"
                                         Response.Write "            <tbody>"
 
-                                        Dim triagens_da_fila
-                                        triagens_da_fila = Listar_Triagens_Abertas_Por_Fila(resultSet(0, index))
+                                        Dim atendimentos_da_fila
+                                        atendimentos_da_fila = Listar_atendimentos_Abertas_Por_Fila(resultSet(0, index))
 
-                                        ForEachRow triagens_da_fila, GetRef("ExibirTriagens")
+                                        ForEachRow atendimentos_da_fila, GetRef("Exibiratendimentos")
 
                                         Response.Write "            </tbody>"
                                         Response.Write "        </table>"

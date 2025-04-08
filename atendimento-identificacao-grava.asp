@@ -1,7 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
-<!--#INCLUDE file="crud/db-atendimento-core.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento.asp" -->
 <!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="alert.asp" -->
 
