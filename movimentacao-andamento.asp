@@ -391,6 +391,23 @@ tipo = request.form("tipo")
 								<div class="row">
 									<div class="col-md-6">
 										<div class="row">
+												<div class="col-md-6">
+												<label>Tipo</label>
+												<select name="tipo" class="form-control" required>
+													<option></option>
+													<%
+													sqlstmtL = "select codigo, tipo from evolucao order by tipo"
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("tipo")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+												</select>
+											</div>
 											<div class="col-md-12">
 												<label>Evolução</label>
 												<textarea class="form-control" name="evolucao" placeholder="Adicione a evolução do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
@@ -423,6 +440,7 @@ tipo = request.form("tipo")
 										<table class="table table-sm">
 											<thead>
 												<tr>
+													<th>tipo</th>
 													<th>Evolução</th>
 													<th>Data</th>
 													<th>Usuário</th>
@@ -431,8 +449,9 @@ tipo = request.form("tipo")
 											</thead>
 											<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren, U.crm " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, U.coren, U.crm " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+											sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
 											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
 											'response.write sqlstmtL & "<br>"
@@ -441,6 +460,7 @@ tipo = request.form("tipo")
 											while not rsqueryL.eof
 											%>
 												<tr>
+													<td><%response.write rsqueryL("tipo")%></td>
 													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													<td>
