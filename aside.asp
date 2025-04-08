@@ -53,7 +53,7 @@
     
           <li class="nav-item">
             <a href="especialidade.asp" class="nav-link">
-              <i class="nav-icon fas fa-tree"></i>
+              <i class="nav-icon fas fa-user-md"></i>
               <p>Especialidades</p>
             </a>
           </li>
@@ -80,6 +80,12 @@
             <a href="queixa.asp" class="nav-link">
               <i class="nav-icon fas fa-heartbeat"></i>
               <p>Queixas</p>
+            </a>
+          </li>
+            <li class="nav-item">
+            <a href="evolucao.asp" class="nav-link">
+              <i class="nav-icon fas fa-notes-medical"></i>
+              <p>Evolução</p>
             </a>
           </li>
           <li class="nav-item">
