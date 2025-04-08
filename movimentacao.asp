@@ -277,7 +277,7 @@ classificacao = request.form("classificacao")
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.prontuario, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
+				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
 				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "

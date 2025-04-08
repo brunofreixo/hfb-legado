@@ -73,7 +73,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+sqlstmt = "SELECT M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -83,7 +83,7 @@ sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
 'response.write sqlstmt & "<br>"
 set rsquery = conn.execute(sqlstmt)
 
-if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then
+if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then
 	response.redirect "movimentacao-ver.asp?pid=" & codigo
 end if
 
@@ -791,7 +791,7 @@ tipo = request.form("tipo")
 														<div class="modal-dialog">
 														  <div class="modal-content">
 															<div class="modal-header">
-															  <h4 class="modal-title">Parecer</h4>
+															  <h4 class="modal-title">Laboratório</h4>
 															  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
 																<span aria-hidden="true">&times;</span>
 															  </button>
