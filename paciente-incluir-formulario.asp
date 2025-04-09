@@ -220,11 +220,15 @@
         </div>
         <div class="col-md-4" style="top:30px;" >
             <div>
-                <input type="checkbox" id="semIdentificacao" onchange="PatientForm.preencherSemIdentificacao()">  
+                <input type="radio" id="identificado" name="escolha" value="nao"  onchange="Identificado()" checked>
+                <label for="identificado">Identificado</label>
+            </div>
+            <div>
+                <input type="radio" id="semIdentificacao" name="escolha" value="sim" onchange="preencherSemIdentificacao()">  
                 <label for="semIdentificacao">Sem Identificação</label>
             </div>
             <div>
-                <input type="checkbox" id="foraDeClinica" onchange="PatientForm.preencherForaDeClinica()">  
+                <input type="radio" id="foraDeClinica" name="escolha" value="sim" onchange="preencherForaDeClinica()">  
                 <label for="foraDeClinica">Fora de clinica</label>
             </div>
         </div>

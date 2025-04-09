@@ -39,6 +39,7 @@
 	prontuario = request.form("prontuario")
 	boletim = request.form("boletim")
 	caracteristica = request.form("caracteristica")
+	semidentificacao = request.form("semidentificacao")
 
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
@@ -56,12 +57,22 @@
 		cnsSQL = "'" & cns & "'"
 	end if
 
-	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = 0 AND prontuario <> 0)"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = '" & prontuario & "' and prontuario <> 0)"
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
 		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cnsSQL & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
 		set rsquery = conn.execute(sqlstmt)
+
+		if semidentificacao = "sim" then
+			sqlstmt = "SELECT codigo FROM pacientes WHERE nome='" & nome & "'"
+			set rsquery = conn.execute(sqlstmt)
+
+			prontuario = rsquery("codigo") & "SI"
+
+			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
+			set rsquery = conn.execute(sqlstmt)
+		end if
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
 	else
