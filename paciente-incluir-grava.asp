@@ -40,32 +40,35 @@
 	boletim = request.form("boletim")
 	caracteristica = request.form("caracteristica")
 
+	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
-	cns = Replace(cns, ".", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")
 	telefone = Replace(telefone, "-", "")
-	telefone = Replace(telefone, "", "")
+	telefone = Replace(telefone, " ", "")
 
-	
+	' Tratamento do CNS
+	if trim(cns) = "" then
+		cnsSQL = "NULL"
+	else
+		cns = Replace(cns, ".", "")
+		cnsSQL = "'" & cns & "'"
+	end if
 
-	sqlstmt = "select codigo from pacientes where (prontuario = 0 and prontuario <> 0)"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = 0 AND prontuario <> 0)"
 	set rsquery = conn.execute(sqlstmt)
 
-
 	if rsquery.eof then
-	sqlstmt = "insert into pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) values ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', '" & cns & "', '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
+		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cnsSQL & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
 	else
-
-		showAlertAndGoTo "paciente já cadastrada!", "paciente.asp"
-
+		showAlertAndGoTo "Paciente já cadastrada!", "paciente.asp"
 	end if
 
-fecha_conexao()
+	fecha_conexao()
 %>
 </body>
 </html>

@@ -121,7 +121,7 @@ else
                 </div>
                 <div class="col-md-2">
                   <label>CNS</label><br>
-                  <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required  oninput="formatarCNS(this)">
+                  <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"  oninput="formatarCNS(this)">
                 </div>
                 <div class="col-md-2">
                   <label>Telefone de contato</label><br>
@@ -784,5 +784,5 @@ function formatarCEP(campo) {
 }
   </script>
     <% fecha_conexao() %>
-  </body>
-  </html>
+   </body>
+    </html>
