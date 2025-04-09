@@ -1,37 +1,68 @@
-const elements = {
-  data: document.getElementById("data"),
-  idade: document.getElementById("idade"),
-  form: document.querySelector("form[name='form']"),
-  semIdentificacao: document.getElementById("semIdentificacao"),
-  foraDeClinica: document.getElementById("foraDeClinica")
-};
+/**
+ * Módulo principal do formulário de paciente
+ * Organizado em funções específicas com responsabilidades únicas
+ */
+const PatientForm = (function() {
+  // Elementos do DOM
+  const elements = {
+    data: document.getElementById("data"),
+    idade: document.getElementById("idade"),
+    form: document.querySelector("form[name='form']"),
+    semIdentificacao: document.getElementById("semIdentificacao"),
+    foraDeClinica: document.getElementById("foraDeClinica"),
+    campoTexto: document.getElementById("campoTexto"),
+    elementoSumir: document.getElementById("sumir"),
+    erroCEP: document.getElementById("erroCEP"),
+    erroCPF: document.getElementById("erroCPF"),
+    erroCNS: document.getElementById("erroCNS"),
+    errodata: document.getElementById("errodata")
+  };
 
-// Event Listeners
-function setupEventListeners() {
-  // Age calculation events
-  window.addEventListener('load', atualizarIdade);
-  window.addEventListener('click', atualizarIdade);
-  elements.data.addEventListener('change', atualizarIdade);
+  // Configuração inicial
+  const config = {
+    contador: contador,
+    identificador: identificador
+  };
 
-  // Form validation
-  elements.form.addEventListener('submit', function(event) {
-    if (!validarData()) {
-      event.preventDefault();
+  // Inicialização do módulo
+  function init() {
+    setupEventListeners();
+    initializePlugins();
+    validateInitialData();
+  }
+
+  // Configuração de event listeners
+  function setupEventListeners() {
+    // Age calculation events
+    document.addEventListener('DOMContentLoaded', atualizarIdade);
+    elements.data.addEventListener('blur', atualizarIdade);
+    document.addEventListener('click', handleDocumentClick);
+
+    // Form validation
+    if (elements.form) {
+      elements.form.addEventListener('submit', handleFormSubmit);
     }
-  });
 
-  // Checkbox events
-  if (elements.semIdentificacao) {
-    elements.semIdentificacao.addEventListener('change', preencherSemIdentificacao);
-  }
-  if (elements.foraDeClinica) {
-    elements.foraDeClinica.addEventListener('change', preencherForaDeClinica);
+    // Checkbox events
+    if (elements.semIdentificacao) {
+      elements.semIdentificacao.addEventListener('change', preencherSemIdentificacao);
+    }
+    if (elements.foraDeClinica) {
+      elements.foraDeClinica.addEventListener('change', preencherForaDeClinica);
+    }
   }
 
-  // Initialize datepicker
-  if (typeof $ !== 'undefined') 
-    {
-      $.datepicker.regional['pt-BR'] = {
+  // Inicialização de plugins
+  function initializePlugins() {
+    if (typeof $ !== 'undefined') {
+      setupDatepicker();
+      setupSelect2();
+    }
+  }
+
+  // Configuração do datepicker
+  function setupDatepicker() {
+    $.datepicker.regional['pt-BR'] = {
       closeText: 'Fechar',
       prevText: '&#x3c;Anterior',
       nextText: 'Pr&oacute;ximo&#x3e;',
@@ -50,228 +81,321 @@ function setupEventListeners() {
       showMonthAfterYear: false,
       yearSuffix: ''
     };
+    
     $.datepicker.setDefaults($.datepicker.regional['pt-BR']);
     $("#data").datepicker();
-    
-    // Initialize Select2
+  }
+
+  // Configuração do Select2
+  function setupSelect2() {
     $('.select2').select2();
     $('.select2bs4').select2({ theme: 'bootstrap4' });
   }
-}
 
-// Age Calculation
-function calcularIdade(dataNasc) {
-  if (!dataNasc || dataNasc === "00/00/0000") return '';
-
-  const [dia, mes, ano] = dataNasc.split('/').map(Number);
-  const dataNascimento = new Date(ano, mes - 1, dia);
-  const dataAtual = new Date();
-
-  let idadeAno = dataAtual.getFullYear() - dataNascimento.getFullYear();
-  let idadeMes = dataAtual.getMonth() - dataNascimento.getMonth();
-  let idadeDia = dataAtual.getDate() - dataNascimento.getDate();
-
-  // Adjust for negative months
-  if (idadeMes < 0 || (idadeMes === 0 && idadeDia < 0)) {
-    idadeAno--;
-    idadeMes += 12;
-  }
-
-  // Adjust for negative days
-  if (idadeDia < 0) {
-    const ultimoDiaDoMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
-    idadeDia += ultimoDiaDoMes;
-    idadeMes--;
-  }
-
-  return `${idadeAno} anos, ${idadeMes} meses, ${idadeDia} dias`;
-}
-
-function verificarResponsavel() {
-  const idadeInput = elements.idade.value;
-  const responsavelInput = document.getElementsByName("responsavel")[0];
-
-  if (idadeInput) {
-    const idadeNumerica = parseInt(idadeInput.split(" ")[0], 10);
-    responsavelInput.toggleAttribute("required", idadeNumerica < 17);
-  }
-}
-
-function atualizarIdade() {
-  const dataNasc = elements.data.value;
-  
-  if (dataNasc === "00/00/0000") return;
-  
-  elements.idade.value = calcularIdade(dataNasc);
-  verificarResponsavel();
-}
-
-// Form Validation
-function validarData() {
-  const dataInput = elements.data.value;
-
-  if (!dataInput) return true;
-
-  // Validate date format
-  const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
-  if (!regex.test(dataInput)) {
-    alert("Formato de Data inválido. Use dd/mm/yyyy.");
-    return false;
-  }
-
-  // Validate date values
-  const [dia, mes, ano] = dataInput.split('/').map(Number);
-  const data = new Date(ano, mes - 1, dia);
-  
-  if (isNaN(data.getTime()) || 
-      data.getDate() !== dia || 
-      data.getMonth() !== mes - 1 || 
-      data.getFullYear() !== ano) {
-    alert("Data inválida.");
-    return false;
-  }
-
-  return true;
-}
-
-// Input Formatting Functions
-function permitirLetrasESpeciais(input) {
-  input.value = input.value
-    .toUpperCase()
-    .replace(/[0-9]/g, '')
-    .replace(/[^A-ZÀ-Ÿ\s\.,\-\/()]/g, "");
-}
-
-function formatarCEP(campo) {
-  let cep = campo.value.replace(/\D/g, "").substring(0, 8);
-  
-  if (cep.length > 5) {
-    cep = `${cep.substring(0, 5)}-${cep.substring(5)}`;
-  }
-  
-  campo.value = cep;
-  // elements.erroCEP.textContent = cep.length === 9 ? "" : "CEP inválido. Digite 8 dígitos.";
-}
-
-function limite(campo) {
-  campo.value = campo.value.replace(/\D/g, "").substring(0, 8);
-}
-
-function formatarTelefone(campo) {
-  let val = campo.value.replace(/\D/g, "").substring(0, 11);
-  
-  if (val.length <= 10) {
-    val = val.replace(/(\d{0,2})(\d{0,4})(\d{0,4})/, (_, ddd, prefixo, sufixo) => 
-      `${ddd ? `(${ddd}` : ""}${prefixo ? `) ${prefixo}` : ""}${sufixo ? `-${sufixo}` : ""}`);
-  } else {
-    val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, (_, ddd, prefixo, sufixo) => 
-      `${ddd ? `(${ddd}` : ""}${prefixo ? `) ${prefixo}` : ""}${sufixo ? `-${sufixo}` : ""}`);
-  }
-  
-  campo.value = val;
-}
-
-function formatarCPF(campo) {
-  let cpf = campo.value.replace(/\D/g, "").substring(0, 11);
-  
-  if (cpf.length > 9) {
-    cpf = `${cpf.substring(0, 3)}.${cpf.substring(3, 6)}.${cpf.substring(6, 9)}-${cpf.substring(9)}`;
-  } else if (cpf.length > 6) {
-    cpf = `${cpf.substring(0, 3)}.${cpf.substring(3, 6)}.${cpf.substring(6)}`;
-  } else if (cpf.length > 3) {
-    cpf = `${cpf.substring(0, 3)}.${cpf.substring(3)}`;
-  }
-  
-  campo.value = cpf;
-  // elements.erroCPF.textContent = cpf.length === 14 ? "" : "CPF inválido. Digite 11 dígitos.";
-}
-
-function formatarCNS(campo) {
-  let cns = campo.value.replace(/\D/g, "").substring(0, 15);
-  
-  if (cns.length > 11) {
-    cns = `${cns.substring(0, 3)}.${cns.substring(3, 7)}.${cns.substring(7, 11)}.${cns.substring(11)}`;
-  } else if (cns.length > 7) {
-    cns = `${cns.substring(0, 3)}.${cns.substring(3, 7)}.${cns.substring(7)}`;
-  } else if (cns.length > 3) {
-    cns = `${cns.substring(0, 3)}.${cns.substring(3)}`;
-  }
-  
-  campo.value = cns;
-  // elements.erroCNS.textContent = cns.length === 18 ? "" : "CNS inválido. Digite 15 dígitos.";
-}
-
-function formataDATA(campo) {
-  let data = campo.value.replace(/\D/g, "").substring(0, 8);
-  
-  if (data.length > 4) {
-    data = `${data.substring(0, 2)}/${data.substring(2, 4)}/${data.substring(4)}`;
-  } else if (data.length > 2) {
-    data = `${data.substring(0, 2)}/${data.substring(2)}`;
-  }
-  
-  campo.value = data;
-  // elements.errodata.textContent = data.length === 10 ? "" : "DATA inválida. Digite 8 dígitos.";
-}
-
-// Checkbox Functions
-function toggleFields(checkbox, template) {
-  const fields = [
-    { name: "prontuario", value: "0" },
-    { name: "boletim", value: "0" },
-    { name: "cns", value: "0" },
-    { name: "nome", value: template },
-    { name: "nomesocial", value: "-" },
-    { name: "data_nasc", value: "00/00/0000" },
-    { name: "idade", id: true, value: "" },
-    { name: "cpf", value: "000.000.000-00" },
-    { name: "nome_mae", value: "-" },
-    { name: "responsavel", value: "-" },
-    { name: "telefone", value: "00000000000" },
-    { name: "rua", value: "-" },
-    { name: "nm", value: "0" },
-    { name: "cp", value: "-" },
-    { name: "br", value: "-" },
-    { name: "cd", value: "-" },
-    { name: "cep", value: "00000-000" },
-    { name: "uf", value: "RJ" }
-  ];
-
-  fields.forEach(field => {
-    const element = field.id ? 
-      document.getElementById(field.name) : 
-      document.getElementsByName(field.name)[0];
-    
-    if (element) {
-      element.value = checkbox.checked ? field.value : "";
-      element.readOnly = checkbox.checked;
+  // Validação inicial dos dados
+  function validateInitialData() {
+    if (elements.data && elements.data.value !== "00/00/0000") {
+      validarData(elements.data.value);
     }
-  });
-}
+  }
 
-function preencherSemIdentificacao() {
-  toggleFields(elements.semIdentificacao, 'Sem Identificação ' + contador );
-}
+  // Handlers de eventos
+  function handleDocumentClick(e) {
+    if (e.target.id !== "data") {
+      atualizarIdade();
+    }
+  }
 
-function preencherForaDeClinica() {
-  toggleFields(elements.foraDeClinica, 'Fora De Clinica ' + identificador);
-}
+  function handleFormSubmit(event) {
+    if (!validarData()) {
+      event.preventDefault();
+    }
+  }
 
-// Form Submission
-function lancarpaciente() {
-  if (confirm('Deseja finalizar essa operação?')) {
-    elements.form.action = "paciente-incluir-grava.asp";
+  // Cálculo de idade
+  function calcularIdade(dataNasc) {
+    if (!dataNasc || dataNasc === "00/00/0000") return null;
+    
+    const partes = dataNasc.split('/');
+    if (partes.length !== 3) return null;
+    
+    const dia = parseInt(partes[0], 10);
+    const mes = parseInt(partes[1], 10) - 1;
+    const ano = parseInt(partes[2], 10);
+    
+    if (isNaN(dia) || isNaN(mes) || isNaN(ano)) return null;
+    
+    const dataNascObj = new Date(ano, mes, dia);
+    if (isNaN(dataNascObj.getTime())) return null;
+    
+    const dataAtual = new Date();
+    let idadeAno = dataAtual.getFullYear() - dataNascObj.getFullYear();
+    let diffMes = dataAtual.getMonth() - dataNascObj.getMonth();
+    let diffDia = dataAtual.getDate() - dataNascObj.getDate();
+    
+    // Ajustes para valores negativos
+    if (diffMes < 0 || (diffMes === 0 && diffDia < 0)) {
+      idadeAno--;
+      diffMes += 12;
+    }
+    
+    if (diffDia < 0) {
+      const ultimoDiaMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
+      diffDia += ultimoDiaMes;
+      diffMes--;
+    }
+    
+    return {
+      anos: idadeAno,
+      meses: diffMes,
+      dias: diffDia
+    };
+  }
+
+  function atualizarIdade() {
+    const dataInput = elements.data.value;
+    const resultado = calcularIdade(dataInput);
+    
+    if (resultado) {
+      elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
+      validarResponsavel(resultado.anos);
+    } else {
+      elements.idade.value = "";
+      validarResponsavel(null);
+    }
+  }
+
+  function validarResponsavel(idade) {
+    const responsavel = document.getElementsByName("responsavel")[0];
+    if (!responsavel) return;
+    
+    if (idade !== null && idade < 18) {
+      responsavel.setAttribute("required", "required");
+    } else {
+      responsavel.removeAttribute("required");
+    }
+  }
+
+  // Validação de formulário
+  function validarData() {
+    const dataInput = elements.data.value;
+
+    if (!dataInput) return true;
+
+    // Validate date format
+    const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+    if (!regex.test(dataInput)) {
+      alert("Formato de Data inválido. Use dd/mm/yyyy.");
+      return false;
+    }
+
+    // Validate date values
+    const [dia, mes, ano] = dataInput.split('/').map(Number);
+    const data = new Date(ano, mes - 1, dia);
+    
+    if (isNaN(data.getTime()) || 
+        data.getDate() !== dia || 
+        data.getMonth() !== mes - 1 || 
+        data.getFullYear() !== ano) {
+      alert("Data inválida.");
+      return false;
+    }
+
     return true;
   }
-  return false;
-}
 
-$(document).ready(function() {
-  // Initialize
-  setupEventListeners();
-
-  // Validate initial data if present
-  if (elements.data.value !== "00/00/0000") {
-    validarData(elements.data.value);
+  // Formatação de campos
+  function permitirLetrasESpeciais(input) {
+    input.value = input.value
+      .toUpperCase()
+      .replace(/[^A-ZÀ-Ÿ\s\.,\-\/()]/g, "");
   }
+
+  function formatarCEP(campo) {
+    let cep = campo.value.replace(/\D/g, "");
+    
+    if (cep.length > 8) {
+      cep = cep.substring(0, 8);
+    }
+    
+    if (cep.length > 5) {
+      cep = `${cep.substring(0, 5)}-${cep.substring(5)}`;
+    }
+    
+    campo.value = cep;
+    
+    if (elements.erroCEP) {
+      elements.erroCEP.textContent = cep.length === 9 ? "" : "CEP inválido. Digite 8 dígitos.";
+    }
+  }
+
+  function limite(campo) {
+    campo.value = campo.value.replace(/\D/g, "").substring(0, 8);
+  }
+
+  function formatarTelefone(campo) {
+    let val = campo.value.replace(/\D/g, "");
+    
+    if (val.length > 11) {
+      val = val.substring(0, 11);
+    }
+    
+    if (val.length <= 10) {
+      val = val.replace(/(\d{0,2})(\d{0,4})(\d{0,4})/, (_, ddd, prefixo, sufixo) => 
+        `${ddd ? `(${ddd}` : ""}${prefixo ? `) ${prefixo}` : ""}${sufixo ? `-${sufixo}` : ""}`);
+    } else {
+      val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, (_, ddd, prefixo, sufixo) => 
+        `${ddd ? `(${ddd}` : ""}${prefixo ? `) ${prefixo}` : ""}${sufixo ? `-${sufixo}` : ""}`);
+    }
+    
+    campo.value = val;
+  }
+
+  function formatarCPF(campo) {
+    let cpf = campo.value.replace(/\D/g, "");
+    
+    if (cpf.length > 11) {
+      cpf = cpf.substring(0, 11);
+    }
+    
+    if (cpf.length > 9) {
+      cpf = `${cpf.substring(0, 3)}.${cpf.substring(3, 6)}.${cpf.substring(6, 9)}-${cpf.substring(9)}`;
+    } else if (cpf.length > 6) {
+      cpf = `${cpf.substring(0, 3)}.${cpf.substring(3, 6)}.${cpf.substring(6)}`;
+    } else if (cpf.length > 3) {
+      cpf = `${cpf.substring(0, 3)}.${cpf.substring(3)}`;
+    }
+    
+    campo.value = cpf;
+    
+    if (elements.erroCPF) {
+      elements.erroCPF.textContent = cpf.length === 14 ? "" : "CPF inválido. Digite 11 dígitos.";
+    }
+  }
+
+  function formatarCNS(campo) {
+    let cns = campo.value.replace(/\D/g, "");
+    
+    if (cns.length > 15) {
+      cns = cns.substring(0, 15);
+    }
+    
+    if (cns.length > 11) {
+      cns = `${cns.substring(0, 3)}.${cns.substring(3, 7)}.${cns.substring(7, 11)}.${cns.substring(11)}`;
+    } else if (cns.length > 7) {
+      cns = `${cns.substring(0, 3)}.${cns.substring(3, 7)}.${cns.substring(7)}`;
+    } else if (cns.length > 3) {
+      cns = `${cns.substring(0, 3)}.${cns.substring(3)}`;
+    }
+    
+    campo.value = cns;
+    
+    if (elements.erroCNS) {
+      elements.erroCNS.textContent = cns.length === 18 ? "" : "CNS inválido. Digite 15 dígitos.";
+    }
+  }
+
+  function formataDATA(campo) {
+    let data = campo.value.replace(/\D/g, "");
+    
+    if (data.length > 8) {
+      data = data.substring(0, 8);
+    }
+    
+    if (data.length > 4) {
+      data = `${data.substring(0, 2)}/${data.substring(2, 4)}/${data.substring(4)}`;
+    } else if (data.length > 2) {
+      data = `${data.substring(0, 2)}/${data.substring(2)}`;
+    }
+    
+    campo.value = data;
+    
+    if (elements.errodata) {
+      elements.errodata.textContent = data.length === 10 ? "" : "DATA inválida. Digite 8 dígitos.";
+    }
+  }
+
+  // Funções de checkbox
+  function toggleFields(checkbox, template, isSemIdentificacao = false) {
+    const fields = [
+      { name: "responsavel_telefone", value: "00000000000" },
+      { name: "prontuario", value: "0" },
+      { name: "boletim", value: "0" },
+      { name: "cns", value: "0" },
+      { name: "nome", value: template },
+      { name: "nomesocial", value: "-" },
+      { name: "data_nasc", value: "00/00/0000" },
+      { name: "idade", id: true, value: "" },
+      { name: "cpf", value: "000.000.000-00" },
+      { name: "nome_mae", value: "-" },
+      { name: "responsavel", value: "-" },
+      { name: "telefone", value: "00000000000" },
+      { name: "rua", value: "-" },
+      { name: "nm", value: "0" },
+      { name: "cp", value: "-" },
+      { name: "br", value: "-" },
+      { name: "cd", value: "-" },
+      { name: "cep", value: "00000-000" },
+      { name: "uf", value: "RJ" }
+    ];
+
+    fields.forEach(field => {
+      const element = field.id ? 
+        document.getElementById(field.name) : 
+        document.getElementsByName(field.name)[0];
+      
+      if (element) {
+        element.value = checkbox.checked ? field.value : "";
+        element.readOnly = checkbox.checked;
+      }
+    });
+
+    // Controle específico para semIdentificacao
+    if (isSemIdentificacao && elements.elementoSumir && elements.campoTexto) {
+      elements.elementoSumir.style.display = checkbox.checked ? 'block' : 'none';
+      elements.campoTexto.required = checkbox.checked;
+    }
+  }
+
+  function preencherSemIdentificacao() {
+    toggleFields(elements.semIdentificacao, `Sem Identificação ${config.contador}`, true);
+  }
+
+  function preencherForaDeClinica() {
+    toggleFields(elements.foraDeClinica, `Fora De Clinica ${config.identificador}`);
+  }
+
+  // Submissão do formulário
+  function lancarpaciente() {
+    if (confirm('Deseja finalizar essa operação?')) {
+      elements.form.action = "paciente-incluir-grava.asp";
+      return true;
+    }
+    return false;
+  }
+
+  // Expor métodos públicos
+  return {
+    init,
+    permitirLetrasESpeciais,
+    formatarCEP,
+    limite,
+    formatarTelefone,
+    formatarCPF,
+    formatarCNS,
+    formataDATA,
+    lancarpaciente
+  };
+})();
+
+// Inicialização quando o DOM estiver pronto
+document.addEventListener('DOMContentLoaded', function() {
+  PatientForm.init();
 });
+
+// Inicialização do jQuery (caso necessário)
+if (typeof $ !== 'undefined') {
+  $(document).ready(function() {
+    PatientForm.init();
+  });
+}

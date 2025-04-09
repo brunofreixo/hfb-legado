@@ -95,23 +95,23 @@
     <div class="row">
         <div class="col-md-1 form-group">  <!-- Prontuário -->
             <label>Prontuário</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required oninput="limite(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required oninput="PatientForm.limite(this)">
         </div>
-        <div class="col-md-2 form-group">  <!-- Boletim -->
+        <div class="col-md-1 form-group">  <!-- Boletim -->
             <label>Boletim</label>
-            <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="limite(this)">
+            <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="PatientForm.limite(this)">
         </div>
-        <div class="col-md-3 form-group">  <!-- Paciente -->
+        <div class="col-md-4 form-group">  <!-- Paciente -->
             <label>Paciente</label>
             <input type="text" class="rcbfocus form-control" required oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome" name="nome">
         </div> 
-        <div class="col-md-3 form-group">  <!-- Nome Social -->
+        <div class="col-md-4 form-group">  <!-- Nome Social -->
             <label>Nome Social</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
         </div>
-        <div class="col-md-3 form-group">  <!-- Telefone -->
-            <label>Telefone</label>
-            <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="telefone" oninput="formatarTelefone(this)">
+        <div class="col-md-2 form-group">  <!-- Telefone de Contato -->
+            <label>Telefone de contato</label>
+            <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="telefone" oninput="PatientForm.formatarTelefone(this)">
         </div>
     </div>
     <div class="row">
@@ -121,7 +121,7 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
                 </div>
-                <input id="data" class="form-control" required name="data_nasc" oninput="formataDATA(this)" />
+                <input id="data" class="form-control" required name="data_nasc" oninput="PatientForm.formataDATA(this)" />
             </div>
         </div>
         <div class="col-md-2 form-group">  <!-- Idade -->
@@ -130,13 +130,12 @@
         </div>
         <div class="col-md-3 form-group">  <!-- CPF -->
             <label for="cpf">CPF</label>
-            <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)">
+            <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this)">
         </div>
         <div class="col-md-3 form-group">  <!-- CNS -->
             <label>CNS</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" required oninput="formatarCNS(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" oninput="PatientForm.formatarCNS(this)">
         </div>
-
     </div>
     <div class="row">
         <div class="col-md-3 form-group">  <!-- Nome da Mãe -->
@@ -147,11 +146,15 @@
             <label>Responsável</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Nome Do Responsável" name="responsavel">
         </div>
+        <div class="col-md-2 form-group"> <!-- Telefone do Responsavel -->
+            <label>Telefone do Responsavel</label>
+            <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="PatientForm.formatarTelefone(this)">
+        </div>
     </div>
     <div class="row">
         <div class="col-md-3 form-group">  <!-- Endereço -->
             <label>Endereço</label>
-            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua" oninput="permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua" oninput="PatientForm.permitirLetrasESpeciais(this)">
         </div>
         <div class="col-md-2 form-group">  <!-- Número -->
             <label>Número</label>
@@ -159,28 +162,26 @@
         </div>
         <div class="col-md-4 form-group">  <!-- Complemento -->
             <label>Complemento</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" required oninput="permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" required oninput="PatientForm.permitirLetrasESpeciais(this)">
         </div>
         <div class="col-md-3 form-group">  <!-- Bairro -->
             <label>Bairro</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required oninput="permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required oninput="PatientForm.permitirLetrasESpeciais(this)">
         </div>
-
     </div>
     <div class="row">
         <div class="col-md-2 form-group">  <!-- Cidade -->
             <label>Cidade</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required oninput="permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required oninput="PatientForm.permitirLetrasESpeciais(this)">
         </div>
         <div class="col-md-2 form-group">  <!-- CEP -->
             <label>CEP</label>
-            <input type="text" id="cep" class="rcbfocus form-control" required name="cep" placeholder="12345-678" oninput="formatarCEP(this)">
+            <input type="text" id="cep" class="rcbfocus form-control" required name="cep" placeholder="12345-678" oninput="PatientForm.formatarCEP(this)">
         </div>
         <div class="col-md-2 form-group">  <!-- UF -->
             <label>UF</label>
             <select class="rcbfocus form-control" required name="uf">
                 <option value="">Estado</option>
-                <option>Estado</option>
                 <option value="AC">AC</option>
                 <option value="AL">AL</option>
                 <option value="AP">AP</option>
@@ -211,19 +212,26 @@
                 <option value="EX">EX</option>
             </select>
         </div>
-        <div class="col-md-2"></div>
-        <div class="col-md-2" id="pacienteIncluirCheckboxes">
+    </div>
+    <div class="row">
+        <div style="display: none;"id="sumir" class="col-md-8">
+            <label>Características</label>
+            <textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
+        </div>
+        <div class="col-md-4" style="top:30px;" >
             <div>
-                <input type="checkbox" id="semIdentificacao" onchange="preencherSemIdentificacao()">  
+                <input type="checkbox" id="semIdentificacao" onchange="PatientForm.preencherSemIdentificacao()">  
                 <label for="semIdentificacao">Sem Identificação</label>
             </div>
             <div>
-                <input type="checkbox" id="foraDeClinica" onchange="preencherForaDeClinica()">  
+                <input type="checkbox" id="foraDeClinica" onchange="PatientForm.preencherForaDeClinica()">  
                 <label for="foraDeClinica">Fora de clinica</label>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-2" id="pacienteIncluir">
-            <button onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
+            <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
     </div>
 </form>

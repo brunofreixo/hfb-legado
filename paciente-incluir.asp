@@ -58,14 +58,12 @@
         <!--#INCLUDE file="nav.asp" -->
         <!--#INCLUDE file="aside.asp" -->
 
-        <!-- Content Wrapper. Contains page content -->
         <div class="content-wrapper">
-          <!-- Content Header (Page header) -->
           <section class="content-header">
             <div class="container-fluid">
               <div class="row mb-2">
                 <div class="col-sm-6">
-                  <h1>Incluir Pacientes</h1>
+                  <h1>Incluir Paciente</h1>
                 </div>
                 <div class="col-sm-6">
                   <ol class="breadcrumb float-sm-right">
@@ -75,7 +73,7 @@
                   </ol>
                 </div>
               </div>
-            </div><!-- /.container-fluid -->
+            </div>
           </section>
           <section class="content">
             <div class="container-fluid">
@@ -83,31 +81,15 @@
                     <div class="card-header">
                         <h3 class="card-title">Inclusão</h3>
                         <div class="card-tools">
-                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                          <button type="button" class="btn btn-tool" data-card-widget="collapse">
                             <i class="fas fa-minus"></i>
-                            </button>
+                          </button>
                         </div>
                     </div>
                     <div class="card-body">
                       <!--#INCLUDE file="paciente-incluir-formulario.asp" -->
                     </div>
                   </div>
-                </div>
-                <div class="col-md-2">
-                  <label>Idade</label>
-                  <input type="text" id="idade" class="form-control" readonly>
-                </div>
-                <div class="col-md-2">
-                  <label for="cpf">CPF:</label><br>
-                  <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
-                </div>
-                <div class="col-md-2">
-                  <label>CNS</label><br>
-                  <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"  oninput="formatarCNS(this)">
-                </div>
-                <div class="col-md-2">
-                  <label>Telefone de contato</label><br>
-                  <input type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
                 </div>
               </div>
             </section>
@@ -116,8 +98,6 @@
         <aside class="control-sidebar control-sidebar-dark">
         </aside>
     </div>
-
-
     <!-- jQuery -->
     <script src="plugins/jquery/jquery.min.js"></script>
     <!-- Bootstrap 4 -->
