@@ -57,7 +57,7 @@
 		cnsSQL = "'" & cns & "'"
 	end if
 
-	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = '" & prontuario & "' and prontuario <> 0)"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE prontuario = '" & prontuario & "' and nome='" & nome & "'"
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
