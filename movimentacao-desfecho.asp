@@ -304,34 +304,34 @@ end if
 				<!-- /.card-header -->
 				<div class="card-body" style="display:none;">
 					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-1">
+					<div class="row">
+							<div class="col-md-2">
 								<label>PA:</label>
-								<%response.write rsquery("pa")%>
+								<%response.write rsquery("pa") & " mmHg"%> 
 							</div>
-							<div class="col-md-1">
+							<div class="col-md-2">
 								<label>FC:</label>
-								<%response.write rsquery("fc")%>
+								<%response.write rsquery("fc") & " bpm"%>
 							</div>
 							<div class="col-md-2">
 								<label>FR:</label>
-								<%response.write rsquery("fr")%>
+								<%response.write rsquery("fr") & " mrpm"%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-1">
 								<label>TAx:</label>
-								<%response.write rsquery("tax")%>
+								<%response.write rsquery("tax") & " ºC"%>
 							</div>
 							<div class="col-md-2">
 								<label>SaO2:</label>
-								<%response.write rsquery("sato2")%>
+								<%response.write rsquery("sato2") & " %"%>
 							</div>
 							<div class="col-md-2">
 								<label>HGT:</label>
-								<%response.write rsquery("hgt")%>
+								<%response.write rsquery("hgt") & " mg/dL"%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-1">
 								<label>DOR:</label>
-								<%response.write rsquery("dor")%>
+								<%response.write rsquery("dor") & " dor"%>
 							</div>
 						</div>
 						<!-- /.row -->
@@ -363,6 +363,7 @@ end if
 									<table class="table table-sm">
 										<thead>
 											<tr>
+												<th>tipo</th>
 												<th>Evolução</th>
 												<th>Data</th>
 												<th>Usuário</th>
@@ -370,8 +371,9 @@ end if
 										</thead>
 										<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, U.coren, U.crm " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, U.coren, U.crm " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+											sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
 											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
 											'response.write sqlstmtL & "<br>"
@@ -380,6 +382,7 @@ end if
 											while not rsqueryL.eof
 											%>
 												<tr>
+													<td><%response.write rsqueryL("tipo")%></td>
 													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													<td>
@@ -830,15 +833,14 @@ jQuery(function($){
 $(function() {
 $( "#dataini" ).datepicker();
 });
-</script>
-<script>
+
     $(function () {
       $('.select2').select2()
     });
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
-</script>
-<script>
+
+
 function verificarTransferencia() {
     let saidaSelect = document.getElementById("saida");
     let unidadeContainer = document.getElementById("unidade-transferencia-container");
@@ -856,8 +858,7 @@ function verificarTransferencia() {
 window.onload = function() {
     verificarTransferencia();
 };
-</script>
-<script>
+
   function formataDATA(campo) {
     // Remove todos os caracteres não numéricos   
     let data = campo.value.replace(/\D/g, "");
