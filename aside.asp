@@ -143,12 +143,6 @@
               <p>Unidades</p>
             </a>
           </li>
-           <li class="nav-item">
-              <a href="perfil.asp" class="nav-link">
-                <i class="nav-icon fas fa-user-cog"></i>
-                <p>Perfis</p>
-              </a>
-        </li>
           <%if session("adm") = "S" then%>
           <li class="nav-item">
             <a href="usuario.asp" class="nav-link">
@@ -158,7 +152,7 @@
           </li>
           <li class="nav-item">
             <a href="perfis-listar-criar.asp" class="nav-link">
-              <i class="nav-icon fas fa-user"></i>
+              <i class="nav-icon fas fa-user-cog"></i>
               <p>Perfis</p>
             </a>
           </li>
