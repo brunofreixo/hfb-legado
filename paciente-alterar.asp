@@ -190,7 +190,7 @@ function lancarPaciente()
 									</div>   
 									<div class="col-md-2">
 										<label>CNS</label>
-										<input  type="text" class="rcbfocus form-control" required  placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
+										<input  type="text" class="rcbfocus form-control"   placeholder="Digite o Numero do CNS" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>">							
 									</div>
 									<div class="col-md-2">
 										<label>Telefone de contato</label><br>

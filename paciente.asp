@@ -105,13 +105,20 @@
 								
 								' Função para formatar o CNS
 								Function FormatCNS(cns)
-									cns = Replace(cns, ". ", "")
-									If Len(cns) = 15 Then
-										FormatCNS = Mid(cns, 1, 4) & "." & Mid(cns, 5, 4) & "." & Mid(cns, 9, 5) & "." & Mid(cns, 14, 2)
-									Else
-										FormatCNS = cns
-									End If
-								End Function
+	                            If IsNull(cns) Or Trim(cns) = "" Then
+	                    	    FormatCNS = ""
+		                        Exit Function
+	                            End If
+
+	                                cns = Replace(cns, ". ", "")
+	                                cns = Replace(cns, ".", "") ' Garante que todos os pontos sejam removidos
+
+	                            If Len(cns) = 15 Then
+		                               FormatCNS = Mid(cns, 1, 4) & "." & Mid(cns, 5, 4) & "." & Mid(cns, 9, 5) & "." & Mid(cns, 14, 2)
+	                            Else
+		                                 FormatCNS = cns
+	                                 End If
+                                End Function
 								%>
 
 							<div class="card-body">

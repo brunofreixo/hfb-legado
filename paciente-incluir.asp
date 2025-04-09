@@ -92,6 +92,23 @@
                       <!--#INCLUDE file="paciente-incluir-formulario.asp" -->
                     </div>
                   </div>
+                </div>
+                <div class="col-md-2">
+                  <label>Idade</label>
+                  <input type="text" id="idade" class="form-control" readonly>
+                </div>
+                <div class="col-md-2">
+                  <label for="cpf">CPF:</label><br>
+                  <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX"   oninput="formatarCPF(this)">
+                </div>
+                <div class="col-md-2">
+                  <label>CNS</label><br>
+                  <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns"  oninput="formatarCNS(this)">
+                </div>
+                <div class="col-md-2">
+                  <label>Telefone de contato</label><br>
+                  <input type="text" class="rcbfocus form-control"  required placeholder="Digite o Numero De Contato" name="telefone"  oninput="formatarTelefone(this)">
+                </div>
               </div>
             </section>
         </div>
