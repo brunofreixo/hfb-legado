@@ -1,5 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -114,8 +114,7 @@
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 <script>
   $(function () {

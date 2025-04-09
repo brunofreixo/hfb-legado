@@ -49,6 +49,48 @@
               </a>
         </li>
           
+
+      <!-- Sidebar Menu -->
+      <nav class="mt-2">
+        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+      <li class="nav-header">FILA DE ATENDIMENTO</li>
+      <!--<li class="nav-item">
+        <a href="atendimento-identificacao.asp" class="nav-link">
+          <i class="nav-icon fas fa-address-card"></i>
+          <p>Identificação</p>
+        </a>
+      </li> -->
+      <li class="nav-item">
+        <a href="atendimento.asp" class="nav-link">
+          <i class="nav-icon fas fa-headset"></i>
+          <p>Atendimento</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="atendimento-configuracoes.asp" class="nav-link">
+          <i class="nav-icon fa fa-gear"></i>
+          <p>Configurações</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="atendimento-acompanhamento.asp" class="nav-link">
+          <i class="nav-icon fas fa-list-check"></i>
+          <p>Acompanhamento</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="atendimento-painel-acolhimento.asp" class="nav-link">
+          <i class="nav-icon fas fa-volume-high"></i>
+          <p>Painel de Acolhimento</p>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="atendimento-paineis-fila.asp" class="nav-link">
+          <i class="nav-icon fas fa-volume-high"></i>
+          <p>Paineis de chamada</p>
+        </a>
+      </li>
+
 		  <li class="nav-header">PARÂMETROS</li>
     
           <li class="nav-item">
@@ -107,14 +149,34 @@
                 <p>Perfis</p>
               </a>
         </li>
-           <%if session("adm") = "S" then%>
-            <li class="nav-item">
-              <a href="usuario.asp" class="nav-link">
-                <i class="nav-icon fas fa-users"></i>
-                <p>Usuários</p>
-              </a>
-            </li>
+          <%if session("adm") = "S" then%>
+          <li class="nav-item">
+            <a href="usuario.asp" class="nav-link">
+              <i class="nav-icon fas fa-users"></i>
+              <p>Usuários</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="perfis-listar-criar.asp" class="nav-link">
+              <i class="nav-icon fas fa-user"></i>
+              <p>Perfis</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="permissao-listar-criar.asp" class="nav-link">
+              <i class="nav-icon fas fa-user"></i>
+              <p>Permissões</p>
+            </a>
+          </li>
           <%end if%>       
+          <%if session("adm") = "S" then%>
+          <li class="nav-item">
+            <a href="./migrations/migrations-page.asp" class="nav-link">
+              <i class="nav-icon fas fa-user"></i>
+              <p>Gerenciar Migrações</p>
+            </a>
+          </li>
+          <%end if%>   
         </ul>
       </nav>
       <!-- /.sidebar-menu -->

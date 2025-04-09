@@ -18,6 +18,8 @@
 	abre_conexao()
 	pega_data()
 
+		requestFromAtendimentoAtendimento = (LCase(request.form("fromAtendimento")) = "true")
+
 		codigo = request.form("codigo")
 		unidade = request.form("unidade")
 		leito = request.form("leito")
@@ -40,7 +42,11 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
+		If requestFromAtendimentoAtendimento = False then
+			response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
+		Else
+			response.redirect "atendimento.asp"
+		End If
 
 	fecha_conexao()
 %>

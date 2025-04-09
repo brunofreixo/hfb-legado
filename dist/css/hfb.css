@@ -47,7 +47,36 @@ textarea {
     color: #FFF;
     background-color: #fd7e14;
 }
-.modal-dialog {
-    max-width: 600px;
+
+.modal-header.modal-success {
+    background-color: #28a745;
 }
 
+.modal-header.modal-success> * {
+    color: white;
+}
+
+.atendimento-actions-container
+{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+
+.atendimento-actions-button
+{
+    height: 90px;
+    width: 135px;
+}
+
+.painel-acolhimento-background{
+    background-image: url("dist/img/emergencia.jpg");
+}
+
+.tempo-espera {
+    font-family: monospace;
+    font-weight: bold;
+    color: black;
+}

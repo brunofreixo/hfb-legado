@@ -1,0 +1,204 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #333;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+}
+
+.main-container {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Área principal (75%) */
+.content-area {
+    width: 75%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.logo-container {
+    height: 20vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-container img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.senha-display {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.senha-atual {
+    font-size: 15vw;
+    font-weight: bold;
+    color: #007bff;
+    /* margin: 2rem 0; */
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+}
+
+.instrucao {
+    font-size: 2vw;
+    /* margin-bottom: 2rem; */
+    color: #495057;
+}
+
+.rodape {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1rem;
+    background-color: #fff;
+    font-size: 1.2rem;
+    color: #6c757d;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+/* Barra lateral (25%) */
+.sidebar {
+    width: 25%;
+    height: 100%;
+    background-color: #343a40;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.senhas-recentes {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+
+.senha-item {
+    background-color: #495057;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.senha-numero {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #007bff;
+}
+
+.senha-hora {
+    font-size: 1rem;
+    color: #adb5bd;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .content-area, .sidebar {
+        width: 100%;
+    }
+    
+    .sidebar {
+        height: auto;
+        max-height: 40vh;
+    }
+    
+    .senha-atual {
+        font-size: 20vw;
+    }
+    
+    .instrucao {
+        font-size: 5vw;
+    }
+}
+
+/* Efeito de destaque para nova senha */
+.destaque {
+    animation: pulse 1s;
+    color: #28a745;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Ajustes para os elementos de senha */
+#senhaAtual {
+    font-size: 6vw;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#localAtual {
+    font-size: 4vw;
+    /* margin-top: 1rem; */
+    color: #6c757d;
+}
+
+.senha-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    margin-bottom: 0.5rem;
+    background-color: #495057;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.senha-item:hover {
+    background-color: #5a6268;
+}
+
+.senha-numero {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #17a2b8;
+    flex: 1;
+}
+
+.senha-local {
+    font-size: 0.9rem;
+    color: #adb5bd;
+    flex: 1;
+    text-align: center;
+}
+
+.senha-hora {
+    font-size: 0.9rem;
+    color: #6c757d;
+    flex: 1;
+    text-align: right;
+}

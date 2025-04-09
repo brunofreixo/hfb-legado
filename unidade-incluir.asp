@@ -1,5 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -74,29 +75,33 @@
             <h3 class="card-title">Inclusão</h3>
           </div>
           <!-- /.card-header -->
-          <form name="form" method="post">
-            <div class="card-body">
-              <div class="col-md-12">
-                <div class="row">
-                  <div class="col-md-3">
-                    <label>Unidade</label>
-                    <input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite o nome" name="unidade"/>
-                  </div>
-                  <div class="col-md-3">
-                    <label>Tipo</label>
-                    <select id="" type="text" class="rcbfocus form-control" placeholder="Digite o tipo" name="tipo"/>
-                      <option>ENTRADA</option>
-                      <option>SAÍDA</option>
-                    </select>
-                  </div>
-                  <div class="col-md-1" style="top: 30px;"  align="right">
-                    <button onclick="lancarUnidade();" class="btn btn-info">Incluir</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </form>
+			<form name="form" method="post">
+				<div class="card-body">
+				  <div class="col-md-12">
+						<div class="row">
+							<div class="col-md-3">
+								<label>Unidade</label>
+								<input rcbmed type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite o nome" name="unidade"/>
+							</div>
+							<div class="col-md-3">
+								<label>Tipo</label>
+								<select id="" type="text" class="rcbfocus form-control" placeholder="Digite o tipo" name="tipo"/>
+									<option>ENTRADA</option>
+									<option>SAÍDA</option>
+									<option>FILA</option>
+								</select>
+							</div>
+							<div class="col-md-1" style="top: 30px;"  align="right">
+								<button onclick="lancarUnidade();" class="btn btn-info">Incluir</button>
+							</div>
+						</div>
+        	</div>
+				</div>
+			</form>
+            <!-- /.row -->
         </div>
+        <!-- /.card -->
+          </div>
       </div>
     </section>
   </div>

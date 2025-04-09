@@ -1,0 +1,49 @@
+<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Emissão de Senha</title>
+    <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="dist/css/atendimento/atendimento-painel-acolhimento.css">
+    <script src="plugins/jquery/jquery.min.js"></script>
+</head>
+<body>
+    <div class="painel-emissao">
+        <div class="logo-container">
+            <img src="dist/img/novalogo.png" alt="GHC" class="logo-ghc">
+        </div>
+        
+        <h1 class="instrucao">
+            PRESSIONE O BOTÃO PARA<br>EMITIR SUA SENHA
+        </h1>
+        <h2 id="senhaDisplay">
+        </h2>
+        
+        <div class="icone-setas">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        
+        <button class="btn btn-emitir" onclick="OnButtonPress()">
+            <i class="fas fa-ticket-alt mr-2"></i> EMITIR SENHA
+        </button>
+        
+        <div class="rodape mt-5">
+            <i class="fas fa-hospital mr-2"></i> Grupo Hospitalar Conceição
+        </div>
+    </div>
+
+    <script>
+        $(document).keypress(function(e) {
+            if (!$('.btn-emitir').prop('disabled')) {
+                OnButtonPress();
+            }
+        });
+    </script>
+    <script src="dist/js/common-service.js"></script>
+    <script src="dist/js/atendimento/atendimento-common.js"></script>
+    <script src="dist/js/atendimento/atendimento-painel-acolhimento.js"></script>
+    <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

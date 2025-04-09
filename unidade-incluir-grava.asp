@@ -2,6 +2,7 @@
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 
 <!DOCTYPE HTML>
 <html>

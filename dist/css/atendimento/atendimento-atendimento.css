@@ -1,0 +1,105 @@
+/* Estilos da tabela */
+#AtendimentoTable {
+    width: 100% !important;
+}
+
+#AtendimentoTable tr.selected td {
+    background-color: #026fcc !important;
+    font-weight: bold;
+    color:white;
+    
+}
+
+.modal-footer-space-between{
+    justify-content: space-between !important;
+}
+
+/* Estilos dos botões de ação */
+.btn-acao {
+    margin: 0 2px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-warning:hover { 
+    background-color: #ffc107; 
+    color: #000 !important; 
+}
+
+.btn-outline-success:hover { 
+    background-color: #28a745; 
+    color: #fff !important; 
+}
+
+.btn-outline-danger:hover { 
+    background-color: #dc3545; 
+    color: #fff !important; 
+}
+
+/* Estilos do modal do paciente */
+#pacienteModal .select2-container {
+    z-index: 1061 !important;
+}
+
+#pacienteModal .select2-dropdown {
+    z-index: 1062 !important;
+}
+
+#selecaoPacienteContainer, #formularioIncluirPaciente {
+    transition: all 0.3s ease;
+}
+
+#formularioIncluirPaciente {
+    width: 100%;
+    padding: 20px;
+    background: white;
+}
+
+/* Espaçamentos */
+.mx-1 {
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+}
+
+/* Ícones */
+.btn-sm i {
+    font-size: 0.9rem;
+}
+
+#pacienteModalFooter {
+    justify-content: space-between !important;
+}
+
+#pacienteIncluirCheckboxes {
+    display: none !important;
+}
+
+#pacienteIncluir {
+    display: none !important;
+}
+
+.badge-AZUL{
+    color: #fff;
+    background-color: #17a2b8;
+}
+
+.badge-VERDE{
+    color: #fff;
+    background-color: #28a745;
+}
+
+.badge-AMARELO {
+    color: #1f2d3d;
+    background-color: #ffc107;
+}
+
+.badge-LARANJA {
+    color: #FFF;
+    background-color: #fd7e14;
+}
+
+.badge-VERMELHO {
+    color: #fff;
+    background-color: #dc3545;
+}

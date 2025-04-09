@@ -26,11 +26,13 @@
 
 	function exibeLeito(codigo)
 	{
+		document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 		document.cid.action = "movimentacao-andamento.asp?pid="+codigo+"#leito";
 		document.cid.submit();
 	}
     function salvaCID()
     {
+		document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 		document.cid.action = "movimentacao-andamento-cid.asp";
 		document.cid.submit();
     }
@@ -227,7 +229,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success">
 				<div class="card-header">
@@ -320,7 +321,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success">
 				<div class="card-header">
@@ -370,7 +370,6 @@ tipo = request.form("tipo")
 				</div>
 				<!-- /.card-body -->
 			</div>
-			<!-- /.card -->
 			
 			<div class="card card-success" id="leito">
 				<div class="card-header">
@@ -963,6 +962,7 @@ tipo = request.form("tipo")
 								</div>
 							
 							</div>
+							<input type="hidden" id="fromAtendimento" name="fromAtendimento">
 						</form>
 					
 					</div>
@@ -1001,8 +1001,7 @@ tipo = request.form("tipo")
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 
 <!-- CALENDÁRIO DATA -->

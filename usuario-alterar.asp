@@ -114,28 +114,30 @@ function lancarUsuario()
                                     <input type="password" id="senhanova" class="rcbfocus form-control" placeholder="Confirme sua senha" name="senhanova"/>
                                 </div>
                             </div>
-                            <div class="row g-3 mt-2">
-                                <div class="col-md-2">
-                                    <label for="perfil">Perfil</label>
-                                        <select class="form-control" name="cod_perfil">
-                                        <option value="0"></option>
-                                        <%
-                                        sqlstmt = "select * from usuario_perfil"
-                                        set rsquery1 = conn.execute(sqlstmt)
+                            <div class="col-md-3 column">
+                                <label for="codigo_perfil">Perfil</label>
+                                <select class="form-control" id="codigo_perfil" name="codigo_perfil" required>
+                                    <%
+                                        Dim rsPerfil
+                                        Set rsPerfil = Server.CreateObject("ADODB.Recordset")
 
-                                        while not rsquery1.eof
-                                        %>
-                                         <option <% if rsquery("codigo_perfil") = rsquery1("codigo")  then response.write "selected" end if%> value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("perfil")%></option>
-                                        <%
-                                        rsquery1.movenext
-                                        wend
-                                        %>
-                                    </select>
-                                </div>
-                                <div style="top:30px;" class="col-md-3  ">
-                                    <input type="checkbox" id="adm" name="adm" <% if rsquery("adm") = "S" then response.Write "checked" end if %> />
-                                    <label for="adm" class="ms-2">Administrador</label>
-                                </div>
+                                        rsPerfil.Open "SELECT * FROM Perfil", Conn
+
+                                        If Not rsPerfil.EOF Then
+                                            Do While Not rsPerfil.EOF
+                                                if rsquery("codigo_perfil") = rsPerfil("codigo") Then
+                                                Response.Write "<option value='" & rsPerfil("codigo") & "' selected>" & rsPerfil("nome") & "</option>"
+                                                Else
+                                                Response.Write "<option value='" & rsPerfil("codigo") & "'>" & rsPerfil("nome") & "</option>"
+                                                End If
+                                                rsPerfil.MoveNext
+                                            Loop
+                                        End If
+
+                                        rsPerfil.Close
+                                        Set rsPerfil = Nothing
+                                    %>
+                                </select>
                             </div>
                             <div class="row mt-3">
                                 <div class="col-md-12" align="right">
@@ -183,8 +185,7 @@ function lancarUsuario()
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 <script>
   $(function () {

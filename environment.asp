@@ -11,7 +11,7 @@
 
         ' Verifica se o XML foi carregado corretamente
         If xmlDoc.ParseError.ErrorCode <> 0 Then
-            Response.Write "Erro ao carregar environment.xml: " & xmlDoc.ParseError.Reason
+            Response.Write "Erro ai carregar environment.xml: " & xmlDoc.ParseError.Reason
             LoadCurrentEnvironment = ""  ' Retorna uma string vazia em caso de erro
         Else
             ' Tenta acessar o nó <current> que contém o nome do ambiente (dev ou prod)
@@ -35,9 +35,6 @@
     Function LoadEnvironmentConfig(environment, ByRef configData)
         Dim xmlDoc, node
 
-        ' Criar o dicionário para armazenar os dados do ambiente
-        Set configData = CreateObject("Scripting.Dictionary")
-
         ' Definir o arquivo XML a ser carregado com base no ambiente
         Dim configFile
         If environment = "development" Then
@@ -47,7 +44,6 @@
         ElseIf environment = "production" Then
             configFile = "environment_production.xml"
         Else
-            ' temos que colocar um alert ou log informando o erro
             LoadEnvironmentConfig = ""  ' Retorna uma string vazia caso o ambiente não seja válido
             Exit Function
         End If
@@ -60,7 +56,7 @@
 
         ' Verifica se o XML foi carregado corretamente
         If xmlDoc.ParseError.ErrorCode <> 0 Then
-            Response.Write "Erro ao carregar " & configFile & ": " & xmlDoc.ParseError.Reason
+            Response.Write "Erro ae carregar " & configFile & ": " & xmlDoc.ParseError.Reason
             LoadEnvironmentConfig = ""  ' Retorna uma string vazia em caso de erro
         Else
             ' Extrair as variáveis do ambiente
@@ -83,22 +79,70 @@
         Set xmlDoc = Nothing
     End Function
 
+    Function LoadNodeJSPath(environment, ByRef configData)
+        Dim xmlDoc, node
+
+        ' Definir o arquivo XML a ser carregado com base no ambiente
+        Dim configFile
+        If environment = "development" Then
+            configFile = "environment_development.xml"
+        ElseIf environment = "homologation" Then
+            configFile = "environment_homologation.xml"
+        ElseIf environment = "production" Then
+            configFile = "environment_production.xml"
+        Else
+            ' Caso o ambiente não seja válido, retornamos erro
+            LoadNodeJSPath = ""  ' Retorna uma string vazia
+            Exit Function
+        End If
+
+        ' Criar objeto MSXML para ler o XML de configuração
+        Set xmlDoc = Server.CreateObject("MSXML2.DOMDocument")
+
+        ' Carregar o arquivo XML do ambiente específico
+        xmlDoc.Load(Server.MapPath("./environment/" & configFile))
+
+        ' Verifica se o XML foi carregado corretamente
+        If xmlDoc.ParseError.ErrorCode <> 0 Then
+            Response.Write "Erro au carregar " & configFile & ": " & xmlDoc.ParseError.Reason
+            LoadNodeJSPath = ""  ' Retorna uma string vazia em caso de erro
+        Else
+            ' Extrair a variável WebSocketUri
+            Set node = xmlDoc.selectSingleNode("/environment/NodeJS/WebSocketUri")
+            If Not node Is Nothing Then configData("WebSocketUri") = node.Text
+
+            ' Extrair a variável WebSocketUri
+            Set node = xmlDoc.selectSingleNode("/environment/NodeJS/HttpEndpoint")
+            If Not node Is Nothing Then configData("HttpEndpoint") = node.Text
+
+            LoadNodeJSPath = "Success"  ' Retorna um valor indicando sucesso
+        End If
+
+        ' Libera o objeto XML
+        Set xmlDoc = Nothing
+    End Function
+
     ' Carregar o ambiente atual (dev ou prod)
     Dim environment, configData
     environment = LoadCurrentEnvironment()
+
+    ' Inicializar o dicionário para armazenar as configurações
+    Set configData = CreateObject("Scripting.Dictionary")
 
     ' Carregar as configurações do ambiente
     If environment <> "" Then
         ' Passa o dicionário configData por referência
         result = LoadEnvironmentConfig(environment, configData)
+        result = LoadNodeJSPath(environment, configData)
 
-        ' ' Exibir as variáveis de configuração
+        ' Exibir as variáveis de configuração
         ' If result = "Success" Then
         '     Response.Write "Ambiente: " & environment & "<br>"
         '     Response.Write "DATABASE: " & configData("DATABASE") & "<br>"
         '     Response.Write "UID: " & configData("UID") & "<br>"
         '     Response.Write "password: " & configData("password") & "<br>"
         '     Response.Write "server: " & configData("server") & "<br>"
+        '     Response.Write "NodeJSWebsocketUri: " & configData("NodeJSWebsocketUri") & "<br>"
         ' Else
         '     Response.Write "Não foi possível carregar as configurações do ambiente."
         ' End If

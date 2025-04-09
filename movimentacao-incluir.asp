@@ -26,8 +26,14 @@
 
     function incluiMovimenta()
     {
-      if(confirm('Deseja finalizar essa operação? Esta operação é irreversível.'))
-        document.form.action = "movimentacao-incluir-grava.asp";
+      	if(confirm('Deseja finalizar essa operação? Esta operação é irreversível.'))
+		{
+			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
+			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
+
+			document.form.action = "movimentacao-incluir-grava.asp";
+		}
       else
         return false;
     }
@@ -100,310 +106,312 @@ classificacao = request.form("classificacao")
 						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>
-				 <div class="col-sm-12" align="right">
-			     <form action="paciente-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir Paciente</button>
-			</form>
+				<div class="col-sm-12" align="right">
+					<form action="paciente-incluir.asp" method="post"> <!-- TODO: Substituir pelo botão de adicionar paciente dentro do <select> igual a tela de atendimento -->
+						<button type="submit" class="btn btn-info">Incluir Paciente</button>
+					</form>
+				</div>
 			</div>
 		</div><!-- /.container-fluid -->
 	</section>
 
     <!-- Main content -->
 	<form name="form" method="post">
-    <section class="content">
-		<div class="container-fluid">
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Dados do paciente</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
+		<section class="content">
+			<div class="container-fluid">
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Dados do paciente</h3>
+						<div class="card-tools">
+						<button type="button" class="btn btn-tool" data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
+						</div>
 					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12">
-								<label>Paciente</label>
-								<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
-									<option></option>
-									<%
-									sqlstmt = "select codigo, nome, prontuario from pacientes order by nome"
-									set rsquery = conn.execute(sqlstmt)
-									
-									while not rsquery.eof
-									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if cint(paciente) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("nome") & " - " & rsquery("prontuario")%></option>
-									<%
-									rsquery.movenext
-									wend
-									%>
-								</select>
-							</div>
-							
-							<%
-							if cint(paciente) > 0 then
-								sqlstmt = "select * from pacientes where codigo=" & paciente
-								set rsquery = conn.execute(sqlstmt)
-								%>
-								<div class="col-md-6">
+					<!-- /.card-header -->
+					<div class="card-body">
+						<div class="col-md-12">
+							<div class="row">
+								<div class="col-md-12">
+									<label>Paciente</label>
+									<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
+										<option></option>
+										<%
+										sqlstmt = "select codigo, nome, prontuario from pacientes order by nome"
+										set rsquery = conn.execute(sqlstmt)
+										
+										while not rsquery.eof
+										%>
+											<option value="<%response.write rsquery("codigo")%>" <%if cint(paciente) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("nome") & " - " & rsquery("prontuario")%></option>
+										<%
+										rsquery.movenext
+										wend
+										%>
+									</select>
+								</div>
 								<%
-									if instr(rsquery("nome"),"Sem Identificação") > 0 then
-									%>
-										<input type="hidden" name="flag" value="Sem Identificação">
-									<%
-									End if
+								if cint(paciente) > 0 then
+									sqlstmt = "select * from pacientes where codigo=" & paciente
+									set rsquery = conn.execute(sqlstmt)
+								%>
+									<div class="col-md-6">
+										<%
+										if instr(rsquery("nome"),"Sem Identificação") > 0 then
+										%>
+											<input type="hidden" name="flag" value="Sem Identificação">
+										<%
+										End if
 
-									if instr(rsquery("nome"),"Fora de Clinica") > 0 then
-									%>
-										<input type="hidden" name="flag" value="Fora de Clinica">
-									<%
-									End if
-									%>
-									<label>Prontuário:</label>
-									<%response.write rsquery("prontuario")%>
-								</div>
-								<div class="col-md-6">
-									<label>Boletim:</label>
-									<%response.write rsquery("boletim")%>
-								</div>
-								<div class="col-md-4">
-									<label>CPF:</label>
-									<%
-									cpf = rsquery("cpf")
-									if cdbl(cpf) <> 0 then
-										if len(cpf) = 10 then
-											cpf = "0" & cpf
-										else
-											if len(cpf) = 9 then
-												cpf = "00" & cpf
+										if instr(rsquery("nome"),"Fora de Clinica") > 0 then
+										%>
+											<input type="hidden" name="flag" value="Fora de Clinica">
+										<%
+										End if
+										%>
+										<label>Prontuário:</label>
+										<%response.write rsquery("prontuario")%>
+									</div>
+									<div class="col-md-6">
+										<label>Boletim:</label>
+										<%response.write rsquery("boletim")%>
+									</div>
+									<div class="col-md-4">
+										<label>CPF:</label>
+										<%
+										cpf = rsquery("cpf")
+										if cdbl(cpf) <> 0 then
+											if len(cpf) = 10 then
+												cpf = "0" & cpf
+											else
+												if len(cpf) = 9 then
+													cpf = "00" & cpf
+												end if
 											end if
+											response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
 										end if
-										response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-									end if
-									%>
+										%>
+									</div>
+									<div class="col-md-4">
+										<label>CNS:</label>
+										<%response.write rsquery("cns")%>
+									</div>
+									<div id="datanasc" class="col-md-4">
+										<label>Data de Nascimento:</label>
+										<%response.write rsquery("data_nasc")%>
+									</div>
+								<%
+								end if
+								%>
+							</div>
+							<!-- /.row -->
+						</div>
+						<!-- /.12 -->
+					</div>
+					<!-- /.card-body -->
+				</div>
+				<!-- /.card -->
+				
+				<%
+				if cint(paciente) > 0 then
+				%>
+				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
+				<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+				<input type="hidden" id="AtendimentoSelecionada" name="AtendimentoSelecionada">
+				<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
+				
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Dados de entrada</h3>
+						<div class="card-tools">
+						<button type="button" class="btn btn-tool" data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
+						</div>
+					</div>
+					<!-- /.card-header -->
+					<div class="card-body">
+						<div class="col-md-12">
+							<div class="row">
+								<div class="col-md-2">
+									<label>Data</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+										<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+										</div>
+										<input type="text" id="dataini" class="form-control" name="data_entrada" placeholder="dd/mm/aaaa" value="<%response.write data_entrada%>" required/>
+									</div>
+								</div>
+								<div class="col-md-2">
+									<label>Hora</label>
+									<div class="input-group">
+										<div class="input-group-prepend">
+										<span class="input-group-text"><i class="far fa-clock"></i></span>
+										</div>
+										<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required/>
+									</div>
+								</div>
+								<div class="col-md-3">
+									<label>Origem</label>
+									<select class="form-control" name="origem"  required>
+										<option value="">Informe a origem</option>
+										<%
+										sqlstmt = "select codigo, origem from origens WHERE status = 'ATIVO'"
+										set rsquery = conn.execute(sqlstmt)
+										
+										while not rsquery.eof
+										%>
+											<option value="<%response.write rsquery("codigo")%>" <%if cint(origem) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
+										<%
+										rsquery.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label>Turno</label>
+									<select class="form-control" name="turno" required>
+										<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
+										<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
+									</select>
+								</div>
+							</div>
+							<div class="row">
+								<!-- Peso -->
+								<div class="col-md-2">
+									<label>Peso (kg)</label>
+									<input type="text" class="form-control" name="peso" id="peso" oninput="formatarPESO(this)" placeholder="Ex: 70.5">
+								</div>
+							
+								<!-- Altura -->
+								<div class="col-md-2">
+									<label>Altura (m)</label>
+									<input type="text" class="form-control" name="altura" id="altura" oninput="formatarALTURA(this)" placeholder="Ex: 1.75">
+								</div>
+						  	</div>
+							<div class="row">
+								<div class="col-md-4">
+									<label>Queixa principal</label>
+									<select class="form-control" name="queixa"  required>
+										<%
+										sqlstmt = "select codigo, queixa from queixa_principal  WHERE status = 'ATIVO'"
+										sqlstmt = sqlstmt & " order by queixa"
+										'response.write sqlstmt 
+										set rsquery = conn.execute(sqlstmt)
+										%>
+										<option value="">Selecione a queixa principal</option>
+										<%
+										while not rsquery.eof
+										%>
+											<option value="<%response.write rsquery("codigo")%>" <%if queixa = rsquery("codigo") then response.write "selected" end if%>><%response.write rsquery("queixa")%></option>
+										<%
+										rsquery.movenext
+										wend
+										%>
+									</select>
 								</div>
 								<div class="col-md-4">
-									<label>CNS:</label>
-									<%response.write rsquery("cns")%>
-								</div>
-								<div id="datanasc" class="col-md-4">
-									<label>Data de Nascimento:</label>
-									<%response.write rsquery("data_nasc")%>
-								</div>
-							<%
-							end if
-							%>
-						</div>
-						<!-- /.row -->
-					</div>
-					<!-- /.12 -->
-				</div>
-				<!-- /.card-body -->
-			</div>
-			<!-- /.card -->
-			
-			<%
-			if cint(paciente) > 0 then
-			%>
-			<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
-		
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Dados de entrada</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
-					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-2">
-								<label>Data</label>
-								<div class="input-group">
-									<div class="input-group-prepend">
-									  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-									</div>
-									<input type="text" id="dataini" class="form-control" name="data_entrada" placeholder="dd/mm/aaaa" value="<%response.write data_entrada%>" required/>
+									<label>Classificação de risco</label>
+									<select class="form-control" name="classificacao"  required>
+										<option value="">Selecione a classificação de risco</option>
+										<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
+										<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
+										<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
+										<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
+										<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
+									</select>
 								</div>
 							</div>
-							<div class="col-md-2">
-								<label>Hora</label>
-								<div class="input-group">
-									<div class="input-group-prepend">
-									  <span class="input-group-text"><i class="far fa-clock"></i></span>
-									</div>
-									<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required/>
+							<div class="row">
+								<div class="col-md-12">
+									<label>Observações</label>
+									<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 								</div>
 							</div>
-							<div class="col-md-3">
-								<label>Origem</label>
-								<select class="form-control" name="origem"  required>
-									<option value="">Informe a origem</option>
-									<%
-									sqlstmt = "select codigo, origem from origens WHERE status = 'ATIVO'"
-									set rsquery = conn.execute(sqlstmt)
-									
-									while not rsquery.eof
-									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if cint(origem) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
-									<%
-									rsquery.movenext
-									wend
-									%>
-								</select>
+							<div class="row">
+								<div class="col-md-12">
+									<label>Alergias</label>
+									<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+								</div>
 							</div>
-							<div class="col-md-2">
-								<label>Turno</label>
-								<select class="form-control" name="turno" required>
-									<option <%if turno = "DIURNO" then response.write "selected" end if%>>DIURNO</option>
-									<option <%if turno = "NOTURNO" then response.write "selected" end if%>>NOTURNO</option>
-								</select>
+							<div class="row">
+								<div class="col-md-12">
+									<label>Medicações em uso</label>
+									<textarea class="form-control" name="medicacao" placeholder="Medicações em uso" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+								</div>
 							</div>
 						</div>
-						<div class="row">
-							<!-- Peso -->
-							<div class="col-md-2">
-							  <label>Peso (kg)</label>
-							  <input type="text" class="form-control" name="peso" id="peso" oninput="formatarPESO(this)" placeholder="Ex: 70.5">
-							</div>
-						  
-							<!-- Altura -->
-							<div class="col-md-2">
-							  <label>Altura (m)</label>
-							  <input type="text" class="form-control" name="altura" id="altura" oninput="formatarALTURA(this)" placeholder="Ex: 1.75">
-							</div>
-						  </div>
-						<div class="row">
-							<div class="col-md-4">
-								<label>Queixa principal</label>
-								<select class="form-control" name="queixa"  required>
-									<%
-									sqlstmt = "select codigo, queixa from queixa_principal  WHERE status = 'ATIVO'"
-									sqlstmt = sqlstmt & " order by queixa"
-									'response.write sqlstmt 
-									set rsquery = conn.execute(sqlstmt)
-									%>
-									<option value="">Selecione a queixa principal</option>
-									<%
-									while not rsquery.eof
-									%>
-										<option value="<%response.write rsquery("codigo")%>" <%if queixa = rsquery("codigo") then response.write "selected" end if%>><%response.write rsquery("queixa")%></option>
-									<%
-									rsquery.movenext
-									wend
-									%>
-								</select>
-							</div>
-							<div class="col-md-4">
-								<label>Classificação de risco</label>
-								<select class="form-control" name="classificacao"  required>
-									<option value="">Selecione a classificação de risco</option>
-									<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
-									<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
-									<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
-									<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
-									<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
-								</select>
-							</div>
+						<!-- /.12 -->
+					</div>
+					<!-- /.card-body -->
+				</div>
+				<!-- /.card -->
+				
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Sinais vitais</h3>
+						<div class="card-tools">
+						<button type="button" class="btn btn-tool" data-card-widget="collapse">
+							<i class="fas fa-minus"></i>
+						</button>
 						</div>
-					
-						<div class="row">
-							<div class="col-md-12">
-								<label>Observações</label>
-								<textarea class="form-control" name="observacao" placeholder="Observações adicionais" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+					</div>
+					<!-- /.card-header -->
+					<div class="card-body">
+						<div class="col-md-12">
+							<div class="row">
+								<div class="col-md-4">
+									<label>PA</label>
+									<input type="text" required class="form-control" name="pa" placeholder="mmHg">
+								</div>
+								<div class="col-md-4">
+									<label>FC</label>
+									<input type="text" required class="form-control" name="fc" placeholder="bpm">
+								</div>
+								<div class="col-md-4">
+									<label>FR</label>
+									<input type="text" required class="form-control" name="fr" placeholder="mrpm">
+								</div>
 							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-12">
-								<label>Alergias</label>
-								<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-12">
-								<label>Medicações em uso</label>
-								<textarea class="form-control" name="medicacao" placeholder="Medicações em uso" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+							<div class="row">
+								<div class="col-md-3">
+									<label>TAx</label>
+									<input type="text" required class="form-control" name="tax" placeholder="ºC">
+								</div>
+								<div class="col-md-3">
+									<label>SaO2</label>
+									<input type="text"required  class="form-control" name="sao2" placeholder="%">
+								</div>
+								<div class="col-md-3">
+									<label>HGT</label>
+									<input type="text" required class="form-control" name="hgt" placeholder="mg/dL">
+								</div>
+								<div class="col-md-3">
+									<label>DOR</label>
+									<input type="text" required class="form-control" name="dor">
+								</div>
 							</div>
 						</div>
 					</div>
-					<!-- /.12 -->
 				</div>
-				<!-- /.card-body -->
+				
+				<div class="card card-success">
+					<div class="card-body">
+						<div class="col-md-12">
+							<div class="row">
+								<div class="col-md-12"  align="center">
+									<button onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
+								</div>						
+							</div>
+						</div>
+					</div>
+				</div>
+				<%
+				end if
+				%>
+				
 			</div>
-			<!-- /.card -->
-			
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Sinais vitais</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
-					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-4">
-								<label>PA</label>
-								<input type="text" required class="form-control" name="pa" placeholder="mmHg">
-							</div>
-							<div class="col-md-4">
-								<label>FC</label>
-								<input type="text" required class="form-control" name="fc" placeholder="bpm">
-							</div>
-							<div class="col-md-4">
-								<label>FR</label>
-								<input type="text" required class="form-control" name="fr" placeholder="mrpm">
-							</div>
-						</div>
-						<div class="row">
-							<div class="col-md-3">
-								<label>TAx</label>
-								<input type="text" required class="form-control" name="tax" placeholder="ºC">
-							</div>
-							<div class="col-md-3">
-								<label>SaO2</label>
-								<input type="text"required  class="form-control" name="sao2" placeholder="%">
-							</div>
-							<div class="col-md-3">
-								<label>HGT</label>
-								<input type="text" required class="form-control" name="hgt" placeholder="mg/dL">
-							</div>
-							<div class="col-md-3">
-								<label>DOR</label>
-								<input type="text" required class="form-control" name="dor">
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			
-			<div class="card card-success">
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-12"  align="center">
-								<button onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
-							</div>						
-						</div>
-					</div>
-				</div>
-			</div>
-			<%
-			end if
-			%>
-			
-		</div>
-		<!-- /.container-fluid -->
-	</section>
+			<!-- /.container-fluid -->
+		</section>
 	</form>
 	<!-- /.content -->
 </div>
@@ -431,8 +439,7 @@ classificacao = request.form("classificacao")
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
+
 <!-- Page specific script -->
 
 <!-- CALENDÁRIO DATA -->

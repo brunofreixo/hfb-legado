@@ -3,4 +3,8 @@
     <UID>hfbmovimentacao</UID>
     <password>HFBmov@2025</password>
     <server>10.21.88.12</server>
+    <NodeJS>
+        <WebSocketUri>ws://localhost:3000</WebSocketUri>
+        <HttpEndpoint>http://localhost:3000</HttpEndpoint>
+    </NodeJS>
 </environment>
