@@ -540,7 +540,112 @@ function calcularIdade(dataNascimento) {
     return idade;
 }
 
+  function limitarHGT(campo) {
+  let valor = campo.value.replace(/\D/g, "");
+
+  if (valor.length > 3) {
+      valor = valor.substring(0, 3);
+  }
+
+  // Atualiza o valor do campo
+  campo.value = valor  + " mg/dL";
+}
+
+  function limitarFC(campo) {
+  let valor = campo.value.replace(/\D/g, "");
+
+  if (valor.length > 3) {
+      valor = valor.substring(0, 3);
+  }
+
+  // Atualiza o valor do campo
+  campo.value = valor  + " bpm";
+}
+
+  function limitarSA(campo) {
+  let valor = campo.value.replace(/\D/g, "");
+
+  if (valor.length > 3) {
+      valor = valor.substring(0, 3);
+  }
+
+  // Atualiza o valor do campo
+  campo.value = valor  + " %";
+}
+
+
+  function limitarFR(campo) {
+  let valor = campo.value.replace(/\D/g, "");
+
+  if (valor.length > 2) {
+      valor = valor.substring(0, 2);
+  }
+
+  // Atualiza o valor do campo
+  campo.value = valor + " mrpm";
+}
+
+function formatarTAx(campo) {
+    let tax = campo.value.replace(/\D/g, "");
+    
+    // Limita a 3 dígitos (2 inteiros + 1 decimal)
+    if (tax.length > 3) {
+        tax = tax.substring(0, 3);
+    }
+    
+    if (tax.length > 2) {
+        tax = tax.substring(0, 2) + "." + tax.substring(2);
+    }
+    
+    campo.value = tax + " ºC";
+}
+
+function formatarPA(campo) {
+    let tax = campo.value.replace(/\D/g, "");
+    
+    // Limita a 3 dígitos (2 inteiros + 1 decimal)
+    if (tax.length > 6) {
+        tax = tax.substring(0, 6);
+    }
+    
+    if (tax.length > 5) {
+        tax = tax.substring(0, 3) + "/" + tax.substring(3);
+    }
+    
+    campo.value = tax + " mmHg";
+}
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const container = document.getElementById("dor");
+
+    for (let i = 0; i <= 10; i++) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "form-check form-check-inline";
+        wrapper.style.width = "45px";
+        wrapper.style.textAlign = "center";
+
+        const input = document.createElement("input");
+        input.className = "form-check-input";
+        input.type = "radio";
+        input.name = "dor";
+        input.id = "dor" + i;
+        input.value = i;
+        if (i === 0) input.required = true;
+
+        const label = document.createElement("label");
+        label.className = "form-check-label";
+        label.setAttribute("for", "dor" + i);
+        label.textContent = i;
+
+        wrapper.appendChild(input);
+        wrapper.appendChild(label);
+        container.appendChild(wrapper);
+    }
+});
 </script>
+
+
 <%
 fecha_conexao()
 %>

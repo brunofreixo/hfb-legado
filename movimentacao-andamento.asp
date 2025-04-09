@@ -335,33 +335,33 @@ tipo = request.form("tipo")
 				<div class="card-body">
 					<div class="col-md-12">
 						<div class="row">
-							<div class="col-md-1">
+							<div class="col-md-2">
 								<label>PA:</label>
-								<%response.write rsquery("pa")%>
+								<%response.write rsquery("pa") & " mmHg"%> 
 							</div>
-							<div class="col-md-1">
+							<div class="col-md-2">
 								<label>FC:</label>
-								<%response.write rsquery("fc")%>
+								<%response.write rsquery("fc") & " bpm"%>
 							</div>
 							<div class="col-md-2">
 								<label>FR:</label>
-								<%response.write rsquery("fr")%>
+								<%response.write rsquery("fr") & " mrpm"%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-1">
 								<label>TAx:</label>
-								<%response.write rsquery("tax")%>
+								<%response.write rsquery("tax") & " ºC"%>
 							</div>
 							<div class="col-md-2">
 								<label>SaO2:</label>
-								<%response.write rsquery("sato2")%>
+								<%response.write rsquery("sato2") & " %"%>
 							</div>
 							<div class="col-md-2">
 								<label>HGT:</label>
-								<%response.write rsquery("hgt")%>
+								<%response.write rsquery("hgt") & " mg/dL"%>
 							</div>
-							<div class="col-md-2">
+							<div class="col-md-1">
 								<label>DOR:</label>
-								<%response.write rsquery("dor")%>
+								<%response.write rsquery("dor") & " dor"%>
 							</div>
 						</div>
 						<!-- /.row -->
@@ -383,7 +383,6 @@ tipo = request.form("tipo")
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-				
 						<form name="evolucao" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="callout callout-success">
