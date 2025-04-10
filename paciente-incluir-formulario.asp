@@ -155,7 +155,7 @@
     <div class="row" style="margin-top: 35px;">
         <div class="col-md-3 form-group">  <!-- Endereço -->
             <label>Endereço</label>
-            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua" oninput="PatientForm.permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua">
         </div>
         <div class="col-md-2 form-group">  <!-- Número -->
             <label>Número</label>
@@ -163,17 +163,17 @@
         </div>
         <div class="col-md-4 form-group">  <!-- Complemento -->
             <label>Complemento</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" required oninput="PatientForm.permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" required>
         </div>
         <div class="col-md-3 form-group">  <!-- Bairro -->
             <label>Bairro</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required oninput="PatientForm.permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 form-group">  <!-- Cidade -->
             <label>Cidade</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required oninput="PatientForm.permitirLetrasESpeciais(this)">
+            <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required>
         </div>
         <div class="col-md-2 form-group">  <!-- CEP -->
             <label>CEP</label>
