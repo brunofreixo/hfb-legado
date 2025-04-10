@@ -49,15 +49,8 @@
 	telefone = Replace(telefone, "-", "")
 	telefone = Replace(telefone, " ", "")
 
-	' Tratamento do CNS
-	if trim(cns) = "" then
-		cnsSQL = "NULL"
-	else
-		cns = Replace(cns, ".", "")
-		cnsSQL = "'" & cns & "'"
-	end if
 
-	sqlstmt = "SELECT codigo FROM pacientes WHERE prontuario = '" & prontuario & "' and nome='" & nome & "'"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = 0 AND prontuario <> 0)"
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
