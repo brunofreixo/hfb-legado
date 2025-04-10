@@ -361,33 +361,64 @@ classificacao = request.form("classificacao")
 							<div class="row">
 								<div class="col-md-4">
 									<label>PA</label>
-									<input type="text" required class="form-control" name="pa" placeholder="mmHg">
+									<div class="input-group">
+										<input type="text" required class="form-control" name="pa" placeholder="mmHg">
+										<div class="input-group-append">
+											<span class="input-group-text">pa</span>
+										</div>
+                 					</div>
 								</div>
 								<div class="col-md-4">
 									<label>FC</label>
-									<input type="text" required class="form-control" name="fc" placeholder="bpm">
+									<div class="input-group">
+										<input type="text" required class="form-control" name="fc" placeholder="bpm">
+										<div class="input-group-append">
+											<span class="input-group-text">fc</span>
+										</div>
+                 				 	</div>
 								</div>
 								<div class="col-md-4">
 									<label>FR</label>
-									<input type="text" required class="form-control" name="fr" placeholder="mrpm">
+									<div class="input-group">
+										<input type="text" required class="form-control" name="fr" placeholder="mrpm">
+										<div class="input-group-append">
+											<span class="input-group-text">fr</span>
+										</div>
+                			  		</div>
 								</div>
 							</div>
 							<div class="row">
 								<div class="col-md-3">
 									<label>TAx</label>
-									<input type="text" required class="form-control" name="tax" placeholder="ºC">
+									<div class="input-group">
+										<input type="text" required class="form-control" name="tax" placeholder="ºC">
+										<div class="input-group-append">
+											<span class="input-group-text">tax</span>
+										</div>
+                 			 		</div>
 								</div>
 								<div class="col-md-3">
 									<label>SaO2</label>
-									<input type="text"required  class="form-control" name="sao2" placeholder="%">
+									<div class="input-group">
+										<input type="text"required  class="form-control" name="sao2" placeholder="%">
+										<div class="input-group-append">
+											<span class="input-group-text">sao2</span>
+										</div>
+                 				 	</div>
 								</div>
 								<div class="col-md-3">
 									<label>HGT</label>
-									<input type="text" required class="form-control" name="hgt" placeholder="mg/dL">
+									<div class="input-group">
+										<input type="text" required class="form-control" name="hgt" placeholder="mg/dL">
+										<div class="input-group-append">
+											<span class="input-group-text">hgt</span>
+										</div>
+                  					</div>
 								</div>
 								<div class="col-md-3">
 									<label>DOR</label>
 									<input type="text" required class="form-control" name="dor">
+                 				 </div>
 								</div>
 							</div>
 						</div>

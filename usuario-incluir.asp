@@ -100,14 +100,14 @@
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="coren">COREN</label>
-                      <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" required/>
+                      <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" />
                     </div>
                   </div>
                   <!-- Campo CRM -->
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="crm">CRM</label>
-                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" required/>
+                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" />
                     </div>
                   </div>
                 </div>
@@ -141,12 +141,12 @@
                       <select class="form-control" name="codigo_perfil">
                           <option></option>
                           <%
-                          sqlstmt = "select codigo, perfil from usuario_perfil order by perfil"
+                          sqlstmt = "select codigo, nome from perfil order by nome"
                           set rsquery1 = conn.execute(sqlstmt)
                           
                           while not rsquery1.eof
                           %>
-                            <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("perfil")%></option>
+                            <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("nome")%></option>
                           <%
                           rsquery1.movenext
                           wend

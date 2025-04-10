@@ -21,23 +21,11 @@
 		requestFromAtendimentoAtendimento = (LCase(request.form("fromAtendimento")) = "true")
 
 		codigo = request.form("codigo")
-		unidade = request.form("unidade")
-		leito = request.form("leito")
+		'unidade = request.form("unidade")
+		'leito = request.form("leito")
 		cid = request.form("cid")
-		impresssao = request.form("impresso")
 
-		if impresssao = "SIM" then
-			data_aih = wDataAtual
-			hora_aih = wHoraAtual
-			cod_usuario_aih = session("codigo")
-			aih = "S"
-		end if 
-		
-
-		sqlstmt = "UPDATE movimentacoes SET cod_unidade_entrada=" & unidade & ", cod_leito_entrada=" & leito & ", cod_cid_entrada=" & cid & ", cod_usuario_andamento=" & session("codigo") & ", data_andamento='" & wDataAtual & "', hora_andamento='" & wHoraAtual & "' "
-		if impresssao = "SIM" then
-			sqlstmt = sqlstmt & " , aih = '" & aih & "', data_aih = '" &data_aih &  "', hora_aih = '" & hora_aih & "', cod_usuario_aih = " & cod_usuario_aih
-		end if
+		sqlstmt = "UPDATE movimentacoes SET cod_cid_entrada=" & cid & ", cod_usuario_andamento=" & session("codigo") & ", data_andamento='" & wDataAtual & "', hora_andamento='" & wHoraAtual & "' "
 		sqlstmt = sqlstmt & " WHERE codigo= " & codigo
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)

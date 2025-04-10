@@ -50,7 +50,11 @@ Else
     cns_sql = "'" & cns & "'"
 End If
 
-sqlstmt = "UPDATE pacientes SET caracteristica='" & caracteristica & "', nome='" & nome & "', nome_social='" & nomesocial & "', prontuario=" & prontuario & ", cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', boletim='" & boletim & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
+sqlstmt = "UPDATE pacientes SET "
+if caracteristica <> "" Then
+	sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
+end if
+sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', boletim='" & boletim & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
 
 
 ' Apenas para debug:
@@ -61,7 +65,7 @@ set rsquery = conn.execute(sqlstmt)
 If Err.Number <> 0 Then
     Response.Write "Erro: " & Err.Description
 Else
-    showAlertAndGoTo "Alterado com sucesso!", "paciente.asp"		
+    showAlertAndGoTo "Alterado com sucesso!", "paciente-alterar.asp?pid=" & codigo
 End If
 
 fecha_conexao()

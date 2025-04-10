@@ -142,36 +142,29 @@
                             ESTABELECIMENTO DE SAÚDE</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label>1 - NOME DO ESTABELECIMENTO
-                                    SOLICITANTE</label>
-                                <input type="text" class="form-control"
-                                    name="estabelecimento_solicitante">
+                                <label>1 - NOME DO ESTABELECIMENTO SOLICITANTE</label>
+                                <input type="text" class="form-control" name="estabelecimento_solicitante" value="HOSPITAL GERAL DE BONSUCESSO">
                             </div>
                             <div class="col-md-6">
                                 <label>2 - CNES</label>
-                                <input type="text" class="form-control"
-                                    name="cnes_solicitante">
+                                <input type="text" class="form-control" name="cnes_solicitante" value="2269880">
 
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label>3 - Nome do Estabelecimento
-                                    EXECUTANTE</label>
-                                <input type="text" class="form-control"
-                                    name="estabelecimento_solicitante">
+                                <label>3 - Nome do Estabelecimento EXECUTANTE</label>
+                                <input type="text" class="form-control" name="estabelecimento_solicitante" value="HOSPITAL GERAL DE BONSUCESSO">
                             </div>
                             <div class="col-md-6">
                                 <label>4 - CNES</label>
-                                <input type="text" class="form-control"
-                                    name="cnes_solicitante">
+                                <input type="text" class="form-control" name="cnes_solicitante" value="2269880">
                             </div>
                         </div>
                     </fieldset>
 
                     <fieldset class="border p-3 mb-3">
-                        <legend class="w-auto">IDENTIFICAÇÃO DO
-                            PACIENTE</legend>
+                        <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
                         <div class="row">
                             <div class="col-md-6">
                                 <label>5 - *NOME DO PACIENTE*</label>
@@ -191,10 +184,7 @@
                             </div>
                             <div class="col-md-3">
                                 <label>7 - (CNS)</label>
-                                <input type="text" maxlength="15"
-                                    class="rcbfocus form-control" name="cns"
-                                    oninput="formatarCNS(this)"
-                                    value="<%response.write FormatCNS(rsquery("cns"))%>"
+                                <input type="text" maxlength="15" class="rcbfocus form-control" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>"
                                 readonly>
                             </div>
                             <div class="col-md-3">
@@ -250,18 +240,12 @@
                                 readonly>
                             </div>
                             <div class="col-md-12">
-                                <label>15 - ENDEREÇO (RUA, N,
-                                    BAIRRO)</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    oninput="permitirLetrasESpeciais(this)"
-                                    value="<%response.write rsquery("endereco")%>"
-                                readonly>
+                                <label>15 - ENDEREÇO (RUA, N, BAIRRO)</label>
+                                <input type="text" class="rcbfocus form-control" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>" readonly>
                             </div>
                             <div class="col-md-6">
                                 <label>16 - CIDADE DE RESIDÊNCIA</label>
-                                <input type="text"
-                                    class="rcbfocus form-control">
+                                <input type="text" class="rcbfocus form-control">
                             </div>
                             <div class="col-md-3">
                                 <label>17 - CÓD . IBGE MUNICIPIO</label>
@@ -287,60 +271,45 @@
                         </fieldset>
 
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">Justificativa da
-                                Internação</legend>
-                            <label>20 - Principais Sinais e Sintomas
-                                Clínicos</label>
+                            <legend class="w-auto">Justificativa da Internação</legend>
+                            <label>20 - Principais Sinais e Sintomas Clínicos</label>
                             <textarea class="form-control" rows="5"
                                 name="sintomas"></textarea>
 
-                            <label>21 - CONDIÇÕES QUE JUSTIFICAM A
-                                INTERNAÇÃO</label>
-                            <textarea class="form-control" rows="3"
-                                name="sintomas"></textarea>
-                            <label>22 - PRINCIPAIS RESULTADOS DE PROVAS
-                                DIAGNÓSTICAS (RESULTADOS DE EXAMES
-                                REALIZADOS)</label>
-                            <textarea class="form-control" rows="3"
-                                name="sintomas"></textarea>
+                            <label>21 - CONDIÇÕES QUE JUSTIFICAM A INTERNAÇÃO</label>
+                            <textarea class="form-control" rows="3" name="sintomas"></textarea>
+                            <label>22 - PRINCIPAIS RESULTADOS DE PROVAS DIAGNÓSTICAS (RESULTADOS DE EXAMES REALIZADOS)</label>
+                            <textarea class="form-control" rows="3" name="sintomas"></textarea>
                             <div class="row">
                                 <div class="col-md-5">
                                     <label>23 - DIAGNÓSTICO INICIAL</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
+                                    <input type="text" class="rcbfocus form-control">
                                     <p></p>
                                 </div>
                                 <div class="col-md-2">
                                     <label>24 - CID 10 PRINCIPAL</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
+                                    <input type="text" class="rcbfocus form-control">
                                 </div>
                                 <div class="col-md-2">
                                     <label>25 - CID 10 SECUNDÁRIO</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
+                                    <input type="text" class="rcbfocus form-control">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>26 - CID 10 CAUSAS
-                                        ASSOCIADAS</label>
-                                    <input type="text"
-                                        class="rcbfocus form-control">
+                                    <label>26 - CID 10 CAUSAS ASSOCIADAS</label>
+                                    <input type="text" class="rcbfocus form-control">
                                 </div>
                             </div>
                         </fieldset>
 
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">PROCEDIMENTO
-                                SOLICITADO</legend>
+                            <legend class="w-auto">PROCEDIMENTO SOLICITADO</legend>
                             <div class="row">
                                 <div class="col-md-8">
-                                    <label>27 - DESCRIÇÃO DO PROCEDIMENTO
-                                        SOLICITADO</label>
+                                    <label>27 - DESCRIÇÃO DO PROCEDIMENTO SOLICITADO</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>28 - CÓDIGO DO
-                                        PROCEDIMENTO</label>
+                                    <label>28 - CÓDIGO DO PROCEDIMENTO</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-3">
@@ -348,8 +317,7 @@
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>30 - CARÁTER DA
-                                        INTERNAÇÃO</label>
+                                    <label>30 - CARÁTER DA INTERNAÇÃO</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-2">
@@ -359,9 +327,7 @@
                                         class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>32 - N DOCUMENTO (CNS/CPF) DO
-                                        PROFISSIONAL
-                                        SOLICITANTE/ASSISTENTE</label>
+                                    <label>32 - N DOCUMENTO (CNS/CPF) DO PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-6">
@@ -376,25 +342,19 @@
                                         class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>35 - ASSINATURA E CARIMBO(N DO
-                                        REGISTRO DO CONSELHO)</label>
+                                    <label>35 - ASSINATURA E CARIMBO(N DO REGISTRO DO CONSELHO)</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
                         </fieldset>
 
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">PREENCHER EM CASO DE
-                                CAUSAS EXTERNAS (ACIDENTES OU
-                                VIOLÊNCIAS)</legend>
+                            <legend class="w-auto">PREENCHER EM CASO DE CAUSAS EXTERNAS (ACIDENTES OU VIOLÊNCIAS)</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label>36 - ( ) ACIDENTE DE TRÂNSITO
-                                    </label>
-                                    <label> 37 - ( ) ACIDENTE TRABALHO
-                                        TÍPICO </label>
-                                    <label>38 - ( ) ACIDENTE TRABALHO
-                                        TRAJETO </label>
+                                    <label>36 - ( ) ACIDENTE DE TRÂNSITO</label>
+                                    <label>37 - ( ) ACIDENTE TRABALHO TÍPICO</label>
+                                    <label>38 - ( ) ACIDENTE TRABALHO TRAJETO</label>
                                 </div>
                                 <div class="col-md-4">
                                     <label>39 - CNPJ DA SEGURADORA</label>
@@ -431,8 +391,7 @@
                             <legend class="w-auto">AUTORIZAÇÃO</legend>
                             <div class="row">
                                 <div class="col-md-8">
-                                    <label>46 - NOME DO PROFISSIONAL
-                                        AUTORIZADOR</label>
+                                    <label>46 - NOME DO PROFISSIONAL AUTORIZADOR</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-4">

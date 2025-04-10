@@ -334,13 +334,15 @@ end if
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
+					
+						<div><h5><b>Evolução</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row">
 								<div class="col-md-12">
 									<table class="table table-sm">
 										<thead>
 											<tr>
-												<th>tipo</th>
+												<th>Tipo</th>
 												<th>Evolução</th>
 												<th>Data</th>
 												<th>Usuário</th>
@@ -386,6 +388,7 @@ end if
 						</div>
 						<!-- /.row -->
 						
+						<div><h5><b>Parecer</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row">
 								<div class="col-md-12">
@@ -436,6 +439,7 @@ end if
 						</div>
 						<!-- /.row -->
 						
+						<div><h5><b>Procedimento</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row" id="procedimento">
 								<div class="col-md-12">
@@ -486,16 +490,56 @@ end if
 						</div>
 						<!-- /.row -->
 						
+						<div><h5><b>Destino</b></h5></div>
+						<div class="callout callout-success">
+							<div class="row" id="procedimento">
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-12">
+											<table class="table table-sm">
+												<thead>
+													<tr>
+														<th>Destino</th>
+														<th>Leito</th>
+														<th>Data</th>
+														<th>Usuário</th>
+													</tr>
+												</thead>
+												<tbody>
+												<%
+													sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
+													sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
+													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+														
+												while not rsqueryL.eof
+												%>
+													<tr>
+														<td><%response.write rsqueryL("unidade")%></td>
+														<td><%response.write rsqueryL("leito")%></td>
+														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														<td><%response.write rsqueryL("nome")%></td>
+													</tr>
+													
+												<%
+												rsqueryL.movenext
+												wend
+												%>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!-- /.row -->
+						
 						<div class="row">
-							<div class="col-md-2">
-								<label>Destino:</label>
-								<%response.write rsquery("unidade")%>
-							</div>
-							<div class="col-md-2">
-								<label>Leito:</label>
-								<%response.write rsquery("leito")%>
-							</div>
-							<div class="col-md-8">
+							<div class="col-md-12">
 								<label>CID:</label>
 								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
 							 </div>
