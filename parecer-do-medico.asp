@@ -194,6 +194,17 @@ Set rsquery = conn.Execute(sqlstmt)
 				</div>
 			</div>
 		</div>
+
+		<hr>
+
+		
+		<div >
+			<label><strong>justificativa do parecer:</strong></label><br>
+			<%response.write rsquery("justificativa")%>
+		
+		</div>
+
+
 	</div>
 
 	<style>

@@ -26,7 +26,7 @@
 
 		<div class="content-wrapper">
 			<!-- TODO: Remover a descrição abaixo -->
-            <p> Esta página permite visualizar todas as filas existentes, assim como os pacientes nessas filas.</p>
+           <!-- <p> Esta página permite visualizar todas as filas existentes, assim como os pacientes nessas filas.</p> -->
 			<section class="content-header">
 			<div class="container-fluid">
 				<div class="row mb-2">

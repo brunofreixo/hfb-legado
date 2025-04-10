@@ -452,7 +452,7 @@ tipo = request.form("tipo")
 											</thead>
 											<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, U.coren, U.crm " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo,  U.coren, U.crm " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
 											sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
@@ -463,8 +463,8 @@ tipo = request.form("tipo")
 											while not rsqueryL.eof
 											%>
 												<tr>
-													<td><%response.write rsqueryL("tipo")%></td>
-													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
+													<td><%response.write rsqueryL("tipo")%></td>  
+													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													<td>
 														<% response.write rsqueryL("nome") %><br>
@@ -478,6 +478,7 @@ tipo = request.form("tipo")
 															end if
 														%>
 													</td>
+													<!--#INCLUDE file="justificativaevolucao.asp" -->
 												</tr>
 											<%
 											rsqueryL.movenext
@@ -584,12 +585,14 @@ tipo = request.form("tipo")
 												%>
 													<tr>
 														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write replace(rsqueryL("justificativa"),chr(13),"<br>")%></td>
+														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigo")%>"></i></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><%response.write rsqueryL("prioridade")%></td>
 														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
+													<!--#INCLUDE file="justificativaparecer.asp" -->
 													</tr>
+														
 														<div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
 															<div class="modal-dialog">
 															  <div class="modal-content">
@@ -1043,7 +1046,7 @@ tipo = request.form("tipo")
 					<!-- /.12 -->
 				</div>
 				<!-- /.card-body -->
-			</div>
+	
 			<!-- /.card -->
 	
 		</div>

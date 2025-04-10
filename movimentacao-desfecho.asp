@@ -372,7 +372,7 @@ end if
 										</thead>
 										<tbody>
 											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, U.coren, U.crm " 
+											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo,  U.coren, U.crm " 
 											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
 											sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
@@ -383,8 +383,8 @@ end if
 											while not rsqueryL.eof
 											%>
 												<tr>
-													<td><%response.write rsqueryL("tipo")%></td>
-													<td><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%></td>
+													<td><%response.write rsqueryL("tipo")%></td>  
+													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													<td>
 														<% response.write rsqueryL("nome") %><br>
@@ -398,12 +398,13 @@ end if
 															end if
 														%>
 													</td>
+													<!--#INCLUDE file="justificativaevolucao.asp" -->
 												</tr>
 											<%
-										rsqueryL.movenext
-										wend
-										%>
-										</tbody>
+											rsqueryL.movenext
+											wend
+											%>
+											</tbody>
 									</table>
 								</div>
 							</div>
@@ -442,10 +443,11 @@ end if
 												%>
 													<tr>
 														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write rsqueryL("justificativa")%></td>
+														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigo")%>"></i></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
+														<!--#INCLUDE file="justificativaparecer.asp" -->
 
 													</tr>
 												<%

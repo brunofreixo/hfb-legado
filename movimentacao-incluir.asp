@@ -416,9 +416,9 @@ classificacao = request.form("classificacao")
                   					</div>
 								</div>
 								<div class="col-md-3">
-									<label>DOR</label>
-									<input type="text" required class="form-control" name="dor">
-                 				 </div>
+									<label class="form-label d-block">Dor (0 a 10):</label>
+									<div nome="dor" id="dor" class="d-flex flex-wrap gap-2"></div>
+								</div>
 								</div>
 							</div>
 						</div>

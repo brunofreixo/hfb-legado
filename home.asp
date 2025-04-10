@@ -20,21 +20,20 @@
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-<%
-abre_conexao()
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
+  <%
+  abre_conexao()
+  %>
+  <!--#INCLUDE file="nav.asp" -->
+  <!--#INCLUDE file="aside.asp" -->
 
-  <div class="home-content-wrapper">
-    <div class="background-farmacia-container">
-      <img class="background-farmacia-img" src="dist/img/emergencia.jpg">
+    <div class="home-content-wrapper">
+      <div class="background-farmacia-container">
+        <img class="background-farmacia-img" src="dist/img/emergencia.jpg">
+      </div>
     </div>
-  </div>
 
-<!--#INCLUDE file="footer.asp" -->
-  <aside class="control-sidebar control-sidebar-dark">
-  </aside>
+  <!--#INCLUDE file="footer.asp" -->
+    <aside class="control-sidebar control-sidebar-dark"></aside>
 </div>
 
 <!-- jQuery -->
