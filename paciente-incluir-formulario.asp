@@ -232,9 +232,9 @@
             </div>
         </div>   
   
-        <div class="col-md-2" id="pacienteIncluir"  align="right">
+        <div class="col-md-6" id="pacienteIncluir"  align="right">
             <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
-        </div>
+	</div>
     
 </form>
