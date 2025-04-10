@@ -125,31 +125,31 @@
 								<table id="example1" class="table table-bordered table-striped">
 									<thead>
 										<tr>
+											<th>Data</th>
+											<th>Hora</th>
 											<th>Nome</th>
 											<th>CPF</th>
 											<th>CNS</th>
 											<th>Nascimento</th>
 											<th>Responsável</th>										
-											<th>Nome Da Mãe</th>
-											<th>Contato</th>
 											<th>Detalhes</th>
 										</tr>
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT codigo, cpf, telefone, nome_mae, responsavel, cns, nome, data_nasc  FROM pacientes"
+										sqlstmt = "SELECT codigo, cpf, telefone, nome_mae, responsavel, cns, nome, data_nasc, data_cadastro, hora_cadastro FROM pacientes"
 										set rsquery = conn.execute(sqlstmt)
 											
 										while not rsquery.eof
 										%>
 											<tr>
+												<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
+												<td><%response.write rsquery("hora_cadastro")%></td>
 												<td><%response.write rsquery("nome")%></td>
 												<td><%response.write FormatCPF(rsquery("cpf"))%></td> <!-- Formata o CPF -->
 												<td><%response.write FormatCNS(rsquery("cns"))%></td> <!-- Formata o CNS -->
 												<td><%response.write rsquery("data_nasc")%></td>
 												<td><%response.write rsquery("responsavel")%></td>
-												<td><%response.write rsquery("nome_mae")%></td>
-												<td><%response.write Formata(rsquery("telefone"))%></td>
 												
 													<!-- Aplica a formatação do telefone -->
 												
@@ -213,13 +213,19 @@
     .DataTable({
       "columnDefs":[
         {
-        targets: 7,
-       
+        targets: 0,
+              render: function(data, type, row) {
+            if (type === 'display' || type === 'filter') {
+                var parts = data.split('-');
+                return parts[2] + '/' + parts[1] + '/' + parts[0];
+            }
+          return data; 
+          }
         },
     ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "buttons": [
-        {extend: "pdf",
+		{extend: "pdf",
                 text: "Exportar PDF",
                 customize: function (doc) {
 					 // Define a orientação para paisagem
@@ -233,8 +239,10 @@
 
                     // Evita que o texto ultrapasse os limites da página
                     doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
-                }
-			}, "copy", "csv", "excel", "print", "colvis"] ,
+
+			}
+		} ,"copy", "csv", "excel", "print", "colvis"],
+		 "order": [[0, "desc"], [1, "desc"], [2, "asc"]],
     })
     .buttons()
     .container()
