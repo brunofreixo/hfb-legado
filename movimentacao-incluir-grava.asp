@@ -70,7 +70,7 @@
 		
 		codigo_movimentacao = rsquery("codigo")
 
-		sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor) values (" & codigo_movimentacao & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "')"
+		sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor, cod_usuario) values (" & codigo_movimentacao & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "', " & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
@@ -88,15 +88,16 @@
 			"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 1)"
 
 			set novaFilaQuery = conn.execute(sqlstmt)
+            
+			
+			If requestAtendimentoSelecionada <> "" Then
 
-			' Correlacionando o atendimento com a movimentação
-			sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
-			"values ('" & requestAtendimentoSelecionada & "', '" & codigo_movimentacao & "')"
+			    ' Correlacionando o atendimento com a movimentação
+			    sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
+			    "values ('" & requestAtendimentoSelecionada & "', '" & codigo_movimentacao & "')"
 
-			set rel_atendimento_movimentacao = conn.execute(sqlstmt)
-
-			' response.write "Data: " & wDataAtualTraco & " Hora: " & wHoraAtualTraco
-
+	            set rel_atendimento_movimentacao = conn.execute(sqlstmt)
+            End If
 			showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
 		Else
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"

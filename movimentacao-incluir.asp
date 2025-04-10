@@ -29,10 +29,12 @@
       	if(confirm('Deseja finalizar essa operação? Esta operação é irreversível.'))
 		{
 			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+			
 			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
 
 			document.form.action = "movimentacao-incluir-grava.asp";
+			document.form.submit();
 		}
       else
         return false;

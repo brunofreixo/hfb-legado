@@ -680,7 +680,7 @@ end if
 										<select name="impresso" class=" form-control" required>
 											<option ></option>
 											<option>SIM</option>
-											<option>NÃO</option>
+											<option>NAO</option>
 										</select>
 									</div>
 									<div class="col-md-12">
@@ -712,32 +712,27 @@ end if
 									<div class="col-md-6">
 										<label>CID</label>
 										<%
-										
 										response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
-										
 										%>
 									</div>
 									<div class="col-md-2">
 										<label>Turno</label>
-											<%
+										<%
 										response.write rsquery("turno_saida")
 										%>	
 									</div>
 									<div class="col-md-3">
 										<label>Desfecho</label>
 										<%
-										
 										response.write rsquery("saida")
-										
 										%>
 									</div>
-									<div  class="col-md-4" id="unidade-transferencia-container">
+									<div  class="col-md-4">
 										<label>Unidade (transferência interna)</label>
 										<%
 										response.write rsquery("unidade")
 										%>	
 									</div>
-								
 									<div class="col-md-12">
 										<label>Observações</label>
 										<%
@@ -804,7 +799,17 @@ end if
 											wend
 											%>
 										</select>
+									</div> 
+									<%
+									if rsquery("saida") = "INTERNAÇÃO" then
+									%>
+									<div id="leitosaida" class="col-md-4">
+										<label>leito movimentação</label>
+										<textarea class="form-control" name="leitosaida" placeholder="Informe o leito de movimentação" rows="1" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 									</div>
+									<%
+									End if
+									%>
 									<div class="col-md-12">
 										<label>Observação</label>
 										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
@@ -887,14 +892,20 @@ $( "#dataini" ).datepicker();
 
 function verificarTransferencia() {
     let saidaSelect = document.getElementById("saida");
+	let leitosaida = document.getElementById("leitosaida");
     let unidadeContainer = document.getElementById("unidade-transferencia-container");
     // Pegar o texto da opção selecionada (em maiúsculas para comparação)
     let selectedText = saidaSelect.options[saidaSelect.selectedIndex].text.toUpperCase();
+
     
     if (selectedText === "INTERNAÇÃO") {
         unidadeContainer.style.display = "block"; // Mostra o campo
+		leitosaida.style.display = "block"; // Mostra o campo
+
     } else {
         unidadeContainer.style.display = "none"; // Oculta o campo
+		leitosaida.style.display = "none"; // Oculta o campo
+
     }
 }
 

@@ -362,7 +362,7 @@ end if
 											%>
 												<tr>
 													<td><%response.write rsqueryL("tipo")%></td>  
-													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("evolucao")%>"></i></td>
+													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
 													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 													<td>
 														<% response.write rsqueryL("nome") %><br>

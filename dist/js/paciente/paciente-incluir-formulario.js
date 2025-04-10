@@ -374,15 +374,72 @@ const PatientForm = (function() {
   // Expor métodos públicos
   return {
     init,
-    permitirLetrasESpeciais,
+    // permitirLetrasESpeciais,
     formatarCEP,
     limite,
     formatarTelefone,
     formatarCPF,
     formatarCNS,
     formataDATA,
-    lancarpaciente
+    lancarpaciente,
+    preencherSemIdentificacao,
+    preencherForaDeClinica,
+    Identificado
   };
+
+  function Identificado() {
+    const elementoSumir = document.getElementById('sumir');
+    let checkbox = document.getElementById("identificado");
+    let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
+    let prontuario = document.getElementsByName("prontuario")[0];
+    let boletim = document.getElementsByName("boletim")[0];
+    let cns = document.getElementsByName("cns")[0];
+    let nome = document.getElementsByName("nome")[0];
+    let nomesocial = document.getElementsByName("nomesocial")[0];
+    let dataNasc = document.getElementsByName("data_nasc")[0];
+    let idade = document.getElementById("idade");
+    let cpf = document.getElementsByName("cpf")[0];
+    let nomeMae = document.getElementsByName("nome_mae")[0];
+    let responsavel = document.getElementsByName("responsavel")[0];
+    let telefone = document.getElementsByName("telefone")[0];
+    let rua = document.getElementsByName("rua")[0];
+    let nm = document.getElementsByName("nm")[0];
+    let cp = document.getElementsByName("cp")[0];
+    let br = document.getElementsByName("br")[0];
+    let cd = document.getElementsByName("cd")[0];
+    let cep = document.getElementsByName("cep")[0];
+    let uf = document.getElementsByName("uf")[0];
+  
+    if (checkbox.checked) {
+        // Habilitar os campos novamente
+        let inputs = document.querySelectorAll("input, select");
+        inputs.forEach(input => {
+            input.removeAttribute("readonly");
+        });
+  
+        elementoSumir.style.display = 'none';
+        // Limpar os valores para permitir um novo preenchimento
+        prontuario.value = "";
+        boletim.value = "";
+        cns.value = "";
+        nome.value = "";
+        nomesocial.value = "";
+        dataNasc.value = "";
+        idade.value = "";
+        cpf.value = "";
+        nomeMae.value = "";
+        responsavel.value = "";
+        telefone.value = "";
+        responsavel_telefone.value = "";
+        rua.value = "";
+        nm.value = "";
+        cp.value = "";
+        br.value = "";
+        cd.value = "";
+        cep.value = "";
+        uf.value = "";
+    }
+  }
 })();
 
 // Inicialização quando o DOM estiver pronto
@@ -397,230 +454,3 @@ if (typeof $ !== 'undefined') {
   });
 }
 
-function preencherSemIdentificacao() {
-  const elementoSumir = document.getElementById('sumir');
-  const campoTexto = document.getElementById("campoTexto");
-  let checkbox = document.getElementById("semIdentificacao");
-  let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
-  let prontuario = document.getElementsByName("prontuario")[0];
-  let boletim = document.getElementsByName("boletim")[0];
-  let cns = document.getElementsByName("cns")[0];
-  let nome = document.getElementsByName("nome")[0];
-  let nomesocial = document.getElementsByName("nomesocial")[0];
-  let dataNasc = document.getElementsByName("data_nasc")[0];
-  let idade = document.getElementById("idade");
-  let cpf = document.getElementsByName("cpf")[0];
-  let nomeMae = document.getElementsByName("nome_mae")[0];
-  let responsavel = document.getElementsByName("responsavel")[0];
-  let telefone = document.getElementsByName("telefone")[0];
-  let rua = document.getElementsByName("rua")[0];
-  let nm = document.getElementsByName("nm")[0];
-  let cp = document.getElementsByName("cp")[0];
-  let br = document.getElementsByName("br")[0];
-  let cd = document.getElementsByName("cd")[0];
-  let cep = document.getElementsByName("cep")[0];
-  let uf = document.getElementsByName("uf")[0];
-
-  if (checkbox.checked) {
-      responsavel_telefone.value="00000000000"
-      prontuario.value = "0";
-      boletim.value = "0";
-      cns.value = "0";
-      nome.value = "Sem Identificação <%= contador %>"; // Insere o contador vindo do ASP
-      nomesocial.value = "-";
-      dataNasc.value = "00/00/0000";
-      idade.value = "";
-      cpf.value = "000.000.000-00";
-      nomeMae.value = "-";
-      responsavel.value = "-";
-      telefone.value = "00000000000";
-      rua.value = "-";
-      nm.value = "0";
-      cp.value = "-";
-      br.value = "-";
-      cd.value = "-";
-      cep.value = "00000-000";
-      uf.value = "RJ";
-
-
-      elementoSumir.style.display = 'block';
-      campoTexto.required = true; // Torna o textarea obrigatório
-
-    
-      // Desabilitar os campos para evitar edições
-      let inputs = document.querySelectorAll("input, select");
-      inputs.forEach(input => {
-          if (input.type !== "checkbox") {
-              input.setAttribute("readonly", "true");
-          }
-      });
-
-  } else {
-
-    elementoSumir.style.display = 'none';
-     campoTexto.required = false; // Torna o textarea obrigatório
-      // Habilitar os campos novamente
-      let inputs = document.querySelectorAll("input, select");
-      inputs.forEach(input => {
-          input.removeAttribute("readonly");
-      });
-
-      // Limpar os valores para permitir um novo preenchimento
-      prontuario.value = "";
-      boletim.value = "";
-      cns.value = "";
-      nome.value = "";
-      nomesocial.value = "";
-      dataNasc.value = "";
-      idade.value = "";
-      cpf.value = "";
-      nomeMae.value = "";
-      responsavel.value = "";
-      telefone.value = "";
-      rua.value = "";
-      responsavel_telefone.value = "";
-      nm.value = "";
-      cp.value = "";
-      br.value = "";
-      cd.value = "";
-      cep.value = "";
-      uf.value = "";
-  }
-}
-
-  function preencherForaDeClinica() {
-  const elementoSumir = document.getElementById('sumir');
-  let checkbox = document.getElementById("foraDeClinica");
-  let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
-  let prontuario = document.getElementsByName("prontuario")[0];
-  let boletim = document.getElementsByName("boletim")[0];
-  let cns = document.getElementsByName("cns")[0];
-  let nome = document.getElementsByName("nome")[0];
-  let nomesocial = document.getElementsByName("nomesocial")[0];
-  let dataNasc = document.getElementsByName("data_nasc")[0];
-  let idade = document.getElementById("idade");
-  let cpf = document.getElementsByName("cpf")[0];
-  let nomeMae = document.getElementsByName("nome_mae")[0];
-  let responsavel = document.getElementsByName("responsavel")[0];
-  let telefone = document.getElementsByName("telefone")[0];
-  let rua = document.getElementsByName("rua")[0];
-  let nm = document.getElementsByName("nm")[0];
-  let cp = document.getElementsByName("cp")[0];
-  let br = document.getElementsByName("br")[0];
-  let cd = document.getElementsByName("cd")[0];
-  let cep = document.getElementsByName("cep")[0];
-  let uf = document.getElementsByName("uf")[0];
-
-  if (checkbox.checked) {
-      responsavel_telefone.value="00000000000"
-      prontuario.value = "0";
-      boletim.value = "0";
-      cns.value = "0";
-      nome.value = "Fora De Clinica <%= identificador %>"; // Insere o contador vindo do ASP
-      nomesocial.value = "-";
-      dataNasc.value = "00/00/0000";
-      idade.value = "";
-      cpf.value = "000.000.000-00";
-      nomeMae.value = "-";
-      responsavel.value = "-";
-      telefone.value = "00000000000";
-      rua.value = "-";
-      nm.value = "0";
-      cp.value = "-";
-      br.value = "-";
-      cd.value = "-";
-      cep.value = "00000-000";
-      uf.value = "RJ";
-
-      elementoSumir.style.display = 'none';
-    
-      // Desabilitar os campos para evitar edições
-      let inputs = document.querySelectorAll("input, select");
-      inputs.forEach(input => {
-          if (input.type !== "checkbox") {
-              input.setAttribute("readonly", "true");
-          }
-      });
-
-  } else {
-      // Habilitar os campos novamente
-      let inputs = document.querySelectorAll("input, select");
-      inputs.forEach(input => {
-          input.removeAttribute("readonly");
-      });
-
-      // Limpar os valores para permitir um novo preenchimento
-      prontuario.value = "";
-      boletim.value = "";
-      cns.value = "";
-      nome.value = "";
-      nomesocial.value = "";
-      dataNasc.value = "";
-      idade.value = "";
-      cpf.value = "";
-      nomeMae.value = "";
-      responsavel.value = "";
-      telefone.value = "";
-      responsavel_telefone.value = "";
-      rua.value = "";
-      nm.value = "";
-      cp.value = "";
-      br.value = "";
-      cd.value = "";
-      cep.value = "";
-      uf.value = "";
-  }
-}
-  function Identificado() {
-  const elementoSumir = document.getElementById('sumir');
-  let checkbox = document.getElementById("identificado");
-  let responsavel_telefone = document.getElementsByName("responsavel_telefone")[0];
-  let prontuario = document.getElementsByName("prontuario")[0];
-  let boletim = document.getElementsByName("boletim")[0];
-  let cns = document.getElementsByName("cns")[0];
-  let nome = document.getElementsByName("nome")[0];
-  let nomesocial = document.getElementsByName("nomesocial")[0];
-  let dataNasc = document.getElementsByName("data_nasc")[0];
-  let idade = document.getElementById("idade");
-  let cpf = document.getElementsByName("cpf")[0];
-  let nomeMae = document.getElementsByName("nome_mae")[0];
-  let responsavel = document.getElementsByName("responsavel")[0];
-  let telefone = document.getElementsByName("telefone")[0];
-  let rua = document.getElementsByName("rua")[0];
-  let nm = document.getElementsByName("nm")[0];
-  let cp = document.getElementsByName("cp")[0];
-  let br = document.getElementsByName("br")[0];
-  let cd = document.getElementsByName("cd")[0];
-  let cep = document.getElementsByName("cep")[0];
-  let uf = document.getElementsByName("uf")[0];
-
-  if (checkbox.checked) {
-      // Habilitar os campos novamente
-      let inputs = document.querySelectorAll("input, select");
-      inputs.forEach(input => {
-          input.removeAttribute("readonly");
-      });
-
-      elementoSumir.style.display = 'none';
-      // Limpar os valores para permitir um novo preenchimento
-      prontuario.value = "";
-      boletim.value = "";
-      cns.value = "";
-      nome.value = "";
-      nomesocial.value = "";
-      dataNasc.value = "";
-      idade.value = "";
-      cpf.value = "";
-      nomeMae.value = "";
-      responsavel.value = "";
-      telefone.value = "";
-      responsavel_telefone.value = "";
-      rua.value = "";
-      nm.value = "";
-      cp.value = "";
-      br.value = "";
-      cd.value = "";
-      cep.value = "";
-      uf.value = "";
-  }
-}

@@ -219,15 +219,15 @@
         </div>
         <div class="col-md-4" style="left=10%" style="top:30px;" >
             <div class="row" align="right">
-                <input type="radio" id="identificado" name="escolha" value="nao"  onchange="Identificado()" checked>
+                <input type="radio" id="identificado" name="escolha" value="nao"  onchange="PatientForm.Identificado()" checked>
                 <label for="identificado">Identificado</label>
             </div>
             <div class="row" align="right">
-                <input type="radio" id="semIdentificacao" name="escolha" value="sim" onchange="preencherSemIdentificacao()">  
+                <input type="radio" id="semIdentificacao" name="escolha" value="sim" onchange="PatientForm.preencherSemIdentificacao()">  
                 <label for="semIdentificacao">Sem Identificação</label>
             </div>
             <div class="row" align="right">
-                <input type="radio" id="foraDeClinica" name="escolha" value="sim" onchange="preencherForaDeClinica()">  
+                <input type="radio" id="foraDeClinica" name="escolha" value="sim" onchange="PatientForm.preencherForaDeClinica()">  
                 <label for="foraDeClinica">Fora de clinica</label>
             </div>
         </div>   
@@ -235,6 +235,6 @@
         <div class="col-md-6" id="pacienteIncluir"  align="right">
             <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
-	</div>
+	
     
 </form>
