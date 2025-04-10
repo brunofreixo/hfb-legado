@@ -73,29 +73,29 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
-		' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-		sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-		"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 2, 3)"
-
-		set filaQuery = conn.execute(sqlstmt)
-
-		' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
-		' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-		sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-		"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 1)"
-
-		set novaFilaQuery = conn.execute(sqlstmt)
-
-		' Correlacionando o atendimento com a movimentação
-		sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
-		"values ('" & requestAtendimentoSelecionada & "', '" & codigo_movimentacao & "')"
-
-		set rel_atendimento_movimentacao = conn.execute(sqlstmt)
-
-		' response.write "Data: " & wDataAtualTraco & " Hora: " & wHoraAtualTraco
-
 		If requestFromAtendimentoAtendimento = False then
+			' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
+			' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+			sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+			"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 2, 3)"
+
+			set filaQuery = conn.execute(sqlstmt)
+
+			' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
+			' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+			sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+			"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 1)"
+
+			set novaFilaQuery = conn.execute(sqlstmt)
+
+			' Correlacionando o atendimento com a movimentação
+			sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
+			"values ('" & requestAtendimentoSelecionada & "', '" & codigo_movimentacao & "')"
+
+			set rel_atendimento_movimentacao = conn.execute(sqlstmt)
+
+			' response.write "Data: " & wDataAtualTraco & " Hora: " & wHoraAtualTraco
+
 			showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
 		Else
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
