@@ -33,16 +33,14 @@
 			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
 
-			document.form.action = "movimentacao-incluir-grava.asp";
-			document.form.submit();
+			document.movimenta.action = "movimentacao-incluir-grava.asp";
 		}
       else
         return false;
     }
 	function selectPaciente()
 	{
-		document.form.action = "movimentacao-incluir.asp";
-		document.form.submit();
+		document.movimenta.action = "movimentacao-incluir.asp";
 	}
     </script>
 
@@ -118,7 +116,7 @@ classificacao = request.form("classificacao")
 	</section>
 
     <!-- Main content -->
-	<form name="form" method="post">
+	<form name="movimenta" method="post">
 		<section class="content">
 			<div class="container-fluid">
 				<div class="card card-success">
@@ -281,7 +279,7 @@ classificacao = request.form("classificacao")
 								<!-- Peso -->
 								<div class="col-md-2">
 									<label>Peso (kg)</label>
-									<input type="text" class="form-control" name="peso" id="peso" oninput="formatarPESO(this)" placeholder="Ex: 70.5">
+									<input type="text" class="form-control" name="peso" id="peso"  placeholder="Ex: 70.5">
 								</div>
 							
 								<!-- Altura -->
@@ -443,12 +441,9 @@ classificacao = request.form("classificacao")
 				%>
 				
 			</div>
-			<!-- /.container-fluid -->
 		</section>
 	</form>
-	<!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
 
 <!--#INCLUDE file="footer.asp" -->
 
@@ -513,15 +508,7 @@ $( "#datafim" ).datepicker();
     });
 </script>
 <script>
-function formatarPESO(campo) {
-    let peso = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
-    
-    if (peso.length > 3) {
-        peso = peso.substring(0,3);
-    }
-    
-    campo.value = peso;
-}
+
 
 function formatarALTURA(campo) {
     let altura = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
