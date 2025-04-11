@@ -162,7 +162,7 @@
         </div>
         <div class="col-md-4 form-group">  <!-- Complemento -->
             <label>Complemento</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp" required>
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp">
         </div>
         <div class="col-md-3 form-group">  <!-- Bairro -->
             <label>Bairro</label>

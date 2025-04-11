@@ -321,7 +321,7 @@ const PatientForm = (function() {
       { name: "cns", value: "0" },
       { name: "nome", value: template },
       { name: "nomesocial", value: "-" },
-      { name: "data_nasc", value: "00/00/0000" },
+      { name: "data_nasc", value: "01/01/2025" },
       { name: "idade", id: true, value: "" },
       { name: "cpf", value: "000.000.000-00" },
       { name: "nome_mae", value: "-" },

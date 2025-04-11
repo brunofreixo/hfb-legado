@@ -8,10 +8,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="dist/css/hfb.css">
-
+  <link rel="stylesheet" href="dist/css/hfb.css">
   <title>HFB  WEB  | Prescrição Incluir</title>
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
@@ -41,6 +39,10 @@
 	caracteristica = request.form("caracteristica")
 	semidentificacao = request.form("semidentificacao")
 
+	if cns = "" Then
+	   cns = 0
+	End if
+	
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
@@ -54,7 +56,7 @@
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
-		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cnsSQL & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
+		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cns & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
 		set rsquery = conn.execute(sqlstmt)
 
 		if semidentificacao = "sim" then

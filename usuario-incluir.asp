@@ -74,7 +74,6 @@
     <!-- Main content -->
     <section class="content">
       <div class="container-fluid">
-        <div class="card card-default">
           <div class="card card-success">
             <div class="card-header">
               <h3 class="card-title">Inclusão</h3>
@@ -175,7 +174,6 @@
               </form>
             </div>
           </div>
-        </div>
       </div>  
    </section>
   </div>
