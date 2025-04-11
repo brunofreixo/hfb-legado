@@ -109,7 +109,6 @@
             <label>Nome Social</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
         </div>
-      
     </div>
     <div class="row">
         <div class="col-md-2 form-group">  <!-- Nascimento -->
@@ -231,10 +230,8 @@
                 <label for="foraDeClinica">Fora de clinica</label>
             </div>
         </div>   
-  
         <div class="col-md-6" id="pacienteIncluir"  align="right">
             <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
-	
-    
+    </div>
 </form>

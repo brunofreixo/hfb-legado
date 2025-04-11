@@ -22,10 +22,34 @@
     <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
     <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
-    <link rel="stylesheet" href="dist/css/hfb.css">
+    <!--<link rel="stylesheet" href="dist/css/hfb.css">
     <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
-    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"> -->
+    <%
+      abre_conexao()
 
+      sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+      rsquery = conn.execute(sqlstmt)
+
+      contador = cint(rsquery("contador"))+1
+
+      sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+      rsquery = conn.execute(sqlstmt)
+
+      identificador = cint(rsquery("identificador"))+1
+    %>
+    <script language="JavaScript">
+      const contador = <%= contador %>;
+      const identificador = <%= identificador %>;
+
+    //   function lancarpaciente() {
+    //     if (confirm('Deseja finalizar essa operação?'))
+    //       document.form.action = "paciente-incluir-grava.asp";
+    //     else
+    //       return false;
+    //   }
+    </script>
+    
 </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
         <div class="wrapper">
