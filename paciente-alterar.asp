@@ -159,7 +159,7 @@ function lancarPaciente()
 									</div>
 									<div class="col-md-1">
 									  <label>Boletim</label>
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" value="<%response.write rsquery("boletim")%>">  
+									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" >  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
