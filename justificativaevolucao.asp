@@ -12,7 +12,7 @@
                 <input type="hidden"  value="<%response.write rsqueryL("codigo")%>">
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <label>Evolução:</label> <%response.write rsqueryL("evolucao")%>
                         </div>
                         
