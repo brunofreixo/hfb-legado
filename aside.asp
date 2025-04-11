@@ -46,7 +46,8 @@
 						<p>Sair</p>
 					</a>
 				</li>
-          
+				
+				<%if session("adm") = "S" then%>
 				<li class="nav-header">FILA DE ATENDIMENTO</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -86,7 +87,9 @@
 							</li>
 						</ul>
 					</li>
-
+				<%end if%>
+				
+				<%if session("adm") = "S" then%>
 				<li class="nav-header">PARÂMETROS</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -175,6 +178,7 @@
 							<%end if%>   
 						</ul>
 					</li>
+				<%end if%>
 			</ul>
 		</nav>
       <!-- /.sidebar-menu -->
