@@ -118,27 +118,27 @@ function lancarUsuario()
                                 <label for="codigo_perfil">Perfil</label>
                                 <select class="form-control" id="codigo_perfil" name="codigo_perfil" required>
                                     <%
-                                        Dim rsPerfil
-                                        Set rsPerfil = Server.CreateObject("ADODB.Recordset")
+									sqlstmtL = "select codigo, nome from perfil"
+									set rsqueryL = conn.execute(sqlstmtL)
 
-                                        rsPerfil.Open "SELECT * FROM Perfil", Conn
-
-                                        If Not rsPerfil.EOF Then
-                                            Do While Not rsPerfil.EOF
-                                                if rsquery("codigo_perfil") = rsPerfil("codigo") Then
-                                                Response.Write "<option value='" & rsPerfil("codigo") & "' selected>" & rsPerfil("nome") & "</option>"
-                                                Else
-                                                Response.Write "<option value='" & rsPerfil("codigo") & "'>" & rsPerfil("nome") & "</option>"
-                                                End If
-                                                rsPerfil.MoveNext
-                                            Loop
-                                        End If
-
-                                        rsPerfil.Close
-                                        Set rsPerfil = Nothing
-                                    %>
+									while not rsqueryL.eof
+									%>
+										<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("codigo_perfil") then response.write "selecter" end if%>><%response.write rsqueryL("nome")%></option>
+									<%
+									rsqueryL.movenext
+									wend
+									%>
                                 </select>
                             </div>
+							<div class="row" >
+							  <!-- Campo ADMINISTRADOR -->
+							  <div style="top:30px;" class="col-md-2">
+								<div class="form-group">
+								  <input type="checkbox" name="adm" id="adm" <%if rsquery("adm") = "S" then response.write "checked" end if%> />
+								  <label for="adm">ADMINISTRADOR</label>                
+								</div>
+							  </div>
+							</div>
                             <div class="row mt-3">
                                 <div class="col-md-12" align="right">
                                     <button onclick="lancarUsuario();" class="btn btn-info">Alterar</button>
