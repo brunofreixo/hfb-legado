@@ -588,10 +588,16 @@ end if
 								<label>Desfecho:</label>
 								<%response.write rsquery("saida")%>
 							</div>
+							<% 
+							if rsquery("saida") = "INTERNAÇÃO" then
+							%>
 							<div class="col-md-4">
 								<label>Unidade (transferência interna):</label>
 								<%response.write rsquery("unidade_saida")%>
 							</div>
+							<%
+							End if
+							%>
 							<div class="col-md-12">
 								<label>Observação:</label>
 								<%
@@ -620,25 +626,31 @@ end if
 						<div class="row">
 							<div class="col-md-2">
 								<label>Data Fim:</label>
-									<%response.write rsquery("data_fim")%>
-										</div>
-											<div class="col-md-1">
-												<label>Hora Fim:</label>
-												<%response.write rsquery("hora_fim")%>
-											</div>
-											<div class="col-md-3">
-												<label>Movimentação:</label>
-												<%response.write rsquery("saidamovimentacao")%>
-											</div>
-											<div class="col-md-3">
-												<label>Leito Movimentação:</label>
-												<%response.write rsquery("leito_saida")%>
-											</div>
-											<div class="col-md-3">
-												<label>Observação:</label>
-												<%response.write rsquery("obs_movimentacao")%>
-												<br><br><br><br><br>
-											</div>
+								<%response.write rsquery("data_fim")%>
+							</div>
+								<div class="col-md-1">
+									<label>Hora Fim:</label>
+									<%response.write rsquery("hora_fim")%>
+								</div>
+								<div class="col-md-3">
+									<label>Movimentação:</label>
+									<%response.write rsquery("saidamovimentacao")%>
+								</div>
+								<% 
+								if rsquery("saida") = "INTERNAÇÃO" then
+								%>
+								<div class="col-md-3">
+									<label>Leito Movimentação:</label>
+									<%response.write rsquery("leito_saida")%>
+								</div>
+								<%
+								End if
+								%>
+								<div class="col-md-3">
+									<label>Observação:</label>
+									<%response.write rsquery("obs_movimentacao")%>
+									<br><br><br><br><br>
+								</div>
 							</div>
 							<div class="row" >
 								<div class="col-md-6" align="center">
