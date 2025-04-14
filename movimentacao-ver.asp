@@ -346,6 +346,7 @@ end if
 												<th>Evolução</th>
 												<th>Data</th>
 												<th>Usuário</th>
+												<th>imprimir</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -376,7 +377,8 @@ end if
 															end if
 														%>
 													</td>
-													<!--#INCLUDE file="justificativaevolucao.asp" -->
+													<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
+													<!--#INCLUDE file="justificativa-evolucao.asp" -->
 												</tr>
 											<%
 											rsqueryL.movenext
@@ -425,9 +427,8 @@ end if
 														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigo")%>"></i></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
-														<td><a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
-														<!--#INCLUDE file="justificativaparecer.asp" -->
-												
+														<td><a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
+														<!--#INCLUDE file="justificativa-parecer.asp" -->
 													</tr>
 												<%
 												rsqueryL.movenext

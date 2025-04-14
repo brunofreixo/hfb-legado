@@ -52,7 +52,7 @@
 	telefone = Replace(telefone, " ", "")
 
 
-	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = 0 AND prontuario <> 0)"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario <> 0 AND prontuario = " & prontuario & ")"
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then

@@ -447,7 +447,7 @@ tipo = request.form("tipo")
 													<th>Evolução</th>
 													<th>Data</th>
 													<th>Usuário</th>
-													
+													<th>imprimir</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -478,7 +478,8 @@ tipo = request.form("tipo")
 															end if
 														%>
 													</td>
-													<!--#INCLUDE file="justificativaevolucao.asp" -->
+													<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
+													<!--#INCLUDE file="justificativa-evolucao.asp" -->
 												</tr>
 											<%
 											rsqueryL.movenext
@@ -590,7 +591,7 @@ tipo = request.form("tipo")
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><%response.write rsqueryL("prioridade")%></td>
 														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
-													<!--#INCLUDE file="justificativaparecer.asp" -->
+													<!--#INCLUDE file="justificativa-parecer.asp" -->
 													</tr>
 														
 														<div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
@@ -680,7 +681,7 @@ tipo = request.form("tipo")
 																		%>
 																	<div class="modal-footer">
 																	  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-																	  <a href="parecer-do-medico.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
+																	  <a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
 																	  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
 																	</div>
 																	
