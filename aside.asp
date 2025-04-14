@@ -1,4 +1,33 @@
-  <!-- Main Sidebar Container -->
+<head>
+	<meta charset="UTF-8">
+	<title>HFB WEB</title>
+  
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
+  
+	<style>
+	  /* Faz a sidebar rolar corretamente */
+	  .main-sidebar {
+		overflow-y: auto;
+	  }
+  
+	  .main-sidebar .sidebar {
+		height: calc(100vh - 57px);
+		overflow-y: auto;
+		overflow-x: hidden;
+		padding-bottom: 10px;
+	  }
+  
+	  body, html {
+		overflow-x: hidden;
+	  }
+  
+	  .wrapper, .content-wrapper, .main-sidebar, .main-footer {
+		max-width: 100%;
+		overflow-x: hidden;
+	  }
+	</style>
+  </head>
+<!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="home.asp" class="brand-link">
