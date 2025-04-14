@@ -33,14 +33,15 @@
 			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
 
-			document.movimenta.action = "movimentacao-incluir-grava.asp";
+			document.form.action = "movimentacao-incluir-grava.asp";
 		}
       else
         return false;
     }
 	function selectPaciente()
 	{
-		document.movimenta.action = "movimentacao-incluir.asp";
+		document.form.action = "movimentacao-incluir.asp";
+		document.form.submit();
 	}
     </script>
 
@@ -116,7 +117,7 @@ classificacao = request.form("classificacao")
 	</section>
 
     <!-- Main content -->
-	<form name="movimenta" method="post">
+	<form name="form" method="post">
 		<section class="content">
 			<div class="container-fluid">
 				<div class="card card-success">
@@ -447,13 +448,11 @@ classificacao = request.form("classificacao")
 
 <!--#INCLUDE file="footer.asp" -->
 
-	<!-- Control Sidebar -->
-	<aside class="control-sidebar control-sidebar-dark">
-		<!-- Control sidebar content goes here -->
-	</aside>
-	<!-- /.control-sidebar -->
+	
+	<aside class="control-sidebar control-sidebar-dark"></aside>
+	
 </div>
-<!-- ./wrapper -->
+
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
