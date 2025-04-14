@@ -154,28 +154,41 @@ const PatientForm = (function() {
   }
 
   function atualizarIdade() {
-    const dataInput = elements.data.value;
-    const resultado = calcularIdade(dataInput);
-    
-    if (resultado) {
-      elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
-      validarResponsavel(resultado.anos);
-    } else {
-      elements.idade.value = "";
-      validarResponsavel(null);
-    }
-  }
+  const dataInput = elements.data.value;
+  const resultado = calcularIdade(dataInput);
 
-  function validarResponsavel(idade) {
-    const responsavel = document.getElementsByName("responsavel")[0];
-    if (!responsavel) return;
-    
-    if (idade !== null && idade < 18) {
-      responsavel.setAttribute("required", "required");
-    } else {
-      responsavel.removeAttribute("required");
-    }
+  if (resultado) {
+    elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
+    validarResponsavel(resultado.anos);
+    validarCpf(resultado.anos);  // Verifica a idade e aplica a regra do CPF
+  } else {
+    elements.idade.value = "";
+    validarResponsavel(null);
+    validarCpf(null);  // Se a idade for inválida, não exige CPF
   }
+}
+
+function validarResponsavel(idade) {
+  const responsavel = document.getElementsByName("responsavel")[0];
+  if (!responsavel) return;
+
+  if (idade !== null && idade < 18) {
+    responsavel.setAttribute("required", "required");
+  } else {
+    responsavel.removeAttribute("required");
+  }
+}
+
+function validarCpf(idade) {
+  const cpfInput = document.getElementById("cpf");
+  if (!cpfInput) return;
+
+  if (idade !== null && idade > 16) {
+    cpfInput.setAttribute("required", "required"); // Torna CPF obrigatório
+  } else {
+    cpfInput.removeAttribute("required"); // Remove a obrigatoriedade
+  }
+}
 
   // Validação de formulário
   function validarData() {

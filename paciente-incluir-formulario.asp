@@ -126,7 +126,7 @@
         </div>
         <div class="col-md-3 form-group">  <!-- CPF -->
             <label for="cpf">CPF</label>
-            <input type="text" class="rcbfocus form-control" required name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this)">
+            <input type="text" class="rcbfocus form-control" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this)" oninput="PatientForm.validarCpf(this)">
         </div>
         <div class="col-md-3 form-group">  <!-- CNS -->
             <label>CNS</label>
@@ -144,7 +144,7 @@
         </div>
         <div class="col-md-3 form-group">  <!-- Responsável -->
             <label>Responsável</label>
-            <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Nome Do Responsável" name="responsavel">
+            <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Nome Do Responsável" name="responsavel" oninput="PatientForm.validarResponsavel(this)">
         </div>
         <div class="col-md-2 form-group"> <!-- Telefone do Responsavel -->
             <label>Telefone do Responsavel</label>
