@@ -33,15 +33,6 @@ function finalizaMovimenta() {
         return false; // Cancela a operação
     }
 }
-function finalizaMovimenta1() {
-    // Exibe caixa de confirmação
-    if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
-        // Referencia o formulário pelo nome "desfecho" e define a ação
-        document.movimentacao.action = "movimentacao-desfecho-grava.asp";
-    } else {
-        return false; // Cancela a operação
-    }
-}
     </script>
 
 </head>
@@ -657,6 +648,7 @@ end if
 											%>
 										</select>
 									</div>
+								
 									<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
 										<label>Unidade (transferência interna)</label>
 										<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
@@ -674,6 +666,7 @@ end if
 											%>
 										</select>
 									</div>
+				
 									<div style ="top:22px;" class="col-md-3">
 										<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
 									</div>
@@ -723,18 +716,26 @@ end if
 										response.write rsquery("turno_saida")
 										%>	
 									</div>
+
 									<div class="col-md-3">
 										<label>Desfecho</label>
 										<%
 										response.write rsquery("saida")
 										%>
 									</div>
+								
+									<%
+									if rsquery("saida") = "INTERNAÇÃO" then
+									%>
 									<div  class="col-md-4">
 										<label>Unidade (transferência interna)</label>
 										<%
 										response.write rsquery("unidade")
 										%>	
 									</div>
+										<%
+									End if
+									%>
 									<div class="col-md-12">
 										<label>Observações</label>
 										<%
@@ -817,7 +818,7 @@ end if
 										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 									</div>
 									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta1();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 									</div>
 								</form>
 							</div>
@@ -891,30 +892,6 @@ $( "#dataini" ).datepicker();
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
 
-
-function verificarTransferencia() {
-    let saidaSelect = document.getElementById("saida");
-	let leitosaida = document.getElementById("leitosaida");
-    let unidadeContainer = document.getElementById("unidade-transferencia-container");
-    // Pegar o texto da opção selecionada (em maiúsculas para comparação)
-    let selectedText = saidaSelect.options[saidaSelect.selectedIndex].text.toUpperCase();
-
-    
-    if (selectedText === "INTERNAÇÃO") {
-        unidadeContainer.style.display = "block"; // Mostra o campo
-		leitosaida.style.display = "block"; // Mostra o campo
-
-    } else {
-        unidadeContainer.style.display = "none"; // Oculta o campo
-		leitosaida.style.display = "none"; // Oculta o campo
-
-    }
-}
-
-// Verificar ao carregar a página se já tem um valor selecionado
-window.onload = function() {
-    verificarTransferencia();
-};
 
   function formataDATA(campo) {
     // Remove todos os caracteres não numéricos   
