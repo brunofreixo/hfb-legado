@@ -141,12 +141,20 @@
 										set rsquery = conn.execute(sqlstmt)
 											
 										while not rsquery.eof
+											cpf = rsquery("cpf")
+											if len(cpf) = 10 Then
+												cpf = "0" & cpf
+											Else
+												if len(cpf) = 9 Then
+													cpf = "00" & cpf
+												end if
+											end if
 										%>
 											<tr>
 												<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
 												<td><%response.write rsquery("hora_cadastro")%></td>
 												<td><%response.write rsquery("nome")%></td>
-												<td><%response.write FormatCPF(rsquery("cpf"))%></td> <!-- Formata o CPF -->
+												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
 												<td><%response.write FormatCNS(rsquery("cns"))%></td> <!-- Formata o CNS -->
 												<td><%response.write rsquery("data_nasc")%></td>
 												<td><%response.write rsquery("responsavel")%></td>
