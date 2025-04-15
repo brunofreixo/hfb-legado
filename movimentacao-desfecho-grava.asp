@@ -17,6 +17,13 @@
 <%
 		abre_conexao()
 		pega_data()
+		pega_data_com_traco()
+
+		requestFromAtendimento = (LCase(request.form("fromAtendimento")) = "true")
+		requestAtendimentoSelecionada = (LCase(request.form("AtendimentoSelecionada")))
+		paciente = request.form("codigo_paciente")
+
+		' response.write "atd: " & requestFromAtendimento & " atdSelec:" &  requestAtendimentoSelecionada
 
 		codigo = request.form("codigo")
 		desfecho = request.form("desfecho")
@@ -53,14 +60,30 @@
 		else
 			sqlstmt = "UPDATE movimentacoes SET  leito_saida='" & leitosaida & "',data_fim='"& datafim &"', hora_fim='"& horafim &"', cod_movimentacao=" & codmovimentacao & ", obs_movimentacao='" & movimentacao & "', data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & " WHERE codigo=" & codigo
 		end if
+
 		response.write sqlstmt
 		set rsquery = conn.execute(sqlstmt)
 		
-		
+		If requestFromAtendimento = True then
+
+			If requestAtendimentoSelecionada <> "" Then
+			
+				' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
+
+				response.write "atd_selecionado: " & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
+				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+				"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
+				
+				set addAtendimento = conn.execute(sqlstmt)
+
+				showAlertAndGoTo "Salvo com sucesso!", "atendimento.asp"
+			end if
+		end if
+
 		if datafim = "" then
-				showAlertAndGoTo "Salvo com sucesso!", "movimentacao-desfecho.asp?pid=" & codigo
+			showAlertAndGoTo "Salvo com sucesso!", "movimentacao-desfecho.asp?pid=" & codigo
 		else
-				showAlertAndGoTo "Finalizado com sucesso!", "movimentacao-ver.asp?pid=" & codigo
+			showAlertAndGoTo "Finalizado com sucesso!", "movimentacao-ver.asp?pid=" & codigo
 		end if
 
 	fecha_conexao()

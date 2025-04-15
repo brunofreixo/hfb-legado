@@ -76,7 +76,7 @@
 					</a>
 				</li>
 				
-				<%if session("adm") = "S" then%>
+				<%'if session("adm") = "S" then%>
 				<li class="nav-header">FILA DE ATENDIMENTO</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -116,7 +116,7 @@
 							</li>
 						</ul>
 					</li>
-				<%end if%>
+				<%'end if%>
 				
 				<%if session("adm") = "S" then%>
 				<li class="nav-header">PARÂMETROS</li>

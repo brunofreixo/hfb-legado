@@ -22,9 +22,9 @@
     <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
     <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
-    <!--<link rel="stylesheet" href="dist/css/hfb.css">
+    <link rel="stylesheet" href="dist/css/hfb.css">
     <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
-    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css"> -->
+    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
     <%
       abre_conexao()
 
@@ -37,17 +37,15 @@
       rsquery = conn.execute(sqlstmt)
 
       identificador = cint(rsquery("identificador"))+1
+
+      cod_usuario_cadastro = session("codigo")
     %>
     <script language="JavaScript">
-      const contador = <%= contador %>;
-      const identificador = <%= identificador %>;
-
-    //   function lancarpaciente() {
-    //     if (confirm('Deseja finalizar essa operação?'))
-    //       document.form.action = "paciente-incluir-grava.asp";
-    //     else
-    //       return false;
-    //   }
+        const contador = <%= contador %>;
+        const identificador = <%= identificador %>;
+        const WebSocketUri = "<%= configData("WebSocketUri") %>";
+        const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+        const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
     </script>
     
 </head>
@@ -154,8 +152,8 @@
                         <!-- Modal de encerramento de atendimento -->
                         <div id="encerramentoModal" class="modal fade">
                             <div class="modal-dialog modal-xl">
-                                <div class="modal-content">
-                                    <div class="modal-header modal-success">
+                                <div class="modal-content card-success">
+                                    <div class="modal-header">
                                         <h5 class="modal-title">Para qual fila gostaria de enviar o paciente?</h5>
                                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                             <span aria-hidden="true">&times;</span>

@@ -22,6 +22,7 @@
 
         <script language="JavaScript">
             const WebSocketUri = "<%= configData("WebSocketUri") %>";
+            const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
         </script>
     </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">

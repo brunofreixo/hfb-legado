@@ -1,4 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,6 +9,10 @@
     <link rel="stylesheet" href="dist/css/adminlte.min.css">
     <link rel="stylesheet" href="dist/css/atendimento/atendimento-painel-acolhimento.css">
     <script src="plugins/jquery/jquery.min.js"></script>
+    <script language="JavaScript">
+        const WebSocketUri = "<%= configData("WebSocketUri") %>";
+        const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+    </script>
 </head>
 <body>
     <div class="painel-emissao">

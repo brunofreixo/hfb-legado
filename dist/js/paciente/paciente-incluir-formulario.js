@@ -218,9 +218,6 @@ function validarCpf(idade) {
     return true;
   }
 
-
-  
-
   function formatarCEP(campo) {
     let cep = campo.value.replace(/\D/g, "");
     
@@ -376,9 +373,10 @@ function validarCpf(idade) {
   }
 
   // Submissão do formulário
-  function lancarpaciente() {
+  function lancarpaciente() 
+  {
     if (confirm('Deseja finalizar essa operação?')) {
-      elements.form.action = "paciente-incluir-grava.asp";
+        elements.form.action = "paciente-incluir-grava.asp";
       return true;
     }
     return false;

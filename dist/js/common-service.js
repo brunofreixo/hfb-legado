@@ -16,6 +16,14 @@ function pegarHoraAtual() {
     return `${horas}:${minutos}:${segundos}`;
 }
 
+function pegarHoraEMinutosAtual() {
+    const agora = new Date();
+    const horas = String(agora.getHours()).padStart(2, '0');
+    const minutos = String(agora.getMinutes()).padStart(2, '0');
+    
+    return `${horas}:${minutos}`;
+}
+
 function compareStrings(str1, str2) {
     return str1
         .normalize("NFD") // Decompõe caracteres acentuados

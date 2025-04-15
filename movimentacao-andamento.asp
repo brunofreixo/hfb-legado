@@ -86,7 +86,7 @@ sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
 sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
-'response.write sqlstmt & "<br>"
+' response.write sqlstmt & "<br>"
 set rsquery = conn.execute(sqlstmt)
 
 if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then

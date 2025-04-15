@@ -639,29 +639,29 @@ function formatarPA(campo) {
 document.addEventListener("DOMContentLoaded", function () {
     const container = document.getElementById("dor");
 
-    for (let i = 0; i <= 10; i++) {
-        const wrapper = document.createElement("div");
-        wrapper.className = "form-check form-check-inline";
-        wrapper.style.width = "45px";
-        wrapper.style.textAlign = "center";
+    // for (let i = 0; i <= 10; i++) {
+    //     const wrapper = document.createElement("div");
+    //     wrapper.className = "form-check form-check-inline";
+    //     wrapper.style.width = "45px";
+    //     wrapper.style.textAlign = "center";
 
-        const input = document.createElement("input");
-        input.className = "form-check-input";
-        input.type = "radio";
-        input.name = "dor";
-        input.id = "dor" + i;
-        input.value = i;
-        if (i === 0) input.required = true;
+    //     const input = document.createElement("input");
+    //     input.className = "form-check-input";
+    //     input.type = "radio";
+    //     input.name = "dor";
+    //     input.id = "dor" + i;
+    //     input.value = i;
+    //     if (i === 0) input.required = true;
 
-        const label = document.createElement("label");
-        label.className = "form-check-label";
-        label.setAttribute("for", "dor" + i);
-        label.textContent = i;
+    //     const label = document.createElement("label");
+    //     label.className = "form-check-label";
+    //     label.setAttribute("for", "dor" + i);
+    //     label.textContent = i;
 
-        wrapper.appendChild(input);
-        wrapper.appendChild(label);
-        container.appendChild(wrapper);
-    }
+    //     wrapper.appendChild(input);
+    //     wrapper.appendChild(label);
+    //     container.appendChild(wrapper);
+    // }
 });
 </script>
 

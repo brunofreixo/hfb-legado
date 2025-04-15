@@ -48,7 +48,13 @@ $(document).ready(function() {
     initEventHandlers();
     restaurarSelecaoEAbrirModal();
     ClearLocalStorage();
+    // SetupFromAtendimentoPage();
 });
+
+// function SetupFromAtendimentoPage() {
+//     localStorage.setItem('fromAtendimento', true);
+//     $('#fromAtendimento').val(true); //TODO: Verify if this may cause any problem
+// }
 
 function ClearLocalStorage(){
     localStorage.clear();
@@ -143,6 +149,7 @@ async function lancarpaciente() {
         
         // Criar objeto com os dados do paciente
         const pacienteData = {
+            cod_usuario_cadastro: cod_usuario_cadastro,
             nome: formData.get('nome'),
             data_nasc: formData.get('data_nasc'),
             cpf: formData.get('cpf').replace(/\D/g, ''), // Remove formatação
@@ -159,6 +166,8 @@ async function lancarpaciente() {
             cep: formData.get('cep').replace(/\D/g, ''), // Remove formatação
             prontuario: formData.get('prontuario'),
             boletim: formData.get('boletim'),
+            data_cadastro: pegarDataAtual(),
+            hora_cadastro: pegarHoraEMinutosAtual(),
             nome_social: formData.get('nomesocial'),
             responsavel_telefone: formData.get('telefone'),
             caracteristica: document.getElementById('semIdentificacao').checked ? 
@@ -176,7 +185,7 @@ async function lancarpaciente() {
         const dadosFiltrados = filterEmptyValues(pacienteData);
 
         // Enviar para a API
-        const response = await fetch('http://localhost:3000/api/pacientes/create', {
+        const response = await fetch(HttpEndpoint + '/api/pacientes/create', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json' // Alterado para JSON
@@ -436,7 +445,7 @@ function encerrarRecepcao(){
       return;
     }
   
-    fetch('http://localhost:3000/api/atendimento/encerrar-atendimento', {
+    fetch(HttpEndpoint + '/api/atendimento/encerrar-atendimento', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
