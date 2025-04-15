@@ -346,7 +346,6 @@ end if
 												<th>Evolução</th>
 												<th>Data</th>
 												<th>Usuário</th>
-												<th>imprimir</th>
 											</tr>
 										</thead>
 										<tbody>
@@ -377,7 +376,6 @@ end if
 															end if
 														%>
 													</td>
-													<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
 													<!--#INCLUDE file="justificativa-evolucao.asp" -->
 												</tr>
 											<%
@@ -628,7 +626,7 @@ end if
 								<label>Data Fim:</label>
 								<%response.write rsquery("data_fim")%>
 							</div>
-								<div class="col-md-1">
+								<div class="col-md-2">
 									<label>Hora Fim:</label>
 									<%response.write rsquery("hora_fim")%>
 								</div>
@@ -646,9 +644,14 @@ end if
 								<%
 								End if
 								%>
-								<div class="col-md-3">
+								<div class="col-md-12">
 									<label>Observação:</label>
-									<%response.write rsquery("obs_movimentacao")%>
+									<%
+									observacao = rsquery("obs_movimentacao")
+									if not isnull(observacao) then
+										response.write replace(observacao,chr(13),"<br>")
+									end if
+									%>
 									<br><br><br><br><br>
 								</div>
 							</div>
