@@ -447,7 +447,6 @@ tipo = request.form("tipo")
 													<th>Evolução</th>
 													<th>Data</th>
 													<th>Usuário</th>
-													<th>imprimir</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -478,7 +477,6 @@ tipo = request.form("tipo")
 															end if
 														%>
 													</td>
-													<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
 													<!--#INCLUDE file="justificativa-evolucao.asp" -->
 												</tr>
 											<%
@@ -595,7 +593,7 @@ tipo = request.form("tipo")
 													</tr>
 														
 														<div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
-															<div class="modal-dialog">
+															<div class="modal-dialog modal-xl">
 															  <div class="modal-content">
 																<div class="modal-header">
 																  <h4 class="modal-title">Parecer</h4>
@@ -809,7 +807,7 @@ tipo = request.form("tipo")
 
 													</tr>
 													<div class="modal fade" id="modal1-default<%response.write rsqueryLM("codigo")%>">
-														<div class="modal-dialog">
+														<div class="modal-dialog modal-xl">
 														  <div class="modal-content">
 															<div class="modal-header">
 															  <h4 class="modal-title">Procedimento</h4>

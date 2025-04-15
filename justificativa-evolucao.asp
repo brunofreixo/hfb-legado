@@ -1,5 +1,5 @@
 <div class="modal fade" id="modal-default1<%response.write rsqueryL("codigo")%>">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Evolução</h4>
@@ -12,12 +12,36 @@
                 <input type="hidden"  value="<%response.write rsqueryL("codigo")%>">
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-12">
-                            <label>Evolução:</label> <%response.write rsqueryL("evolucao")%>
+						<div class="col-md-12">
+							<%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
                         </div>
-                        
+					</div>
+					<hr>
+					<div class="row">
+                        <div class="col-md-6">
+                            <label>Tipo:</label> <%response.write rsqueryL("tipo")%>
+						</div>
+						<div class="col-md-6">
+							<label>Data:</label> <%response.write rsqueryL("data") & " - " & rsqueryL("hora")%>
+						</div>
+					</div>
+					<div class="row">
+                        <div class="col-md-12" align="center">
+							<br><br>
+							<% response.write rsqueryL("nome") & "<br>"
+							 
+							if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
+								response.write "COREN: " & rsqueryL("coren") & "<br>"
+							end if
+	
+							if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
+								response.write "CRM: " & rsqueryL("crm")
+							end if
+							%>
+						</div>
                     </div>
                     <div class="modal-footer">
+						<a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none; color:#444;" target="_blank">Imprimir</a>
                         <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
                     </div>
             </form>
