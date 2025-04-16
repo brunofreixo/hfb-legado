@@ -518,9 +518,7 @@ function formatarALTURA(campo) {
     
     campo.value = altura;
 }
-</script>
 
-<script>
 	document.addEventListener("DOMContentLoaded", function () {
     // Seleciona a div pelo ID
     const dataNascimentoElemento = document.getElementById("datanasc");

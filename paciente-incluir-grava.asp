@@ -45,6 +45,7 @@
 	
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
+	cns = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")
@@ -56,17 +57,17 @@
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
-		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cns & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
+		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "'," & cpf & ", " & cns & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
 		set rsquery = conn.execute(sqlstmt)
 
 		if semidentificacao = "sim" then
 			sqlstmt = "SELECT codigo FROM pacientes WHERE nome='" & nome & "'"
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 
 			prontuario = rsquery("codigo") & "SI"
 
 			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 		end if
 		
 		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
