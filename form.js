@@ -7,7 +7,7 @@ function verificarProntuario() {
         data: { prontuario: prontuario },
         success: function(response) {
             if (response.trim() === "NAO_ENCONTRADO") {
-                alert("Prontuário não encontrado.");
+                
             } else {
                 window.location.href = "paciente-alterar.asp?pid=" + response.trim();
             }
