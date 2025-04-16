@@ -89,6 +89,7 @@
                     </div>
                     <div class="card-body">
                       <!--#INCLUDE file="paciente-incluir-formulario.asp" -->
+                     
                     </div>
                   </div>
                 </div>
@@ -109,6 +110,8 @@
     <script src="plugins/moment/moment.min.js"></script>
     <!-- AdminLTE App -->
     <script src="dist/js/adminlte.min.js"></script>
+    <!-- script com o ajax-->
+    <script src="form.js"></script>
 
 
     

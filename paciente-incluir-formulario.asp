@@ -1,24 +1,5 @@
-<script>
-function verificarProntuario() {
-    document.form.submit();
-}
-</script>
-
 
 <form name="form" method="post" class="form-responsive" >
-    <%
-        abre_conexao()
-        prontuario = Request.Form("prontuario")
-
-        sqlstmt = "SELECT codigo FROM pacientes WHERE prontuario = '" & prontuario & "'"
-        Set rsquery = conn.Execute(sqlstmt)
-        
-       If Not rsquery.EOF Then ' Se achou o prontuário
-            Response.Redirect("paciente-alterar.asp?pid=" & rsquery("codigo"))
-        End If
-        
-        fecha_conexao()
-    %>
     <style>
         /* Estilos responsivos para o formulário */
         .form-responsive {
@@ -115,7 +96,7 @@ function verificarProntuario() {
     <div class="row">
         <div class="col-md-1 form-group"> 
             <label>Prontuário</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Número" name="prontuario" required onblur="verificarProntuario()" oninput="PatientForm.limite(this)"> 
+            <input type="text" class="rcbfocus form-control" placeholder="Número" id="prontuario" name="prontuario" required onblur="verificarProntuario()" oninput="PatientForm.limite(this)"> 
         <!-- esse anblur é diferente do oninput, é usado quando o campo perde o foco exemplo clicar fora do campo e o oninput sempre que ouver 
          alteração tipo tempo real não achei bom o oninput pq vai que a pessoa não terminou de digitar mas bate um prontuario existente-->
         </div>
@@ -172,7 +153,7 @@ function verificarProntuario() {
             <label>Telefone do Responsavel</label>
             <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="PatientForm.formatarTelefone(this)">
         </div>
-    </div>
+    </div> 
     <div class="row" style="margin-top: 35px;">
         <div class="col-md-3 form-group">  
             <label>Endereço</label>
