@@ -10,7 +10,7 @@ function verificarProntuario() {
 
                 var certeza = confirm("Um prontuario em aberto foi encontrado deseja alterar?");
                 if (certeza){
-                    window.location.href = "paciente-alterar.asp?pid=" + response.trim();
+                    window.location.href = "movimentacao-desfecho.asp?pid=" + response.trim();
                 } else {
                     window.location.href = "paciente-incluir.asp"
                 }
