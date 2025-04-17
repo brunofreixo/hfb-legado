@@ -5,7 +5,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>HFB WEB | Parecer Médico</title>
+	<title>HFB WEB | Evolução Médica</title>
 
 	<!-- Google Font: Source Sans Pro -->
 	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
@@ -57,7 +57,7 @@ pega_data()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-sqlstmt = "SELECT ME.codigo, E.tipo, ME.evolucao, ME.data, U.crm, ME.hora, U.nome "
+sqlstmt = "SELECT ME.codigo, E.tipo, ME.evolucao, ME.data, U.coren, U.crm, ME.hora, U.nome as Unome  "
 sqlstmt = sqlstmt & " , P.nome, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_evolucao ME "
 sqlstmt = sqlstmt & " LEFT JOIN evolucao E on ME.cod_evolucao=E.codigo "
@@ -111,35 +111,33 @@ Set rsquery = conn.Execute(sqlstmt)
 
 		<hr>
 
-		<h4>Justificativa Evolução</h4>
+			<label><strong>justificativa Da Evolução:</strong></label>
+					<div class="row">
+						<div id="eve" class="col-md-12">
+							<%response.write rsquery("evolucao")%>
+						</div>
+					</div>
+				<hr>
+				<div class="row">
+					<div class="col-md-4">
+						<label>Tipo:</label> <%response.write rsquery("tipo")%>
+					</div>
+					<div class="col-md-4">
+						<label>Data:</label> <%response.write rsquery("data") & " - " & rsquery("hora")%>
+					</div>
+					<div class="col-md-4" >
+						<% response.write rsquery("Unome") & "<br>"
+						
+						if not isnull(rsquery("coren")) and rsquery("coren") <> "" then 
+							response.write "COREN: " & rsquery("coren") & "<br>"
+						end if
 
-		<div class="informacoes">
-			<div class="row">
-				<div class="col-md-6">
-					<label><strong>Nome:</strong></label> <%response.write rsquery("nome")%>
+						if not isnull(rsquery("crm")) and rsquery("crm") <> "" then 
+							response.write "CRM: " & rsquery("crm")
+						end if
+						%>
+					</div>
 				</div>
-				<div class="col-md-6">
-					<label><strong>CRM:</strong></label> <%response.write rsquery("crm")%>
-				</div>
-				<div class="col-md-6">
-					<label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>
-				</div>
-			</div>
-		</div>
-
-		<hr>
-		<label><strong>justificativa Da Evolução:</strong></label>
-		<div class="informacoes">
-			<div class="row">
-				<div id="eve" class="col-md-6">
-					<%response.write rsquery("evolucao")%>
-				</div>
-				<div class="col-md-6">
-					<label><strong>TIPO: </strong> <%response.write rsquery("tipo")%></label><br>
-				</div>
-			</div>
-		</div>
-
 	</div>
 
 	<style>

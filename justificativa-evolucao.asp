@@ -13,23 +13,20 @@
                 <div class="modal-body">
                     <div class="row">
 						<div class="col-md-12">
-							<%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
+							<label>Evolução:</label><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
                         </div>
 					</div>
 					<hr>
 					<div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-4">
                             <label>Tipo:</label> <%response.write rsqueryL("tipo")%>
 						</div>
-						<div class="col-md-6">
+						<div class="col-md-4">
 							<label>Data:</label> <%response.write rsqueryL("data") & " - " & rsqueryL("hora")%>
 						</div>
-					</div>
-					<div class="row">
-                        <div class="col-md-12" align="center">
-							<br><br>
+                        <div class="col-md-4" >
 							<% response.write rsqueryL("nome") & "<br>"
-							 
+                            
 							if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
 								response.write "COREN: " & rsqueryL("coren") & "<br>"
 							end if
@@ -44,6 +41,7 @@
 						<a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none; color:#444;" target="_blank">Imprimir</a>
                         <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
                     </div>
+                </div>
             </form>
         </div>
         <!-- /.modal-content -->

@@ -3,9 +3,11 @@
 	  <div class="modal-content">
 		<div class="modal-header">
 		  <h4 class="modal-title">Parecer</h4>
-		  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-			<span aria-hidden="true">&times;</span>
-		  </button>
+		  	<div class="modal-footer">
+			  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+			  <a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
+			  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
+			</div>
 		</div>
 		<form name="parecer<%response.write rsqueryL("codigo")%>" method="post" action="movimentacao-andamento-parecer-medico.asp">
 			<input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
@@ -74,7 +76,14 @@
 						<label>Usuário:</label> <%response.write usuariomedico%>
 					</div>
 				</div>
-			</div>																
+					<label><strong>justificativa:</strong></label>
+				<div class="row">
+					<div id="eve" class="col-md-12">
+						<%response.write rsqueryL("justificativa")%>
+					</div>
+				</div>
+			</div>
+																	
 				<% 
 				If (rsqueryL("data_parecer") <> "" And Not IsNull(rsqueryL("data_parecer"))) And _
 				(rsqueryL("data_medico") <> "" And Not IsNull(rsqueryL("data_medico"))) Then			
@@ -83,12 +92,9 @@
 				<%
 				End If
 				%>
-			<div class="modal-footer">
-			  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-			  <a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
-			  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
-			</div>
+
 			
+
 		</form>
 	  </div>
 	  <!-- /.modal-content -->
@@ -110,7 +116,7 @@
                 <input type="hidden"  value="<%response.write rsqueryL("codigo")%>">
                 <div class="modal-body">
                     <div class="row">
-                        <div class="col-md-6">
+                        <div class="col-md-12">
                             <label>Justificativa:</label> <%response.write rsqueryL("justificativa")%>
                         </div>
                         
@@ -124,3 +130,10 @@
      </div>
     <!-- /.modal-dialog -->
 </div>
+<style>
+		#eve {
+		word-wrap: break-word;
+		overflow-wrap: break-word;
+		white-space: pre-wrap;
+}
+	</style>
