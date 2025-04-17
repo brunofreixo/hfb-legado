@@ -111,7 +111,7 @@
     <!-- AdminLTE App -->
     <script src="dist/js/adminlte.min.js"></script>
     <!-- script com o ajax-->
-    <script src="form.js"></script>
+    <script src="dist/js/paciente/form.js"></script>
 
 
     
