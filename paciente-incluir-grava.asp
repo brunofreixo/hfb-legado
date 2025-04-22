@@ -45,6 +45,7 @@
 	
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
+	cns = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")
@@ -79,12 +80,12 @@
 
 		if semidentificacao = "sim" then
 			sqlstmt = "SELECT codigo FROM pacientes WHERE nome='" & nome & "'"
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 
 			prontuario = rsquery("codigo") & "SI"
 
 			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 		end if
 
 		If requestFromAtendimento = False then

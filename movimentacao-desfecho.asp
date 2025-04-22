@@ -24,7 +24,7 @@
 
 	<script language="JavaScript">
 
-	function finalizaDefecho() {
+	function finalizaDesfecho() {
 		// Exibe caixa de confirmação
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
 			document.desfecho.action = "movimentacao-desfecho-grava.asp";
@@ -700,7 +700,7 @@
 										<textarea class="form-control" name="desfecho" required placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 									</div>
 									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="submit" class="btn btn-info"  onclick="finalizaDefecho();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
+										<button type="submit" class="btn btn-info"  onclick="finalizaDesfecho();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
 									</div>
 								</form>
 
