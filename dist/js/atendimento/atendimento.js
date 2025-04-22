@@ -441,6 +441,7 @@ function encerrarAtendimento(codigo_perfil)
         return;
     }
 
+    //TODO: Melhorar a lógica abaixo para maior resiliência
     var codigo_perfil_recepcao = 9;
     var codigo_perfil_atendimento = 11;
     debugger;

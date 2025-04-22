@@ -62,6 +62,44 @@ Function Fila_Metadados_List_All()
 End Function
 
 ' ------------------------------------------
+' Método: Filas_Destino_Fila_Atual
+' Responsabilidade: Retorna todas as filas destino da "fila_atual"
+' Retorno: Array de dados
+' ------------------------------------------
+Function Filas_Destino_Fila_Atual(fila_atual)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, rs, result
+    sql = "SELECT f.* " & _
+          "FROM " & atendimento_fila_metadados_table_name & " f " & _
+          "WHERE FIND_IN_SET(f.codigo, ( " & _
+          "SELECT filas_destino " & _
+          "FROM atendimento_fila_metadados " & _
+          "WHERE codigo = " & fila_atual & " )) > 0 " 
+    
+    Set rs = conn.Execute(sql)
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao listar filas: " & Err.Description
+        Filas_Destino_Fila_Atual = Array()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        Filas_Destino_Fila_Atual = result
+    Else
+        Filas_Destino_Fila_Atual = Array()
+    End If
+    
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
 ' Método: Fila_Metadados_Get_By_Codigo
 ' Responsabilidade: Retorna uma fila específica
 ' Retorno: Dictionary com os campos ou Nothing

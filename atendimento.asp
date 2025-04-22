@@ -158,8 +158,8 @@
                         <!-- Modal de encerramento de atendimento -->
                         <div id="encerramentoModal" class="modal fade">
                             <div class="modal-dialog modal-xl">
-                                <div class="modal-content card-success">
-                                    <div class="modal-header">
+                                <div class="modal-content">
+                                    <div class="modal-header modal-success">
                                         <h5 class="modal-title">Para qual fila gostaria de enviar o paciente?</h5>
                                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                                             <span aria-hidden="true">&times;</span>
@@ -172,8 +172,9 @@
                                                     <label>Próxima Fila</label>
                                                     <select id="selectProximaFila" class="form-control campoDefault select2" style="width: 100%;" name="fila">
                                                         <%
+                                                        response.write "%" & filas(0,0) & "%"
                                                             Dim proximas_filas
-                                                            proximas_filas = Fila_Metadados_List_All() 'TODO: aplicar filtros
+                                                            proximas_filas = Filas_Destino_Fila_Atual(filas(0,0))
 
                                                             ' indice das colunas: codigo (0), nome (1)
                                                             Sub HTML_Criar_Opcoes_Selecao(resultSet, index)
