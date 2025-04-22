@@ -1,5 +1,7 @@
 // Configurações globais
-const config = {
+
+const config = 
+{
     select2_paciente: {
         dropdownParent: $('#pacienteModal'),
         language: {
@@ -18,13 +20,30 @@ const config = {
     },
     dataTable: {
         order: [
-            [6, 'desc'],    // Classificação
-            [4, 'desc'],    // Idade
-            [5, 'desc']     // Tempo de espera,
+            [4, 'desc'],   // Classificação
+            [5, 'desc'],    // Idade
+            [6, 'desc']     // Tempo de espera,
         ],
         columnDefs: [
-            { targets: 6, type: 'custom-peso' },
-            { orderable: false, targets: '_all' }
+            {
+                targets: 6,
+                // orderDataType: 'prioridade-cor',
+                orderable: false
+            },
+            {
+                targets: 4,
+                // orderDataType: 'idade-dias',
+                orderable: false
+            },
+            {
+                targets: 5,
+                // orderDataType: 'espera-segundos',
+                orderable: false
+            },
+            {
+                targets: [0,1,2,3,7,8,9],
+                orderable: false
+            }
         ],
         select: {
             style: 'single',
@@ -59,11 +78,6 @@ $(document).ready(function() {
     ClearLocalStorage();
     // SetupFromAtendimentoPage();
 });
-
-// function SetupFromAtendimentoPage() {
-//     localStorage.setItem('fromAtendimento', true);
-//     $('#fromAtendimento').val(true); //TODO: Verify if this may cause any problem
-// }
 
 function ClearLocalStorage(){
     localStorage.clear();
@@ -226,23 +240,7 @@ async function lancarpaciente() {
 }
 
 // Funções de inicialização
-function initDataTable() 
-{
-    $.fn.dataTable.ext.type.order['custom-peso'] = {
-        pre: function(data) {
-            var pesos = {
-                'VERMELHO': 5,
-                'LARANJA': 4,
-                'AMARELO': 3,
-                'VERDE': 2,
-                'AZUL': 1
-            };
-            
-            return pesos[data] || 0;
-        },
-        type: 'num'
-    };
-
+function initDataTable() {
     const table = $('#AtendimentoTable').DataTable(config.dataTable);
     table.buttons().container().appendTo("#example1_wrapper .col-md-6:eq(0)");
     window.atendimentoTable = table;

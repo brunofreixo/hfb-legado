@@ -209,7 +209,27 @@
                             <div class="col-12">
                                 <%
                                     ' Função para exibir uma linha de tabela
-                                    Sub Exibiratendimentos(resultSet, index)
+                                    Sub ExibirAtendimentos(resultSet, index)
+
+                                        Dim corTexto, peso
+                                        corTexto = Trim(resultSet(11, index)) ' Obtém o valor, removendo espaços extras
+
+                                        ' Verifica se corTexto não é vazio e não é Null
+                                        If Len(corTexto) > 0 Then
+                                            corTexto = UCase(corTexto) ' Converte para maiúsculas se não for vazio ou Null
+                                        Else
+                                            corTexto = "" ' Se estiver vazio ou Null, define como string vazia
+                                        End If
+
+                                        Select Case corTexto
+                                            Case "VERMELHO": peso = 5
+                                            Case "LARANJA":  peso = 4
+                                            Case "AMARELO":  peso = 3
+                                            Case "VERDE":    peso = 2
+                                            Case "AZUL":     peso = 1
+                                            Case Else        peso = 0
+                                        End Select
+
                                         Response.Write "<tr data-timestamp='" & _ 
                                         Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & "'" & _
                                         " data-cod-atendimento='" & resultSet(0, index) & "'" & _
@@ -221,13 +241,15 @@
                                         Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
                                         Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
                                         Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
+                                        If peso > 0 Then
+                                        Response.Write "<td data-order='" & peso & "'>" & _
+                                                    "<span class=""badge badge-" & corTexto & """>" & corTexto & "</span>" & _
+                                                    "</td>"
+                                        Else
+                                            Response.Write "<td></td>"
+                                        End If
                                         Response.Write "    <td class='idade'> </td>" 'hora
                                         Response.Write "    <td class='tempo-espera'>Calculando...</td>" 'tempo de espera
-                                        If not resultSet(11, index) = empty Then ' Classifcação de Risco
-                                        Response.Write "    <td><span class=""badge badge-" & resultSet(11, index) & """>" & resultSet(11, index) & "</span></td>"
-                                        Else 
-                                        Response.Write "    <td></td>"
-                                        End If
                                         Response.Write "    <td>" & resultSet(9, index) & "</td>" 'nome_fila
                                         Response.Write "    <td>" & resultSet(10, index) & "</td>" 'fila_status
                                         Response.Write "    <td class=""text-nowrap"">" 
@@ -259,9 +281,9 @@
                                         Response.Write "                    <th>Paciente</th>"
                                         Response.Write "                    <th>Data</th>"
                                         Response.Write "                    <th>Hora</th>"
+                                        Response.Write "                    <th>Classificação</th>"
                                         Response.Write "                    <th>Idade</th>"
                                         Response.Write "                    <th>Tempo de Espera</th>"
-                                        Response.Write "                    <th>Classificação</th>"
                                         Response.Write "                    <th>Fila</th>"
                                         Response.Write "                    <th>Status</th>"
                                         Response.Write "                    <th>Ações</th>"
@@ -272,7 +294,11 @@
                                         Dim atendimentos_da_fila
                                         atendimentos_da_fila = Listar_atendimentos_Abertas_Por_Fila(resultSet(0, index))
 
-                                        ForEachRow atendimentos_da_fila, GetRef("Exibiratendimentos")
+                                        If IsArrayEmpty(atendimentos_da_fila) Then
+								            Response.Write "<tr><td colspan='10'>Nenhum dado disponível</td></tr>"
+							            Else
+                                            ForEachRow atendimentos_da_fila, GetRef("ExibirAtendimentos")
+                                        End If
 
                                         Response.Write "            </tbody>"
                                         Response.Write "        </table>"
