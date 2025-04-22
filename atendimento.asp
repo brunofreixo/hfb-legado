@@ -26,19 +26,24 @@
     <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
     <%
-      abre_conexao()
+        abre_conexao()
 
-      sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
-      rsquery = conn.execute(sqlstmt)
+        sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+        rsquery = conn.execute(sqlstmt)
 
-      contador = cint(rsquery("contador"))+1
+        contador = cint(rsquery("contador"))+1
 
-      sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
-      rsquery = conn.execute(sqlstmt)
+        sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+        rsquery = conn.execute(sqlstmt)
 
-      identificador = cint(rsquery("identificador"))+1
+        identificador = cint(rsquery("identificador"))+1
 
-      cod_usuario_cadastro = session("codigo")
+        cod_usuario_cadastro = session("codigo")
+        perfil_logado = Session("codigo_perfil")
+        
+        Dim filas
+        filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
+
     %>
     <script language="JavaScript">
         const contador = <%= contador %>;
@@ -46,6 +51,7 @@
         const WebSocketUri = "<%= configData("WebSocketUri") %>";
         const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
         const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
+        const cod_fila_atual = <%= filas(0,0) %>;
     </script>
     
 </head>
@@ -64,8 +70,8 @@
                 <%
                     ShowModal "atendimentoModal", "Atendimento", "<p>Esta página permite visualizar as <b>filas</b> que você pode manipular.</p><p>Também permite chamar os pacientes das filas.</p>", False
 
-                    Dim perfil_logado
-                    perfil_logado = Session("codigo_perfil")
+                    ' Dim perfil_logado
+                    ' perfil_logado = Session("codigo_perfil")
                 %>
 
                 <section class="content-header">
@@ -207,24 +213,25 @@
                                         Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & "'" & _
                                         " data-cod-atendimento='" & resultSet(0, index) & "'" & _
                                         " data-cod-paciente='" & resultSet(2, index) & "'" & _
-                                        " data-cod-movimentacao='" & resultSet(11, index) & "'" & _
+                                        " data-cod-movimentacao='" & resultSet(12, index) & "'" & _
+                                        " data-nascimento='" & resultSet(8, index) & "'" & _
                                         " data-cod-status='" & resultSet(6, index) & "'>"
                                         Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_Atendimento
                                         Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
                                         Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
                                         Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
+                                        Response.Write "    <td class='idade'> </td>" 'hora
                                         Response.Write "    <td class='tempo-espera'>Calculando...</td>" 'tempo de espera
-                                        If not resultSet(10, index) = empty Then ' Classifcação de Risco
-                                        Response.Write "    <td><span class=""badge badge-" & resultSet(10, index) & """>" & resultSet(10, index) & "</span></td>"
+                                        If not resultSet(11, index) = empty Then ' Classifcação de Risco
+                                        Response.Write "    <td><span class=""badge badge-" & resultSet(11, index) & """>" & resultSet(11, index) & "</span></td>"
                                         Else 
                                         Response.Write "    <td></td>"
                                         End If
-                                        Response.Write "    <td>" & resultSet(8, index) & "</td>" 'nome_fila
-                                        Response.Write "    <td>" & resultSet(9, index) & "</td>" 'fila_status
+                                        Response.Write "    <td>" & resultSet(9, index) & "</td>" 'nome_fila
+                                        Response.Write "    <td>" & resultSet(10, index) & "</td>" 'fila_status
                                         Response.Write "    <td class=""text-nowrap"">" 
                                         Response.Write "        <a class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" onclick=""selecionarLinha(this); chamarProximoPaciente('" & configData("HttpEndpoint") & "', " & perfil_logado & "); return false;"" title=""Chamar Próximo Paciente""><i class=""fas fa-volume-high""></i></a>"
                                         Response.Write "        <a class=""btn btn-sm btn-outline-success mx-1 btn-acao"" data-toggle='modal' data-target='#pacienteModal' onclick=""selecionarLinha(this); iniciarAtendimento(" & perfil_logado & "); return false;"" title=""Iniciar Atendimento""><i class=""fas fa-play""></i></a>"
-                                        ' Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" data-toggle='modal' data-target='#encerramentoModal' onclick=""selecionarLinha(this); return false;"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
                                         Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" onclick=""selecionarLinha(this); encerrarAtendimento(" & perfil_logado & ")"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
                                         Response.Write "    </td>"
                                         Response.Write "</tr>"
@@ -251,6 +258,7 @@
                                         Response.Write "                    <th>Paciente</th>"
                                         Response.Write "                    <th>Data</th>"
                                         Response.Write "                    <th>Hora</th>"
+                                        Response.Write "                    <th>Idade</th>"
                                         Response.Write "                    <th>Tempo de Espera</th>"
                                         Response.Write "                    <th>Classificação</th>"
                                         Response.Write "                    <th>Fila</th>"
@@ -270,9 +278,6 @@
                                         Response.Write "    </div>"
                                         Response.Write "</div>"
                                     End Sub
-
-                                    Dim filas, coluna
-                                    filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
 
                                     If Not IsArrayEmpty(filas) Then
                                         If UBound(filas, 2) >= 0 Then

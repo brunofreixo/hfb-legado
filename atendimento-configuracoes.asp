@@ -25,7 +25,7 @@
                 abre_conexao()
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
-                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, p.nome AS perfil_de_atendimento " & _
+                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.painel_de_acolhimento, fp.nome AS nome_fila_pai, p.nome AS perfil_de_atendimento " & _
                 "FROM atendimento_fila_metadados f " & _ 
                 "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
                 "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo" , Conn
@@ -111,6 +111,10 @@
                                                     %>
                                                 </select>
                                             </div>
+                                            <div class="form-group">
+                                                <input type="checkbox" name="painel_de_acolhimento" id="painel_de_acolhimento"/>
+                                                <label for="painel_de_acolhimento"> Tem Painel de acolhimento? </label>                
+                                            </div>
                                             <button type="submit" class="btn btn-primary">Adicionar Fila</button>
                                         </form>
                                     </div>
@@ -130,6 +134,7 @@
                                                     <th> Peso </th>
                                                     <th> Fila Pai </th>
                                                     <th> Perfil de Atendimento</th>
+                                                    <th> Tem Painel de Atendimento?</th>
                                                     <th> Ações</th>
                                                 </tr>
                                             </thead>
@@ -141,6 +146,13 @@
                                                         response.write("<td>" & rsquery("peso") & "</td>")
                                                         response.write("<td>" & rsquery("nome_fila_pai") & "</td>")
                                                         response.write("<td>" & rsquery("perfil_de_atendimento") & "</td>")
+
+                                                        IF rsquery("painel_de_acolhimento") = 0 THEN 
+                                                            response.write("<td> Não </td>")
+                                                        ELSE 
+                                                            response.write("<td> Sim </td>")
+                                                        END IF
+
                                                         Response.Write "<td>"
                                                         Response.Write "    <a href=""atendimento-configuracoes-editar-fila.asp?id=" & rsquery("codigo") & """>"
                                                         Response.Write "        <i class=""fas fa-edit""></i>"
@@ -177,6 +189,7 @@
                 Set data = Server.CreateObject("Scripting.Dictionary")
                 Set codigo_fila_pai = Request.Form("parent_id")
                 Set codigo_perfil = Request.Form("perfil_atendimento")
+                Set painel_de_acolhimento = Request.Form("painel_de_acolhimento")
 
                 If codigo_fila_pai = "" Then
                     codigo_fila_pai = NULL
@@ -187,12 +200,18 @@
                 data.Add "codigo_fila_pai", codigo_fila_pai
                 data.Add "codigo_unidade_destino", 1
                 data.Add "perfil_de_atendimento", codigo_perfil
+                ' Verifica se o checkbox foi marcado e armazena 1 ou 0
+                If painel_de_acolhimento = "on" Then
+                    data.Add "painel_de_acolhimento", 1
+                Else
+                    data.Add "painel_de_acolhimento", 0
+                End If
 
                 If Fila_Metadados_Insert(data) Then 'TODO: Usar o sweetAlert para mensagem mais amigável.
                                         ' verificar a abordagem do chatgpt para não precisar fazer redirect
-                    ' showAlertAndGoTo "Sucesso na inserção!", "atendimento-configuracoes.asp"
+                    showAlertAndGoTo "Sucesso na inserção!", "atendimento-configuracoes.asp"
                 Else
-                    ' showAlertAndGoTo "Erro na inserção!", "atendimento-configuracoes.asp"
+                    showAlertAndGoTo "Erro na inserção!", "atendimento-configuracoes.asp"
                 End If
             End If
         %>

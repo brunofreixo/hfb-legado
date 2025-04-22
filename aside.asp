@@ -103,15 +103,15 @@
 								</a>
 							</li>
 							<li class="nav-item">
-								<a href="atendimento-painel-acolhimento.asp" class="nav-link">
+								<a href="atendimento-paineis-acolhimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Painel de Acolhimento</p>
+									<p>Painéis de Acolhimento</p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="atendimento-paineis-fila.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Paineis de chamada</p>
+									<p>Painéis de chamada</p>
 								</a>
 							</li>
 						</ul>

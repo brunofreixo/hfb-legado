@@ -17,6 +17,15 @@ const config = {
         dropdownParent: $('#encerramentoModal'),
     },
     dataTable: {
+        order: [
+            [6, 'desc'],    // Classificação
+            [4, 'desc'],    // Idade
+            [5, 'desc']     // Tempo de espera,
+        ],
+        columnDefs: [
+            { targets: 6, type: 'custom-peso' },
+            { orderable: false, targets: '_all' }
+        ],
         select: {
             style: 'single',
             items: 'row'
@@ -83,8 +92,9 @@ function OnSelectPaciente(){
     }
     
     const atendimentoSelecionado = $("#AtendimentoTable").DataTable().row('.selected').data();
-    var status_na_fila = atendimentoSelecionado[7];
+    var status_na_fila = atendimentoSelecionado[8];
     var codigo_atendimento = atendimentoSelecionado[0];
+    var cod_fila_Atual = cod_fila_atual;
 
     if(status_na_fila == "Em Andamento")
     {
@@ -93,7 +103,7 @@ function OnSelectPaciente(){
             cod_paciente: selectedPaciente.id,
             data: pegarDataAtual(),
             hora: pegarHoraAtual(),
-            cod_fila_atual: 1,
+            cod_fila_atual: cod_fila_Atual,
             status_na_fila: 2
         };
         
@@ -216,7 +226,23 @@ async function lancarpaciente() {
 }
 
 // Funções de inicialização
-function initDataTable() {
+function initDataTable() 
+{
+    $.fn.dataTable.ext.type.order['custom-peso'] = {
+        pre: function(data) {
+            var pesos = {
+                'VERMELHO': 5,
+                'LARANJA': 4,
+                'AMARELO': 3,
+                'VERDE': 2,
+                'AZUL': 1
+            };
+            
+            return pesos[data] || 0;
+        },
+        type: 'num'
+    };
+
     const table = $('#AtendimentoTable').DataTable(config.dataTable);
     table.buttons().container().appendTo("#example1_wrapper .col-md-6:eq(0)");
     window.atendimentoTable = table;
@@ -282,7 +308,7 @@ function chamarProximoPaciente(serverUrl, perfil_de_atendimento) {
         },
         body: JSON.stringify({
             nome:  hasNome ? formatarNome(selecionado[1].toString()) : selecionado[0].toString(), //TODO: Melhorar a lógica de verificação
-            local: selecionado[6].toString()
+            local: selecionado[7].toString()
         }),
     })
     .then(handleResponse)
@@ -306,10 +332,11 @@ function iniciarAtendimento(codigo_perfil)
         return;
     }
 
+    //TODO: CORRIGIR ESSES ITENS HARDCODED
     var codigo_perfil_recepcao = 9;
     var codigo_perfil_avaliacao_risco = 10;
     var codigo_perfil_atendimento = 11;
-    debugger;
+    // debugger;
     switch(codigo_perfil)
     {
         case codigo_perfil_recepcao:
@@ -325,7 +352,7 @@ function iniciarAtendimento(codigo_perfil)
 }
 
 function AtendimentoRecepcao(selecionado) {
-    var status = selecionado.data()[7];
+    var status = selecionado.data()[8];
     if (status != "Em Andamento") {
         const dadosRegistro = {
             cod_atendimento: selecionado.data()[0],

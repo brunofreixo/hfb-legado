@@ -256,6 +256,7 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
     sql = "SELECT " & _
       "    t.*, " & _
       "    p.nome as nome_paciente, " & _
+      "    p.data_nasc as data_nascimento, " & _
       "    tfm.nome as nome_da_fila, " & _
       "    ts.nome as status_na_fila, " & _
       "    m.classificacao as classificacao, " & _
@@ -290,8 +291,9 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
       "    t.cod_fila_atual = " & cod_fila & _
       "    AND (t.status_na_fila = 1 OR t.status_na_fila = 2) " & _
       "ORDER BY " & _
-      "    t.data DESC, " & _
-      "    t.hora DESC"
+      "    t.data ASC, " & _
+      "    t.hora ASC, " & _
+      "    STR_TO_DATE(p.data_nasc, '%d/%m/%Y') DESC  "
     
     Set rs = conn.Execute(sql)
     

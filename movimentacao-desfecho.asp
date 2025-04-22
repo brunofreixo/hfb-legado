@@ -32,7 +32,7 @@
 			return false; // Cancela a operação
 		}
 	}
-	function finalizaMovimenta() {
+	function finalizaMovimentacao() {
 		// Exibe caixa de confirmação
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) 
 		{
@@ -839,7 +839,7 @@
 										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 									</div>
 									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+										<button type="submit" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 									</div>
 								</form>
 							</div>

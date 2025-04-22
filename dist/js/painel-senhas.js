@@ -133,6 +133,7 @@ $(document).ready(function () {
         }
     }
 
+    //TODO: Se a senha chamada for a mesma da atual, tocar o sino e NÃO ADICIONAR no histórico.
     function processarNovaSenha(senhaData) {
         if (senhaAtualElement.textContent && senhaAtualElement.textContent !== "---") {
             adicionarAoHistorico({
@@ -145,7 +146,8 @@ $(document).ready(function () {
     }
 
     function atualizarSenhaAtual(senhaData) {
-        senhaAtualElement.textContent = senhaData.nome || "---";
+        var nome = senhaData.nome.includes('-') ? senhaData.nome.split('-')[1] : senhaData.nome;
+        senhaAtualElement.textContent = nome || "---";
         localAtualElement.textContent = senhaData.local || "---";
         
         senhaAtualElement.classList.add('destaque');

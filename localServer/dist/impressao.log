@@ -1,0 +1,40 @@
+2025-04-16 15:23:50,773 - INFO - Started server process [4376]
+2025-04-16 15:23:50,774 - INFO - Waiting for application startup.
+2025-04-16 15:23:50,774 - INFO - Application startup complete.
+2025-04-16 15:23:50,774 - INFO - Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2025-04-16 15:26:25,901 - INFO - Senha P123 impressa para TRIAGEM
+2025-04-16 15:26:25,902 - INFO - 127.0.0.1:61316 - "POST /imprimir HTTP/1.1" 200
+2025-04-16 15:26:58,114 - INFO - 127.0.0.1:61328 - "POST /tocar_audio HTTP/1.1" 422
+2025-04-16 15:27:53,235 - INFO - 127.0.0.1:61328 - "POST /tocar_audio HTTP/1.1" 422
+2025-04-16 15:28:43,942 - INFO - Áudio chamada.wav tocado com sucesso
+2025-04-16 15:28:43,943 - INFO - 127.0.0.1:61328 - "POST /tocar_audio?nome_arquivo=chamada.wav HTTP/1.1" 200
+2025-04-16 15:28:53,132 - INFO - Áudio chamada.wav tocado com sucesso
+2025-04-16 15:28:53,132 - INFO - 127.0.0.1:61357 - "POST /tocar_audio?nome_arquivo=chamada.wav HTTP/1.1" 200
+2025-04-16 15:29:31,508 - INFO - Áudio chamada.wav tocado com sucesso
+2025-04-16 15:29:31,509 - INFO - 127.0.0.1:61380 - "POST /tocar_audio?nome_arquivo=chamada.wav HTTP/1.1" 200
+2025-04-16 15:29:39,066 - INFO - Áudio chamada.wav tocado com sucesso
+2025-04-16 15:29:39,066 - INFO - 127.0.0.1:61384 - "POST /tocar_audio?nome_arquivo=chamada.wav HTTP/1.1" 200
+2025-04-16 15:41:12,620 - INFO - Started server process [23016]
+2025-04-16 15:41:12,620 - INFO - Waiting for application startup.
+2025-04-16 15:41:12,621 - INFO - Application startup complete.
+2025-04-16 15:41:12,621 - INFO - Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2025-04-16 15:42:09,234 - INFO - 127.0.0.1:61750 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-16 15:42:10,330 - INFO - Senha 16042025154207-01 impressa para Recepção
+2025-04-16 15:42:10,335 - INFO - 127.0.0.1:61750 - "POST /imprimir HTTP/1.1" 200
+2025-04-16 15:42:50,791 - INFO - Senha 16042025154246-01 impressa para Recepcao
+2025-04-16 15:42:50,792 - INFO - 127.0.0.1:61752 - "POST /imprimir HTTP/1.1" 200
+2025-04-16 16:49:47,046 - INFO - 127.0.0.1:65355 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-16 16:49:47,941 - INFO - Senha 16042025164945-01 impressa para Recepcao
+2025-04-16 16:49:47,943 - INFO - 127.0.0.1:65355 - "POST /imprimir HTTP/1.1" 200
+2025-04-16 16:49:56,564 - INFO - Senha 16042025164954-01 impressa para Recepcao
+2025-04-16 16:49:56,564 - INFO - 127.0.0.1:65358 - "POST /imprimir HTTP/1.1" 200
+2025-04-17 14:47:00,926 - INFO - 127.0.0.1:51502 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-17 14:47:01,925 - INFO - Senha 014 impressa para Recepcao
+2025-04-17 14:47:01,927 - INFO - 127.0.0.1:51502 - "POST /imprimir HTTP/1.1" 200
+2025-04-17 14:47:12,968 - INFO - Senha 015 impressa para Recepcao
+2025-04-17 14:47:12,969 - INFO - 127.0.0.1:51504 - "POST /imprimir HTTP/1.1" 200
+2025-04-17 15:43:35,275 - INFO - 127.0.0.1:53086 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-17 15:43:36,258 - INFO - Senha 016 impressa para Recepcao
+2025-04-17 15:43:36,260 - INFO - 127.0.0.1:53086 - "POST /imprimir HTTP/1.1" 200
+2025-04-17 15:45:57,333 - INFO - Senha 001 impressa para Recepcao
+2025-04-17 15:45:57,334 - INFO - 127.0.0.1:53210 - "POST /imprimir HTTP/1.1" 200
