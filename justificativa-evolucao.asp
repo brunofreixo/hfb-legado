@@ -13,7 +13,7 @@
                 <div class="modal-body">
                     <div class="row">
 						<div class="col-md-12">
-							<label>Evolução:</label><%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
+							<label>Evolução:</label> <%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
                         </div>
 					</div>
 					<hr>
