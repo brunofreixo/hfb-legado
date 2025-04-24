@@ -6,10 +6,15 @@ function verificarProntuario() {
         method: 'POST',
         data: { prontuario: prontuario },
         success: function(response) {
-            if (response.trim() === "NAO_ENCONTRADO") {
-                
-            } else {
-                window.location.href = "paciente-alterar.asp?pid=" + response.trim();
+            if (response.trim() !== "NAO_ENCONTRADO") {
+
+                var certeza = confirm("Um prontuario em aberto foi encontrado deseja alterar?");
+                if (certeza){
+                    window.location.href = "movimentacao-desfecho.asp?pid=" + response.trim();
+                } else {
+                    window.location.href = "paciente-incluir.asp"
+                }
+ 
             }
         },
         error: function() {
