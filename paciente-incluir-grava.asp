@@ -45,7 +45,7 @@
 	
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
-	cns = Replace(cpf, ".", "")
+	cns = Replace(cns, ".", "")
 	cpf = Replace(cpf, "-", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")

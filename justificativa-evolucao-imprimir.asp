@@ -111,7 +111,7 @@ Set rsquery = conn.Execute(sqlstmt)
 
 		<hr>
 
-			<label><strong>justificativa Da Evolução:</strong></label>
+			<label><strong>Justificativa Da Evolução:</strong></label>
 					<div class="row">
 						<div id="eve" class="col-md-12">
 							<%response.write rsquery("evolucao")%>
