@@ -1,15 +1,15 @@
 <div class="modal fade" id="modal-default<%response.write rsqueryL("codigo")%>">
 	<div class="modal-dialog modal-xl">
 	  <div class="modal-content">
-		<div class="modal-header">
-		  <h4 class="modal-title">Parecer</h4>
-		  	<div class="modal-footer">
-			  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-			  <a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
-			  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
-			</div>
-		</div>
 		<form name="parecer<%response.write rsqueryL("codigo")%>" method="post" action="movimentacao-andamento-parecer-medico.asp">
+			<div class="modal-header">
+			  <h4 class="modal-title">Parecer</h4>
+				<div class="modal-footer">
+				  <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+				  <a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
+				  <button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
+				</div>
+			</div>
 			<input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
 			<input type="hidden" name="codparecer" value="<%response.write rsqueryL("codigo")%>">
 			<div class="modal-body">
