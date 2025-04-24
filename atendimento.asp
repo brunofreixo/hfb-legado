@@ -46,6 +46,7 @@
 
     %>
     <script language="JavaScript">
+        const perfil_atendimento = <%= perfil_logado %>;
         const contador = <%= contador %>;
         const identificador = <%= identificador %>;
         const WebSocketUri = "<%= configData("WebSocketUri") %>";
@@ -347,7 +348,7 @@
             <script src="dist/js/Atendimento/atendimento-common.js"></script>
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
             <script src="dist/js/Atendimento/atendimento.js"></script>
-            
+            <script src="dist/js/debug/form-debug.js"></script>
             <!--#INCLUDE file="footer.asp" -->
         </div>
     </body>
