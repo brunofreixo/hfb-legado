@@ -111,9 +111,9 @@ Set rsquery = conn.Execute(sqlstmt)
 
 		<hr>
 
-			<label><strong>Justificativa Da Evolução:</strong></label>
+			<label><strong>Evolução:</strong></label>
 					<div class="row">
-						<div id="eve" class="col-md-12">
+						<div class="col-md-12">
 							<%response.write rsquery("evolucao")%>
 						</div>
 					</div>
@@ -141,11 +141,7 @@ Set rsquery = conn.Execute(sqlstmt)
 	</div>
 
 	<style>
-		#eve {
-		word-wrap: break-word;
-		overflow-wrap: break-word;
-		white-space: pre-wrap;
-		}
+		
 		.formulario-impressao {
 			font-family: Arial, sans-serif;
 			padding: 20px;

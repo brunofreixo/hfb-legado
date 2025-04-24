@@ -74,11 +74,17 @@
 					</div>
 
 					<hr>
-
-					<label>Data:</label> <%response.write rsqueryL("data") & " " & rsqueryL("hora")%> <br>
+					<div class="row">
+						<div class="col-md-6">
+							<label>Usuário:</label> <%response.write rsqueryL("nome")%>
+						</div>
+						<div class="col-md-6">
+							<label>Data:</label> <%response.write rsqueryL("data") & " " & rsqueryL("hora")%>
+						</div>
+					</div>
 					<label><strong>Justificativa:</strong></label>
 					<div class="row">
-						<div id="eve" class="col-md-12">
+						<div  class="col-md-12">
 							<%response.write rsqueryL("justificativa")%>
 						</div>
 					</div>
@@ -99,11 +105,3 @@
 	</div>
 	<!-- /.modal-dialog -->
 </div>
-
-<style>
-		#eve {
-		word-wrap: break-word;
-		overflow-wrap: break-word;
-		white-space: pre-wrap;
-}
-	</style>
