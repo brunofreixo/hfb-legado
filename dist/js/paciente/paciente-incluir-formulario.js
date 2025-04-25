@@ -326,7 +326,7 @@ function validarCpf(idade) {
   }
 
   // Funções de checkbox
-  function toggleFields(checkbox, template, isSemIdentificacao = false) {
+  function toggleFields(checkbox, template, isSemIdentificacao = false, isForaDeClinica = false) {
     const fields = [
       { name: "responsavel_telefone", value: "00000000000" },
       { name: "prontuario", value: "0" },
@@ -365,6 +365,10 @@ function validarCpf(idade) {
       elements.elementoSumir.style.display = checkbox.checked ? 'block' : 'none';
       elements.campoTexto.required = checkbox.checked;
     }
+
+    if (isForaDeClinica && elements.elementoSumir && elements.campoTexto) {
+      elements.elementoSumir.style.display = checkbox.checked ? 'none' : 'block';
+    }
   }
 
   function preencherSemIdentificacao() {
@@ -372,7 +376,7 @@ function validarCpf(idade) {
   }
 
   function preencherForaDeClinica() {
-    toggleFields(elements.foraDeClinica, `Fora De Clinica ${config.identificador}`);
+    toggleFields(elements.foraDeClinica, `Fora De Clinica ${config.identificador}`, false , true);
   }
 
   // Submissão do formulário
