@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
     <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
     <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
     <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
     <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
     <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
@@ -34,7 +35,8 @@
                 codigo_fila_selecionada = Request.QueryString("id")
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
-                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento " & _
+                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, f.prefixo, " & _ 
+                "f.painel_de_acolhimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento, f.filas_destino " & _
                 "FROM atendimento_fila_metadados f " & _ 
                 "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
                 "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo " & _ 
@@ -43,8 +45,11 @@
                 cod_fila = rsquery("codigo")
                 nome_fila = rsquery("nome")
                 peso_fila = rsquery("peso")
+                prefixo = rsquery("prefixo")
                 cod_fila_pai = rsquery("codigo_fila_pai")
+                filas_Destino = rsquery("filas_destino")
                 cod_perfil_de_atendimento = rsquery("perfil_de_atendimento")
+                painel_de_acolhimento = rsquery("painel_de_acolhimento")
         %>
         <div class="content-wrapper">
             <section class="content-header">
@@ -60,71 +65,132 @@
                 <div class="container-fluid">
                     <div class="row">
                         <div class="col-12">
-                            <div class="card">
+                            <div class="card card-success">
+                                <div class="card-header">
+                                    <h3 class="card-title"><%= nome_fila %></h3>
+                                </div>
                                 <div class="card-body">
                                     <form method="post">
                                         <input type="hidden" name="id" value="<%=cod_fila%>">
-                                            <div class="card-body">
-                                                    <div class="form-group">
-                                                        <label for="nome">Nome da Fila</label>
-                                                        <input type="text" class="form-control" id="nome" name="nome" value="<%=nome_fila%>" required>
-                                                    </div>
-                                                    <div class="form-group">
-                                                        <label for="peso">Peso</label>
-                                                        <input type="number" class="form-control" id="peso" name="peso" value="<%=peso_fila%>" required>
-                                                    </div>
-                                                    <div class="form-group"> <!-- TODO: fazer o preenchimento da fila pai -->
-                                                        <label for="codigo_fila_pai">Fila Pai</label>
-                                                        <select class="form-control" id="codigo_fila_pai" name="codigo_fila_pai">
-                                                            <option></option>
-                                                            <%
+                                        <div class="card-body">
+                                            <div class="form-group">
+                                                <label for="nome">Nome da Fila</label>
+                                                <input type="text" class="form-control" id="nome" name="nome" value="<%=nome_fila%>" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="nome">Prefixo</label>
+                                                <input type="text" class="form-control" id="prefixo" name="prefixo" value="<%=prefixo%>" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="peso">Peso</label>
+                                                <input type="number" class="form-control" id="peso" name="peso" value="<%=peso_fila%>" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="codigo_fila_pai">Fila Pai</label>
+                                                <select class="form-control" id="codigo_fila_pai" name="codigo_fila_pai">
+                                                    <option></option>
+                                                    <%
 
-                                                            Dim filas, nome_da_fila
-                                                            filas = Fila_Metadados_List_All()
+                                                    Dim filas, nome_da_fila
+                                                    filas = Fila_Metadados_List_All()
 
-                                                            Sub Exibir_Opcoes_Fila_Pai(resultSet, index)
-                                                                If not IsArrayEmpty(filas) Then
-                                                                    If cint(resultSet(0, index)) = cint(cod_fila_pai) Then
-                                                                        Response.Write "<option value='" & resultSet(0, index) & "' selected >" & resultSet(1, index) & "</option>"
-                                                                    Else
-                                                                        Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                    Sub Exibir_Opcoes_Fila_Pai(resultSet, index)
+                                                        If Not IsNull(cod_fila_pai) Then
+                                                            If IsNumeric(resultSet(0, index)) And IsNumeric(cod_fila_pai) Then
+                                                                If CInt(resultSet(0, index)) = CInt(cod_fila_pai) Then
+                                                                    Response.Write "<option value='" & resultSet(0, index) & "' selected >" & resultSet(1, index) & "</option>"
+                                                                Else
+                                                                    Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                                End If
+                                                            Else
+                                                                Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                            End If
+                                                        Else
+                                                            Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                        End If
+                                                    End Sub
+
+                                                    ForEachRow filas, GetRef("Exibir_Opcoes_Fila_Pai")
+                                                    %>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="perfil_de_atendimento">Perfil de Atendimento</label>
+                                                <select class="form-control" id="perfil_de_atendimento" name="perfil_de_atendimento" required>
+                                                    <option></option>
+                                                    <%
+                                                        Dim perfis
+                                                        perfis = Perfil_List_All()
+
+                                                        Sub ExibirPerfis(resultSet, index)
+                                                            response.write "Debug data: " & cint(resultSet(0, index))
+                                                            If cint(resultSet(0, index)) = cint(cod_perfil_de_atendimento) Then
+                                                                Response.Write "<option value='" & resultSet(0, index) & "' selected>" & resultSet(1, index) & "</option>"
+                                                            Else
+                                                                Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                            End If
+                                                        End Sub
+
+                                                        response.write "Debug: " & not IsArrayEmpty(perfis)
+
+                                                        If not IsArrayEmpty(perfis) Then
+                                                            ForEachRow perfis, GetRef("ExibirPerfis")
+                                                        End If
+                                                    %>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="filas_destino">Filas de destino</label>
+                                                <div class="select2-green">
+                                                    <select class="form-control select2" id="filas_destino" name="filas_destino" multiple="multiple" data-placeholder="Selecione as filas para onde pode enviar pacientes" data-dropdown-css-class="select2-green" style="width: 100%;" required>
+                                                        <option></option>
+                                                        <%
+                                                            Dim filas_destino_str, filas_destino_array, filas_metadados
+                                                            filas_destino_str = filas_Destino
+                                                            filas_metadados = Fila_Metadados_List_All()
+
+                                                            ' Cria array de destinos, se houver valor
+                                                            If Not IsNull(filas_destino_str) And Trim(filas_destino_str) <> "" Then
+                                                                filas_destino_array = Split(Replace(filas_destino_str, " ", ""), ",")
+                                                            Else
+                                                                filas_destino_array = Array()
+                                                            End If
+
+                                                            Sub Exibir_Opcoes_Filas_Destino(resultSet, index)
+                                                                Dim fila_id, selecionado, i
+                                                                fila_id = CStr(resultSet(0, index))
+                                                                selecionado = False
+
+                                                                For i = 0 To UBound(filas_destino_array)
+                                                                    If fila_id = filas_destino_array(i) Then
+                                                                        selecionado = True
+                                                                        Exit For
                                                                     End If
+                                                                Next
+
+                                                                If selecionado Then
+                                                                    Response.Write "<option value='" & fila_id & "' selected>" & resultSet(1, index) & "</option>"
+                                                                Else
+                                                                    Response.Write "<option value='" & fila_id & "'>" & resultSet(1, index) & "</option>"
                                                                 End If
                                                             End Sub
 
-                                                            ForEachRow filas, GetRef("Exibir_Opcoes_Fila_Pai")
-                                                            %>
-                                                        </select>
-                                                    </div>
-                                                    <div class="form-group">
-                                                        <label for="perfil_de_atendimento">Perfil de Atendimento</label>
-                                                        <select class="form-control" id="perfil_de_atendimento" name="perfil_de_atendimento" required>
-                                                            <option></option>
-                                                            <%
-                                                                Dim perfis
-                                                                perfis = Perfil_List_All()
-
-                                                                Sub ExibirPerfis(resultSet, index)
-                                                                    response.write "Debug data: " & cint(resultSet(0, index))
-                                                                    If cint(resultSet(0, index)) = cint(cod_perfil_de_atendimento) Then
-                                                                        Response.Write "<option value='" & resultSet(0, index) & "' selected>" & resultSet(1, index) & "</option>"
-                                                                    Else
-                                                                        Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
-                                                                    End If
-                                                                End Sub
-
-                                                                response.write "Debug: " & not IsArrayEmpty(perfis)
-
-                                                                If not IsArrayEmpty(perfis) Then
-                                                                    ForEachRow perfis, GetRef("ExibirPerfis")
-                                                                End If
-                                                            %>
-                                                        </select>
-                                                    </div>
+                                                            ForEachRow filas_metadados, GetRef("Exibir_Opcoes_Filas_Destino")
+                                                        %>
+                                                    </select>
+                                                </div>
                                             </div>
-                                        <br>
-                                        <button type="submit" class="btn btn-primary">Salvar</button>
-                                        <a href="atendimento-configuracoes.asp" class="btn btn-secondary">Cancelar</a>
+                                            <div class="form-group">
+                                                <input type="checkbox" name="painel_de_acolhimento" id="painel_de_acolhimento" 
+                                                <% If Not IsNull(painel_de_acolhimento) Then 
+                                                    If painel_de_acolhimento = 1 Then Response.Write "checked" 
+                                                End If %> />
+                                                <label for="painel_de_acolhimento"> Tem Painel de acolhimento? </label>                
+                                            </div>
+                                            <br>
+                                            <button type="submit" class="btn btn-primary">Salvar</button>
+                                            <a href="atendimento-configuracoes.asp" class="btn btn-secondary">Cancelar</a>
+                                        </div>  
                                     </form>
                                 </div>
                             </div>
@@ -136,15 +202,36 @@
     </div>
     <%
         If Request.ServerVariables("REQUEST_METHOD") = "POST" Then
-            Dim dadosFila
+            Dim dadosFila, filasDestino
+            filasDestino = ""
             Set dadosFila = Server.CreateObject("Scripting.Dictionary")
             
             dadosFila.Add "nome", Request.Form("nome")
             dadosFila.Add "peso", Request.Form("peso")
-            ' dadosFila.Add "codigo_fila_pai", Request.Form("peso")
+            dadosFila.Add "prefixo", Request.Form("Prefixo")
+
             dadosFila.Add "perfil_de_atendimento", Request.Form("perfil_de_atendimento")
+
+            ' Verifica se o checkbox foi marcado e armazena 1 ou 0
+            If Request.Form("painel_de_acolhimento") = "on" Then
+                dadosFila.Add "painel_de_acolhimento", 1
+            Else
+                dadosFila.Add "painel_de_acolhimento", 0
+            End If
             
-            response.write "debug: " & Request.Form("codigo_fila_pai")
+            If Request.Form("filas_destino") <> "" Then
+                Dim value
+                For Each value In Request.Form("filas_destino")
+                    If filasDestino <> "" Then
+                        filasDestino = filasDestino & ","
+                    End If
+                    filasDestino = filasDestino & value
+                Next
+            Else
+                filasDestino = Null
+            End If
+
+            dadosFila.Add "filas_destino", filasDestino
 
             If Request.Form("codigo_fila_pai") <> "" Then
                 dadosFila.Add "codigo_fila_pai", Request.Form("codigo_fila_pai")
@@ -162,7 +249,7 @@
             Else
                 response.redirect("atendimento-configuracoes.asp")
             End If
-            
+                        
             Set dadosFila = Nothing
         End If
     %>
@@ -183,10 +270,14 @@
     <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
     <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
     <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+    <script src="plugins/select2/js/select2.full.min.js"></script>
     <script src="dist/js/adminlte.min.js"></script>
 
     <script>
         $(document).ready(function () {
+            
+            $('.select2').select2();
+
             var table = $("table.display").DataTable({
                 "columnDefs": [
                     {

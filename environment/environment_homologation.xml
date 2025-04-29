@@ -1,6 +1,10 @@
 <environment>
-    <DATABASE>hfbfarmacia_dev</DATABASE>
-    <UID>hfbfarmacia_dev</UID>
-    <password>FaHFBghu@2025</password>
-    <server>10.21.94.54</server>
+    <DATABASE>alterar_para_banco_de_hml</DATABASE> 
+    <UID>alterar_para_usuario_de_hml</UID>
+    <password>alterar_para_senha_do_banco_de_hml</password>
+    <server>alterar_para_ip_do_servidor_de_hml</server>
+    <NodeJS>
+        <WebSocketUri>ws://<!--ip_maquina_nome-->:<!--porta que direciona para o node--></WebSocketUri>
+        <HttpEndpoint>http://<!--ip_maquina_nome-->:<!--porta que direciona para o node--></HttpEndpoint>
+    </NodeJS>
 </environment>

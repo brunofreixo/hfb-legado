@@ -93,6 +93,10 @@
             }
         }
     </style>
+    <!-- hidden fields -->
+
+    <!-- end hidden fields -->
+
     <div class="row">
         <div class="col-md-1 form-group"> 
             <label>Prontuário</label>
@@ -233,7 +237,7 @@
                 <label for="foraDeClinica">Fora de clinica</label>
             </div>
         </div>   
-        <div class="col-md-6" id="pacienteIncluir"  align="right">
+        <div class="col-md-6" id="pacienteIncluir" align="right">
             <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
     </div>

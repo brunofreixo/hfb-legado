@@ -3,443 +3,453 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Movimentação Desfecho</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HFB WEB | Movimentação Desfecho</title>
 
-  <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-  <!-- Select2 -->
-  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-  <!-- DataTables -->
-  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="dist/css/adminlte.min.css">
-  <link rel="stylesheet" href="dist/css/hfb.css">
+	<!-- Google Font: Source Sans Pro -->
+	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+	<!-- Select2 -->
+	<link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+	<!-- DataTables -->
+	<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="dist/css/hfb.css">
 
-  <script language="JavaScript">
+	<script language="JavaScript">
 
-function finalizaMovimenta() {
-    // Exibe caixa de confirmação
-    if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
-        // Referencia o formulário pelo nome "desfecho" e define a ação
-        document.desfecho.action = "movimentacao-desfecho-grava.asp";
-    } else {
-        return false; // Cancela a operação
-    }
-}
-function finalizaMovimenta1() {
-    // Exibe caixa de confirmação
-    if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
-        // Referencia o formulário pelo nome "desfecho" e define a ação
-        document.movimentacao.action = "movimentacao-desfecho-grava.asp";
-    } else {
-        return false; // Cancela a operação
-    }
-}
-    </script>
+	function finalizaDesfecho() {
+		// Exibe caixa de confirmação
+		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
+			document.desfecho.action = "movimentacao-desfecho-grava.asp";
+		} else {
+			return false; // Cancela a operação
+		}
+	}
+	function finalizaMovimentacao() {
+		// Exibe caixa de confirmação
+		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) 
+		{
+			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
+			document.getElementById("codigo_paciente").value = codigo_paciente;
+
+			var urlParams = new URLSearchParams(window.location.search);
+    		var movimentacao =  urlParams.get("pid");
+
+			// Referencia o formulário pelo nome "desfecho" e define a ação
+			document.movimentacao.action = "movimentacao-desfecho-grava.asp";
+		} else {
+			return false; // Cancela a operação
+		}
+	}
+	</script>
+
+	<%
+	abre_conexao()
+	pega_data()
+
+	codigo = request("pid")
+
+	sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, aih, data_aih, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
+	sqlstmt = sqlstmt & " FROM movimentacoes M "
+	sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
+	sqlstmt = sqlstmt & " LEFT JOIN unidades U ON M.cod_unidade_entrada = U.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN unidades U2 ON M.cod_unidade_saida = U2.codigo "
+
+	sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
+	sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
+	sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
+	'response.write sqlstmt & "<br>"
+	set rsquery = conn.execute(sqlstmt)
+
+	if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then
+		data_saida = rsquery("data_saida")
+		hora_saida = rsquery("hora_saida")
+	else
+		data_saida = wDataAtual
+		hora_saida = wHoraAtual
+	end if
+
+	if cint(mid(wHoraAtual,1,2)) >= 7 and cint(mid(wHoraAtual,1,2)) < 19 then
+		turno = "DIURNO"
+	else
+		turno = "NOTURNO"
+	end if
+	%>
+	<script>
+		const codigo_paciente = <%= rsquery("codpaciente") %>
+	</script>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
+	<div class="wrapper">
+		
+		<!--#INCLUDE file="nav.asp" -->
+		<!--#INCLUDE file="aside.asp" -->
 
-<div class="wrapper">
-<%
-abre_conexao()
-pega_data()
-
-codigo = request("pid")
-
-sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, aih, data_aih, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
-sqlstmt = sqlstmt & " FROM movimentacoes M "
-sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
-sqlstmt = sqlstmt & " LEFT JOIN unidades U ON M.cod_unidade_entrada = U.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN unidades U2 ON M.cod_unidade_saida = U2.codigo "
-
-sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
-sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
-'response.write sqlstmt & "<br>"
-set rsquery = conn.execute(sqlstmt)
-
-if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then
-	data_saida = rsquery("data_saida")
-	hora_saida = rsquery("hora_saida")
-else
-	data_saida = wDataAtual
-	hora_saida = wHoraAtual
-end if
-
-if cint(mid(wHoraAtual,1,2)) >= 7 and cint(mid(wHoraAtual,1,2)) < 19 then
-	turno = "DIURNO"
-else
-	turno = "NOTURNO"
-end if
-%>
-<!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
-
-<!-- Content Wrapper. Contains page content -->
-<div class="content-wrapper">
-	<!-- Content Header (Page header) -->
-	<section class="content-header">
-		<div class="container-fluid">
-			<div class="row mb-2">
-				<div class="col-sm-6">
-					<h1>Desfecho</h1>
-				</div>
-				<div class="col-sm-6">
-					<ol class="breadcrumb float-sm-right">
-						<li class="breadcrumb-item">Home</li>
-						<li class="breadcrumb-item">Movimentações</li>
-						<li class="breadcrumb-item active">Desfecho</li>
-					</ol>
-				</div>
-			</div>
-		</div><!-- /.container-fluid -->
-	</section>
-
-    <!-- Main content -->
-    <section class="content">
-		<div class="container-fluid">
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Dados do paciente</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
+		<!-- Content Wrapper. Contains page content -->
+		<div class="content-wrapper">
+			<!-- Content Header (Page header) -->
+			<section class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-2">
+						<div class="col-sm-6">
+							<h1>Desfecho</h1>
+						</div>
+						<div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item">Home</li>
+								<li class="breadcrumb-item">Movimentações</li>
+								<li class="breadcrumb-item active">Desfecho</li>
+							</ol>
+						</div>
 					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-6">
-								<label>Paciente:</label>
-								<%response.write rsquery("nome")%>
-							</div>
-							<div class="col-md-3">
-								<label>Prontuário:</label>
-								<%response.write rsquery("prontuario")%>
-							</div>
-							<div class="col-md-3">
-								<label>Boletim:</label>
-								<%response.write rsquery("boletim")%>
-							</div>
-							<div class="col-md-3">
-								<label>CPF:</label>
-								<%
-								cpf = rsquery("cpf")
-								if cdbl(cpf) <> 0 then
-									if len(cpf) = 10 then
-										cpf = "0" & cpf
-									else
-										if len(cpf) = 9 then
-											cpf = "00" & cpf
-										end if
-									end if
-									response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-								end if
-								%>
-							</div>
-							<div class="col-md-3">
-								<label>CNS:</label>
-								<%response.write rsquery("cns")%>
-							</div>
-							<div id="data" name="data_nasc" class="col-md-3">
-								<label>Data de Nascimento:</label>
-								<%response.write rsquery("data_nasc")%>
-							</div>
-							<%
-							ano_nasc = mid(rsquery("data_nasc"), 7, 4) 
-							ano_atual = mid(wDataAtual, 7, 4)
-							idade = ano_atual - ano_nasc
-							%>
-							<div id="idade" class="col-md-3">
-								<label>Idade:</label>
-								<% response.write idade %> anos 
-							</div>
-							<div class="col-md-3">
-								<label>Telefone:</label>
-								<%response.write rsquery("telefone")%>
-							</div>
-							<div class="col-md-6">
-								<label>Nome mãe:</label>
-								<%response.write rsquery("nome_mae")%>
-							</div>
-							<%
-							ano_nasc = mid(rsquery("data_nasc"),7,4)
-							ano_atual = mid(wDataAtual,7,4)
+				</div><!-- /.container-fluid -->
+			</section>
 
-							idade = ano_atual - ano_nasc
-
-							if idade < 18 then
-							%>
-							<div id="responsavel" class="col-md-3">
-								<label >Responsável:</label>
-								<%response.write rsquery("responsavel")%>
+			<!-- Main content -->
+			<section class="content">
+				<div class="container-fluid">
+					<div class="card card-success">
+						<div class="card-header">
+							<h3 class="card-title">Dados do paciente</h3>
+							<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-minus"></i>
+							</button>
 							</div>
-							<%end if%> 
-							</div>
-						<!-- /.row -->
-					</div>
-					<!-- /.12 -->
-				</div>
-				<!-- /.card-body -->
-			</div>
-			<!-- /.card -->
-			
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Dados de entrada</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
-					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body">
-					<div class="col-md-12">
-						<div class="row">
-							<div class="col-md-2">
-								<label>Data:</label>
-								<%response.write rsquery("data_entrada")%>
-							</div>
-							<div class="col-md-2">
-								<label>Hora:</label>
-								<%response.write rsquery("hora_entrada")%>
-							</div>
-							<div class="col-md-4">
-								<label>Origem:</label>
-								<%response.write rsquery("origem")%>
-							</div>
-							<div class="col-md-4">
-								<label>Turno:</label>
-								<%response.write rsquery("turno_entrada")%>
-							</div>
-							<div class="col-md-2">
-								<label>Queixa principal:</label>
-								<%response.write rsquery("queixa")%>
-							</div>
-
-							<div class="col-md-2">
-								<label>Peso (Kg):</label>
-								<%response.write rsquery("peso")%>
-							</div>
-
-							<div class="col-md-4">
-								<label>Altura (m):</label>
-								<%response.write rsquery("altura")%>
-							</div>
-
-							<div class="col-md-4">
-								<label>Classificação de Risco:</label>
-								<%
-								classificacao = rsquery("classificacao")
-								if classificacao = "AZUL" then
-									corclass = "info"
-								else
-									if classificacao = "VERDE" then
-										corclass = "success"
-									else
-										if classificacao = "AMARELO" then
-											corclass = "warning"
-										else
-											if classificacao = "LARANJA" then
-												corclass = "orange"
+						</div>
+						<!-- /.card-header -->
+						<div class="card-body">
+							<div class="col-md-12">
+								<div class="row">
+									<div class="col-md-6">
+										<label>Paciente:</label>
+										<%response.write rsquery("nome")%>
+									</div>
+									<div class="col-md-3">
+										<label>Prontuário:</label>
+										<%response.write rsquery("prontuario")%>
+									</div>
+									<div class="col-md-3">
+										<label>Boletim:</label>
+										<%response.write rsquery("boletim")%>
+									</div>
+									<div class="col-md-3">
+										<label>CPF:</label>
+										<%
+										cpf = rsquery("cpf")
+										if cdbl(cpf) <> 0 then
+											if len(cpf) = 10 then
+												cpf = "0" & cpf
 											else
-												if classificacao = "VERMELHO" then
-													corclass = "danger"
+												if len(cpf) = 9 then
+													cpf = "00" & cpf
+												end if
+											end if
+											response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
+										end if
+										%>
+									</div>
+									<div class="col-md-3">
+										<label>CNS:</label>
+										<%response.write rsquery("cns")%>
+									</div>
+									<div id="data" name="data_nasc" class="col-md-3">
+										<label>Data de Nascimento:</label>
+										<%response.write rsquery("data_nasc")%>
+									</div>
+									<%
+									ano_nasc = mid(rsquery("data_nasc"), 7, 4) 
+									ano_atual = mid(wDataAtual, 7, 4)
+									idade = ano_atual - ano_nasc
+									%>
+									<div id="idade" class="col-md-3">
+										<label>Idade:</label>
+										<% response.write idade %> anos 
+									</div>
+									<div class="col-md-3">
+										<label>Telefone:</label>
+										<%response.write rsquery("telefone")%>
+									</div>
+									<div class="col-md-6">
+										<label>Nome mãe:</label>
+										<%response.write rsquery("nome_mae")%>
+									</div>
+									<%
+									ano_nasc = mid(rsquery("data_nasc"),7,4)
+									ano_atual = mid(wDataAtual,7,4)
+
+									idade = ano_atual - ano_nasc
+
+									if idade < 18 then
+									%>
+									<div id="responsavel" class="col-md-3">
+										<label >Responsável:</label>
+										<%response.write rsquery("responsavel")%>
+									</div>
+									<%end if%> 
+									</div>
+								<!-- /.row -->
+							</div>
+							<!-- /.12 -->
+						</div>
+						<!-- /.card-body -->
+					</div>
+					<!-- /.card -->
+					
+					<div class="card card-success">
+						<div class="card-header">
+							<h3 class="card-title">Dados de entrada</h3>
+							<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-minus"></i>
+							</button>
+							</div>
+						</div>
+						<!-- /.card-header -->
+						<div class="card-body">
+							<div class="col-md-12">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Data:</label>
+										<%response.write rsquery("data_entrada")%>
+									</div>
+									<div class="col-md-2">
+										<label>Hora:</label>
+										<%response.write rsquery("hora_entrada")%>
+									</div>
+									<div class="col-md-4">
+										<label>Origem:</label>
+										<%response.write rsquery("origem")%>
+									</div>
+									<div class="col-md-4">
+										<label>Turno:</label>
+										<%response.write rsquery("turno_entrada")%>
+									</div>
+									<div class="col-md-2">
+										<label>Queixa principal:</label>
+										<%response.write rsquery("queixa")%>
+									</div>
+
+									<div class="col-md-2">
+										<label>Peso (Kg):</label>
+										<%response.write rsquery("peso")%>
+									</div>
+
+									<div class="col-md-4">
+										<label>Altura (m):</label>
+										<%response.write rsquery("altura")%>
+									</div>
+
+									<div class="col-md-4">
+										<label>Classificação de Risco:</label>
+										<%
+										classificacao = rsquery("classificacao")
+										if classificacao = "AZUL" then
+											corclass = "info"
+										else
+											if classificacao = "VERDE" then
+												corclass = "success"
+											else
+												if classificacao = "AMARELO" then
+													corclass = "warning"
+												else
+													if classificacao = "LARANJA" then
+														corclass = "orange"
+													else
+														if classificacao = "VERMELHO" then
+															corclass = "danger"
+														end if
+													end if
 												end if
 											end if
 										end if
-									end if
-								end if
-								%>
-								<span class="badge badge-<%response.write corclass%>"><%
-								response.write classificacao
-								%></span>
-							</div>
-							<div class="col-md-12">
-								<label>Observações:</label>
-								<%response.write rsquery("observacao")%>
-							</div>
-							<div class="col-md-12">
-								<label>Alergias:</label>
-								<%response.write rsquery("alergia")%>
-							</div>
-							<div class="col-md-12">
-								<label>Medicações em uso:</label>
-								<%response.write rsquery("medicacao")%>
-							</div>
-						</div>
-						<!-- /.row -->
-					</div>
-					<!-- /.12 -->
-				</div>
-				<!-- /.card-body -->
-			</div>
-			<!-- /.card -->
-			
-			<div class="card card-success" id="b">
-				<div class="card-header">
-					<h3 class="card-title">Sinais vitais</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-minus"></i>
-					  </button>
-					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body" style="display:none;">
-					<div class="col-md-12">
-					<div class="row">
-							<div class="col-md-2">
-								<label>PA:</label>
-								<%response.write rsquery("pa") & " mmHg"%> 
-							</div>
-							<div class="col-md-2">
-								<label>FC:</label>
-								<%response.write rsquery("fc") & " bpm"%>
-							</div>
-							<div class="col-md-2">
-								<label>FR:</label>
-								<%response.write rsquery("fr") & " mrpm"%>
-							</div>
-							<div class="col-md-1">
-								<label>TAx:</label>
-								<%response.write rsquery("tax") & " ºC"%>
-							</div>
-							<div class="col-md-2">
-								<label>SaO2:</label>
-								<%response.write rsquery("sato2") & " %"%>
-							</div>
-							<div class="col-md-2">
-								<label>HGT:</label>
-								<%response.write rsquery("hgt") & " mg/dL"%>
-							</div>
-							<div class="col-md-1">
-								<label>DOR:</label>
-								<%response.write rsquery("dor") & " dor"%>
-							</div>
-						</div>
-						<!-- /.row -->
-					</div>
-					<!-- /.12 -->
-				</div>
-				<!-- /.card-body -->
-			</div>
-			<!-- /.card -->
-			
-			<div class="card card-success" id="c">
-				<div class="card-header">
-					<h3 class="card-title">Dados de andamento</h3>
-					<div class="card-tools">
-					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
-						<i class="fas fa-plus"></i>
-					  </button>
-					</div>
-				</div>
-				<!-- /.card-header -->
-				<div class="card-body" style="display:none;">
-					<div class="col-md-12">
-						
-						<!-- /.row -->
-						<div><h5><b>Evolução</b></h5></div>
-						<div class="callout callout-success">
-							<div class="row">
-								
-								<div class="col-md-12">
-									<table class="table table-sm">
-										<thead>
-											<tr>
-												<th>Tipo</th>
-												<th>Evolução</th>
-												<th>Data</th>
-												<th>Usuário</th>
-												<th>imprimir</th>
-											</tr>
-										</thead>
-										<tbody>
-											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo,  U.coren, U.crm " 
-											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-											sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-											sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
-											sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
-											'response.write sqlstmtL & "<br>"
-											set rsqueryL = conn.execute(sqlstmtL)
-											  
-											while not rsqueryL.eof
-											%>
-												<tr>
-													<td><%response.write rsqueryL("tipo")%></td>  
-													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
-													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-													<td>
-														<% response.write rsqueryL("nome") %><br>
-														<% 
-															if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
-																response.write "COREN: " & rsqueryL("coren") & "<br>"
-															end if
-									
-															if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
-																response.write "CRM: " & rsqueryL("crm")
-															end if
-														%>
-													</td>
-													<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
-													<!--#INCLUDE file="justificativa-evolucao.asp" -->
-												</tr>
-											<%
-											rsqueryL.movenext
-											wend
-											%>
-											</tbody>
-									</table>
+										%>
+										<span class="badge badge-<%response.write corclass%>"><%
+										response.write classificacao
+										%></span>
+									</div>
+									<div class="col-md-12">
+										<label>Observações:</label>
+										<%response.write rsquery("observacao")%>
+									</div>
+									<div class="col-md-12">
+										<label>Alergias:</label>
+										<%response.write rsquery("alergia")%>
+									</div>
+									<div class="col-md-12">
+										<label>Medicações em uso:</label>
+										<%response.write rsquery("medicacao")%>
+									</div>
 								</div>
+								<!-- /.row -->
+							</div>
+							<!-- /.12 -->
+						</div>
+						<!-- /.card-body -->
+					</div>
+					<!-- /.card -->
+					
+					<div class="card card-success" id="b">
+						<div class="card-header">
+							<h3 class="card-title">Sinais vitais</h3>
+							<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-minus"></i>
+							</button>
 							</div>
 						</div>
-						<!-- /.row -->
-						
-						<div><h5><b>Parecer</b></h5></div>
-						<div class="callout callout-success">
+						<!-- /.card-header -->
+						<div class="card-body" style="display:none;">
+							<div class="col-md-12">
 							<div class="row">
-								<div class="col-md-12">
+									<div class="col-md-2">
+										<label>PA:</label>
+										<%response.write rsquery("pa") & " mmHg"%> 
+									</div>
+									<div class="col-md-2">
+										<label>FC:</label>
+										<%response.write rsquery("fc") & " bpm"%>
+									</div>
+									<div class="col-md-2">
+										<label>FR:</label>
+										<%response.write rsquery("fr") & " mrpm"%>
+									</div>
+									<div class="col-md-1">
+										<label>TAx:</label>
+										<%response.write rsquery("tax") & " ºC"%>
+									</div>
+									<div class="col-md-2">
+										<label>SaO2:</label>
+										<%response.write rsquery("sato2") & " %"%>
+									</div>
+									<div class="col-md-2">
+										<label>HGT:</label>
+										<%response.write rsquery("hgt") & " mg/dL"%>
+									</div>
+									<div class="col-md-1">
+										<label>DOR:</label>
+										<%response.write rsquery("dor") & " dor"%>
+									</div>
+								</div>
+								<!-- /.row -->
+							</div>
+							<!-- /.12 -->
+						</div>
+						<!-- /.card-body -->
+					</div>
+					<!-- /.card -->
+					
+					<div class="card card-success" id="c">
+						<div class="card-header">
+							<h3 class="card-title">Dados de andamento</h3>
+							<div class="card-tools">
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-plus"></i>
+							</button>
+							</div>
+						</div>
+						<!-- /.card-header -->
+						<div class="card-body" style="display:none;">
+							<div class="col-md-12">
+								
+								<!-- /.row -->
+								<div><h5><b>Evolução</b></h5></div>
+								<div class="callout callout-success">
 									<div class="row">
+										
 										<div class="col-md-12">
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Especialidade</th>
-														<th>Justificativa</th>
+														<th>Tipo</th>
+														<th>Evolução</th>
 														<th>Data</th>
 														<th>Usuário</th>
-														<th>Parecer</th>
 													</tr>
 												</thead>
 												<tbody>
-												<%
-											'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
-												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
-												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
-												sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
-												set rsqueryL = conn.execute(sqlstmtL)
+													<%
+													sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo,  U.coren, U.crm " 
+													sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+													sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+													sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+													sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
+													'response.write sqlstmtL & "<br>"
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("tipo")%></td>  
+															<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
+															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+															<td>
+																<% response.write rsqueryL("nome") %><br>
+																<% 
+																	if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
+																		response.write "COREN: " & rsqueryL("coren") & "<br>"
+																	end if
+											
+																	if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
+																		response.write "CRM: " & rsqueryL("crm")
+																	end if
+																%>
+															</td>
+															<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
+															<!--#INCLUDE file="justificativa-evolucao.asp" -->
+														</tr>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+								<!-- /.row -->
+								
+								<div><h5><b>Parecer</b></h5></div>
+								<div class="callout callout-success">
+									<div class="row">
+										<div class="col-md-12">
+											<div class="row">
+												<div class="col-md-12">
+													<table class="table table-sm">
+														<thead>
+															<tr>
+																<th>Especialidade</th>
+																<th>Justificativa</th>
+																<th>Data</th>
+																<th>Usuário</th>
+																<th>Parecer</th>
+															</tr>
+														</thead>
+														<tbody>
+														<%
+													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+														sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
+														sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
+														sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+														sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+														set rsqueryL = conn.execute(sqlstmtL)
 
 												while not rsqueryL.eof
 												%>
@@ -451,150 +461,150 @@ end if
 														<td><a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
 														<!--#INCLUDE file="justificativa-parecer.asp" -->
 
-													</tr>
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+															</tr>
+														<%
+														rsqueryL.movenext
+														wend
+														%>
+														</tbody>
+													</table>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>
-							</div>
-						</div>
-						<!-- /.row -->
-						
-						<div><h5><b>Procedimento</b></h5></div>
-						<div class="callout callout-success">
-							<div class="row" id="procedimento">
-								<div class="col-md-12">
-									<div class="row">
+								<!-- /.row -->
+								
+								<div><h5><b>Procedimento</b></h5></div>
+								<div class="callout callout-success">
+									<div class="row" id="procedimento">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Laboratório</th>
-														<th>Procedimento</th>
-														<th>Data solicitação</th>
-														<th>Usuário</th>
-														<th>Data Resultado</th>
-														<th>Usuário Resultado</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
-													sqlstmtL = sqlstmtL & " FROM procedimentos P "
-													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
-													set rsqueryL = conn.execute(sqlstmtL)
-													
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("tipo")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-														<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
-														<td><%response.write rsqueryL("usuario")%></td>
-														<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
-														<td><%response.write rsqueryL("usuarioresult")%></td>
-													</tr>
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+											<div class="row">
+												<div class="col-md-12">
+													<table class="table table-sm">
+														<thead>
+															<tr>
+																<th>Laboratório</th>
+																<th>Procedimento</th>
+																<th>Data solicitação</th>
+																<th>Usuário</th>
+																<th>Data Resultado</th>
+																<th>Usuário Resultado</th>
+															</tr>
+														</thead>
+														<tbody>
+														<%
+															sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
+															sqlstmtL = sqlstmtL & " FROM procedimentos P "
+															sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+															sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+															sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
+															sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+															set rsqueryL = conn.execute(sqlstmtL)
+															
+														while not rsqueryL.eof
+														%>
+															<tr>
+																<td><%response.write rsqueryL("tipo")%></td>
+																<td><%response.write rsqueryL("nome")%></td>
+																<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
+																<td><%response.write rsqueryL("usuario")%></td>
+																<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
+																<td><%response.write rsqueryL("usuarioresult")%></td>
+															</tr>
+														<%
+														rsqueryL.movenext
+														wend
+														%>
+														</tbody>
+													</table>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>
-							</div>
-						</div>
-						
-						<div><h5><b>Destino</b></h5></div>
-						<div class="callout callout-success">
-							<div class="row" id="procedimento">
-								<div class="col-md-12">
-									<div class="row">
+								
+								<div><h5><b>Destino</b></h5></div>
+								<div class="callout callout-success">
+									<div class="row" id="procedimento">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Destino</th>
-														<th>Leito</th>
-														<th>Data</th>
-														<th>Usuário</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-													sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
-													sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
-													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
-													set rsqueryL = conn.execute(sqlstmtL)
-														
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("unidade")%></td>
-														<td><%response.write rsqueryL("leito")%></td>
-														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-													</tr>
-													
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+											<div class="row">
+												<div class="col-md-12">
+													<table class="table table-sm">
+														<thead>
+															<tr>
+																<th>Destino</th>
+																<th>Leito</th>
+																<th>Data</th>
+																<th>Usuário</th>
+															</tr>
+														</thead>
+														<tbody>
+														<%
+															sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
+															sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
+															sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
+															sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
+															sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
+															sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
+															sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+															set rsqueryL = conn.execute(sqlstmtL)
+																
+														while not rsqueryL.eof
+														%>
+															<tr>
+																<td><%response.write rsqueryL("unidade")%></td>
+																<td><%response.write rsqueryL("leito")%></td>
+																<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+																<td><%response.write rsqueryL("nome")%></td>
+															</tr>
+															
+														<%
+														rsqueryL.movenext
+														wend
+														%>
+														</tbody>
+													</table>
+												</div>
+											</div>
 										</div>
 									</div>
 								</div>
-							</div>
-						</div>
-						<!-- /.row -->
+								<!-- /.row -->
 
-						<div class="row">
-							<div class="col-md-12">
-								<label>CID:</label>
-								<span><%= rsquery("cid") %> - <%= rsquery("descricao") %></span>
+								<div class="row">
+									<div class="col-md-12">
+										<label>CID:</label>
+										<span><%= rsquery("cid") %> - <%= rsquery("descricao") %></span>
+									</div>
+								</div>
+								
+								<!-- /.row -->
+								
 							</div>
+							<!-- /.12 -->
+							
 						</div>
-						
-						<!-- /.row -->
-						
+						<!-- /.card-body -->
 					</div>
-					<!-- /.12 -->
+					<!-- /.card -->
 					
-				</div>
-				<!-- /.card-body -->
-			</div>
-			<!-- /.card -->
-			
-				<div class="card card-success">
-					<div class="card-header">
-						<h3 class="card-title">Dados de desfecho</h3>
-						<div class="card-tools">
-						<button type="button" class="btn btn-tool" data-card-widget="collapse">
-							<i class="fas fa-minus"></i>
-						</button>
-						</div>
-					</div>
-					<!-- /.card-header -->
-					<div class="card-body">
-						<div class="col-md-12">
+						<div class="card card-success">
+							<div class="card-header">
+								<h3 class="card-title">Dados de desfecho</h3>
+								<div class="card-tools">
+								<button type="button" class="btn btn-tool" data-card-widget="collapse">
+									<i class="fas fa-minus"></i>
+								</button>
+								</div>
+							</div>
+							<!-- /.card-header -->
+							<div class="card-body">
+								<div class="col-md-12">
 
-							<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
-								<form name="desfecho" method="post">
-									<input type="hidden" name="codigo" value="<%response.write codigo%>">
+									<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
+										<form name="desfecho" method="post">
+											<input type="hidden" name="codigo" value="<%response.write codigo%>">
 
 									<div class="row">
 										<div class="col-md-2">
@@ -657,7 +667,6 @@ end if
 											%>
 										</select>
 									</div>
-								
 									<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
 										<label>Unidade (transferência interna)</label>
 										<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
@@ -675,7 +684,6 @@ end if
 											%>
 										</select>
 									</div>
-				
 									<div style ="top:22px;" class="col-md-3">
 										<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
 									</div>
@@ -692,13 +700,13 @@ end if
 										<textarea class="form-control" name="desfecho" required placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 									</div>
 									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
+										<button type="submit" class="btn btn-info"  onclick="finalizaDesfecho();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
 									</div>
 								</form>
 
-							<%
-							else
-							%>
+									<%
+									else
+									%>
 
 								<div class="row">
 									<div class="col-md-2">
@@ -753,28 +761,32 @@ end if
 									</div>
 								</div>
 
-							<%End if%>
+									<%End if%>
 
-						</div>
-			        </div>
-				</div>
-
-				<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
-					<div class="card card-success">
-						<div class="card-header">
-							<h3 class="card-title">Dados de movimentação</h3>
-							<div class="card-tools">
-								<button type="button" class="btn btn-tool" data-card-widget="collapse">
-									<i class="fas fa-minus"></i>
-								</button>
+								</div>
 							</div>
 						</div>
-							<!-- /.card-header -->
-						<div class="card-body">
-							<div class="col-md-12">
-								<form name="movimentacao" method="post">
-									<input type="hidden" name="codigo" value="<%response.write codigo%>">
-									<input type="hidden" name="flag" value="sim">
+
+						<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
+							<div class="card card-success">
+								<div class="card-header">
+									<h3 class="card-title">Dados de movimentação</h3>
+									<div class="card-tools">
+										<button type="button" class="btn btn-tool" data-card-widget="collapse">
+											<i class="fas fa-minus"></i>
+										</button>
+									</div>
+								</div>
+									<!-- /.card-header -->
+								<div class="card-body">
+									<div class="col-md-12">
+										<form name="movimentacao" method="post">
+											<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+											<input type="hidden" id="AtendimentoSelecionada" name="AtendimentoSelecionada">
+											<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
+											<input type="hidden" id="codigo_paciente" name="codigo_paciente">
+											<input type="hidden" name="codigo" value="<%response.write codigo%>">
+											<input type="hidden" name="flag" value="sim">				
 
 									<div class="row">
 										<div class="col-md-2">
@@ -827,7 +839,7 @@ end if
 										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 									</div>
 									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="submit" class="btn btn-info"  onclick="finalizaMovimenta1();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+										<button type="submit" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 									</div>
 								</form>
 							</div>
@@ -841,95 +853,93 @@ end if
 </div>
 			
 
-	<!-- Control Sidebar -->
-	<aside class="control-sidebar control-sidebar-dark">
-		<!-- Control sidebar content goes here -->
-	</aside>
-	<!-- /.control-sidebar -->
+		<!-- Control Sidebar -->
+		<aside class="control-sidebar control-sidebar-dark">
+			<!-- Control sidebar content goes here -->
+		</aside>
+		<!-- /.control-sidebar -->
+	</div>
+	<!-- ./wrapper -->
 
-<!-- ./wrapper -->
+	<!-- jQuery -->
+	<script src="plugins/jquery/jquery.min.js"></script>
+	<!-- Bootstrap 4 -->
+	<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<!-- Select2 -->
+	<script src="plugins/select2/js/select2.full.min.js"></script>
+	<!-- InputMask -->
+	<script src="plugins/moment/moment.min.js"></script>
 
-<!-- jQuery -->
-<script src="plugins/jquery/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- Select2 -->
-<script src="plugins/select2/js/select2.full.min.js"></script>
-<!-- InputMask -->
-<script src="plugins/moment/moment.min.js"></script>
+	<!-- AdminLTE App -->
+	<script src="dist/js/adminlte.min.js"></script>
 
-<!-- AdminLTE App -->
-<script src="dist/js/adminlte.min.js"></script>
+	<!-- Page specific script -->
 
+	<!-- CALENDÁRIO DATA -->
+	<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+	<script>
+	/* Brazilian initialisation for the jQuery UI date picker plugin. */
+	/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
+	jQuery(function($){
+		$.datepicker.regional['pt-BR'] = {
+			closeText: 'Fechar',
+			prevText: '&#x3c;Anterior',
+			nextText: 'Pr&oacute;ximo&#x3e;',
+			currentText: 'Hoje',
+			monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
+			'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+			monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
+			'Jul','Ago','Set','Out','Nov','Dez'],
+			dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
+			dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+			dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+			weekHeader: 'Sm',
+			dateFormat: 'dd/mm/yy',
+			firstDay: 0,
+			isRTL: false,
+			showMonthAfterYear: false,
+			yearSuffix: ''};
+		$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
+	});
+	$(function() {
+	$( "#dataini" ).datepicker();
+	});
 
-<!-- Page specific script -->
-
-<!-- CALENDÁRIO DATA -->
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-<script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
-$(function() {
-$( "#dataini" ).datepicker();
-});
-
-    $(function () {
-      $('.select2').select2()
-    });
+	$(function () {
+		$('.select2').select2()
+	});
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
 
+	function formataDATA(campo) {
+	// Remove todos os caracteres não numéricos   
+	let data = campo.value.replace(/\D/g, "");
 
-  function formataDATA(campo) {
-    // Remove todos os caracteres não numéricos   
-    let data = campo.value.replace(/\D/g, "");
+	if (data.length > 5) {
+		data = data.substring(0, 8);
+	}
 
-    if (data.length > 5) {
-        data = data.substring(0, 8);
-    }
+	if (data.length > 11) {
+		data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
+	} else if (data.length > 7) {
+		data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
+	} else if (data.length > 3) {
+		data = data.substring(0, 2) + "/" + data.substring(2);
+	}
 
-    if (data.length > 11) {
-        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
-    } else if (data.length > 7) {
-        data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
-    } else if (data.length > 3) {
-        data = data.substring(0, 2) + "/" + data.substring(2);
-    }
+	campo.value = data;
 
-    campo.value = data;
+	if (data.length === 10) {
+		document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
+	} else {
+		document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
+	}
+	}
+	</script>
 
-    if (data.length === 10) {
-        document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
-    } else {
-        document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
-    }
-}
-</script>
-
-<%
-fecha_conexao()
-%>
+	<%
+	fecha_conexao()
+	%>
 </body>
 </html>

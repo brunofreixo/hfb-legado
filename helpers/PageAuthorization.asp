@@ -1,10 +1,17 @@
 <!--#INCLUDE file="../db.asp" -->
 
 <%
+    ' Verificando se a sessão expirou
+    IF Session("codigo") = "" Then
+        Response.Redirect "index.asp?expired=true"
+        Response.End
+    END IF
+
     Dim rs, codigo_perfil, permissoes, paginas, pagina_atual
 
-    abre_conexao()
 
+    abre_conexao()
+    
     Dim arrCaminho
     arrCaminho = Split(Request.ServerVariables("SCRIPT_NAME"), "/")
     pagina_atual = arrCaminho(UBound(arrCaminho)) ' Pega o último elemento do array
@@ -51,8 +58,9 @@
     Else
         ' TODO: Redirect to not authorized page   
         ' Response.Write(paginasUnicas)
-        Response.Write(pagina_atual)
-        Response.Write("Acesso negado")
+        ' Response.Write(pagina_atual)
+        ' Response.Write(" Acesso negado")
+        Response.Redirect "unauthorized.asp"
         Response.End
     End If
 

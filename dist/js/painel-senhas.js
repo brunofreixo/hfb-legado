@@ -1,14 +1,26 @@
 $(document).ready(function () {
     // Configurações iniciais
     const params = new URLSearchParams(window.location.search);
-    const perfil_atendimento = params.get("perfil_atendimento") || "recepcao"; // Valor padrão caso não especificado
-    const maxHistorico = 10; // Máximo de itens no histórico
+    const filas_de_Atendimento = params.get("filas").split(',').map(Number).filter(n => !isNaN(n)) || [];
+    const maxHistorico = 10;
     
     // Elementos DOM
     const senhaAtualElement = document.getElementById('senhaAtual');
     const localAtualElement = document.getElementById('localAtual');
+    const classificacaoBadge = document.getElementById('classificacaoBadge');
     const senhasRecentesElement = document.getElementById('senhasRecentes');
 
+    // Inicializar com dados do servidor
+    if (typeof ultimaSenhaNome !== 'undefined') {
+        atualizarSenhaAtual({
+            nome: ultimaSenhaNome,
+            local: ultimaSenhaLocal,
+            classificacao: ultimaSenhaClassificacao
+        });
+    } else {
+        atualizarSenhaAtual({nome: "---", local: "Aguardando chamada"});
+    }
+    
     // Conexão WebSocket
     const socket = new WebSocket(WebSocketUri);
 
@@ -20,9 +32,8 @@ $(document).ready(function () {
         try {
             const data = JSON.parse(event.data);
             
-            // Verificar se a mensagem é para este perfil
-            if (data.perfil_de_atendimento == perfil_atendimento) { //TODO: Padronizar esse retorno pra numérico, o perfil_atendimento aqui está como string
-                processarNovaSenha(data.data);
+            if (filas_de_Atendimento.includes(data.filaAtual)) {
+                processarNovaSenha(data);
             }
         } catch (e) {
             console.error("Erro ao processar mensagem WebSocket:", e);
@@ -37,52 +48,100 @@ $(document).ready(function () {
         console.log("Conexão WebSocket fechada");
     };
 
-    // Processar nova senha recebida
     function processarNovaSenha(senhaData) {
-        // 1. Mover a senha atual para o histórico (se existir)
-        if (senhaAtualElement.textContent && senhaAtualElement.textContent !== "---") {
-            adicionarAoHistorico({
-                nome: senhaAtualElement.textContent,
-                local: localAtualElement.textContent,
-                hora: new Date().toLocaleTimeString()
-            });
-        }
-
-        // 2. Atualizar a senha atual
+        // Atualizar exibição
         atualizarSenhaAtual(senhaData);
+        
+        // Adicionar ao histórico (move o atual para o histórico)
+        adicionarAoHistorico({
+            nome: senhaAtualElement.textContent,
+            local: localAtualElement.textContent,
+            classificacao: classificacaoBadge.className.replace('classificacao-badge', '').trim(),
+            hora: new Date().toLocaleTimeString()
+        });
     }
 
-    // Atualizar a senha atual na área principal
     function atualizarSenhaAtual(senhaData) {
-        senhaAtualElement.textContent = senhaData.nome || "---";
+        const nome = senhaData.nome.includes('-') ? senhaData.nome.split('-')[1] : senhaData.nome;
+        
+        senhaAtualElement.textContent = nome || "---";
         localAtualElement.textContent = senhaData.local || "---";
         
-        // Efeito visual de destaque
+        // Atualizar classificação
+        atualizarClassificacao(senhaData.classificacao);
+        
+        // Efeito de destaque
         senhaAtualElement.classList.add('destaque');
         setTimeout(() => {
             senhaAtualElement.classList.remove('destaque');
         }, 1000);
     }
 
-    // Adicionar senha ao histórico
-    function adicionarAoHistorico(senhaData) {
-        const senhaItem = document.createElement('div');
-        senhaItem.className = 'senha-item';
-        senhaItem.innerHTML = `
-            <span class="senha-numero">${senhaData.nome}</span>
-            <span class="senha-local">${senhaData.local}</span>
-            <span class="senha-hora">${senhaData.hora}</span>
-        `;
+    function atualizarClassificacao(classificacao) {
+        if (!classificacao) {
+            classificacaoBadge.style.backgroundColor = '';
+            classificacaoBadge.style.display = 'none';
+            return;
+        }
         
-        // Adiciona no início da lista
-        senhasRecentesElement.insertBefore(senhaItem, senhasRecentesElement.firstChild);
+        classificacaoBadge.style.display = 'block';
         
-        // Limita o histórico ao número máximo definido
-        if (senhasRecentesElement.children.length > maxHistorico) {
-            senhasRecentesElement.removeChild(senhasRecentesElement.lastChild);
+        // Mapeia a classificação para cores
+        switch(classificacao.toUpperCase()) {
+            case 'VERMELHO':
+                classificacaoBadge.style.backgroundColor = '#ff4444';
+                break;
+            case 'LARANJA':
+                classificacaoBadge.style.backgroundColor = '#ff9933';
+                break;
+            case 'AMARELO':
+                classificacaoBadge.style.backgroundColor = '#ffcc00';
+                break;
+            case 'VERDE':
+                classificacaoBadge.style.backgroundColor = '#00c851';
+                break;
+            case 'AZUL':
+                classificacaoBadge.style.backgroundColor = '#33b5e5';
+                break;
+            default:
+                classificacaoBadge.style.backgroundColor = '#6c757d';
         }
     }
 
-    // Inicialização
-    atualizarSenhaAtual({nome: "---", local: "Aguardando chamada"});
+    function adicionarAoHistorico(senhaData) {
+        const senhaItem = document.createElement('div');
+        senhaItem.className = 'senha-item';
+        
+        if (senhaData.classificacao) {
+            senhaItem.classList.add(senhaData.classificacao.toLowerCase());
+        }
+        
+        senhaItem.innerHTML = `
+            <div class="senha-header">
+                <span class="senha-numero">${senhaData.nome}</span>
+                <span class="senha-hora">${senhaData.hora}</span>
+            </div>
+            <div class="senha-local">${senhaData.local}</div>
+            ${senhaData.classificacao ? 
+                `<div class="senha-classificacao ${senhaData.classificacao.toLowerCase()}">
+                    ${senhaData.classificacao.toUpperCase()}
+                </div>` : ''
+            }
+        `;
+        
+        // Adiciona no topo (depois do título)
+        if (senhasRecentesElement.children.length > 0 && 
+            senhasRecentesElement.children[0].className.includes('alert')) {
+            // Se houver alerta, adiciona depois dele
+            senhasRecentesElement.insertBefore(senhaItem, senhasRecentesElement.children[1]);
+        } else {
+            // Caso contrário, adiciona no topo
+            senhasRecentesElement.insertBefore(senhaItem, senhasRecentesElement.firstChild);
+        }
+        
+        // Limita o histórico
+        if (senhasRecentesElement.children.length > maxHistorico + 1) { // +1 para o título
+            senhasRecentesElement.removeChild(senhasRecentesElement.lastChild);
+        }
+    }
 });

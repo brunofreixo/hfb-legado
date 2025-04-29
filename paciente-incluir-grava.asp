@@ -57,7 +57,25 @@
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
-		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "'," & cpf & ", " & cns & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
+
+		sqlstmt = "INSERT INTO pacientes (" & _
+          "responsavel_telefone, nome, nome_social, cpf, cns, " & _
+          "telefone, responsavel, nome_mae, data_nasc, endereco, " & _
+          "numero, complemento, bairro, cidade, uf, cep, " & _
+          "prontuario, boletim, data_cadastro, hora_cadastro, " & _
+          "cod_usuario_cadastro" & _
+          ") VALUES (" & _
+          "'" & responsavel_telefone & "','" & nome & "', " & _
+          "'" & nomesocial & "','" & cpf & "', " & cns & ", " & _
+          "'" & telefone & "', '" & responsavel & "', " & _
+          "'" & nome_mae & "', '" & data_nasc & "', " & _
+          "'" & endereco & "', '" & numero & "', " & _
+          "'" & complemento & "', '" & bairro & "', " & _
+          "'" & cidade & "', '" & uf & "', '" & cep & "', " & _
+          "'" & prontuario & "', '" & boletim & "', " & _
+          "'" & wDataAtual & "','" & wHoraAtual & "', " & _
+          session("codigo") & ")"
+
 		set rsquery = conn.execute(sqlstmt)
 
 		if semidentificacao = "sim" then
@@ -69,10 +87,14 @@
 			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
 			'set rsquery = conn.execute(sqlstmt)
 		end if
-		
-		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
+
+		If requestFromAtendimento = False then
+			showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
+		else
+			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
+		end if
 	else
-		showAlertAndGoTo "Paciente já cadastrada!", "paciente.asp"
+		showAlertAndGoTo "Paciente já cadastrado!", "paciente.asp"
 	end if
 
 	fecha_conexao()

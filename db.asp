@@ -2,7 +2,7 @@
 
 <%
 Dim conn
-Dim wDataAtual, wHoraAtual, wDataAtualInvertida, wIPAtual, wDataAtualTraco, wHoraAtualTraco, wDataAtualInvertidaTraco
+Dim wDataAtual, wHoraAtual, wHoraAtualCompleta, wDataAtualInvertida, wIPAtual, wDataAtualTraco, wHoraAtualTraco, wDataAtualInvertidaTraco
 
 function abre_conexao()
 
@@ -31,6 +31,7 @@ sub pega_data()
 	Min = Right("0" & Min, 2)
 	wHoraAtual = Hora & ":" & Min
 	Segundo = Second(Data)
+	wHoraAtualCompleta = Hora & ":" & Min & ":" & Segundo
 
 	sData = Date()
 	sData = Split(sData, "/", -1, 1)

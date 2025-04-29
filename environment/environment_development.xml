@@ -1,6 +1,12 @@
-<environment>
-    <DATABASE>hfbmovimentacao</DATABASE>
+<environment> <!-- Esse enviroment precisa ser alterado localmente para apontar para o banco de dados na máquina do desenvolvedor-->
+    <DATABASE>hfbmovimentacao</DATABASE> 
     <UID>hfbmovimentacao</UID>
     <password>HFBmov@2025</password>
     <server>10.21.88.12</server>
+    <NodeJS>
+        <!-- <WebSocketUri>ws://10.21.88.12:3000</WebSocketUri>
+        <HttpEndpoint>http://10.21.88.12:3000</HttpEndpoint> -->
+          <WebSocketUri>ws://localhost:3000</WebSocketUri>
+        <HttpEndpoint>http://localhost:3000</HttpEndpoint>
+    </NodeJS>
 </environment>
