@@ -215,7 +215,7 @@
                 <option value="EX">EX</option>
             </select>
         </div>
-        <div style="display: none;"id="sumir" class="col-md-8">
+        <div style="display: none;" id="sumir" class="col-md-8">
             <label>Características</label>
             <textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
         </div>

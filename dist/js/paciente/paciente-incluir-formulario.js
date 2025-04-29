@@ -368,6 +368,7 @@ function validarCpf(idade) {
 
     if (isForaDeClinica && elements.elementoSumir && elements.campoTexto) {
       elements.elementoSumir.style.display = checkbox.checked ? 'none' : 'block';
+      elements.campoTexto.required = !checkbox.checked;
     }
   }
 
