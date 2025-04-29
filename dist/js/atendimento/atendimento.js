@@ -21,6 +21,7 @@ const config =
     dataTable: {
         order: [
             [4, 'desc'],   // Classificação
+            [4, 'desc'],   // Classificação
             [5, 'desc'],    // Idade
             [6, 'desc']     // Tempo de espera,
         ],
@@ -290,29 +291,43 @@ function formatarNome(nomeCompleto) {
   
 // Funções de negócio
 function chamarProximoPaciente(serverUrl, perfil_de_atendimento) {
-    const selecionado = $("#AtendimentoTable").DataTable().row('.selected').data();
+    const selecionado = $("#AtendimentoTable").DataTable().row('.selected');
+    const selecionadoData = selecionado.data();
+    const codFilaAtual = $(selecionado.node()).data('codFila');
+    const codPaciente = $(selecionado.node()).data('cod-Paciente') || null;
 
-    if (!selecionado) {
+    if (!selecionadoData) {
         showAlert('Nenhuma senha selecionada', 'error');
         return;
     }
 
-    var hasNome = selecionado[1] != null && selecionado[1] != undefined && selecionado[1] != "";
+    const dadosRegistro = {
+        cod_atendimento: selecionadoData[0],
+        cod_paciente: codPaciente,
+        data: pegarDataAtual(),
+        hora: pegarHoraAtual(),
+        cod_fila_atual: codFilaAtual,
+        status_na_fila: 4 //Chamado
+    };
 
-    fetch(serverUrl + "/notificar-fila/" + perfil_de_atendimento, {
+    var hasNome = selecionadoData[1] != null && selecionadoData[1] != undefined && selecionadoData[1] != "";
+
+    fetch(serverUrl + "/notificar-fila/" + codFilaAtual, {
         method: 'POST',
         headers: {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            nome:  hasNome ? formatarNome(selecionado[1].toString()) : selecionado[0].toString(), //TODO: Melhorar a lógica de verificação
-            local: selecionado[7].toString()
+            nome:  hasNome ? formatarNome(selecionadoData[1].toString()) : selecionadoData[0].toString(), //TODO: Melhorar a lógica de verificação
+            local: selecionadoData[7].toString()
         }),
     })
     .then(handleResponse)
     .then(data => {
-        showAlert('Senha chamada com sucesso!', 'success');
-        console.log('Sucesso:', data);
+        inserirRegistroDeChamada(dadosRegistro)
+        .then(data => {
+            showAlert('Senha chamada com sucesso!', 'success');
+        });
     })
     .catch(error => {
         console.error('Erro:', error);
@@ -334,7 +349,6 @@ function iniciarAtendimento(codigo_perfil)
     var codigo_perfil_recepcao = 9;
     var codigo_perfil_avaliacao_risco = 10;
     var codigo_perfil_atendimento = 11;
-    // debugger;
     switch(codigo_perfil)
     {
         case codigo_perfil_recepcao:
@@ -431,7 +445,6 @@ function AtendimentoMovimentacao(selecionado){
 
 function encerrarAtendimento(codigo_perfil) 
 {
-    debugger;
     const selecionado = $("#AtendimentoTable").DataTable().row('.selected');
 
     if (!selecionado) {
@@ -442,7 +455,6 @@ function encerrarAtendimento(codigo_perfil)
     //TODO: Melhorar a lógica abaixo para maior resiliência
     var codigo_perfil_recepcao = 9;
     var codigo_perfil_atendimento = 11;
-    debugger;
     switch(codigo_perfil)
     {
         case codigo_perfil_recepcao:

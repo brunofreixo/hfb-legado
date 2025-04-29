@@ -56,6 +56,10 @@ textarea {
     color: white;
 }
 
+.custom-badge {
+    font-size: 100% !important;
+}
+
 .atendimento-actions-container
 {
     display: flex;
@@ -78,5 +82,5 @@ textarea {
 .tempo-espera {
     font-family: monospace;
     font-weight: bold;
-    color: black;
+    /* color: black; */
 }

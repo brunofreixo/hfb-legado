@@ -35,7 +35,7 @@
                 codigo_fila_selecionada = Request.QueryString("id")
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
-                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, " & _ 
+                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, f.prefixo, " & _ 
                 "f.painel_de_acolhimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento, f.filas_destino " & _
                 "FROM atendimento_fila_metadados f " & _ 
                 "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
@@ -45,6 +45,7 @@
                 cod_fila = rsquery("codigo")
                 nome_fila = rsquery("nome")
                 peso_fila = rsquery("peso")
+                prefixo = rsquery("prefixo")
                 cod_fila_pai = rsquery("codigo_fila_pai")
                 filas_Destino = rsquery("filas_destino")
                 cod_perfil_de_atendimento = rsquery("perfil_de_atendimento")
@@ -75,6 +76,10 @@
                                             <div class="form-group">
                                                 <label for="nome">Nome da Fila</label>
                                                 <input type="text" class="form-control" id="nome" name="nome" value="<%=nome_fila%>" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="nome">Prefixo</label>
+                                                <input type="text" class="form-control" id="prefixo" name="prefixo" value="<%=prefixo%>" required>
                                             </div>
                                             <div class="form-group">
                                                 <label for="peso">Peso</label>
@@ -144,8 +149,6 @@
                                                             filas_destino_str = filas_Destino
                                                             filas_metadados = Fila_Metadados_List_All()
 
-                                                            response.write("<F>" & filas_destino_str & "</F>")
-
                                                             ' Cria array de destinos, se houver valor
                                                             If Not IsNull(filas_destino_str) And Trim(filas_destino_str) <> "" Then
                                                                 filas_destino_array = Split(Replace(filas_destino_str, " ", ""), ",")
@@ -205,6 +208,7 @@
             
             dadosFila.Add "nome", Request.Form("nome")
             dadosFila.Add "peso", Request.Form("peso")
+            dadosFila.Add "prefixo", Request.Form("Prefixo")
 
             dadosFila.Add "perfil_de_atendimento", Request.Form("perfil_de_atendimento")
 

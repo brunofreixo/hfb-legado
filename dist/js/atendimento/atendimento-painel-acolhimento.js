@@ -16,7 +16,6 @@ function processarFilaRecepcao()
     const fila = urlParams.get('fila');
 
     const dadosatendimento = {
-        // cod_atendimento: senhagerada,
         data: pegarDataAtual(),
         hora: pegarHoraAtual(),
         cod_fila_atual: fila, //TODO: Pegar o codigo da fila pelas configs do usuario
@@ -25,14 +24,26 @@ function processarFilaRecepcao()
 
     inserirRegistroDeChamada(dadosatendimento)
     .then(result => {
-        var senhagerada = result.data.cod_atendimento.toString().split('-')[1];
+        var senhaGeradaDividida = result.data.cod_atendimento.toString().split('-');
+        var senhaParaImpressao = "";
+        if(senhaGeradaDividida.length > 2)
+        {
+            var prefixo = senhaGeradaDividida[1];
+            var codigo = senhaGeradaDividida[2];
+            senhaParaImpressao = `${prefixo}-${codigo}`;
+        }
+        else
+        {
+            var codigo = senhaGeradaDividida[1];
+            senhaParaImpressao = codigo;
+        }
         // alert("Senha Gerada!"); //TODO: USAR O SWEET ALERT!
         
-        // imprimirSenha({ senha: senhagerada, local: "Recepcao" })
-        //     .then(response => console.log("Impressão:", response))
-        //     .catch(error => console.error("Erro:", error));
+        imprimirSenha({ senha: senhaParaImpressao, local: "Recepcao" })
+            .then(response => console.log("Impressão:", response))
+            .catch(error => console.error("Erro:", error));
 
-        $('#senhaDisplay').text(senhagerada);
+        $('#senhaDisplay').text(senhaParaImpressao);
         $('.instrucao').text('SENHA EMITIDA:');
         $('.btn-emitir').hide();
 

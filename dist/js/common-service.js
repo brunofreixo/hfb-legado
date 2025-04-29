@@ -35,31 +35,38 @@ function compareStrings(str1, str2) {
         .toLowerCase();
 }
 
-// Função para formatar o tempo decorrido
-function formatarTempoDecorrido(dataHoraString) {
-    // Converter a string da tabela para um objeto Date
-    const partes = dataHoraString.split(' ');
-    const dataPartes = partes[0].split('/');
-    const horaPartes = partes[1].split(':');
+// Função para criar objeto Date a partir da string no formato "dd/mm/yyyy hh:mm:ss"
+function criarDateObj(dataHoraString) {
+    const [dataPartes, horaPartes] = dataHoraString.split(' ').map(part => part.split(/[/:]/));
     
-    const dataObj = new Date(
-        dataPartes[2], // ano
-        dataPartes[1] - 1, // mês (0-11)
-        dataPartes[0], // dia
-        horaPartes[0], // hora
-        horaPartes[1], // minuto
-        horaPartes[2] || 0 // segundo
+    return new Date(
+        parseInt(dataPartes[2]), // ano
+        parseInt(dataPartes[1]) - 1, // mês (0-11)
+        parseInt(dataPartes[0]), // dia
+        parseInt(horaPartes[0]), // hora
+        parseInt(horaPartes[1]), // minuto
+        parseInt(horaPartes[2]) || 0 // segundo
     );
+}
+
+// Função para calcular apenas o tempo decorrido
+function calcularTempoDecorrido(dataHoraString) {
+    const dataObj = criarDateObj(dataHoraString);
+    const diffMs = new Date() - dataObj;
+    const totalSegundos = Math.floor(diffMs / 1000);
     
-    // Calcular diferença em segundos
-    const diffSegundos = Math.floor((new Date() - dataObj) / 1000);
-    
-    // Converter para horas, minutos, segundos
-    const horas = Math.floor(diffSegundos / 3600);
-    const minutos = Math.floor((diffSegundos % 3600) / 60);
-    const segundos = diffSegundos % 60;
-    
-    // Formatar para HH:MM:SS
+    return {
+        totalSegundos: totalSegundos,
+        totalMinutos: Math.floor(totalSegundos / 60),
+        horas: Math.floor(totalSegundos / 3600),
+        minutos: Math.floor((totalSegundos % 3600) / 60),
+        segundos: totalSegundos % 60,
+        diffMs: diffMs
+    };
+}
+
+// Função para formatar o tempo em HH:MM
+function formatarTempo({ horas, minutos, segundos }) {
     return [
         horas.toString().padStart(2, '0'),
         minutos.toString().padStart(2, '0'),
@@ -67,14 +74,52 @@ function formatarTempoDecorrido(dataHoraString) {
     ].join(':');
 }
 
-// Função para atualizar todos os tempos na tabela
+// Função para avaliar status com base na classificação (usa minutos)
+function avaliarStatusClassificacao(tempoDecorrido, classificacao) {
+    const classificacaoObj = classificacao_tempo.find(x => x.nome === classificacao.toUpperCase());
+    const totalSegundos = tempoDecorrido.totalSegundos;
+    const tempoMaximoSegundos = (classificacaoObj?.tempo_maximo_minutos ?? 240) * 60;
+    const porcentagem = tempoMaximoSegundos > 0 
+        ? Math.min((totalSegundos / tempoMaximoSegundos) * 100, 100) 
+        : 100;
+
+    return {
+        porcentagem: Math.round(porcentagem),
+        estaAtrasado: totalSegundos > tempoMaximoSegundos,
+        tempoMaximoSegundos,
+        tempoDecorridoFormatado: formatarTempo(tempoDecorrido)
+    };
+}
+
+// Função principal para atualizar a tabela
 function atualizarTemposDeEspera() {
-    $('#AtendimentoTable tbody tr').each(function() {
-        const timestamp = $(this).data('timestamp');
-        if (timestamp) {
-            const tempoFormatado = formatarTempoDecorrido(timestamp);
-            $(this).find('.tempo-espera').text(tempoFormatado);
-        }
+    $('tbody tr').each(function() {
+        const $linha = $(this);
+        const timestamp = $linha.data('timestamp');
+        const classificacao = $linha.data('classificacao');
+
+        if (!timestamp) return;
+
+        const tempoDecorrido = calcularTempoDecorrido(timestamp);
+        $linha.find('.tempo-espera').text(formatarTempo(tempoDecorrido));
+
+        // if (classificacao) {
+            const status = avaliarStatusClassificacao(tempoDecorrido, classificacao);
+            const $progresso = $linha.find('.progress-bar');
+            
+            // Atualiza apenas a largura e cor da barra
+            $progresso.css('width', `${status.porcentagem}%`)
+                     .removeClass('bg-success bg-warning bg-danger')
+                     .addClass(status.porcentagem >= 100 ? 'bg-danger' : 
+                              status.porcentagem >= 50 ? 'bg-warning' : 'bg-success');
+            
+            // Opcional: atualiza cor do texto para contraste
+            if (status.porcentagem > 50) {
+                $linha.find('.progress-text').addClass('text-white');
+            } else {
+                $linha.find('.progress-text').removeClass('text-white');
+            }
+        // }
     });
 }
 

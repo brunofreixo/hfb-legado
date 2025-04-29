@@ -38,3 +38,44 @@
 2025-04-17 15:43:36,260 - INFO - 127.0.0.1:53086 - "POST /imprimir HTTP/1.1" 200
 2025-04-17 15:45:57,333 - INFO - Senha 001 impressa para Recepcao
 2025-04-17 15:45:57,334 - INFO - 127.0.0.1:53210 - "POST /imprimir HTTP/1.1" 200
+2025-04-25 15:56:14,502 - INFO - Started server process [22620]
+2025-04-25 15:56:14,502 - INFO - Waiting for application startup.
+2025-04-25 15:56:14,503 - INFO - Application startup complete.
+2025-04-25 15:56:14,503 - INFO - Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2025-04-25 15:56:28,661 - INFO - 127.0.0.1:58457 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-25 15:56:29,771 - INFO - Senha 005 impressa para Recepcao
+2025-04-25 15:56:29,772 - INFO - 127.0.0.1:58457 - "POST /imprimir HTTP/1.1" 200
+2025-04-25 15:56:41,483 - INFO - Senha 006 impressa para Recepcao
+2025-04-25 15:56:41,484 - INFO - 127.0.0.1:58459 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:10:26,330 - INFO - 127.0.0.1:56634 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-28 16:10:27,325 - INFO - Senha 017 impressa para Recepcao
+2025-04-28 16:10:27,329 - INFO - 127.0.0.1:56634 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:10:37,129 - INFO - Senha 018 impressa para Recepcao
+2025-04-28 16:10:37,130 - INFO - 127.0.0.1:56636 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:15:19,189 - INFO - Senha 019 impressa para Recepcao
+2025-04-28 16:15:19,190 - INFO - 127.0.0.1:56940 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:33:59,283 - INFO - 127.0.0.1:58014 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-28 16:34:00,199 - INFO - Senha 020 impressa para Recepcao
+2025-04-28 16:34:00,200 - INFO - 127.0.0.1:58014 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:34:16,255 - INFO - Senha RA impressa para Recepcao
+2025-04-28 16:34:16,256 - INFO - 127.0.0.1:58016 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:34:50,039 - INFO - Senha RA impressa para Recepcao
+2025-04-28 16:34:50,040 - INFO - 127.0.0.1:58017 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:40:24,179 - INFO - Senha RA-026 impressa para Recepcao
+2025-04-28 16:40:24,181 - INFO - 127.0.0.1:58524 - "POST /imprimir HTTP/1.1" 200
+2025-04-28 16:40:34,404 - INFO - Senha RA-027 impressa para Recepcao
+2025-04-28 16:40:34,405 - INFO - 127.0.0.1:58525 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:21:56,411 - INFO - 127.0.0.1:51045 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-29 10:21:57,418 - INFO - Senha RA-001 impressa para Recepcao
+2025-04-29 10:21:57,421 - INFO - 127.0.0.1:51045 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:22:09,542 - INFO - Senha RA-002 impressa para Recepcao
+2025-04-29 10:22:09,543 - INFO - 127.0.0.1:51048 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:28:28,930 - INFO - Senha REP-003 impressa para Recepcao
+2025-04-29 10:28:28,931 - INFO - 127.0.0.1:51477 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:31:28,591 - INFO - Senha REA-004 impressa para Recepcao
+2025-04-29 10:31:28,592 - INFO - 127.0.0.1:51680 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:34:35,180 - INFO - 127.0.0.1:51920 - "OPTIONS /imprimir HTTP/1.1" 200
+2025-04-29 10:34:36,049 - INFO - Senha REA-005 impressa para Recepcao
+2025-04-29 10:34:36,051 - INFO - 127.0.0.1:51920 - "POST /imprimir HTTP/1.1" 200
+2025-04-29 10:35:07,518 - INFO - Senha REA-006 impressa para Recepcao
+2025-04-29 10:35:07,519 - INFO - 127.0.0.1:51922 - "POST /imprimir HTTP/1.1" 200
