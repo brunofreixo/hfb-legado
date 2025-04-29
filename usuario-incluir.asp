@@ -85,32 +85,29 @@
                   <div class="col-md-6">
                     <div class="form-group">
                       <label for="nome">NOME</label>
-                      <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required/>
+                      <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required oninput="formatarNome(this)" />
                     </div>
-                  </div>
-              
+                  </div>             
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="cpf">CPF</label>
                       <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" required/>
                     </div>
-                  </div>
-                  
+                  </div>               
                   <div class="col-md-2">
-                    <div class="form-group">
-                      <label for="coren">COREN</label>
-                      <input id="coren" type="text" class="rcbfocus form-control" placeholder="Digite COREN" name="coren" oninput="formatarCOREN(this)" />
+                   <div class="form-group">
+                     <label for="coren">COREN</label>
+                      <input id="coren"type="text" class="rcbfocus form-control" placeholder="Digite seu COREN" name="coren" oninput="formatarCOREN(this)"/>                      
                     </div>
                   </div>
                   <!-- Campo CRM -->
                   <div class="col-md-2">
                     <div class="form-group">
-                      <label for="crm">CRM</label>
-                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite CRM" name="crm" oninput="formatarCRM(this)" />
+                     <label for="crm">CRM</label>
+                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite seu CRM" name="crm"oninput="formatarCRM(this)"/>
                     </div>
                   </div>
-                </div>
-                
+                </div>               
                 <div class="row">
                   <!-- Campo USUÁRIO -->
                   <div class="col-md-4">
@@ -183,8 +180,6 @@
   <aside class="control-sidebar control-sidebar-dark"></aside>
  
 </div>
-
-
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
@@ -213,6 +208,10 @@
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->
+
+<small id="erroCOREN" class="text-danger"></small>
+<small id="erroCRM" class="text-danger"></small>
+
 <script>
   $(function () {
     //Initialize Select2 Elements
@@ -226,6 +225,15 @@
   })
 
 </script>
+
+<script>
+function formatarNome(campo) {
+  campo.value = campo.value
+    .toUpperCase()            
+    .replace(/[^A-Z0-9 ]/g, ""); 
+}
+</script>
+
 <script>
   function formatarCPF(campo) {
     // Remove todos os caracteres não numéricos
@@ -256,94 +264,84 @@
     }
 }
 </script>
-<script>
-  function formatarCOREN(campo) {
-      // Remove todos os caracteres não alfanuméricos
-      let coren = campo.value.replace(/[^a-zA-Z0-9]/g, "");
-
-      // Verifica se há pelo menos 2 letras no início (UF)
-      if (coren.length > 2) {
-          coren = coren.substring(0, 2).toUpperCase() + "-" + coren.substring(2);
-      }
-
-      // Verifica se há pelo menos 6 números após a UF
-      if (coren.length > 9) {
-          coren = coren.substring(0, 9) + "-" + coren.substring(9);
-      }
-
-      // Limita o tamanho máximo para UF-999999-CAT (2 + 1 + 6 + 1 + 3 = 13 caracteres)
-      if (coren.length > 13) {
-          coren = coren.substring(0, 13);
-      }
-
-      // Atualiza o valor do campo
-      campo.value = coren;
-
-      // Validação: COREN deve ter exatamente 13 caracteres
-      if (coren.length === 13) {
-          document.getElementById("erroCOREN").textContent = ""; // Limpa erro
-      } else {
-          document.getElementById("erroCOREN").textContent = "COREN inválido. Formato: UF-123456-CAT";
-      }
-  }
-</script>
 
 <script>
-  function formatarCOREN(campo) {
-      // Remove caracteres não alfanuméricos
-      let coren = campo.value.replace(/[^a-zA-Z0-9]/g, "");
 
-      // Garante que os dois primeiros caracteres sejam letras (UF)
-      let uf = coren.substring(0, 2).toUpperCase().replace(/[^A-Z]/g, "");
+function formatarCOREN(campo) {
+    let coren = campo.value.replace(/[^a-zA-Z0-9]/g, "");
 
-      // Garante que a parte numérica tenha no máximo 6 dígitos
-      let numero = coren.substring(2).replace(/\D/g, "").substring(0, 6);
+    let uf = coren.substring(0, 2).toUpperCase().replace(/[^A-Z]/g, "");
+    let numero = coren.substring(2).replace(/\D/g, "").substring(0, 6);
+    let categoria = coren.substring(8).toUpperCase().replace(/[^A-Z]/g, "").substring(0, 3);
 
-      // Garante que os últimos caracteres sejam letras (categoria)
-      let categoria = coren.substring(8).toUpperCase().replace(/[^A-Z]/g, "").substring(0, 3);
+    let corenFormatado = uf;
+    if (numero.length > 0) corenFormatado += "-" + numero;
+    if (categoria.length > 0) corenFormatado += "-" + categoria;
 
-      // Monta a string formatada
-      let corenFormatado = uf;
-      if (numero.length > 0) corenFormatado += "-" + numero;
-      if (categoria.length > 0) corenFormatado += "-" + categoria;
+    campo.value = corenFormatado;
 
-      // Atualiza o valor do campo
-      campo.value = corenFormatado;
+    validarCOREN(corenFormatado);
+}
 
-      // Validação: COREN deve ter exatamente o formato esperado (UF-123456-CAT)
-      if (corenFormatado.length === 13) {
-          document.getElementById("erroCOREN").textContent = ""; // Limpa erro
-      } else {
-          document.getElementById("erroCOREN").textContent = "COREN inválido. Formato: UF-123456-CAT";
-      }
-  }
+function formatarCRM(campo) {
+    let crm = campo.value.replace(/[^a-zA-Z0-9]/g, "");
+
+    let numero = crm.substring(0, 6).replace(/\D/g, "");
+    let uf = crm.substring(6, 8).toUpperCase().replace(/[^A-Z]/g, "");
+
+    let crmFormatado = numero;
+    if (uf.length > 0) crmFormatado += "-" + uf;
+
+    campo.value = crmFormatado;
+
+    validarCRM(crmFormatado);
+}
+
+function validarCOREN(corenFormatado) {
+    const erro = document.getElementById("erroCOREN");
+    const crm = document.getElementById("crm");
+    const crmLabel = document.getElementById("labelCRM");
+
+    if (corenFormatado.length === 13) {
+        erro.textContent = "";
+        crm.value = "";
+        crm.disabled = true;
+        crmLabel.style.opacity = "0.5";
+    } else {
+        erro.textContent = "";
+        crm.disabled = false;
+        crmLabel.style.opacity = "1";
+      
+        if (corenFormatado.trim() === "") {
+            crm.value = "";
+        }
+    }
+}
+
+function validarCRM(crmFormatado) {
+    const erro = document.getElementById("erroCRM");
+    const coren = document.getElementById("coren");
+    const corenLabel = document.getElementById("labelCOREN");
+
+    const numero = crmFormatado.split("-")[0];
+    const uf = crmFormatado.split("-")[1];
+
+    if (numero.length >= 4 && numero.length <= 6 && uf && uf.length === 2) {
+        erro.textContent = "";
+        coren.value = "";
+        coren.disabled = true;
+        corenLabel.style.opacity = "0.5";
+    } else {
+        erro.textContent = "";
+        coren.disabled = false;
+        corenLabel.style.opacity = "1";
+
+        if (crmFormatado.trim() === "") {
+            coren.value = "";
+        }
+    }
+}
 </script>
-
-<script>
-  function formatarCRM(campo) {
-      // Remove todos os caracteres não alfanuméricos
-      let crm = campo.value.replace(/[^a-zA-Z0-9]/g, "");
-
-      // Separa a parte numérica (até 6 dígitos) e a UF (2 letras)
-      let numero = crm.substring(0, 6).replace(/\D/g, ""); // Apenas números
-      let uf = crm.substring(6, 8).toUpperCase().replace(/[^A-Z]/g, ""); // Apenas letras
-
-      // Monta o CRM formatado
-      let crmFormatado = numero;
-      if (uf.length > 0) crmFormatado += "-" + uf;
-
-      // Atualiza o valor do campo
-      campo.value = crmFormatado;
-
-      // Validação: CRM deve ter de 4 a 6 dígitos + UF
-      if (numero.length >= 4 && numero.length <= 6 && uf.length === 2) {
-          document.getElementById("erroCRM").textContent = ""; // Limpa erro
-      } else {
-          document.getElementById("erroCRM").textContent = "CRM inválido. Formato: 123456-UF";
-      }
-  }
-</script>
-
 <%
 fecha_conexao()
 %>
