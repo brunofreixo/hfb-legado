@@ -107,7 +107,7 @@ function lancarLeito()
                   <div class="col-md-3">
                     <label>STATUS</label>
                     <select type="text" class="rcbfocus form-control" id="status"  name="status" required > 
-                      <option>-- Selecione o Status --</option>
+                      <option value="">-- Selecione o Status --</option>
                       <option>LIVRE</option>
                       <option>OCUPADO</option>
                       <option>RESERVADO</option>

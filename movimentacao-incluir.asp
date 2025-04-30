@@ -34,7 +34,6 @@
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
 
 			document.form.action = "movimentacao-incluir-grava.asp";
-			document.form.submit();
 		}
       else
         return false;
@@ -62,6 +61,15 @@ if paciente = "" then
 		paciente = 0
 	end if
 end if
+
+
+sqlstmt = "SELECT codigo from movimentacoes where cod_paciente = " & paciente & " and (data_fim='' or data_fim is null)"
+set rsquery = conn.execute(sqlstmt) 
+
+if not rsquery.eof then
+       showAlertAndGoTo "Já existe um boletim em aberto para essa pessoa ", "movimentacao-incluir.asp"
+end if
+
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
 	data_entrada = wDataAtual
@@ -281,7 +289,7 @@ classificacao = request.form("classificacao")
 								<!-- Peso -->
 								<div class="col-md-2">
 									<label>Peso (kg)</label>
-									<input type="text" class="form-control" name="peso" id="peso" oninput="formatarPESO(this)" placeholder="Ex: 70.5">
+									<input type="text" class="form-control" name="peso" id="peso"  placeholder="Ex: 70.5">
 								</div>
 							
 								<!-- Altura -->
@@ -443,22 +451,17 @@ classificacao = request.form("classificacao")
 				%>
 				
 			</div>
-			<!-- /.container-fluid -->
 		</section>
 	</form>
-	<!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
 
 <!--#INCLUDE file="footer.asp" -->
 
-	<!-- Control Sidebar -->
-	<aside class="control-sidebar control-sidebar-dark">
-		<!-- Control sidebar content goes here -->
-	</aside>
-	<!-- /.control-sidebar -->
+	
+	<aside class="control-sidebar control-sidebar-dark"></aside>
+	
 </div>
-<!-- ./wrapper -->
+
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -513,15 +516,7 @@ $( "#datafim" ).datepicker();
     });
 </script>
 <script>
-function formatarPESO(campo) {
-    let peso = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
-    
-    if (peso.length > 3) {
-        peso = peso.substring(0,3);
-    }
-    
-    campo.value = peso;
-}
+
 
 function formatarALTURA(campo) {
     let altura = campo.value.replace(/[^\d]/g, ""); // Remove tudo que não for número
@@ -532,8 +527,7 @@ function formatarALTURA(campo) {
     
     campo.value = altura;
 }
-</script>
-<script>
+
 	document.addEventListener("DOMContentLoaded", function () {
     // Seleciona a div pelo ID
     const dataNascimentoElemento = document.getElementById("datanasc");

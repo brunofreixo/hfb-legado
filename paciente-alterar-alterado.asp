@@ -65,7 +65,7 @@ set rsquery = conn.execute(sqlstmt)
 If Err.Number <> 0 Then
     Response.Write "Erro: " & Err.Description
 Else
-    showAlertAndGoTo "Alterado com sucesso!", "paciente-alterar.asp?pid=" & codigo
+    showAlertAndGoTo "Alterado com sucesso!", "paciente.asp"
 End If
 
 fecha_conexao()

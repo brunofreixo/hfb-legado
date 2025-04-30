@@ -1,33 +1,380 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento.asp" -->
+
+<%
+    ' =============================================
+    ' MÓDULO PRINCIPAL - CARREGAMENTO DE ATENDIMENTOS
+    ' =============================================
+
+    ' Obter filas do parâmetro e remover espaços
+    Dim filasParametro, arrayDeFilas
+    filasParametro = Request.QueryString("filas")
+    arrayDeFilas = Split(Replace(filasParametro, " ", ""), ",")
+
+    ' Carregar atendimentos ativos das filas especificadas
+    Dim colecaoAtendimentosAtivos
+    colecaoAtendimentosAtivos = ObterAtendimentosChamados(arrayDeFilas)
+
+    ' Identificar última senha chamada (mais recente)
+    Dim ultimaSenha
+    Set ultimaSenha = IdentificarUltimaSenhaChamada(colecaoAtendimentosAtivos)
+
+    ' =============================================
+    ' FUNÇÕES PRINCIPAIS
+    ' =============================================
+
+    Function ObterAtendimentosChamados(listaDeFilas)
+        On Error Resume Next
+        
+        ' Inicializar array de resultados vazio (13 campos x 0 registros)
+        Dim atendimentosConsolidados()
+        ReDim atendimentosConsolidados(12, -1)
+        
+        Dim filaAtual, atendimentosDaFila, indiceAtendimento
+        Dim totalAtendimentosNaFila, totalAtendimentosConsolidados
+        
+        For Each filaAtual In listaDeFilas
+            If EhNumeroValido(filaAtual) Then
+                atendimentosDaFila = BuscarAtendimentosPorFila(filaAtual)
+                
+
+                If ArrayContemDados(atendimentosDaFila) Then
+                    ' Verificar estrutura do array retornado
+                    If ArrayPossuiEstruturaCorreta(atendimentosDaFila, 12) Then
+                        totalAtendimentosNaFila = UBound(atendimentosDaFila, 2)
+                        totalAtendimentosConsolidados = UBound(atendimentosConsolidados, 2) + 1
+                        
+                        ' Redimensionar array de resultados
+                        ReDim Preserve atendimentosConsolidados(12, totalAtendimentosConsolidados + totalAtendimentosNaFila)
+                        
+                        ' Copiar dados com segurança
+                        For indiceAtendimento = 0 To totalAtendimentosNaFila
+                            CopiarDadosAtendimento atendimentosDaFila, indiceAtendimento, _
+                                                atendimentosConsolidados, totalAtendimentosConsolidados + indiceAtendimento
+                        Next
+                    End If
+                End If
+            End If
+        Next
+        
+        ' Retornar array consolidado ou vazio em caso de erro
+        If TratarErro("ObterAtendimentosChamados") Or Not ArrayContemDados(atendimentosConsolidados) Then
+            ObterAtendimentosChamados = Array()
+        Else
+            ObterAtendimentosChamados = atendimentosConsolidados
+        End If
+    End Function
+
+    Function IdentificarUltimaSenhaChamada(atendimentos)
+        Dim ultimaSenha
+        Set ultimaSenha = Server.CreateObject("Scripting.Dictionary")
+        
+        If Not ArrayContemDados(atendimentos) Then
+            ' Preencher com valores padrão quando não há dados
+            ultimaSenha.Add "codigo", ""
+            ultimaSenha.Add "nome", ""
+            ultimaSenha.Add "data", ""
+            ultimaSenha.Add "hora", ""
+            ultimaSenha.Add "local", ""
+            ultimaSenha.Add "classificacao", ""
+            ultimaSenha.Add "numeroSenha", ""
+            ultimaSenha.Add "corClassificacao", "transparent"
+            
+            Set IdentificarUltimaSenhaChamada = ultimaSenha
+            Exit Function
+        End If
+        
+        ' Ordenar atendimentos por data/hora decrescente
+        Dim atendimentosOrdenados
+        atendimentosOrdenados = OrdenarAtendimentosPorData(atendimentos)
+        
+        ' Verificar novamente se há dados após ordenação
+        If Not ArrayContemDados(atendimentosOrdenados) Then
+            ' Preencher com valores padrão quando não há dados
+            ultimaSenha.Add "codigo", ""
+            ultimaSenha.Add "nome", ""
+            ultimaSenha.Add "data", ""
+            ultimaSenha.Add "hora", ""
+            ultimaSenha.Add "local", ""
+            ultimaSenha.Add "classificacao", ""
+            ultimaSenha.Add "numeroSenha", ""
+            ultimaSenha.Add "corClassificacao", "transparent"
+        Else
+            ' Preencher dados da última senha
+            ultimaSenha.Add "codigo", atendimentosOrdenados(0, 0)
+            ultimaSenha.Add "nome", atendimentosOrdenados(7, 0)
+            ultimaSenha.Add "data", FormatDate(atendimentosOrdenados(3, 0))
+            ultimaSenha.Add "hora", FormatTime(atendimentosOrdenados(4, 0))
+            ultimaSenha.Add "local", atendimentosOrdenados(9, 0)
+            ultimaSenha.Add "classificacao", atendimentosOrdenados(11, 0)
+            ultimaSenha.Add "numeroSenha", ExtrairNumeroSenha(atendimentosOrdenados(7, 0))
+            ultimaSenha.Add "corClassificacao", ObterCorPorClassificacao(atendimentosOrdenados(11, 0))
+        End If
+        
+        Set IdentificarUltimaSenhaChamada = ultimaSenha
+    End Function
+
+    ' =============================================
+    ' FUNÇÕES DE UTILITÁRIOS
+    ' =============================================
+
+    Function BuscarAtendimentosPorFila(codigoFila)
+        On Error Resume Next
+        BuscarAtendimentosPorFila = Listar_atendimentos_Chamados_E_Andamento_Por_Fila(codigoFila)
+        TratarErro "BuscarAtendimentosPorFila"
+    End Function
+
+    Function OrdenarAtendimentosPorData(atendimentos)
+        If Not ArrayContemDados(atendimentos) Then
+            OrdenarAtendimentosPorData = atendimentos
+            Exit Function
+        End If
+        
+        Dim i, j
+        For i = 0 To UBound(atendimentos, 2) - 1
+            For j = i + 1 To UBound(atendimentos, 2)
+                If CompararDatasAtendimentos(atendimentos, i, j) > 0 Then
+                    TrocarPosicoesAtendimentos atendimentos, i, j
+                End If
+            Next
+        Next
+        
+        OrdenarAtendimentosPorData = atendimentos
+    End Function
+
+    Function CompararDatasAtendimentos(atendimentos, indice1, indice2)
+        Dim dataHora1, dataHora2
+        dataHora1 = ObterDataHoraCompleta(atendimentos, indice1)
+        dataHora2 = ObterDataHoraCompleta(atendimentos, indice2)
+        
+        If dataHora1 > dataHora2 Then
+            CompararDatasAtendimentos = -1 ' Primeiro é mais recente
+        ElseIf dataHora1 < dataHora2 Then
+            CompararDatasAtendimentos = 1 ' Segundo é mais recente
+        Else
+            CompararDatasAtendimentos = 0 ' Mesma data/hora
+        End If
+    End Function
+
+    Function ObterDataHoraCompleta(atendimentos, indice)
+        Dim data, hora
+        data = SafeString(atendimentos(3, indice))
+        hora = SafeString(atendimentos(4, indice))
+        
+        On Error Resume Next
+        ObterDataHoraCompleta = CDate(data & " " & hora)
+        If Err.Number <> 0 Then
+            ObterDataHoraCompleta = CDate("01/01/1900 00:00:00")
+            Err.Clear
+        End If
+        On Error GoTo 0
+    End Function
+
+    Sub TrocarPosicoesAtendimentos(arr, indice1, indice2)
+        Dim temp(12)
+        Dim campo
+        For campo = 0 To 12
+            temp(campo) = arr(campo, indice1)
+            arr(campo, indice1) = arr(campo, indice2)
+            arr(campo, indice2) = temp(campo)
+        Next
+    End Sub
+
+    Sub CopiarDadosAtendimento(origem, indiceOrigem, destino, indiceDestino)
+        Dim campo
+        For campo = 0 To 12
+            If campo <= UBound(origem, 1) Then
+                destino(campo, indiceDestino) = origem(campo, indiceOrigem)
+            Else
+                destino(campo, indiceDestino) = ""
+            End If
+        Next
+    End Sub
+
+    ' =============================================
+    ' FUNÇÕES DE VALIDAÇÃO E SEGURANÇA
+    ' =============================================
+
+    Function EhNumeroValido(valor)
+        On Error Resume Next
+        EhNumeroValido = IsNumeric(valor) And Len(Trim(valor)) > 0
+    End Function
+
+    Function ArrayContemDados(arr)
+        On Error Resume Next
+        If Not IsArray(arr) Then
+            ArrayContemDados = False
+            Exit Function
+        End If
+        
+        ' Verifica se o array tem pelo menos uma dimensão e pelo menos um elemento
+        Dim hasElements
+        hasElements = (UBound(arr, 1) >= 0)
+        If Err.Number <> 0 Then
+            hasElements = False
+            Err.Clear
+        End If
+        
+        ' Para arrays multidimensionais, verifica a segunda dimensão
+        Dim hasRows
+        On Error Resume Next
+        hasRows = (UBound(arr, 2) >= 0)
+        If Err.Number <> 0 Then
+            hasRows = hasElements ' Se não tem segunda dimensão, usa o resultado da primeira
+            Err.Clear
+        End If
+        
+        ArrayContemDados = hasElements And hasRows
+        On Error GoTo 0
+    End Function
+
+    Function ArrayPossuiEstruturaCorreta(arr, numeroCamposEsperados)
+        On Error Resume Next
+        ArrayPossuiEstruturaCorreta = UBound(arr, 1) >= numeroCamposEsperados And UBound(arr, 2) >= 0
+        If Err.Number <> 0 Then
+            ArrayPossuiEstruturaCorreta = False
+            Err.Clear
+        End If
+        On Error GoTo 0
+    End Function
+
+    Function TratarErro(origem)
+        If Err.Number <> 0 Then
+            Response.Write "<div class='error'>Erro em " & origem & ": " & Err.Description & "</div>"
+            TratarErro = True
+            Err.Clear
+        Else
+            TratarErro = False
+        End If
+    End Function
+
+    ' =============================================
+    ' FUNÇÕES DE FORMATAÇÃO
+    ' =============================================
+
+    Function FormatDateTime(data, hora)
+        On Error Resume Next
+        FormatDateTime = Format(CDate(data & " " & hora), "dd/mm/yyyy HH:mm:ss")
+        If Err.Number <> 0 Then FormatDateTime = "Data inválida"
+    End Function
+
+    Function FormatDate(data)
+        On Error Resume Next
+        FormatDate = Format(CDate(data), "dd/mm/yyyy")
+        If Err.Number <> 0 Then FormatDate = "Data inválida"
+    End Function
+
+    Function FormatTime(hora)
+        On Error Resume Next
+        FormatTime = Format(CDate(hora), "HH:mm:ss")
+        If Err.Number <> 0 Then FormatTime = "Hora inválida"
+    End Function
+
+    Function ExtrairNumeroSenha(nomeSenha)
+        If InStr(nomeSenha, "-") > 0 Then
+            ExtrairNumeroSenha = Split(nomeSenha, "-")(1)
+        Else
+            ExtrairNumeroSenha = nomeSenha
+        End If
+    End Function
+
+    Function ObterCorPorClassificacao(classificacao)
+        If IsEmpty(classificacao) Or classificacao = "" Then
+            ObterCorPorClassificacao = "transparent"
+        Else
+            Select Case UCase(classificacao)
+                Case "VERMELHO": ObterCorPorClassificacao = "#ff4444"
+                Case "LARANJA":  ObterCorPorClassificacao = "#ff9933"
+                Case "AMARELO":  ObterCorPorClassificacao = "#ffcc00"
+                Case "VERDE":    ObterCorPorClassificacao = "#00c851"
+                Case "AZUL":     ObterCorPorClassificacao = "#33b5e5"
+                Case Else:       ObterCorPorClassificacao = "transparent"
+            End Select
+        End If
+    End Function
+
+    Function SafeString(valor)
+        If IsNull(valor) Or IsEmpty(valor) Then
+            SafeString = ""
+        Else
+            SafeString = CStr(valor)
+        End If
+    End Function
+
+    Function EscapeParaJavaScript(texto)
+        If IsNull(texto) Then
+            EscapeParaJavaScript = ""
+        Else
+            EscapeParaJavaScript = Replace(Replace(Replace(Replace(Replace(texto, "\", "\\"), """", "\"""), vbCr, "\r"), vbLf, "\n"), vbTab, "\t")
+        End If
+    End Function
+%>
+
+<%
+    ' Declaração das variáveis para os valores
+    Dim ultimaSenhaNomeJS, ultimaSenhaLocalJS, ultimaSenhaClassificacaoJS
+
+    ' Processamento para nome
+    If Not ultimaSenha Is Nothing Then
+        If ultimaSenha.Exists("nome") Then
+            ultimaSenhaNomeJS = EscapeParaJavaScript(ultimaSenha("nome"))
+        Else
+            ultimaSenhaNomeJS = ""
+        End If
+    Else
+        ultimaSenhaNomeJS = ""
+    End If
+
+    ' Processamento para local
+    If Not ultimaSenha Is Nothing Then
+        If ultimaSenha.Exists("local") Then
+            ultimaSenhaLocalJS = EscapeParaJavaScript(ultimaSenha("local"))
+        Else
+            ultimaSenhaLocalJS = ""
+        End If
+    Else
+        ultimaSenhaLocalJS = ""
+    End If
+
+    ' Processamento para classificação
+    If Not ultimaSenha Is Nothing Then
+        If ultimaSenha.Exists("classificacao") Then
+            ultimaSenhaClassificacaoJS = EscapeParaJavaScript(ultimaSenha("classificacao"))
+        Else
+            ultimaSenhaClassificacaoJS = ""
+        End If
+    Else
+        ultimaSenhaClassificacaoJS = ""
+    End If
+%>
 
 <!DOCTYPE HTML>
 <html>
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>HFB WEB | Movimentação Incluir</title>
-
+        <title>HFB WEB | Painel de Senhas</title>
+        
+        <!-- Estilos -->
         <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
         <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-        <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-        <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-        <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-        <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-        <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
         <link rel="stylesheet" href="dist/css/adminlte.min.css">
         <link rel="stylesheet" href="dist/css/hfb.css">
         <link rel="stylesheet" href="dist/css/atendimento/atendimento-painel-senhas.css">
 
-
         <script language="JavaScript">
             const WebSocketUri = "<%= configData("WebSocketUri") %>";
+            const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+            
+            // Variáveis globais para os dados iniciais
+            var ultimaSenhaNome = "<%= ultimaSenhaNomeJS %>";
+            var ultimaSenhaLocal = "<%= ultimaSenhaLocalJS %>";
+            var ultimaSenhaClassificacao = "<%= ultimaSenhaClassificacaoJS %>";
         </script>
     </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
-
         <div class="main-container">
-            <!-- Área principal (75%) -->
             <div class="content-area">
                 <div class="logo-container">
                     <img src="dist/img/novalogo.png" alt="GHC" class="logo-ghc">
@@ -35,8 +382,26 @@
                 
                 <div class="senha-display">
                     <h1 class="instrucao">SENHA CHAMADA</h1>
-                    <div class="senha-atual" id="senhaAtual">---</div>
-                    <div class="local-atual" id="localAtual">Aguardando chamada</div>
+                    <div class="senha-atual-container">
+                        <div class="senha-atual" id="senhaAtual">
+                            <% If Not ultimaSenha Is Nothing And ultimaSenha.Exists("numeroSenha") Then %>
+                                <%= ultimaSenha("numeroSenha") %>
+                            <% Else %>
+                                ---
+                            <% End If %>
+                        </div>
+                        <div class="classificacao-badge" id="classificacaoBadge" 
+                            style="background-color:<%= ObterCorPorClassificacao(ultimaSenhaClassificacao) %>; 
+                            display:<% If ultimaSenhaClassificacao <> "" Then %>block<% Else %>none<% End If %>">
+                        </div>
+                    </div>
+                    <div class="local-atual" id="localAtual">
+                        <% If ultimaSenhaLocal <> "" Then %>
+                            <%= ultimaSenhaLocal %>
+                        <% Else %>
+                            Aguardando chamada
+                        <% End If %>
+                    </div>
                 </div>
                 
                 <div class="rodape">
@@ -44,63 +409,53 @@
                 </div>
             </div>
             
-            <!-- Barra lateral (25%) -->
             <div class="sidebar">
-                <!--#INCLUDE file="componente-relogio.asp" -->
                 <h3 class="mb-3">Últimas senhas chamadas:</h3>
                 <div class="senhas-recentes" id="senhasRecentes">
-                    <!-- Itens serão adicionados dinamicamente -->
+                    <% 
+                    ' Substituir atendimentosAtivos por colecaoAtendimentosAtivos
+                    If ArrayContemDados(colecaoAtendimentosAtivos) Then  
+                        Dim i, senhaNome, senhaHora, senhaLocal, senhaClassificacao
+                        For i = 0 To UBound(colecaoAtendimentosAtivos, 2)
+                            If i >= 10 Then Exit For ' Limitar a 10 itens
+                            ' Ajustar os índices conforme a estrutura do seu array
+                            ' (Verifique se os índices abaixo correspondem à estrutura real)
+                            senhaNome = colecaoAtendimentosAtivos(7, i)
+
+                            If IsNull(senhaNome) Or senhaNome = "" Then
+                                senhaNome = ExtrairNumeroSenha(colecaoAtendimentosAtivos(1, i))  ' Nome do paciente (índice 7)
+                            End If
+
+                            senhaHora = colecaoAtendimentosAtivos(4, i)  ' Hora (índice 4)
+                            senhaLocal = colecaoAtendimentosAtivos(9, i) ' Local (índice 9)
+                            senhaClassificacao = colecaoAtendimentosAtivos(11, i) ' Classificação (índice 11)
+                    %>
+                    <div class="senha-item <%= LCase(senhaClassificacao) %>">
+                        <div class="senha-header">
+                            <span class="senha-numero"><%= senhaNome %></span>
+                            <span class="senha-hora"><%= senhaHora %></span>
+                        </div>
+                        <div class="senha-local"><%= senhaLocal %></div>
+                        <% If senhaClassificacao <> "" Then %>
+                        <div class="senha-classificacao <%= LCase(senhaClassificacao) %>">
+                            <%= UCase(senhaClassificacao) %>
+                        </div>
+                        <% End If %>
+                    </div>
+                    <% 
+                        Next
+                    Else 
+                    %>
+                    <div class="alert alert-info">Nenhuma senha chamada recentemente</div>
+                    <% End If %>
                 </div>
             </div>
         </div>
 
-        <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+        <!-- Scripts -->
         <script src="plugins/jquery/jquery.min.js"></script>
         <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-        <script src="plugins/datatables/jquery.dataTables.min.js"></script>
-        <script src="plugins/datatables-fixedcolumns/js/dataTables.fixedColumns.min.js"></script>
-        <script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
-        <script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
-        <script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
-        <script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
-        <script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
-        <script src="plugins/jszip/jszip.min.js"></script>
-        <script src="plugins/pdfmake/pdfmake.min.js"></script>
-        <script src="plugins/pdfmake/vfs_fonts.js"></script>
-        <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
-        <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
-        <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
         <script src="dist/js/adminlte.min.js"></script>
-        <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
         <script src="dist/js/painel-senhas.js"></script>
-        <script>
-        /* Brazilian initialisation for the jQuery UI date picker plugin. */
-        /* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-        jQuery(function($){
-            $.datepicker.regional['pt-BR'] = {
-                closeText: 'Fechar',
-                prevText: '&#x3c;Anterior',
-                nextText: 'Pr&oacute;ximo&#x3e;',
-                currentText: 'Hoje',
-                monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-                'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-                monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-                'Jul','Ago','Set','Out','Nov','Dez'],
-                dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-                dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-                dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-                weekHeader: 'Sm',
-                dateFormat: 'dd/mm/yy',
-                firstDay: 0,
-                isRTL: false,
-                showMonthAfterYear: false,
-                yearSuffix: ''};
-            $.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-        });
-        $(function() {
-        $( "#dataini" ).datepicker();
-        $( "#datafim" ).datepicker();
-        });
-        </script>
     </body>
 </html>

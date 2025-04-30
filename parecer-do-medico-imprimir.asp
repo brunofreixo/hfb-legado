@@ -58,7 +58,7 @@ pega_data()
 codigo_parecer = Request.QueryString("pid")
 
 sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.prioridade,  U2.crm, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
-sqlstmt = sqlstmt & " , P.nome, M.boletim, P.cpf, P.prontuario, P.data_nasc "
+sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_parecer MP "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on MP.cod_movimentacao = M.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
@@ -78,7 +78,7 @@ Set rsquery = conn.Execute(sqlstmt)
 	<div class="informacoes">
 		<div class="row">
 			<div class="col-md-6">
-				<label><strong>Nome</strong></label> <%response.write rsquery("nome")%>
+				<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
 			</div>
 		   
 			<div class="col-md-3">
@@ -112,28 +112,6 @@ Set rsquery = conn.Execute(sqlstmt)
 		</div>
 
 		<hr>
-
-		<h4>Parecer Médico</h4>
-
-		<div class="informacoes">
-			<div class="row">
-				  <div class="col-md-6">
-					<label><strong>Nome:</strong></label> <%response.write rsquery("nomemedico")%>
-				</div>
-				  <div class="col-md-6">
-					<label><strong>CRM:</strong></label> <%response.write rsquery("crm")%>
-				</div>
-				<div class="col-md-6">
-					<label><strong>Especialidade:</strong></label> <%response.write rsquery("especialidade")%>
-				</div>
-				   <div class="col-md-6">
-					<label><strong>Prioridade:</strong></label> <%response.write rsquery("prioridade")%>
-				</div>
-				<div class="col-md-6">
-					<label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>
-				</div>
-			</div>
-		</div>
 
 		<div class="observacao">
 			<label><strong>Observação:</strong></label>
@@ -197,13 +175,34 @@ Set rsquery = conn.Execute(sqlstmt)
 
 		<hr>
 
-		
-		<div >
-			<label><strong>justificativa do parecer:</strong></label><br>
-			<%response.write rsquery("justificativa")%>
-		
-		</div>
+		<h4>Parecer Médico</h4>
 
+		<div class="informacoes">
+			<div class="row">
+				  <div class="col-md-6">
+					<label><strong>Usuario:</strong></label> <%response.write rsquery("nome")%>
+				</div>
+				  <div class="col-md-6">
+					<label><strong>CRM:</strong></label> <%response.write rsquery("crm")%>
+				</div>
+				<div class="col-md-6">
+					<label><strong>Especialidade:</strong></label> <%response.write rsquery("especialidade")%>
+				</div>
+				   <div class="col-md-6">
+					<label><strong>Prioridade:</strong></label> <%response.write rsquery("prioridade")%>
+				</div>
+				<div class="col-md-6">
+					<label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>
+				</div>
+			</div>
+				<label><strong>Justificativa:</strong></label><br>
+			<div class="row">
+				<div  class="col-md-12">
+					<%response.write rsquery("justificativa")%>
+				</div>
+			</div>
+		</div>
+		
 
 	</div>
 

@@ -62,6 +62,44 @@ Function Fila_Metadados_List_All()
 End Function
 
 ' ------------------------------------------
+' Método: Filas_Destino_Fila_Atual
+' Responsabilidade: Retorna todas as filas destino da "fila_atual"
+' Retorno: Array de dados
+' ------------------------------------------
+Function Filas_Destino_Fila_Atual(fila_atual)
+    On Error Resume Next
+    CarregarDB()
+    Abre_conexao()
+    
+    Dim sql, rs, result
+    sql = "SELECT f.* " & _
+          "FROM " & atendimento_fila_metadados_table_name & " f " & _
+          "WHERE FIND_IN_SET(f.codigo, ( " & _
+          "SELECT filas_destino " & _
+          "FROM atendimento_fila_metadados " & _
+          "WHERE codigo = " & fila_atual & " )) > 0 " 
+    
+    Set rs = conn.Execute(sql)
+    
+    If Err.Number <> 0 Then
+        Response.Write "Erro ao listar filas: " & Err.Description
+        Filas_Destino_Fila_Atual = Array()
+    ElseIf Not rs.EOF Then
+        result = rs.GetRows()
+        Filas_Destino_Fila_Atual = result
+    Else
+        Filas_Destino_Fila_Atual = Array()
+    End If
+    
+    If IsObject(rs) Then
+        rs.Close
+        Set rs = Nothing
+    End If
+    
+    fecha_conexao()
+End Function
+
+' ------------------------------------------
 ' Método: Fila_Metadados_Get_By_Codigo
 ' Responsabilidade: Retorna uma fila específica
 ' Retorno: Dictionary com os campos ou Nothing
@@ -175,24 +213,42 @@ Function Fila_Metadados_Update(codigo, dados)
     CarregarDB()
     Abre_conexao()
     
-    Dim sql, updates, key
+    Dim sql, updates, key, value
     updates = ""
     
     For Each key In dados.Keys
         If updates <> "" Then updates = updates & ", "
-        
-        If IsNull(dados(key)) Or Trim(dados(key)) = "" Then
+
+        value = dados(key)
+
+        ' Verifica valor nulo ou vazio
+        If IsNull(value) Or Trim(value) = "" Then
             updates = updates & key & " = NULL"
-        ElseIf IsNumeric(dados(key)) Then
-            updates = updates & key & " = " & dados(key)
+        ElseIf IsNumeric(value) And LCase(key) <> "filas_destino" Then
+            ' Trata números, exceto se for filas_destino
+            updates = updates & key & " = " & value
         Else
-            updates = updates & key & " = '" & Replace(dados(key), "'", "''") & "'"
+            ' Se for filas_destino, limpar e envolver em aspas
+            If LCase(key) = "filas_destino" Then
+                value = Replace(Trim(value), " ", "")
+                value = Replace(value, ",,", ",")
+                ' Remove vírgula final se houver
+                If Right(value, 1) = "," Then
+                    value = Left(value, Len(value) - 1)
+                End If
+            End If
+
+            ' Escapa aspas simples e envolve em aspas
+            updates = updates & key & " = '" & Replace(value, "'", "''") & "'"
         End If
     Next
     
     sql = "UPDATE " & atendimento_fila_metadados_table_name & " SET " & updates & " WHERE codigo = " & codigo
-    conn.Execute sql
     
+    Response.Write sql & "<br>"
+
+    conn.Execute sql
+
     If Err.Number <> 0 Then
         Response.Write "Erro ao atualizar fila: " & Err.Description
         Fila_Metadados_Update = False
@@ -202,6 +258,7 @@ Function Fila_Metadados_Update(codigo, dados)
     
     fecha_conexao()
 End Function
+
 
 ' ------------------------------------------
 ' Método: Fila_Metadados_Delete

@@ -59,17 +59,21 @@
             End If
         %>
 
-        <div class="content-wrapper">
-            <section class="content-header">
-                <div class="container-fluid">
-                    <div class="row mb-2">
-                        <div class="col-sm-9">
-                            <h1>Editar Permissão</h1>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
+    <div class="content-wrapper">
+        <section class="content-header">
+         <div class="container-fluid">
+          <div class="row mb-2">
+           <div class="col-sm-9">
+             <h1>Editar Permissão</h1>
+            </div>
+             <div class="col-sm-3" align="right">
+               <form action="origens-incluir.asp" method="post">
+                 <button type="button" class="btn btn-info mb-3" onclick="toggleAllCheckboxes()">Marcar / Desmarcar Tudo</button>
+               </form>
+              </div>
+             </div>
+            </div>
+           </section>
             <section class="content">
                 <div class="container-fluid">
                     <div class="row">
@@ -82,9 +86,6 @@
                                             <label for="nome">Nome da Permissão</label>
                                             <input type="text" name="nome" id="nome" class="form-control" value="<%=permissoes("nome")%>" required disabled>
                                         </div>
-
-                                        <h3>Páginas</h3>
-                                        <button type="button" class="btn btn-info mb-3" onclick="toggleAllCheckboxes()">Marcar / Desmarcar Tudo</button>
 
                                         <%
                                             ' Abre a conexão com o banco
@@ -122,14 +123,23 @@
                                                 End If
                                                 
                                                 Set objFolder = objFSO.GetFolder(strPath)
+
+                                                Response.Write "<div class='row'>"
+
+                                                Dim count : count = 0
                                                 For Each objFile In objFolder.Files ' Para cada arquivo localizado na raiz do servidor
                                                     If LCase(Right(objFile.Name, 4)) = ".asp" Then ' Se o arquivo terminar em .asp
                                                         Dim checked
                                                         checked = ""
-                                                        
                                                         ' Verifica se a página tem permissão
                                                         If TemPermissaoParaPagina(objFile.Name, permissoes) Then
                                                             checked = "checked"
+                                                        End If
+
+
+                                                        If count Mod 18 = 0 Then
+                                                             If count > 0 Then Response.Write "</div>" ' Fecha coluna anterior
+                                                             Response.Write "<div class='col-md-2'>" ' Inicia nova coluna
                                                         End If
                                                         
                                                         ' Exibe o checkbox para a página
@@ -137,9 +147,14 @@
                                                                       "<input class='form-check-input page-checkbox' type='checkbox' name='paginas' id='" & objFile.Name & "' value='" & objFile.Name & "' " & checked & ">" & _
                                                                       "<label class='form-check-label' for=""" & objFile.Name & """>" & objFile.Name & "</label>" & _
                                                                       "</div>"
+
+                                                        count = count + 1
                                                     End If
                                                 Next
-                                                
+                                                 
+                                                   Response.Write "</div>" 
+                                                   Response.Write "</div>" 
+
                                                 Set objFolder = Nothing
                                                 Set objFSO = Nothing
                                             End Sub

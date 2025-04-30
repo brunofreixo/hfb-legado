@@ -79,7 +79,7 @@
     display: none !important;
 }
 
-.badge-AZUL{
+.badge-azul{
     color: #fff;
     background-color: #17a2b8;
 }
@@ -91,7 +91,7 @@
 
 .badge-AMARELO {
     color: #1f2d3d;
-    background-color: #ffc107;
+    background-color: #ffbf00;
 }
 
 .badge-LARANJA {
@@ -102,4 +102,34 @@
 .badge-VERMELHO {
     color: #fff;
     background-color: #dc3545;
+}
+
+.progress-sm {
+    height: 30px !important;
+}
+
+.progress {
+    position: relative;
+    height: 1.5rem; /* Altura consistente */
+}
+
+.progress-text {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    pointer-events: none; /* Permite interação com a barra por baixo */
+    z-index: 2; /* Garante que fique acima da barra */
+}
+
+.progress-bar {
+    position: relative;
+    z-index: 1;
+    transition: width 0.6s ease;
+}
+
+.tempo-espera {
+    font-size: 0.875rem;
+    font-weight: bold;
+    color: #333; /* Cor escura para contraste */
+    text-shadow: 0 0 2px white; /* Melhora legibilidade sobre cores claras */
 }

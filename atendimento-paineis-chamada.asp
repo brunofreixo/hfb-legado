@@ -1,5 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
+<!--#INCLUDE file="crud/crud-atendimento-paineis-chamadas.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -25,12 +25,12 @@
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
                 Dim sql
-                sql = "SELECT tfm.codigo, tfm.nome, tfm.peso, tfm.codigo_fila_pai, tfm.codigo_unidade_destino, " & _
-                            "tfm.perfil_de_atendimento, fp.nome as nome_fila_pai, p.nome as nome_perfil_atendimento " & _
-                            "FROM atendimento_fila_metadados tfm " & _ 
-                            "LEFT JOIN atendimento_fila_metadados fp ON tfm.codigo_fila_pai = fp.codigo " & _
-                            "LEFT JOIN Perfil p ON tfm.perfil_de_atendimento = p.codigo"
-
+                sql =   "SELECT apc.codigo, apc.nome, apc.filas_chamadas, " & _
+                        "GROUP_CONCAT(afm.nome SEPARATOR ', ') AS filas_chamadas_nomes " & _
+                        "FROM " & atendimento_paineis_chamada_table_name & " apc " & _
+                        "LEFT JOIN " & atendimento_paineis_fila_metadados_table_name & " afm ON FIND_IN_SET(afm.codigo, apc.filas_chamadas) > 0 " & _ 
+                        "GROUP BY apc.codigo, apc.nome, apc.filas_chamadas "
+                
                 rsquery.Open sql, Conn
             %>
 
@@ -60,7 +60,7 @@
                             <div class="col-12">
                                 <div class="card card-success">
                                     <div class="card-header">
-                                        <h3 class="card-title">Filas</h3>
+                                        <h3 class="card-title">Painéis Disponíveis</h3>
                                         <div class="card-tools">
                                             <button type="button" class="btn btn-tool" data-card-widget="collapse">
                                                 <i class="fas fa-minus"></i>
@@ -71,10 +71,10 @@
                                         <table id="example1" class="table table-bordered table-striped display">
                                             <thead>
                                                 <tr>
+                                                    <th> Código </th>
                                                     <th> Nome </th>
-                                                    <th> Peso </th>
-                                                    <th> Fila Pai </th>
-                                                    <th> Perfil de Atendimento</th>
+                                                    <!--<th> Fila Visiveis no Painel </th>-->
+                                                    <th> Nome das Filas Visiveis no Painel </th>
                                                     <th> URL</th>
                                                 </tr>
                                             </thead>
@@ -82,12 +82,12 @@
                                                 <%  
                                                     while not rsquery.eof
                                                         response.write("<tr>")
+                                                        response.write("<td>" & rsquery("codigo") & "</td>")
                                                         response.write("<td>" & rsquery("nome") & "</td>")
-                                                        response.write("<td>" & rsquery("peso") & "</td>")
-                                                        response.write("<td>" & rsquery("nome_fila_pai") & "</td>")
-                                                        response.write("<td>" & rsquery("nome_perfil_atendimento") & "</td>")
+                                                        ' response.write("<td>" & rsquery("filas_chamadas") & "</td>")
+                                                        response.write("<td>" & rsquery("filas_chamadas_nomes") & "</td>")
                                                         Response.Write "<td>"
-                                                        Response.Write "    <a href=""atendimento-painel-senhas.asp?perfil_atendimento=" & rsquery("perfil_de_atendimento") & """>"
+                                                        Response.Write "    <a href=""atendimento-painel-senhas.asp?filas=" & rsquery("filas_chamadas") & """>"
                                                         Response.Write "        <i class=""fas fa-edit""></i>"
                                                         Response.Write "    </a>"
                                                         Response.Write "</td>"

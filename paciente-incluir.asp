@@ -40,6 +40,7 @@
       identificador = cint(rsquery("identificador"))+1
     %>
 
+
     <script language="JavaScript">
       const contador = <%= contador %>;
       const identificador = <%= identificador %>;
@@ -88,12 +89,13 @@
                     </div>
                     <div class="card-body">
                       <!--#INCLUDE file="paciente-incluir-formulario.asp" -->
+                     
                     </div>
                   </div>
                 </div>
               </div>
             </section>
-        </div>
+    
         <!--#INCLUDE file="footer.asp" -->
         <aside class="control-sidebar control-sidebar-dark">
         </aside>
@@ -108,6 +110,10 @@
     <script src="plugins/moment/moment.min.js"></script>
     <!-- AdminLTE App -->
     <script src="dist/js/adminlte.min.js"></script>
+    <!-- script com o ajax-->
+    <script src="dist/js/paciente/form.js"></script>
+
+
     
     <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
 

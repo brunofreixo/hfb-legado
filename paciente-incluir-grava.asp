@@ -8,10 +8,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="dist/css/hfb.css">
-
+  <link rel="stylesheet" href="dist/css/hfb.css">
   <title>HFB  WEB  | Prescrição Incluir</title>
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
@@ -41,8 +39,13 @@
 	caracteristica = request.form("caracteristica")
 	semidentificacao = request.form("semidentificacao")
 
+	if cns = "" Then
+	   cns = 0
+	End if
+	
 	' Limpeza de dados
 	cpf = Replace(cpf, ".", "")
+	cns = Replace(cns, ".", "")
 	cpf = Replace(cpf, "-", "")
 	telefone = Replace(telefone, "(", "")
 	telefone = Replace(telefone, ")", "")
@@ -50,26 +53,48 @@
 	telefone = Replace(telefone, " ", "")
 
 
-	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario = 0 AND prontuario <> 0)"
+	sqlstmt = "SELECT codigo FROM pacientes WHERE (prontuario <> 0 AND prontuario = " & prontuario & ")"
 	set rsquery = conn.execute(sqlstmt)
 
 	if rsquery.eof then
-		sqlstmt = "INSERT INTO pacientes (responsavel_telefone, nome, nome_social, cpf, cns, telefone, responsavel, nome_mae, data_nasc, endereco, numero, complemento, bairro, cidade, uf, cep, prontuario, boletim, data_cadastro, hora_cadastro, cod_usuario_cadastro) VALUES ('" & responsavel_telefone & "','" & nome & "', '" & nomesocial & "','" & cpf & "', " & cnsSQL & ", '" & telefone & "', '" & responsavel & "', '" & nome_mae & "', '" & data_nasc & "', '" & endereco & "', '" & numero & "', '" & complemento & "', '" & bairro & "', '" & cidade & "', '" & uf & "', '" & cep & "', '" & prontuario & "', '" & boletim & "','" & wDataAtual & "','" & wHoraAtual & "'," & session("codigo") & ")"
+
+		sqlstmt = "INSERT INTO pacientes (" & _
+          "responsavel_telefone, nome, nome_social, cpf, cns, " & _
+          "telefone, responsavel, nome_mae, data_nasc, endereco, " & _
+          "numero, complemento, bairro, cidade, uf, cep, " & _
+          "prontuario, boletim, data_cadastro, hora_cadastro, " & _
+          "cod_usuario_cadastro" & _
+          ") VALUES (" & _
+          "'" & responsavel_telefone & "','" & nome & "', " & _
+          "'" & nomesocial & "','" & cpf & "', " & cns & ", " & _
+          "'" & telefone & "', '" & responsavel & "', " & _
+          "'" & nome_mae & "', '" & data_nasc & "', " & _
+          "'" & endereco & "', '" & numero & "', " & _
+          "'" & complemento & "', '" & bairro & "', " & _
+          "'" & cidade & "', '" & uf & "', '" & cep & "', " & _
+          "'" & prontuario & "', '" & boletim & "', " & _
+          "'" & wDataAtual & "','" & wHoraAtual & "', " & _
+          session("codigo") & ")"
+
 		set rsquery = conn.execute(sqlstmt)
 
 		if semidentificacao = "sim" then
 			sqlstmt = "SELECT codigo FROM pacientes WHERE nome='" & nome & "'"
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 
 			prontuario = rsquery("codigo") & "SI"
 
 			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
-			set rsquery = conn.execute(sqlstmt)
+			'set rsquery = conn.execute(sqlstmt)
 		end if
-		
-		showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
+
+		If requestFromAtendimento = False then
+			showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
+		else
+			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
+		end if
 	else
-		showAlertAndGoTo "Paciente já cadastrada!", "paciente.asp"
+		showAlertAndGoTo "Paciente já cadastrado!", "paciente.asp"
 	end if
 
 	fecha_conexao()

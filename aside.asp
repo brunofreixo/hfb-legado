@@ -1,4 +1,33 @@
-  <!-- Main Sidebar Container -->
+<head>
+	<meta charset="UTF-8">
+	<title>HFB WEB</title>
+  
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
+  
+	<style>
+	  /* Faz a sidebar rolar corretamente */
+	  .main-sidebar {
+		overflow-y: auto;
+	  }
+  
+	  .main-sidebar .sidebar {
+		height: calc(100vh - 57px);
+		overflow-y: auto;
+		overflow-x: hidden;
+		padding-bottom: 10px;
+	  }
+  
+	  body, html {
+		overflow-x: hidden;
+	  }
+  
+	  .wrapper, .content-wrapper, .main-sidebar, .main-footer {
+		max-width: 100%;
+		overflow-x: hidden;
+	  }
+	</style>
+  </head>
+<!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="home.asp" class="brand-link">
@@ -47,7 +76,7 @@
 					</a>
 				</li>
 				
-				<%if session("adm") = "S" then%>
+				<%'if session("adm") = "S" then%>
 				<li class="nav-header">FILA DE ATENDIMENTO</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -74,20 +103,20 @@
 								</a>
 							</li>
 							<li class="nav-item">
-								<a href="atendimento-painel-acolhimento.asp" class="nav-link">
+								<a href="atendimento-paineis-acolhimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Painel de Acolhimento</p>
+									<p>Painéis de Acolhimento</p>
 								</a>
 							</li>
 							<li class="nav-item">
-								<a href="atendimento-paineis-fila.asp" class="nav-link">
+								<a href="atendimento-paineis-chamada.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Paineis de chamada</p>
+									<p>Painéis de chamada</p>
 								</a>
 							</li>
 						</ul>
 					</li>
-				<%end if%>
+				<%'end if%>
 				
 				<%if session("adm") = "S" then%>
 				<li class="nav-header">PARÂMETROS</li>
@@ -97,7 +126,12 @@
 							<p>Opções <i class="right fas fa-angle-left"></i></p>
 						</a>
 						<ul class="nav nav-treeview">
-
+							<li class="nav-item">
+								<a href="classificacao-de-risco-listar-criar.asp" class="nav-link">
+									<i class="nav-icon fas fa-user-md"></i>
+									<p>Classificações de Risco</p>
+								</a>
+							</li>
 							<li class="nav-item">
 								<a href="especialidade.asp" class="nav-link">
 									<i class="nav-icon fas fa-user-md"></i>
@@ -168,14 +202,14 @@
 									</a>
 								</li>
 							<%end if%>       
-							<%if session("adm") = "S" then%>
+							<!--<%if session("adm") = "S" then%>
 								<li class="nav-item">
 									<a href="./migrations/migrations-page.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Gerenciar Migrações</p>
 									</a>
 								</li>
-							<%end if%>   
+							<%end if%>   -->
 						</ul>
 					</li>
 				<%end if%>

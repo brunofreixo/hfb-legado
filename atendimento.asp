@@ -1,6 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
+<!--#INCLUDE file="helpers/commonHelpers.asp" -->
 <!--#INCLUDE file="crud/crud-atendimento.asp" -->
 <!--#INCLUDE file="crud/crud-atendimento-fila-metadados.asp" -->
 <!--#INCLUDE file="crud/crud-pacientes.asp" -->
@@ -25,7 +26,81 @@
     <link rel="stylesheet" href="dist/css/hfb.css">
     <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+    <%
+        abre_conexao()
 
+        sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+        rsquery = conn.execute(sqlstmt)
+
+        contador = cint(rsquery("contador"))+1
+
+        sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+        rsquery = conn.execute(sqlstmt)
+
+        identificador = cint(rsquery("identificador"))+1
+
+        Set rs = Server.CreateObject("ADODB.Recordset")
+        rs.Open "SELECT * FROM classificacao_de_risco" , conn
+
+        ' Cria um array JSON manualmente com formatação legível
+        Dim jsonArray
+        jsonArray = "[" & vbCrLf & "    "  ' Inicia o array com quebra de linha
+
+        Do Until rs.EOF
+            jsonArray = jsonArray & _
+                "{" & vbCrLf & _
+                "   ""nome"": """ & EscapeJSON(rs("nome")) & """," & vbCrLf & _
+                "   ""tempo_maximo_minutos"": " & rs("tempo_maximo_minutos") & vbCrLf & _
+                "}"
+            
+            rs.MoveNext
+            If Not rs.EOF Then 
+                jsonArray = jsonArray & "," & vbCrLf & "    "  ' Adiciona vírgula e quebra para próximo item
+            End If
+        Loop
+
+        jsonArray = jsonArray & vbCrLf & "]"  ' Fecha o array com quebra de linha
+        rs.Close
+
+        
+        cod_usuario_cadastro = session("codigo")
+        perfil_logado = Session("codigo_perfil")
+        
+        Dim filas, existemFilas
+        filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
+        existemFilas = false
+
+
+        ' Verifica se filas é um array válido e tem dados
+        If IsArray(filas) Then
+            On Error Resume Next ' Previne erros durante a verificação de dimensões
+            Dim dim1, dim2
+            dim1 = UBound(filas, 1)
+            If Err.Number = 0 Then
+                dim2 = UBound(filas, 2)
+                If Err.Number = 0 Then
+                    ' Se chegou aqui, é um array 2D válido
+                    If dim1 >= 0 And dim2 >= 0 Then
+                        existemFilas = true
+                        cod_fila_atual = filas(0,0)
+                    End If
+                End If
+            End If
+            On Error GoTo 0
+        End If
+
+    %>
+    <script language="JavaScript">
+        const perfil_atendimento = <%= perfil_logado %>;
+        const contador = <%= contador %>;
+        const identificador = <%= identificador %>;
+        const WebSocketUri = "<%= configData("WebSocketUri") %>";
+        const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+        const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
+        const cod_fila_atual = <%= cod_fila_atual %>;
+        const classificacao_tempo = <%= jsonArray %>
+    </script>
+    
 </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
         <div class="wrapper">
@@ -41,9 +116,6 @@
                 <!--#INCLUDE file="helpers/modals.asp" -->
                 <%
                     ShowModal "atendimentoModal", "Atendimento", "<p>Esta página permite visualizar as <b>filas</b> que você pode manipular.</p><p>Também permite chamar os pacientes das filas.</p>", False
-
-                    Dim perfil_logado
-                    perfil_logado = Session("codigo_perfil")
                 %>
 
                 <section class="content-header">
@@ -144,24 +216,27 @@
                                                     <label>Próxima Fila</label>
                                                     <select id="selectProximaFila" class="form-control campoDefault select2" style="width: 100%;" name="fila">
                                                         <%
-                                                            Dim proximas_filas
-                                                            proximas_filas = Fila_Metadados_List_All() 'TODO: aplicar filtros
+                                                            IF existemFilas Then
+                                                                response.write "%" & filas(0,0) & "%"
+                                                                Dim proximas_filas
+                                                                proximas_filas = Filas_Destino_Fila_Atual(filas(0,0))
 
-                                                            ' indice das colunas: codigo (0), nome (1)
-                                                            Sub HTML_Criar_Opcoes_Selecao(resultSet, index)
-                                                                Response.Write("<option value=""" & resultSet(0, index) & """")
-                                                                
-                                                                If cint(fila) = cint(resultSet(0, index)) Then 
-                                                                    Response.Write(" selected>")
-                                                                Else
-                                                                    Response.Write(">")
-                                                                End If
+                                                                ' indice das colunas: codigo (0), nome (1)
+                                                                Sub HTML_Criar_Opcoes_Selecao(resultSet, index)
+                                                                    Response.Write("<option value=""" & resultSet(0, index) & """")
+                                                                    
+                                                                    If cint(fila) = cint(resultSet(0, index)) Then 
+                                                                        Response.Write(" selected>")
+                                                                    Else
+                                                                        Response.Write(">")
+                                                                    End If
 
-                                                                Response.Write resultSet(1, index)
-                                                                Response.Write "</option>"
-                                                            End Sub
+                                                                    Response.Write resultSet(1, index)
+                                                                    Response.Write "</option>"
+                                                                End Sub
 
-                                                            ForEachRow proximas_filas, GetRef("HTML_Criar_Opcoes_Selecao")
+                                                                ForEachRow proximas_filas, GetRef("HTML_Criar_Opcoes_Selecao")
+                                                            End If
                                                         %>
                                                     </select>
                                                 </div>
@@ -179,32 +254,100 @@
                         <div class="row">
                             <div class="col-12">
                                 <%
-                                    ' Função para exibir uma linha de tabela
-                                    Sub Exibiratendimentos(resultSet, index)
-                                        Response.Write "<tr data-timestamp='" & _ 
-                                        Server.HTMLEncode(resultSet(3, index) & " " & resultSet(4, index)) & "'" & _
-                                        " data-cod-atendimento='" & resultSet(0, index) & "'" & _
-                                        " data-cod-paciente='" & resultSet(2, index) & "'" & _
-                                        " data-cod-movimentacao='" & resultSet(11, index) & "'" & _
-                                        " data-cod-status='" & resultSet(6, index) & "'>"
-                                        Response.Write "    <td>" & resultSet(1, index) & "</td>" 'cod_Atendimento
-                                        Response.Write "    <td>" & resultSet(7, index) & "</td>" 'nome_paciente
-                                        Response.Write "    <td>" & resultSet(3, index) & "</td>" 'data
-                                        Response.Write "    <td>" & resultSet(4, index) & "</td>" 'hora
-                                        Response.Write "    <td class='tempo-espera'>Calculando...</td>" 'tempo de espera
-                                        If not resultSet(10, index) = empty Then ' Classifcação de Risco
-                                        Response.Write "    <td><span class=""badge badge-" & resultSet(10, index) & """>" & resultSet(10, index) & "</span></td>"
-                                        Else 
-                                        Response.Write "    <td></td>"
+                                    Function ObterClassificacao_E_Estilo(classificacao)
+                                        ' Inicializa variáveis
+                                        Dim corTexto, corPeso
+                                        
+                                        ' Normaliza a classificação
+                                        corTexto = Trim(classificacao & "")
+                                        If Len(corTexto) > 0 Then
+                                            corTexto = LCase(corTexto) ' Padroniza para minúsculas
+                                        Else
+                                            corTexto = ""
                                         End If
-                                        Response.Write "    <td>" & resultSet(8, index) & "</td>" 'nome_fila
-                                        Response.Write "    <td>" & resultSet(9, index) & "</td>" 'fila_status
-                                        Response.Write "    <td class=""text-nowrap"">" 
+                                        
+                                        ' Mapeia para pesos (integração com tabela de classificação)
+                                        Select Case corTexto
+                                            Case "VERMELHO": corPeso = 5
+                                            Case "LARANJA":  corPeso = 4
+                                            Case "AMARELO":  corPeso = 3
+                                            Case "VERDE":    corPeso = 2
+                                            Case "AZUL":     corPeso = 1
+                                            Case Else:       corPeso = 0
+                                        End Select
+                                        
+                                        ' Retorna um Dictionary com os valores
+                                        Set ObterClassificacao_E_Estilo = Server.CreateObject("Scripting.Dictionary")
+                                        ObterClassificacao_E_Estilo.Add "texto", corTexto
+                                        ObterClassificacao_E_Estilo.Add "peso", corPeso
+                                    End Function
+
+                                    ' Função para exibir uma linha de tabela
+                                    Sub ExibirAtendimentos(resultSet, index)
+
+                                        Dim codigo, cod_atendimento, cod_paciente, data_atendimento, hora_atendimento, datetime_Atendimento
+                                        Dim cod_fila, cod_status, nome_paciente, data_nascimento, nome_fila
+                                        Dim fila_status, cod_movimentacao, classificacao
+                                        
+                                        ' Atribuição dos valores do resultSet às variáveis
+                                        codigo = resultSet(0, index)
+                                        cod_atendimento = resultSet(1, index)
+                                        cod_paciente = resultSet(2, index)
+                                        data_atendimento = resultSet(3, index)
+                                        hora_atendimento = resultSet(4, index)
+                                        datetime_Atendimento = resultSet(3, index) & " " & resultSet(4, index)
+                                        cod_fila = resultSet(5, index)
+                                        cod_status = resultSet(6, index)
+                                        nome_paciente = resultSet(7, index)
+                                        data_nascimento = resultSet(8, index)
+                                        nome_fila = resultSet(9, index)
+                                        fila_status = resultSet(10, index)
+                                        classificacao = resultSet(11, index)
+                                        cod_movimentacao = resultSet(12, index)
+
+                                        Response.Write "<tr data-timestamp='" & Server.HTMLEncode(datetime_Atendimento) & "'" & _
+                                        " data-classificacao='" & classificacao & "'" & _
+                                        " data-cod-atendimento='" & codigo & "'" & _
+                                        " data-cod-fila='" & cod_fila & "'" & _
+                                        " data-cod-paciente='" & cod_paciente & "'" & _
+                                        " data-cod-movimentacao='" & cod_movimentacao & "'" & _
+                                        " data-nascimento='" & data_nascimento & "'" & _
+                                        " data-cod-status='" & cod_status & "'>"
+                                        Response.Write "    <td>" & cod_atendimento & "</td>"   'cod_Atendimento
+                                        Response.Write "    <td>" & nome_paciente & "</td>"   'nome_paciente
+                                        Response.Write "    <td>" & data_atendimento & "</td>"   'data
+                                        Response.Write "    <td>" & hora_atendimento & "</td>"   'hora
+
+                                        Dim classificacaoData
+                                        Set classificacaoData = ObterClassificacao_E_Estilo(classificacao)
+
+                                        If classificacaoData("peso") > 0 Then
+                                            Response.Write "<td data-order='" & classificacaoData("peso") & "'>" & _
+                                                        "<span class=""badge badge-" & classificacaoData("texto") & """>" & _
+                                                        classificacaoData("texto") & "</span></td>"
+                                        Else
+                                            Response.Write "<td></td>"
+                                        End If
+
+                                        Response.Write "    <td class='idade'> </td>"               'idade calculada com base na data de Nascimento
+
+                                        Response.Write "    <td class='project_progress'>"          'tempo de espera calculado com base na dtaa e hora de entrada
+                                        Response.Write "        <div class=""progress progress-sm"">"
+                                        Response.Write "            <div class=""progress-bar bg-"" role=""progressbar"" aria-valuenow=""57"" aria-valuemin=""0"" aria-valuemax=""100"" style=""width:0%"" ></div>"
+                                        Response.Write "            <div class=""progress-text position-absolute w-100 text-center"">"
+                                        Response.Write "                <span class='tempo-espera'>Calculando...</span>"
+                                        Response.Write "            </div>"
+                                        Response.Write "        </div>"
+                                        Response.Write "    </td>"
+                                        
+                                        Response.Write "    <td>" & fila_status & "</td>"  'fila_status
+
+                                        Response.Write "    <td class=""text-nowrap"">"             'ações
                                         Response.Write "        <a class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" onclick=""selecionarLinha(this); chamarProximoPaciente('" & configData("HttpEndpoint") & "', " & perfil_logado & "); return false;"" title=""Chamar Próximo Paciente""><i class=""fas fa-volume-high""></i></a>"
                                         Response.Write "        <a class=""btn btn-sm btn-outline-success mx-1 btn-acao"" data-toggle='modal' data-target='#pacienteModal' onclick=""selecionarLinha(this); iniciarAtendimento(" & perfil_logado & "); return false;"" title=""Iniciar Atendimento""><i class=""fas fa-play""></i></a>"
-                                        ' Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" data-toggle='modal' data-target='#encerramentoModal' onclick=""selecionarLinha(this); return false;"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
                                         Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" onclick=""selecionarLinha(this); encerrarAtendimento(" & perfil_logado & ")"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
                                         Response.Write "    </td>"
+
                                         Response.Write "</tr>"
                                     End Sub
 
@@ -229,9 +372,9 @@
                                         Response.Write "                    <th>Paciente</th>"
                                         Response.Write "                    <th>Data</th>"
                                         Response.Write "                    <th>Hora</th>"
-                                        Response.Write "                    <th>Tempo de Espera</th>"
                                         Response.Write "                    <th>Classificação</th>"
-                                        Response.Write "                    <th>Fila</th>"
+                                        Response.Write "                    <th>Idade</th>"
+                                        Response.Write "                    <th>Tempo de Espera</th>"
                                         Response.Write "                    <th>Status</th>"
                                         Response.Write "                    <th>Ações</th>"
                                         Response.Write "                </tr>"
@@ -241,16 +384,17 @@
                                         Dim atendimentos_da_fila
                                         atendimentos_da_fila = Listar_atendimentos_Abertas_Por_Fila(resultSet(0, index))
 
-                                        ForEachRow atendimentos_da_fila, GetRef("Exibiratendimentos")
+                                        If IsArrayEmpty(atendimentos_da_fila) Then
+								            Response.Write "<tr><td colspan='10'>Nenhum dado disponível</td></tr>"
+							            Else
+                                            ForEachRow atendimentos_da_fila, GetRef("ExibirAtendimentos")
+                                        End If
 
                                         Response.Write "            </tbody>"
                                         Response.Write "        </table>"
                                         Response.Write "    </div>"
                                         Response.Write "</div>"
                                     End Sub
-
-                                    Dim filas, coluna
-                                    filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
 
                                     If Not IsArrayEmpty(filas) Then
                                         If UBound(filas, 2) >= 0 Then
@@ -259,7 +403,7 @@
                                             Response.Write("<div class='alert alert-warning'>Nenhuma fila cadastrada. Cadastre filas na página '<b><a href='Atendimento-configuracoes.asp'/>Configurações</b>'.</div>")
                                         End If
                                     Else
-                                        Response.Write("<div class='alert alert-warning'>Seu usuário não possui acesso as filas de Atendimento.</div>")
+                                        Response.Write("<div class='alert alert-warning'>Seu usuário não possui acesso a nenhuma fila de Atendimento.</div>")
                                     End If
                                 %>
                             </div>
@@ -293,7 +437,7 @@
             <script src="dist/js/Atendimento/atendimento-common.js"></script>
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
             <script src="dist/js/Atendimento/atendimento.js"></script>
-            
+            <script src="dist/js/debug/form-debug.js"></script>
             <!--#INCLUDE file="footer.asp" -->
         </div>
     </body>

@@ -154,28 +154,41 @@ const PatientForm = (function() {
   }
 
   function atualizarIdade() {
-    const dataInput = elements.data.value;
-    const resultado = calcularIdade(dataInput);
-    
-    if (resultado) {
-      elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
-      validarResponsavel(resultado.anos);
-    } else {
-      elements.idade.value = "";
-      validarResponsavel(null);
-    }
-  }
+  const dataInput = elements.data.value;
+  const resultado = calcularIdade(dataInput);
 
-  function validarResponsavel(idade) {
-    const responsavel = document.getElementsByName("responsavel")[0];
-    if (!responsavel) return;
-    
-    if (idade !== null && idade < 18) {
-      responsavel.setAttribute("required", "required");
-    } else {
-      responsavel.removeAttribute("required");
-    }
+  if (resultado) {
+    elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
+    validarResponsavel(resultado.anos);
+    validarCpf(resultado.anos);  // Verifica a idade e aplica a regra do CPF
+  } else {
+    elements.idade.value = "";
+    validarResponsavel(null);
+    validarCpf(null);  // Se a idade for inválida, não exige CPF
   }
+}
+
+function validarResponsavel(idade) {
+  const responsavel = document.getElementsByName("responsavel")[0];
+  if (!responsavel) return;
+
+  if (idade !== null && idade < 18) {
+    responsavel.setAttribute("required", "required");
+  } else {
+    responsavel.removeAttribute("required");
+  }
+}
+
+function validarCpf(idade) {
+  const cpfInput = document.getElementById("cpf");
+  if (!cpfInput) return;
+
+  if (idade !== null && idade > 16) {
+    cpfInput.setAttribute("required", "required"); // Torna CPF obrigatório
+  } else {
+    cpfInput.removeAttribute("required"); // Remove a obrigatoriedade
+  }
+}
 
   // Validação de formulário
   function validarData() {
@@ -204,9 +217,6 @@ const PatientForm = (function() {
 
     return true;
   }
-
-
-  
 
   function formatarCEP(campo) {
     let cep = campo.value.replace(/\D/g, "");
@@ -313,7 +323,7 @@ const PatientForm = (function() {
   }
 
   // Funções de checkbox
-  function toggleFields(checkbox, template, isSemIdentificacao = false) {
+  function toggleFields(checkbox, template, isSemIdentificacao = false, isForaDeClinica = false) {
     const fields = [
       { name: "responsavel_telefone", value: "00000000000" },
       { name: "prontuario", value: "0" },
@@ -321,7 +331,7 @@ const PatientForm = (function() {
       { name: "cns", value: "0" },
       { name: "nome", value: template },
       { name: "nomesocial", value: "-" },
-      { name: "data_nasc", value: "00/00/0000" },
+      { name: "data_nasc", value: "01/01/2025" },
       { name: "idade", id: true, value: "" },
       { name: "cpf", value: "000.000.000-00" },
       { name: "nome_mae", value: "-" },
@@ -352,6 +362,11 @@ const PatientForm = (function() {
       elements.elementoSumir.style.display = checkbox.checked ? 'block' : 'none';
       elements.campoTexto.required = checkbox.checked;
     }
+
+    if (isForaDeClinica && elements.elementoSumir && elements.campoTexto) {
+      elements.elementoSumir.style.display = checkbox.checked ? 'none' : 'block';
+      elements.campoTexto.required = !checkbox.checked;
+    }
   }
 
   function preencherSemIdentificacao() {
@@ -359,13 +374,14 @@ const PatientForm = (function() {
   }
 
   function preencherForaDeClinica() {
-    toggleFields(elements.foraDeClinica, `Fora De Clinica ${config.identificador}`);
+    toggleFields(elements.foraDeClinica, `Fora De Clinica ${config.identificador}`, false , true);
   }
 
   // Submissão do formulário
-  function lancarpaciente() {
+  function lancarpaciente() 
+  {
     if (confirm('Deseja finalizar essa operação?')) {
-      elements.form.action = "paciente-incluir-grava.asp";
+        elements.form.action = "paciente-incluir-grava.asp";
       return true;
     }
     return false;
