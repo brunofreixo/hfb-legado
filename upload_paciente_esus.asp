@@ -66,7 +66,8 @@ nome_FILE1 = Right(caminho_FILE1,Len(caminho_FILE1)-InstrRev(caminho_FILE1,"\"))
 FILE1 = UploadRequest.Item("FILE1").Item("Value") 
 
 ' pasta onde as imagens serao guardadas
-pasta = "C:\repositories\bruno.barreto\Github\HFBWeb_Movimenta\upload\"
+'pasta = "C:\repositories\bruno.barreto\Github\HFBWeb_Movimenta\upload\"
+pasta = Server.Mappath("upload/")
 
 arrayext = split(nome_FILE1,".")
 'response.write ubound(arrayext) & "<br>"
@@ -80,8 +81,8 @@ nome_arq = "paciente_esus." & ext
 if FILE1 <> "" then
 
 	Set ScriptObject = Server.CreateObject("Scripting.FileSystemObject")
-	'response.write pasta & nome_FILE1
-	Set MyFile = ScriptObject.CreateTextFile(pasta & nome_FILE1)
+	'response.write pasta & "\" & nome_FILE1
+	Set MyFile = ScriptObject.CreateTextFile(pasta & "\" & nome_FILE1)
 
 	For i = 1 to LenB(FILE1)
 
