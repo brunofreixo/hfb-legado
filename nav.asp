@@ -6,7 +6,9 @@
 'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
 'em todas as páginas.
 if session("nome") = "" then
-  showAlertAndGoTo "Você não está logado!", "index.asp?expired=true"
+  response.redirect("index.asp?expired=true")
+  response.end
+  ' showAlertAndGoTo "Você não está logado!", "index.asp?expired=true"
 end if
 %>
 
@@ -20,12 +22,23 @@ end if
       <li class="nav-item d-none d-sm-inline-block">
         <a href="home.asp" class="nav-link">Home</a>
       </li>
-	  <!--
-      <li class="nav-item d-none d-sm-inline-block">
-        <a href="#" class="nav-link">Contact</a>
-      </li>
-	  -->
-    </ul>
 
+      <!-- Right navbar links -->
+      
+    </ul>
+    <ul class="navbar-nav ml-auto">
+          <li class="nav-item">
+              <a class="nav-link" href="#" title="Ajuda/Tutorial" onclick="iniciarTutorial()">
+                  <i class="fas fa-question-circle"></i>
+              </a>
+          </li>
+      </ul>
   </nav>
+  <script>
+    function iniciarTutorial() {
+        // Aqui você coloca o código para iniciar o Driver.js ou seu tutorial
+        StartTutorial();
+        // Ou qualquer outra lógica de ajuda que você queira implementar
+    }
+  </script>
   <!-- /.navbar -->

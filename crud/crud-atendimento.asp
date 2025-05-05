@@ -266,17 +266,15 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
       "INNER JOIN ( " & _
       "    SELECT " & _
       "        cod_atendimento, " & _
-      "        MAX(data) as ultima_data, " & _
-      "        MAX(hora) as ultima_hora " & _
+      "        MAX(STR_TO_DATE(CONCAT(data, ' ', hora), '%d/%m/%Y %H:%i:%s')) as ultimo_datahora " & _
       "    FROM " & _
       "        atendimento " & _
       "    WHERE " & _
-      "        cod_fila_atual = " & cod_fila & _
+      "        cod_fila_atual = " & cod_fila & " " & _
       "    GROUP BY " & _
       "        cod_atendimento " & _
       ") ultimo ON t.cod_atendimento = ultimo.cod_atendimento " & _
-      "        AND t.data = ultimo.ultima_data " & _
-      "        AND t.hora = ultimo.ultima_hora " & _
+      "        AND STR_TO_DATE(CONCAT(t.data, ' ', t.hora), '%d/%m/%Y %H:%i:%s') = ultimo.ultimo_datahora " & _
       "LEFT JOIN " & _
       "    pacientes p ON t.cod_paciente = p.codigo " & _
       "LEFT JOIN " & _
@@ -288,12 +286,19 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
       "LEFT JOIN " & _
       "    movimentacoes m ON m.codigo = am.codigo_movimentacao " & _
       "WHERE " & _
-      "    t.cod_fila_atual = " & cod_fila & _
+      "    t.cod_fila_atual = " & cod_fila & " " & _
       "    AND (t.status_na_fila = 1 OR t.status_na_fila = 2 OR t.status_na_fila = 4) " & _
+      "    AND NOT EXISTS ( " & _
+      "        SELECT 1 FROM atendimento t2 " & _
+      "        WHERE t2.cod_atendimento = t.cod_atendimento " & _
+      "        AND t2.status_na_fila = 3 " & _
+      "        AND STR_TO_DATE(CONCAT(t2.data, ' ', t2.hora), '%d/%m/%Y %H:%i:%s') > " & _
+      "            STR_TO_DATE(CONCAT(t.data, ' ', t.hora), '%d/%m/%Y %H:%i:%s') " & _
+      "    ) " & _
       "ORDER BY " & _
       "    t.data ASC, " & _
       "    t.hora ASC, " & _
-      "    STR_TO_DATE(p.data_nasc, '%d/%m/%Y') DESC  "
+      "    STR_TO_DATE(p.data_nasc, '%d/%m/%Y') DESC"
     
     Set rs = conn.Execute(sql)
     
@@ -316,18 +321,24 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
 End Function
 
 ' ------------------------------------------
-' Método: Listar_atendimentos_Chamados_E_Andamento_Por_Fila
+' Método: Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data
 ' Responsabilidade: Retorna atendimentos filtradas por fila e pelo status 2 ou 4
 ' Retorno: Array de dados
 ' ------------------------------------------
-Function Listar_atendimentos_Chamados_E_Andamento_Por_Fila(cod_fila)
+Function Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data(cod_fila, dataFiltro)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
     
     Dim sql, rs, result
     sql = "SELECT " & _
-      "    t.*, " & _
+      "    t.codigo, " & _ 
+      "    t.cod_atendimento, " & _
+      "    t.cod_paciente, " & _
+      "    t.data, " & _
+      "    t.hora, " & _
+      "    t.cod_fila_atual, " & _
+      "    t.status_na_fila, " & _
       "    p.nome as nome_paciente, " & _
       "    p.data_nasc as data_nascimento, " & _
       "    tfm.nome as nome_da_fila, " & _
@@ -363,6 +374,7 @@ Function Listar_atendimentos_Chamados_E_Andamento_Por_Fila(cod_fila)
       "WHERE " & _
       "    t.cod_fila_atual = " & cod_fila & _
       "    AND (t.status_na_fila = 2 OR t.status_na_fila = 4 OR (t.status_na_fila = 1 AND t.cod_fila_atual = 3)) " & _
+      "    AND DATE(STR_TO_DATE(t.data, '%d/%m/%Y')) = STR_TO_DATE('" & dataFiltro & "', '%d/%m/%Y') " & _
       "ORDER BY " & _
       "    t.data ASC, " & _
       "    t.hora ASC, " & _
@@ -372,12 +384,12 @@ Function Listar_atendimentos_Chamados_E_Andamento_Por_Fila(cod_fila)
     
     If Err.Number <> 0 Then
         Response.Write "Erro ao listar atendimentos por fila: " & Err.Description
-        Listar_atendimentos_Chamados_E_Andamento_Por_Fila = Array()
+        Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data = Array()
     ElseIf Not rs.EOF Then
         result = rs.GetRows()
-        Listar_atendimentos_Chamados_E_Andamento_Por_Fila = result
+        Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data = result
     Else
-        Listar_atendimentos_Chamados_E_Andamento_Por_Fila = Array()
+        Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data = Array()
     End If
     
     If IsObject(rs) Then

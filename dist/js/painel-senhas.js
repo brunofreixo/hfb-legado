@@ -62,19 +62,30 @@ $(document).ready(function () {
     }
 
     function atualizarSenhaAtual(senhaData) {
-        const nome = senhaData.nome.includes('-') ? senhaData.nome.split('-')[1] : senhaData.nome;
+        let nomeExibicao = "---"; // Valor padrão
         
-        senhaAtualElement.textContent = nome || "---";
-        localAtualElement.textContent = senhaData.local || "---";
+        try {
+            if (typeof senhaData?.nome === 'string') {
+                const partes = senhaData.nome.split('-');
+                
+                nomeExibicao = partes.length >= 3 
+                    ? `${partes[1]}-${partes[2]}`  // Formato com hífens
+                    : partes[0];                    // Nome simples
+            }
+        } catch (e) {
+            console.error("Erro ao processar nome da senha:", e);
+            nomeExibicao = senhaData.nome || "---"; // Fallback
+        }
         
-        // Atualizar classificação
-        atualizarClassificacao(senhaData.classificacao);
+        // Atualiza DOM
+        senhaAtualElement.textContent = nomeExibicao;
+        localAtualElement.textContent = senhaData?.local || "---";
         
-        // Efeito de destaque
+        // Restante do seu código...
+        atualizarClassificacao(senhaData?.classificacao);
+        
         senhaAtualElement.classList.add('destaque');
-        setTimeout(() => {
-            senhaAtualElement.classList.remove('destaque');
-        }, 1000);
+        setTimeout(() => senhaAtualElement.classList.remove('destaque'), 1000);
     }
 
     function atualizarClassificacao(classificacao) {

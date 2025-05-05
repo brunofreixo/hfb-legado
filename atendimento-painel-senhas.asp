@@ -36,8 +36,7 @@
         
         For Each filaAtual In listaDeFilas
             If EhNumeroValido(filaAtual) Then
-                atendimentosDaFila = BuscarAtendimentosPorFila(filaAtual)
-                
+                atendimentosDaFila = BuscarAtendimentosPorFilaEData(filaAtual)
 
                 If ArrayContemDados(atendimentosDaFila) Then
                     ' Verificar estrutura do array retornado
@@ -70,46 +69,55 @@
         Dim ultimaSenha
         Set ultimaSenha = Server.CreateObject("Scripting.Dictionary")
         
+        ' Preencher com valores padrão inicialmente
+        ultimaSenha.Add "codigo", ""
+        ultimaSenha.Add "nome", ""
+        ultimaSenha.Add "data", ""
+        ultimaSenha.Add "hora", ""
+        ultimaSenha.Add "local", ""
+        ultimaSenha.Add "classificacao", ""
+        ultimaSenha.Add "numeroSenha", ""
+        ultimaSenha.Add "corClassificacao", "transparent"
+        
+        ' Verificar se há dados
         If Not ArrayContemDados(atendimentos) Then
-            ' Preencher com valores padrão quando não há dados
-            ultimaSenha.Add "codigo", ""
-            ultimaSenha.Add "nome", ""
-            ultimaSenha.Add "data", ""
-            ultimaSenha.Add "hora", ""
-            ultimaSenha.Add "local", ""
-            ultimaSenha.Add "classificacao", ""
-            ultimaSenha.Add "numeroSenha", ""
-            ultimaSenha.Add "corClassificacao", "transparent"
-            
             Set IdentificarUltimaSenhaChamada = ultimaSenha
             Exit Function
         End If
         
-        ' Ordenar atendimentos por data/hora decrescente
-        Dim atendimentosOrdenados
-        atendimentosOrdenados = OrdenarAtendimentosPorData(atendimentos)
+        ' Obter data atual no mesmo formato que está no banco
+        Dim dataAtual
+        dataAtual = Date() ' Ou use GetDataAtual() se precisar de formato específico
         
-        ' Verificar novamente se há dados após ordenação
-        If Not ArrayContemDados(atendimentosOrdenados) Then
-            ' Preencher com valores padrão quando não há dados
-            ultimaSenha.Add "codigo", ""
-            ultimaSenha.Add "nome", ""
-            ultimaSenha.Add "data", ""
-            ultimaSenha.Add "hora", ""
-            ultimaSenha.Add "local", ""
-            ultimaSenha.Add "classificacao", ""
-            ultimaSenha.Add "numeroSenha", ""
-            ultimaSenha.Add "corClassificacao", "transparent"
-        Else
-            ' Preencher dados da última senha
-            ultimaSenha.Add "codigo", atendimentosOrdenados(0, 0)
-            ultimaSenha.Add "nome", atendimentosOrdenados(7, 0)
-            ultimaSenha.Add "data", FormatDate(atendimentosOrdenados(3, 0))
-            ultimaSenha.Add "hora", FormatTime(atendimentosOrdenados(4, 0))
-            ultimaSenha.Add "local", atendimentosOrdenados(9, 0)
-            ultimaSenha.Add "classificacao", atendimentosOrdenados(11, 0)
-            ultimaSenha.Add "numeroSenha", ExtrairNumeroSenha(atendimentosOrdenados(7, 0))
-            ultimaSenha.Add "corClassificacao", ObterCorPorClassificacao(atendimentosOrdenados(11, 0))
+        ' Procurar o último atendimento do dia atual
+        Dim i, ultimoIndice, ultimaDataHora, dataAtendimento, horaAtendimento, dataHoraAtual
+        ultimoIndice = -1
+        ultimaDataHora = CDate("1900-01-01 00:00:00")
+        
+        For i = 0 To UBound(atendimentos, 2)
+            dataAtendimento = CDate(atendimentos(3, i)) ' Data do atendimento
+            horaAtendimento = CDate(atendimentos(4, i)) ' Hora do atendimento
+            
+            ' Verificar se é do dia atual
+            If DateDiff("d", dataAtendimento, dataAtual) = 0 Then
+                ' Se for mais recente que o último registrado
+                If DateDiff("s", ultimaDataHora, dataAtendimento & " " & horaAtendimento) < 0 Then
+                    ultimaDataHora = dataAtendimento & " " & horaAtendimento
+                    ultimoIndice = i
+                End If
+            End If
+        Next
+        
+        ' Se encontrou atendimento do dia atual
+        If ultimoIndice >= 0 Then
+            ultimaSenha("codigo") = atendimentos(0, ultimoIndice)
+            ultimaSenha("nome") = atendimentos(7, ultimoIndice)
+            ultimaSenha("data") = FormatDate(atendimentos(3, ultimoIndice))
+            ultimaSenha("hora") = FormatTime(atendimentos(4, ultimoIndice))
+            ultimaSenha("local") = atendimentos(9, ultimoIndice)
+            ultimaSenha("classificacao") = atendimentos(11, ultimoIndice)
+            ultimaSenha("numeroSenha") = ExtrairNumeroSenha(atendimentos(1, ultimoIndice))
+            ultimaSenha("corClassificacao") = ObterCorPorClassificacao(atendimentos(11, ultimoIndice))
         End If
         
         Set IdentificarUltimaSenhaChamada = ultimaSenha
@@ -119,10 +127,14 @@
     ' FUNÇÕES DE UTILITÁRIOS
     ' =============================================
 
-    Function BuscarAtendimentosPorFila(codigoFila)
+    Function GetDataAtual()
+        GetDataAtual = Right("0" & Day(Date), 2) & "/" & Right("0" & Month(Date), 2) & "/" & Year(Date)
+    End Function
+
+    Function BuscarAtendimentosPorFilaEData(codigoFila)
         On Error Resume Next
-        BuscarAtendimentosPorFila = Listar_atendimentos_Chamados_E_Andamento_Por_Fila(codigoFila)
-        TratarErro "BuscarAtendimentosPorFila"
+        BuscarAtendimentosPorFilaEData = Listar_atendimentos_Chamados_E_Andamento_Por_Fila_E_Data(codigoFila, GetDataAtual())
+        TratarErro "BuscarAtendimentosPorFilaEData"
     End Function
 
     Function OrdenarAtendimentosPorData(atendimentos)
@@ -272,8 +284,30 @@
     End Function
 
     Function ExtrairNumeroSenha(nomeSenha)
-        If InStr(nomeSenha, "-") > 0 Then
-            ExtrairNumeroSenha = Split(nomeSenha, "-")(1)
+        Dim temTracoNaString, splittedNomeSenha
+        temTracoNaString = InStr(nomeSenha, "-")
+        splittedNomeSenha = Split(nomeSenha, "-")
+
+        If temTracoNaString > 0 Then
+            Dim NomeSenhaTemPrefixoESenha, prefixo, senha, tamanhoPrefixo, tamanhoNumeroSenha
+
+            senha = ""
+            prefixo = splittedNomeSenha(1)
+
+            IF UBound(splittedNomeSenha) = 2 THEN
+                senha = splittedNomeSenha(2)
+            End IF
+
+            tamanhoPrefixo = 3
+            tamanhoNumeroSenha = 5 'Dia (DD) + senha de 3 digitos
+
+            NomeSenhaTemPrefixoESenha = UBound(splittedNomeSenha) = 2 AND Len(prefixo) = tamanhoPrefixo AND Len(senha) = tamanhoNumeroSenha
+
+            If NomeSenhaTemPrefixoESenha Then 
+                ExtrairNumeroSenha = prefixo & "-" & senha
+            Else
+                ExtrairNumeroSenha = senha
+            End If
         Else
             ExtrairNumeroSenha = nomeSenha
         End If
@@ -385,7 +419,7 @@
                     <div class="senha-atual-container">
                         <div class="senha-atual" id="senhaAtual">
                             <% If Not ultimaSenha Is Nothing And ultimaSenha.Exists("numeroSenha") Then %>
-                                <%= ultimaSenha("numeroSenha") %>
+                                <%= ExtrairNumeroSenha(ultimaSenha("numeroSenha")) %>
                             <% Else %>
                                 ---
                             <% End If %>
