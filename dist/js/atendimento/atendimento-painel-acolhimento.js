@@ -22,7 +22,7 @@ function processarFilaRecepcao()
         status_na_fila: 1 //TODO: Pegar o codigo da fila pelas configs do usuario
     };
 
-    inserirRegistroDeChamada(dadosatendimento)
+    inserirRegistroDeAtendimento(dadosatendimento)
     .then(result => {
         var senhaGeradaDividida = result.data.cod_atendimento.toString().split('-');
         var senhaParaImpressao = "";

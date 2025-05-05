@@ -108,15 +108,12 @@
     <script src="plugins/select2/js/select2.full.min.js"></script>
     <!-- InputMask -->
     <script src="plugins/moment/moment.min.js"></script>
+    <script src="dist/js/debug/form-debug.js"></script>
     <!-- AdminLTE App -->
     <script src="dist/js/adminlte.min.js"></script>
     <!-- script com o ajax-->
     <script src="dist/js/paciente/form.js"></script>
-
-
-    
     <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
-
     <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
     <% fecha_conexao() %>
