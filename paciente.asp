@@ -19,12 +19,26 @@
 <!-- Theme style -->
 <link rel="stylesheet" href="dist/css/adminlte.min.css">
 <link rel="stylesheet" href="dist/css/hfb.css">
+
+  <script language="JavaScript">
+    function acao1()
+    {
+		window.location.href = "paciente-incluir.asp";
+    }
+    function acao2()
+    {
+		window.location.href = "paciente-checkesus.asp";
+    }
+  </script>
+
 </head>
+
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
-	<%
-	abre_conexao()
-	%>
+
+<%
+abre_conexao()
+%>
 	
  <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
@@ -44,9 +58,8 @@
 						</ol>
 					</div>
 					<div class="col-sm-12" align="right">
-						<form action="paciente-incluir.asp" method="post">
-							<button type="submit" class="btn btn-info">Incluir</button>
-						</form>
+						<button type="button" class="btn btn-info" onclick="acao2();">Check E-SUS</button>
+						<button type="button" class="btn btn-info" onclick="acao1();">Incluir</button>
 					</div>
 				</div>
 			</div>
