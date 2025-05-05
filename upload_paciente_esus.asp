@@ -80,7 +80,7 @@ nome_arq = "paciente_esus." & ext
 if FILE1 <> "" then
 
 	Set ScriptObject = Server.CreateObject("Scripting.FileSystemObject")
-	response.write pasta & nome_FILE1
+	'response.write pasta & nome_FILE1
 	Set MyFile = ScriptObject.CreateTextFile(pasta & nome_FILE1)
 
 	For i = 1 to LenB(FILE1)

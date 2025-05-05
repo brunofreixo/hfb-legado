@@ -172,6 +172,14 @@
 									boletim = arrayLinha(1)
 									prontuario = arrayLinha(2)
 									nome = arrayLinha(3)
+									emergencia = arrayLinha(8)
+									
+									if instr(emergencia,"EMERGENCIA") < 1 then
+										response.write "<script>"
+										response.write "window.alert ('Layout de arquivo incorreto!');"
+										response.write "</script>"
+										exit do
+									end if
 									
 									boletimT = boletimT & "|" & boletim
 									
