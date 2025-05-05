@@ -62,14 +62,6 @@ if paciente = "" then
 	end if
 end if
 
-
-sqlstmt = "SELECT codigo from movimentacoes where cod_paciente = " & paciente & " and (data_fim='' or data_fim is null)"
-set rsquery = conn.execute(sqlstmt) 
-
-if not rsquery.eof then
-       showAlertAndGoTo "Já existe um boletim em aberto para essa pessoa ", "movimentacao-incluir.asp"
-end if
-
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
 	data_entrada = wDataAtual
