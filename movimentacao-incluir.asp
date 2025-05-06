@@ -30,7 +30,7 @@
 		{
 			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 			
-			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
+			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
 
 			document.form.action = "movimentacao-incluir-grava.asp";
@@ -60,14 +60,6 @@ if paciente = "" then
 	if paciente = "" then
 		paciente = 0
 	end if
-end if
-
-
-sqlstmt = "SELECT codigo from movimentacoes where cod_paciente = " & paciente & " and (data_fim='' or data_fim is null)"
-set rsquery = conn.execute(sqlstmt) 
-
-if not rsquery.eof then
-       showAlertAndGoTo "Já existe um boletim em aberto para essa pessoa ", "movimentacao-incluir.asp"
 end if
 
 data_entrada = request.form("data_entrada")
@@ -226,7 +218,7 @@ classificacao = request.form("classificacao")
 				%>
 				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
 				<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-				<input type="hidden" id="AtendimentoSelecionada" name="AtendimentoSelecionada">
+				<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 				<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
 				
 				<div class="card card-success">

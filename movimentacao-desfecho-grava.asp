@@ -20,10 +20,10 @@
 		pega_data_com_traco()
 
 		requestFromAtendimento = (LCase(request.form("fromAtendimento")) = "true")
-		requestAtendimentoSelecionada = (LCase(request.form("AtendimentoSelecionada")))
+		requestAtendimentoSelecionado = (UCase(request.form("AtendimentoSelecionado")))
 		paciente = request.form("codigo_paciente")
 
-		' response.write "atd: " & requestFromAtendimento & " atdSelec:" &  requestAtendimentoSelecionada
+		' response.write "atd: " & requestFromAtendimento & " atdSelec:" &  requestAtendimentoSelecionado
 
 		codigo = request.form("codigo")
 		desfecho = request.form("desfecho")
@@ -61,18 +61,19 @@
 			sqlstmt = "UPDATE movimentacoes SET  leito_saida='" & leitosaida & "',data_fim='"& datafim &"', hora_fim='"& horafim &"', cod_movimentacao=" & codmovimentacao & ", obs_movimentacao='" & movimentacao & "', data_fim_log='" & wDataAtual & "', hora_fim_log='" & wHoraAtual & "', cod_usuario_fim_log=" & session("codigo") & " WHERE codigo=" & codigo
 		end if
 
-		response.write sqlstmt
+		' response.write sqlstmt
 		set rsquery = conn.execute(sqlstmt)
 		
 		If requestFromAtendimento = True then
 
-			If requestAtendimentoSelecionada <> "" Then
-			
+			If requestAtendimentoSelecionado <> "" Then
+				Dim addAtendimento
+
 				' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
 
-				response.write "atd_selecionado: " & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
+				' response.write "atd_selecionado: " & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
 				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
+				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
 				
 				set addAtendimento = conn.execute(sqlstmt)
 

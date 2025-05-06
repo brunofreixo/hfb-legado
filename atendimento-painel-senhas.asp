@@ -24,45 +24,22 @@
     ' FUNÇÕES PRINCIPAIS
     ' =============================================
 
-    Function ObterAtendimentosChamados(listaDeFilas)
+    Function ObterAtendimentosChamados(arrayDeFilas)
         On Error Resume Next
         
-        ' Inicializar array de resultados vazio (13 campos x 0 registros)
-        Dim atendimentosConsolidados()
-        ReDim atendimentosConsolidados(12, -1)
+        ' Converter array para string separada por vírgulas
+        Dim listaDeFilas
+        listaDeFilas = Join(arrayDeFilas, ",")
         
-        Dim filaAtual, atendimentosDaFila, indiceAtendimento
-        Dim totalAtendimentosNaFila, totalAtendimentosConsolidados
-        
-        For Each filaAtual In listaDeFilas
-            If EhNumeroValido(filaAtual) Then
-                atendimentosDaFila = BuscarAtendimentosPorFila(filaAtual)
-                
-
-                If ArrayContemDados(atendimentosDaFila) Then
-                    ' Verificar estrutura do array retornado
-                    If ArrayPossuiEstruturaCorreta(atendimentosDaFila, 12) Then
-                        totalAtendimentosNaFila = UBound(atendimentosDaFila, 2)
-                        totalAtendimentosConsolidados = UBound(atendimentosConsolidados, 2) + 1
-                        
-                        ' Redimensionar array de resultados
-                        ReDim Preserve atendimentosConsolidados(12, totalAtendimentosConsolidados + totalAtendimentosNaFila)
-                        
-                        ' Copiar dados com segurança
-                        For indiceAtendimento = 0 To totalAtendimentosNaFila
-                            CopiarDadosAtendimento atendimentosDaFila, indiceAtendimento, _
-                                                atendimentosConsolidados, totalAtendimentosConsolidados + indiceAtendimento
-                        Next
-                    End If
-                End If
-            End If
-        Next
+        ' Chamada única para a nova função
+        Dim resultado
+        resultado = Listar_ultimos_atendimentos_por_filas_24h(listaDeFilas)
         
         ' Retornar array consolidado ou vazio em caso de erro
-        If TratarErro("ObterAtendimentosChamados") Or Not ArrayContemDados(atendimentosConsolidados) Then
+        If TratarErro("ObterAtendimentosChamados") Or Not ArrayContemDados(resultado) Then
             ObterAtendimentosChamados = Array()
         Else
-            ObterAtendimentosChamados = atendimentosConsolidados
+            ObterAtendimentosChamados = resultado
         End If
     End Function
 
@@ -70,46 +47,55 @@
         Dim ultimaSenha
         Set ultimaSenha = Server.CreateObject("Scripting.Dictionary")
         
+        ' Preencher com valores padrão inicialmente
+        ultimaSenha.Add "codigo", ""
+        ultimaSenha.Add "nome", ""
+        ultimaSenha.Add "data", ""
+        ultimaSenha.Add "hora", ""
+        ultimaSenha.Add "local", ""
+        ultimaSenha.Add "classificacao", ""
+        ultimaSenha.Add "numeroSenha", ""
+        ultimaSenha.Add "corClassificacao", "transparent"
+        
+        ' Verificar se há dados
         If Not ArrayContemDados(atendimentos) Then
-            ' Preencher com valores padrão quando não há dados
-            ultimaSenha.Add "codigo", ""
-            ultimaSenha.Add "nome", ""
-            ultimaSenha.Add "data", ""
-            ultimaSenha.Add "hora", ""
-            ultimaSenha.Add "local", ""
-            ultimaSenha.Add "classificacao", ""
-            ultimaSenha.Add "numeroSenha", ""
-            ultimaSenha.Add "corClassificacao", "transparent"
-            
             Set IdentificarUltimaSenhaChamada = ultimaSenha
             Exit Function
         End If
         
-        ' Ordenar atendimentos por data/hora decrescente
-        Dim atendimentosOrdenados
-        atendimentosOrdenados = OrdenarAtendimentosPorData(atendimentos)
+        ' Obter data atual no mesmo formato que está no banco
+        Dim dataAtual
+        dataAtual = Date() ' Ou use GetDataAtual() se precisar de formato específico
         
-        ' Verificar novamente se há dados após ordenação
-        If Not ArrayContemDados(atendimentosOrdenados) Then
-            ' Preencher com valores padrão quando não há dados
-            ultimaSenha.Add "codigo", ""
-            ultimaSenha.Add "nome", ""
-            ultimaSenha.Add "data", ""
-            ultimaSenha.Add "hora", ""
-            ultimaSenha.Add "local", ""
-            ultimaSenha.Add "classificacao", ""
-            ultimaSenha.Add "numeroSenha", ""
-            ultimaSenha.Add "corClassificacao", "transparent"
-        Else
-            ' Preencher dados da última senha
-            ultimaSenha.Add "codigo", atendimentosOrdenados(0, 0)
-            ultimaSenha.Add "nome", atendimentosOrdenados(7, 0)
-            ultimaSenha.Add "data", FormatDate(atendimentosOrdenados(3, 0))
-            ultimaSenha.Add "hora", FormatTime(atendimentosOrdenados(4, 0))
-            ultimaSenha.Add "local", atendimentosOrdenados(9, 0)
-            ultimaSenha.Add "classificacao", atendimentosOrdenados(11, 0)
-            ultimaSenha.Add "numeroSenha", ExtrairNumeroSenha(atendimentosOrdenados(7, 0))
-            ultimaSenha.Add "corClassificacao", ObterCorPorClassificacao(atendimentosOrdenados(11, 0))
+        ' Procurar o último atendimento do dia atual
+        Dim i, ultimoIndice, ultimaDataHora, dataAtendimento, horaAtendimento, dataHoraAtual
+        ultimoIndice = -1
+        ultimaDataHora = CDate("1900-01-01 00:00:00")
+        
+        For i = 0 To UBound(atendimentos, 2)
+            dataAtendimento = CDate(atendimentos(3, i)) ' Data do atendimento
+            horaAtendimento = CDate(atendimentos(4, i)) ' Hora do atendimento
+            
+            ' Verificar se é do dia atual
+            If DateDiff("d", dataAtendimento, dataAtual) = 0 Then
+                ' Se for mais recente que o último registrado
+                If DateDiff("s", ultimaDataHora, dataAtendimento & " " & horaAtendimento) < 0 Then
+                    ultimaDataHora = dataAtendimento & " " & horaAtendimento
+                    ultimoIndice = i
+                End If
+            End If
+        Next
+        
+        ' Se encontrou atendimento do dia atual
+        If ultimoIndice >= 0 Then
+            ultimaSenha("codigo") = atendimentos(0, ultimoIndice)
+            ultimaSenha("nome") = atendimentos(7, ultimoIndice)
+            ultimaSenha("data") = FormatDate(atendimentos(3, ultimoIndice))
+            ultimaSenha("hora") = FormatTime(atendimentos(4, ultimoIndice))
+            ultimaSenha("local") = atendimentos(9, ultimoIndice)
+            ultimaSenha("classificacao") = atendimentos(11, ultimoIndice)
+            ultimaSenha("numeroSenha") = ExtrairNumeroSenha(atendimentos(1, ultimoIndice))
+            ultimaSenha("corClassificacao") = ObterCorPorClassificacao(atendimentos(11, ultimoIndice))
         End If
         
         Set IdentificarUltimaSenhaChamada = ultimaSenha
@@ -119,10 +105,14 @@
     ' FUNÇÕES DE UTILITÁRIOS
     ' =============================================
 
-    Function BuscarAtendimentosPorFila(codigoFila)
+    Function GetDataAtual()
+        GetDataAtual = Right("0" & Day(Date), 2) & "/" & Right("0" & Month(Date), 2) & "/" & Year(Date)
+    End Function
+
+    Function BuscarAtendimentosPorFilaAbertosDasUltimasVinteQuatroHoras(codigoFila)
         On Error Resume Next
-        BuscarAtendimentosPorFila = Listar_atendimentos_Chamados_E_Andamento_Por_Fila(codigoFila)
-        TratarErro "BuscarAtendimentosPorFila"
+        BuscarAtendimentosPorFilaAbertosDasUltimasVinteQuatroHoras = Listar_atendimentos_Chamados_E_Andamento_Por_Fila_Das_Ultimas_Vinte_Quatro_Horas(codigoFila)
+        TratarErro "BuscarAtendimentosPorFilaAbertosDasUltimasVinteQuatroHoras"
     End Function
 
     Function OrdenarAtendimentosPorData(atendimentos)
@@ -169,6 +159,105 @@
             Err.Clear
         End If
         On Error GoTo 0
+    End Function
+
+    Function FormatarNomeParaExibicao(nomeCompleto)
+        On Error Resume Next
+        
+        If IsNull(nomeCompleto) Or Trim(nomeCompleto) = "" Then
+            FormatarNomeParaExibicao = ""
+            Exit Function
+        End If
+        
+        ' Lista de palavras para ignorar (em minúsculas)
+        Dim palavrasIgnorar
+        palavrasIgnorar = Array("de", "da", "das", "do", "dos", "e")
+        
+        ' Dividir o nome em partes
+        Dim partes, parte, i
+        partes = Split(nomeCompleto, " ")
+        
+        ' Filtrar partes ignorando as preposições
+        Dim partesFiltradas
+        ReDim partesFiltradas(UBound(partes))
+        Dim count : count = 0
+        
+        For Each parte In partes
+            parte = Trim(parte)
+            If parte <> "" Then
+                Dim ignorar
+                ignorar = False
+                For Each palavra In palavrasIgnorar
+                    If LCase(parte) = palavra Then
+                        ignorar = True
+                        Exit For
+                    End If
+                Next
+                
+                If Not ignorar Then
+                    partesFiltradas(count) = parte
+                    count = count + 1
+                End If
+            End If
+        Next
+        
+        ReDim Preserve partesFiltradas(count - 1)
+        
+        ' Montar o nome formatado
+        Dim nomeFormatado
+        If UBound(partesFiltradas) >= 0 Then
+            ' Primeiro nome completo
+            nomeFormatado = partesFiltradas(0)
+            
+            ' Iniciais dos nomes intermediários
+            For i = 1 To UBound(partesFiltradas) - 1
+                If Len(partesFiltradas(i)) > 0 Then
+                    nomeFormatado = nomeFormatado & " " & UCase(Left(partesFiltradas(i), 1)) & "."
+                End If
+            Next
+            
+            ' Último nome (apenas inicial se houver mais de uma parte)
+            If UBound(partesFiltradas) > 0 Then
+                nomeFormatado = nomeFormatado & " " & UCase(Left(partesFiltradas(UBound(partesFiltradas)), 1)) & "."
+            End If
+        Else
+            nomeFormatado = nomeCompleto
+        End If
+        
+        FormatarNomeParaExibicao = nomeFormatado
+        If Err.Number <> 0 Then FormatarNomeParaExibicao = nomeCompleto
+    End Function
+
+    Function FormatarNomeOuSenha(texto)
+        On Error Resume Next
+        
+        If IsNull(texto) Or Trim(texto) = "" Then
+            FormatarnomeOuSenha = ""
+            Exit Function
+        End If
+        
+        ' Verifica se é uma senha no formato esperado (contém hífen e tem partes numéricas)
+        Dim partes
+        partes = Split(texto, "-")
+        
+        ' Caso seja uma senha no formato "ddmmyyyy-XXX-NNNN"
+        If UBound(partes) = 2 Then
+            If IsNumeric(Replace(partes(0), "/", "")) And IsNumeric(partes(2)) Then
+                FormatarnomeOuSenha = partes(1) & "-" & partes(2) ' Retorna "XXX-NNNN"
+                Exit Function
+            End If
+        End If
+        
+        ' Caso seja um nome ou senha em outro formato
+        If InStr(texto, "-") > 0 Then
+            ' Se tem hífen mas não é formato completo, trata como senha simples
+            FormatarnomeOuSenha = texto
+        Else
+            ' Formata como nome (primeiro nome + iniciais)
+            FormatarnomeOuSenha = FormatarNomeParaExibicao(texto)
+        End If
+        
+        If Err.Number <> 0 Then FormatarnomeOuSenha = texto
     End Function
 
     Sub TrocarPosicoesAtendimentos(arr, indice1, indice2)
@@ -272,8 +361,30 @@
     End Function
 
     Function ExtrairNumeroSenha(nomeSenha)
-        If InStr(nomeSenha, "-") > 0 Then
-            ExtrairNumeroSenha = Split(nomeSenha, "-")(1)
+        Dim temTracoNaString, splittedNomeSenha
+        temTracoNaString = InStr(nomeSenha, "-")
+        splittedNomeSenha = Split(nomeSenha, "-")
+
+        If temTracoNaString > 0 Then
+            Dim NomeSenhaTemPrefixoESenha, prefixo, senha, tamanhoPrefixo, tamanhoNumeroSenha
+
+            senha = ""
+            prefixo = splittedNomeSenha(1)
+
+            IF UBound(splittedNomeSenha) = 2 THEN
+                senha = splittedNomeSenha(2)
+            End IF
+
+            tamanhoPrefixo = 3
+            tamanhoNumeroSenha = 5 'Dia (DD) + senha de 3 digitos
+
+            NomeSenhaTemPrefixoESenha = UBound(splittedNomeSenha) = 2 AND Len(prefixo) = tamanhoPrefixo AND Len(senha) = tamanhoNumeroSenha
+
+            If NomeSenhaTemPrefixoESenha Then 
+                ExtrairNumeroSenha = prefixo & "-" & senha
+            Else
+                ExtrairNumeroSenha = senha
+            End If
         Else
             ExtrairNumeroSenha = nomeSenha
         End If
@@ -368,7 +479,7 @@
             const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
             
             // Variáveis globais para os dados iniciais
-            var ultimaSenhaNome = "<%= ultimaSenhaNomeJS %>";
+            var ultimaSenhaNome = "<%= EscapeParaJavaScript(FormatarnomeOuSenha(ultimaSenhaNomeJS)) %>";
             var ultimaSenhaLocal = "<%= ultimaSenhaLocalJS %>";
             var ultimaSenhaClassificacao = "<%= ultimaSenhaClassificacaoJS %>";
         </script>
@@ -385,12 +496,12 @@
                     <div class="senha-atual-container">
                         <div class="senha-atual" id="senhaAtual">
                             <% If Not ultimaSenha Is Nothing And ultimaSenha.Exists("numeroSenha") Then %>
-                                <%= ultimaSenha("numeroSenha") %>
+                                <%= FormatarnomeOuSenha(ultimaSenha("numeroSenha")) %>
                             <% Else %>
                                 ---
                             <% End If %>
                         </div>
-                        <div class="classificacao-badge" id="classificacaoBadge" 
+                        <div  class="classificacao-badge" id="classificacaoBadge" 
                             style="background-color:<%= ObterCorPorClassificacao(ultimaSenhaClassificacao) %>; 
                             display:<% If ultimaSenhaClassificacao <> "" Then %>block<% Else %>none<% End If %>">
                         </div>
@@ -430,14 +541,14 @@
                             senhaLocal = colecaoAtendimentosAtivos(9, i) ' Local (índice 9)
                             senhaClassificacao = colecaoAtendimentosAtivos(11, i) ' Classificação (índice 11)
                     %>
-                    <div class="senha-item <%= LCase(senhaClassificacao) %>">
+                    <div class="senha-item <%= UCase(senhaClassificacao) %>">
                         <div class="senha-header">
-                            <span class="senha-numero"><%= senhaNome %></span>
+                            <span class="senha-numero"><%= FormatarnomeOuSenha(senhaNome) %></span>
                             <span class="senha-hora"><%= senhaHora %></span>
                         </div>
                         <div class="senha-local"><%= senhaLocal %></div>
                         <% If senhaClassificacao <> "" Then %>
-                        <div class="senha-classificacao <%= LCase(senhaClassificacao) %>">
+                        <div class="senha-classificacao <%= UCase(senhaClassificacao) %>">
                             <%= UCase(senhaClassificacao) %>
                         </div>
                         <% End If %>

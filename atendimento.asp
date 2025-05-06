@@ -7,101 +7,102 @@
 <!--#INCLUDE file="crud/crud-pacientes.asp" -->
 <!DOCTYPE HTML>
 <html>
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HFB WEB | Movimentação Consulta</title>
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
-    <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-    <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
-    <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
-    <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-    <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-    <link rel="stylesheet" href="plugins/datatables-select/css/select.bootstrap4.min.css">
-    <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-    <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-    <link rel="stylesheet" href="dist/css/adminlte.min.css">
-    <link rel="stylesheet" href="dist/css/hfb.css">
-    <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
-    <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-    <%
-        abre_conexao()
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>HFB WEB | Movimentação Consulta</title>
+        
+        <!-- CSS -->
+        <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+        <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+        <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
+        <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+        <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/datatables-select/css/select.bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+        <link rel="stylesheet" href="dist/css/adminlte.min.css">
+        <link rel="stylesheet" href="dist/css/hfb.css">
+        <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
+        <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"/>
 
-        sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
-        rsquery = conn.execute(sqlstmt)
+        <%
+            abre_conexao()
 
-        contador = cint(rsquery("contador"))+1
+            sqlstmt = "SELECT COUNT(*) as contador FROM pacientes WHERE nome LIKE 'Sem Identificação%'"
+            rsquery = conn.execute(sqlstmt)
 
-        sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
-        rsquery = conn.execute(sqlstmt)
+            contador = cint(rsquery("contador"))+1
 
-        identificador = cint(rsquery("identificador"))+1
+            sqlstmt = "SELECT COUNT(*) as identificador FROM pacientes WHERE nome LIKE 'Fora de clinica%'"
+            rsquery = conn.execute(sqlstmt)
 
-        Set rs = Server.CreateObject("ADODB.Recordset")
-        rs.Open "SELECT * FROM classificacao_de_risco" , conn
+            identificador = cint(rsquery("identificador"))+1
 
-        ' Cria um array JSON manualmente com formatação legível
-        Dim jsonArray
-        jsonArray = "[" & vbCrLf & "    "  ' Inicia o array com quebra de linha
+            Set rs = Server.CreateObject("ADODB.Recordset")
+            rs.Open "SELECT * FROM classificacao_de_risco" , conn
 
-        Do Until rs.EOF
-            jsonArray = jsonArray & _
-                "{" & vbCrLf & _
-                "   ""nome"": """ & EscapeJSON(rs("nome")) & """," & vbCrLf & _
-                "   ""tempo_maximo_minutos"": " & rs("tempo_maximo_minutos") & vbCrLf & _
-                "}"
+            ' Cria um array JSON manualmente com formatação legível
+            Dim jsonArray
+            jsonArray = "[" & vbCrLf & "    "  ' Inicia o array com quebra de linha
+
+            Do Until rs.EOF
+                jsonArray = jsonArray & _
+                    "{" & vbCrLf & _
+                    "   ""nome"": """ & EscapeJSON(rs("nome")) & """," & vbCrLf & _
+                    "   ""tempo_maximo_minutos"": " & rs("tempo_maximo_minutos") & vbCrLf & _
+                    "}"
+                
+                rs.MoveNext
+                If Not rs.EOF Then 
+                    jsonArray = jsonArray & "," & vbCrLf & "    "  ' Adiciona vírgula e quebra para próximo item
+                End If
+            Loop
+
+            jsonArray = jsonArray & vbCrLf & "]"  ' Fecha o array com quebra de linha
+            rs.Close
+
             
-            rs.MoveNext
-            If Not rs.EOF Then 
-                jsonArray = jsonArray & "," & vbCrLf & "    "  ' Adiciona vírgula e quebra para próximo item
-            End If
-        Loop
-
-        jsonArray = jsonArray & vbCrLf & "]"  ' Fecha o array com quebra de linha
-        rs.Close
-
-        
-        cod_usuario_cadastro = session("codigo")
-        perfil_logado = Session("codigo_perfil")
-        
-        Dim filas, existemFilas
-        filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
-        existemFilas = false
+            cod_usuario_cadastro = session("codigo")
+            perfil_logado = Session("codigo_perfil")
+            
+            Dim filas, existemFilas
+            filas = Fila_Metadados_Get_By_Codigo_Perfil(perfil_logado)
+            existemFilas = false
 
 
-        ' Verifica se filas é um array válido e tem dados
-        If IsArray(filas) Then
-            On Error Resume Next ' Previne erros durante a verificação de dimensões
-            Dim dim1, dim2
-            dim1 = UBound(filas, 1)
-            If Err.Number = 0 Then
-                dim2 = UBound(filas, 2)
+            ' Verifica se filas é um array válido e tem dados
+            If IsArray(filas) Then
+                On Error Resume Next ' Previne erros durante a verificação de dimensões
+                Dim dim1, dim2
+                dim1 = UBound(filas, 1)
                 If Err.Number = 0 Then
-                    ' Se chegou aqui, é um array 2D válido
-                    If dim1 >= 0 And dim2 >= 0 Then
-                        existemFilas = true
-                        cod_fila_atual = filas(0,0)
+                    dim2 = UBound(filas, 2)
+                    If Err.Number = 0 Then
+                        ' Se chegou aqui, é um array 2D válido
+                        If dim1 >= 0 And dim2 >= 0 Then
+                            existemFilas = true
+                            cod_fila_atual = filas(0,0)
+                        End If
                     End If
                 End If
+                On Error GoTo 0
             End If
-            On Error GoTo 0
-        End If
 
-    %>
-    <script language="JavaScript">
-        const perfil_atendimento = <%= perfil_logado %>;
-        const contador = <%= contador %>;
-        const identificador = <%= identificador %>;
-        const WebSocketUri = "<%= configData("WebSocketUri") %>";
-        const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
-        const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
-        const cod_fila_atual = <%= cod_fila_atual %>;
-        const classificacao_tempo = <%= jsonArray %>
-    </script>
-    
-</head>
+        %>
+        <script language="JavaScript">
+            const perfil_atendimento = <%= perfil_logado %>;
+            const contador = <%= contador %>;
+            const identificador = <%= identificador %>;
+            const WebSocketUri = "<%= configData("WebSocketUri") %>";
+            const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+            const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
+            const cod_fila_atual = <%= cod_fila_atual %>;
+            const classificacao_tempo = <%= jsonArray %>
+        </script>
+    </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
         <div class="wrapper">
             <!--#INCLUDE file="nav.asp" -->
@@ -137,7 +138,7 @@
                 <section class="content">
                     <div class="container-fluid">
                         <!-- Modal de Seleção de Paciente -->
-                        <div id="pacienteModal" class="modal fade">
+                        <div id="atribuirPacienteModal" class="modal fade">
                             <div class="modal-dialog modal-xl">
                                 <div class="modal-content">
                                     <div class="modal-header modal-success">
@@ -200,7 +201,7 @@
                         </div>
 
                         <!-- Modal de encerramento de atendimento -->
-                        <div id="encerramentoModal" class="modal fade">
+                        <div id="encerrarAtendimentoModal" class="modal fade">
                             <div class="modal-dialog modal-xl">
                                 <div class="modal-content">
                                     <div class="modal-header modal-success">
@@ -244,7 +245,7 @@
                                         </div>
                                     </div>
                                     <div class="modal-footer">
-                                        <button onclick="encerrarRecepcao()" class="btn btn-danger">Encerrar</button>
+                                        <button id="btnEncerrarAtendimento" onclick="" class="btn btn-danger">Encerrar</button>
                                     </div>
                                 </div>
                             </div>
@@ -261,11 +262,11 @@
                                         ' Normaliza a classificação
                                         corTexto = Trim(classificacao & "")
                                         If Len(corTexto) > 0 Then
-                                            corTexto = LCase(corTexto) ' Padroniza para minúsculas
+                                            corTexto = UCase(corTexto) ' Padroniza para minúsculas
                                         Else
                                             corTexto = ""
                                         End If
-                                        
+
                                         ' Mapeia para pesos (integração com tabela de classificação)
                                         Select Case corTexto
                                             Case "VERMELHO": corPeso = 5
@@ -306,32 +307,34 @@
                                         cod_movimentacao = resultSet(12, index)
 
                                         Response.Write "<tr data-timestamp='" & Server.HTMLEncode(datetime_Atendimento) & "'" & _
-                                        " data-classificacao='" & classificacao & "'" & _
-                                        " data-cod-atendimento='" & codigo & "'" & _
+                                        " data-cod-Classificacao='" & classificacao & "'" & _
+                                        " data-codigo='" & codigo & "'" & _
                                         " data-cod-fila='" & cod_fila & "'" & _
+                                        " data-nome-fila='" & nome_fila & "'" & _
                                         " data-cod-paciente='" & cod_paciente & "'" & _
                                         " data-cod-movimentacao='" & cod_movimentacao & "'" & _
                                         " data-nascimento='" & data_nascimento & "'" & _
                                         " data-cod-status='" & cod_status & "'>"
-                                        Response.Write "    <td>" & cod_atendimento & "</td>"   'cod_Atendimento
-                                        Response.Write "    <td>" & nome_paciente & "</td>"   'nome_paciente
-                                        Response.Write "    <td>" & data_atendimento & "</td>"   'data
-                                        Response.Write "    <td>" & hora_atendimento & "</td>"   'hora
+                                        
+                                        ' Células com atributos data-column
+                                        Response.Write "    <td data-column='codAtendimento'>" & cod_atendimento & "</td>"
+                                        Response.Write "    <td data-column='nomePaciente'>" & nome_paciente & "</td>"
+                                        Response.Write "    <td data-column='data'>" & data_atendimento & "</td>"
+                                        Response.Write "    <td data-column='hora'>" & hora_atendimento & "</td>"
 
                                         Dim classificacaoData
                                         Set classificacaoData = ObterClassificacao_E_Estilo(classificacao)
 
                                         If classificacaoData("peso") > 0 Then
-                                            Response.Write "<td data-order='" & classificacaoData("peso") & "'>" & _
+                                            Response.Write "<td data-column='nomeClassificacao' data-order='" & classificacaoData("peso") & "'>" & _
                                                         "<span class=""badge badge-" & classificacaoData("texto") & """>" & _
                                                         classificacaoData("texto") & "</span></td>"
                                         Else
-                                            Response.Write "<td></td>"
+                                            Response.Write "<td data-column='nomeClassificacao'></td>"
                                         End If
 
-                                        Response.Write "    <td class='idade'> </td>"               'idade calculada com base na data de Nascimento
-
-                                        Response.Write "    <td class='project_progress'>"          'tempo de espera calculado com base na dtaa e hora de entrada
+                                        Response.Write "    <td data-column='idade' class='idade'></td>"
+                                        Response.Write "    <td data-column='tempo-espera' class='project_progress'>"
                                         Response.Write "        <div class=""progress progress-sm"">"
                                         Response.Write "            <div class=""progress-bar bg-"" role=""progressbar"" aria-valuenow=""57"" aria-valuemin=""0"" aria-valuemax=""100"" style=""width:0%"" ></div>"
                                         Response.Write "            <div class=""progress-text position-absolute w-100 text-center"">"
@@ -340,12 +343,18 @@
                                         Response.Write "        </div>"
                                         Response.Write "    </td>"
                                         
-                                        Response.Write "    <td>" & fila_status & "</td>"  'fila_status
+                                        Response.Write "    <td data-column='nomeStatus'>" & fila_status & "</td>"
 
-                                        Response.Write "    <td class=""text-nowrap"">"             'ações
-                                        Response.Write "        <a class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" onclick=""selecionarLinha(this); chamarProximoPaciente('" & configData("HttpEndpoint") & "', " & perfil_logado & "); return false;"" title=""Chamar Próximo Paciente""><i class=""fas fa-volume-high""></i></a>"
-                                        Response.Write "        <a class=""btn btn-sm btn-outline-success mx-1 btn-acao"" data-toggle='modal' data-target='#pacienteModal' onclick=""selecionarLinha(this); iniciarAtendimento(" & perfil_logado & "); return false;"" title=""Iniciar Atendimento""><i class=""fas fa-play""></i></a>"
-                                        Response.Write "        <a class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" onclick=""selecionarLinha(this); encerrarAtendimento(" & perfil_logado & ")"" title=""Encerrar Atendimento""><i class=""fas fa-stop""></i></a>"
+                                        Response.Write "    <td data-column='acoes' class='text-nowrap'>"
+                                        Response.Write "        <a data-action='chamar' class='btn btn-sm btn-outline-warning mx-1 btn-acao' " & _
+                                                    "onclick=""window.selecionarLinha(this); window.chamarAtendimento(event, '" & configData("HttpEndpoint") & "', " & perfil_logado & "); return false;"" " & _
+                                                    "title='Chamar Próximo Paciente'><i class='fas fa-volume-high'></i></a>"
+                                        Response.Write "        <a data-action='iniciar' class='btn btn-sm btn-outline-success mx-1 btn-acao' data-toggle='modal' data-target='#atribuirPacienteModal' " & _
+                                                    "onclick=""window.selecionarLinha(this); window.iniciarAtendimento(" & perfil_logado & "); return false;"" " & _
+                                                    "title='Iniciar Atendimento'><i class='fas fa-play'></i></a>"
+                                        Response.Write "        <a data-action='encerrar' class='btn btn-sm btn-outline-danger mx-1 btn-acao' " & _
+                                                    "onclick=""window.selecionarLinha(this); window.encerrarAtendimento(" & perfil_logado & "); return false;"" " & _
+                                                    "title='Encerrar Atendimento'><i class='fas fa-stop'></i></a>"
                                         Response.Write "    </td>"
 
                                         Response.Write "</tr>"
@@ -365,18 +374,18 @@
                                         Response.Write "    </div>"
                                         
                                         Response.Write "    <div class='card-body'>"
-                                        Response.Write "        <table class='table table-bordered table-striped display' id=""AtendimentoTable"">"
+                                        Response.Write "        <table class='table table-bordered table-striped display table-fila' data-fila-id='" & resultSet(0, index) & "'>"
                                         Response.Write "            <thead>"
                                         Response.Write "                <tr>"
-                                        Response.Write "                    <th>Código</th>"
-                                        Response.Write "                    <th>Paciente</th>"
-                                        Response.Write "                    <th>Data</th>"
-                                        Response.Write "                    <th>Hora</th>"
-                                        Response.Write "                    <th>Classificação</th>"
-                                        Response.Write "                    <th>Idade</th>"
-                                        Response.Write "                    <th>Tempo de Espera</th>"
-                                        Response.Write "                    <th>Status</th>"
-                                        Response.Write "                    <th>Ações</th>"
+                                        Response.Write "                    <th data-column='codigo'>Código</th>"
+                                        Response.Write "                    <th data-column='paciente'>Paciente</th>"
+                                        Response.Write "                    <th data-column='data'>Data</th>"
+                                        Response.Write "                    <th data-column='hora'>Hora</th>"
+                                        Response.Write "                    <th data-column='classificacao'>Classificação</th>"
+                                        Response.Write "                    <th data-column='idade'>Idade</th>"
+                                        Response.Write "                    <th data-column='tempo-espera'>Tempo de Espera</th>"
+                                        Response.Write "                    <th data-column='status'>Status</th>"
+                                        Response.Write "                    <th data-column='acoes'>Ações</th>"
                                         Response.Write "                </tr>"
                                         Response.Write "            </thead>"
                                         Response.Write "            <tbody>"
@@ -385,7 +394,15 @@
                                         atendimentos_da_fila = Listar_atendimentos_Abertas_Por_Fila(resultSet(0, index))
 
                                         If IsArrayEmpty(atendimentos_da_fila) Then
-								            Response.Write "<tr><td colspan='10'>Nenhum dado disponível</td></tr>"
+                                            Response.Write "<tr style='pointer-events: none;'>"
+                                            For i = 1 To 9 ' Número de colunas
+                                                If i = 1 Then
+                                                    Response.Write "<td colspan='9' style='text-align:center'>Nenhum dado disponível</td>"
+                                                ' Else
+                                                '     Response.Write "<td></td>"
+                                                End If
+                                            Next
+                                            Response.Write "</tr>"
 							            Else
                                             ForEachRow atendimentos_da_fila, GetRef("ExibirAtendimentos")
                                         End If
@@ -434,10 +451,48 @@
             <script src="dist/js/adminlte.min.js"></script>
             <script src="dist/js/notification_service.js"></script>
             <script src="dist/js/common-service.js"></script>
-            <script src="dist/js/Atendimento/atendimento-common.js"></script>
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
-            <script src="dist/js/Atendimento/atendimento.js"></script>
+
+            <script src="dist/js/atendimento/atendimento-api.js"></script>
+            <script src="dist/js/atendimento/atendimento-common.js"></script>
+            <script src="dist/js/atendimento/atendimento.js"></script>
+            <script src="dist/js/atendimento/atendimento-auxiliares.js"></script>
+            <script src="dist/js/atendimento/atendimento-recepcao.js"></script>
+            
             <script src="dist/js/debug/form-debug.js"></script>
+            <!--TODO: UTILIZAR A BIBLIOTECA LOCALMENTE -->
+            <script src="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.js.iife.js"></script>
+            <script>
+                $(document).ready(function() 
+                {
+                    setTimeout(function() 
+                    {
+                        const driverObj = window.driver.js.driver({
+                            animate: true,
+                            opacity: 0.5,
+                            padding: 10,
+                            allowClose: true,
+                            overlayColor: '#000'
+                        });
+                    }, 500);
+                });
+
+                function StartTutorial() {
+                    window.driver.js.driver({
+                            animate: true,
+                            opacity: 0.5,
+                            padding: 10,
+                            allowClose: true,
+                            overlayColor: '#000'
+                        }).highlight({
+                        element: "#table-1",
+                        popover: {
+                            title: "Tabela de Atendimentos",
+                            description: "Lista todos os atendimentos da fila atual, assim como dados de acompanhamento."
+                        }
+                    });
+                }
+            </script>
             <!--#INCLUDE file="footer.asp" -->
         </div>
     </body>

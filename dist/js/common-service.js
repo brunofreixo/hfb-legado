@@ -91,48 +91,37 @@ function avaliarStatusClassificacao(tempoDecorrido, classificacao) {
     };
 }
 
-// Função principal para atualizar a tabela
 function atualizarTemposDeEspera() {
     $('tbody tr').each(function() {
         const $linha = $(this);
         const timestamp = $linha.data('timestamp');
-        const classificacao = $linha.data('classificacao');
+        const classificacao = $linha.data('cod-classificacao'); // atualizado aqui
 
         if (!timestamp) return;
 
         const tempoDecorrido = calcularTempoDecorrido(timestamp);
         $linha.find('.tempo-espera').text(formatarTempo(tempoDecorrido));
 
-        // if (classificacao) {
-            const status = avaliarStatusClassificacao(tempoDecorrido, classificacao);
-            const $progresso = $linha.find('.progress-bar');
-            
-            // Atualiza apenas a largura e cor da barra
-            $progresso.css('width', `${status.porcentagem}%`)
-                     .removeClass('bg-success bg-warning bg-danger')
-                     .addClass(status.porcentagem >= 100 ? 'bg-danger' : 
-                              status.porcentagem >= 50 ? 'bg-warning' : 'bg-success');
-            
-            // Opcional: atualiza cor do texto para contraste
-            if (status.porcentagem > 50) {
-                $linha.find('.progress-text').addClass('text-white');
-            } else {
-                $linha.find('.progress-text').removeClass('text-white');
-            }
-        // }
+        const status = avaliarStatusClassificacao(tempoDecorrido, classificacao);
+        const $progresso = $linha.find('.progress-bar');
+
+        $progresso.css('width', `${status.porcentagem}%`)
+                 .removeClass('bg-success bg-warning bg-danger')
+                 .addClass(status.porcentagem >= 100 ? 'bg-danger' : 
+                          status.porcentagem >= 50 ? 'bg-warning' : 'bg-success');
+
+        if (status.porcentagem > 50) {
+            $linha.find('.progress-text').addClass('text-white');
+        } else {
+            $linha.find('.progress-text').removeClass('text-white');
+        }
     });
 }
 
-// Função para calcular a idade dos pacientes
-function atualizarIdade() 
-{
-    $('#AtendimentoTable tbody tr').each(function() 
-    {
-        const dataNasc = $(this).data('nascimento');
-        if (dataNasc) 
-        {
-            if (!dataNasc || dataNasc === "00/00/0000") return null;
-    
+function atualizarIdade() {
+    $('tbody tr').each(function() {
+        const dataNasc = $(this).data('nascimento'); // já correto
+        if (dataNasc && dataNasc !== "00/00/0000") {
             const partes = dataNasc.split('/');
             if (partes.length !== 3) return null;
             
@@ -150,7 +139,6 @@ function atualizarIdade()
             let diffMes = dataAtual.getMonth() - dataNascObj.getMonth();
             let diffDia = dataAtual.getDate() - dataNascObj.getDate();
             
-            // Ajustes para valores negativos
             if (diffMes < 0 || (diffMes === 0 && diffDia < 0)) {
               idadeAno--;
               diffMes += 12;
@@ -161,6 +149,7 @@ function atualizarIdade()
               diffDia += ultimoDiaMes;
               diffMes--;
             }
+
             $(this).find('.idade').text(`${idadeAno} anos, ${diffMes} meses, ${diffDia} dias`);
         }
     });

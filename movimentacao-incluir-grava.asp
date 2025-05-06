@@ -21,9 +21,9 @@
 	pega_data_com_traco()
 
 		requestFromAtendimento = (LCase(request.form("fromAtendimento")) = "true")
-		requestAtendimentoSelecionada = (LCase(request.form("AtendimentoSelecionada")))
+		requestAtendimentoSelecionado = (UCase(request.form("AtendimentoSelecionado")))
 
-		' response.write "Atendimento: " & requestAtendimentoSelecionada
+		' response.write "Atendimento: " & requestAtendimentoSelecionado
 
 		paciente = request.form("paciente")
 		peso = request.form("peso") 
@@ -80,25 +80,31 @@
 
 		If requestFromAtendimento = True then
 
-			If requestAtendimentoSelecionada <> "" Then
+			' response.write requestAtendimentoSelecionado <> " <br> "
+			' response.write requestAtendimentoSelecionado
+
+			If requestAtendimentoSelecionado <> "" Then
 				' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
 				' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
 				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3)"
+				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3)"
 
+				' response.write "<br> sql:" & sqlstmt 
 				set filaQuery = conn.execute(sqlstmt)
 
 				' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
 				' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
 				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionada & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1)"
+				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1)"
 
+				' response.write "<br> sql:" & sqlstmt 
 				set novaFilaQuery = conn.execute(sqlstmt)
 
 				' Correlacionando o atendimento com a movimentação
 				sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
-				"values ('" & requestAtendimentoSelecionada & "', '" & codigo_movimentacao & "')"
+				"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
 
+				' response.write "<br> sql:" & sqlstmt 
 	            set rel_atendimento_movimentacao = conn.execute(sqlstmt)
             End If
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"

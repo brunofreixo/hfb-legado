@@ -37,7 +37,7 @@
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) 
 		{
 			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
-			document.getElementById("AtendimentoSelecionada").value = localStorage.getItem('AtendimentoSelecionada');
+			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 			document.getElementById("codigo_paciente").value = codigo_paciente;
 
 			var urlParams = new URLSearchParams(window.location.search);
@@ -782,7 +782,7 @@
 									<div class="col-md-12">
 										<form name="movimentacao" method="post">
 											<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-											<input type="hidden" id="AtendimentoSelecionada" name="AtendimentoSelecionada">
+											<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 											<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
 											<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 											<input type="hidden" name="codigo" value="<%response.write codigo%>">
