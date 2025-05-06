@@ -3,9 +3,9 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HFB WEB | Paciente</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HFB WEB | Paciente</title>
 
 <!-- Google Font: Source Sans Pro -->
 <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
@@ -31,6 +31,18 @@
     }
   </script>
 
+	<!-- Google Font: Source Sans Pro -->
+	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+	<!-- DataTables -->
+	<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="dist/css/hfb.css">
 </head>
 
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
@@ -38,10 +50,15 @@
 
 <%
 abre_conexao()
+pega_data()
+classific = request.form("classific")
+ if classific = "" then
+	 classific = "sc"
+end if
 %>
-	
- <!--#INCLUDE file="nav.asp" -->
-  <!--#INCLUDE file="aside.asp" -->
+
+<!--#INCLUDE file="nav.asp" -->
+<!--#INCLUDE file="aside.asp" -->
 	
 
 	<div class="content-wrapper">
@@ -76,14 +93,31 @@ abre_conexao()
 							</div>
 								<!-- /.card-header -->
 							<div class="card-body">
-								<div class="row">
-									<div class="col-2">
-										<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
-											<i class="fas fa-edit"></i> Alterar dados<br>
-											<i class="fas fa-procedures"></i> Incluir movimentação
-										</fieldset>
+								<form name="form" method="post">
+									<div class="row">
+										<div class="col-2">
+											<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
+												<i class="fas fa-edit"></i> Alterar dados<br>
+												<i class="fas fa-procedures"></i> Incluir movimentação
+											</fieldset>
+										</div>
+										<div class="col-md-2">
+											<div class="custom-control custom-checkbox">
+												<input class="custom-control-input" type="checkbox" id="customCheckbox1" name="classific" value="cc" <%if instr(classific,"cc") > 0  then response.write "checked" end if%>>
+												<label for="customCheckbox1" class="custom-control-label">Com Classificação</label>
+											</div>
+											<div class="custom-control custom-checkbox">
+												<input class="custom-control-input" type="checkbox" id="customCheckbox2" name="classific" value="sc" <%if instr(classific,"sc") > 0 then response.write "checked" end if%>>
+												<label for="customCheckbox2" class="custom-control-label">Sem Classificação</label>
+											</div>
+										</div>
+										<div class="col-md-8">
+											<div align="right">
+												<button class="btn btn-info">Filtrar</button>
+											</div>
+										</div>
 									</div>
-								</div>
+								</form>
 							</div>
 							
 							<%
@@ -150,8 +184,20 @@ abre_conexao()
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT codigo, cpf, telefone, nome_mae, responsavel, cns, nome, data_nasc, data_cadastro, hora_cadastro FROM pacientes"
+										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+
+										 if classific = "cc, sc" or classific = "" then
+											else
+												if classific = "cc" then 
+													sqlstmt = sqlstmt & " WHERE (M.boletim <> '' or not isnull(M.boletim)) "
+												end if
+												if classific = "sc"  then
+													sqlstmt = sqlstmt & " WHERE (M.boletim = '' or isnull(M.boletim)) "
+												end if
+											end if
+										'response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
+										
 											
 										while not rsquery.eof
 											cpf = rsquery("cpf")
@@ -171,12 +217,11 @@ abre_conexao()
 												<td><%response.write FormatCNS(rsquery("cns"))%></td> <!-- Formata o CNS -->
 												<td><%response.write rsquery("data_nasc")%></td>
 												<td><%response.write rsquery("responsavel")%></td>
-												
-													<!-- Aplica a formatação do telefone -->
-												
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+													<%if rsquery("boletim")= "" or isnull(rsquery("boletim")) then%>
 													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
+													<%end if%>
 												</td>
 											</tr>
 										<%
@@ -269,35 +314,6 @@ abre_conexao()
     .container()
     .appendTo('#example1_wrapper .col-md-6:eq(0)');
     
-    $('#example1 tfoot th')
-    .each(function (i) 
-    {
-        var el = $(this);
-        
-        var title = $('#example1 thead th')
-            .eq($(this).index())
-            .text();
-        
-        var filtrable = el.attr('filtrable') === "true";
-        
-        if(filtrable)
-        {
-          $(this).html(
-            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
-          );
-        }
-    });
-
-    console.log($('#example1 tfoot input'));
-
-    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
-
-      $("#example1").DataTable()
-        .column($(this).data('index'))
-        .search(this.value)
-        .draw();
-    });
-
   });
 </script>
 
