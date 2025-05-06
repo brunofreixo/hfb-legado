@@ -49,9 +49,6 @@ $(document).ready(function () {
     };
 
     function processarNovaSenha(senhaData) {
-        // Atualizar exibição
-        atualizarSenhaAtual(senhaData);
-        
         // Adicionar ao histórico (move o atual para o histórico)
         adicionarAoHistorico({
             nome: senhaAtualElement.textContent,
@@ -59,6 +56,9 @@ $(document).ready(function () {
             classificacao: classificacaoBadge.className.replace('classificacao-badge', '').trim(),
             hora: new Date().toLocaleTimeString()
         });
+
+        // Atualizar exibição
+        atualizarSenhaAtual(senhaData);
     }
 
     function atualizarSenhaAtual(senhaData) {
@@ -81,7 +81,7 @@ $(document).ready(function () {
         senhaAtualElement.textContent = nomeExibicao;
         localAtualElement.textContent = senhaData?.local || "---";
         
-        // Restante do seu código...
+        // Atualiza classificação
         atualizarClassificacao(senhaData?.classificacao);
         
         senhaAtualElement.classList.add('destaque');
@@ -89,42 +89,29 @@ $(document).ready(function () {
     }
 
     function atualizarClassificacao(classificacao) {
+        // Remove todas as classes de classificação existentes
+        classificacaoBadge.className = 'classificacao-badge';
+        
         if (!classificacao) {
-            classificacaoBadge.style.backgroundColor = '';
             classificacaoBadge.style.display = 'none';
             return;
         }
         
+        // Adiciona a classe CSS correspondente à classificação
+        classificacaoBadge.classList.add(classificacao.toUpperCase());
         classificacaoBadge.style.display = 'block';
-        
-        // Mapeia a classificação para cores
-        switch(classificacao.toUpperCase()) {
-            case 'VERMELHO':
-                classificacaoBadge.style.backgroundColor = '#ff4444';
-                break;
-            case 'LARANJA':
-                classificacaoBadge.style.backgroundColor = '#ff9933';
-                break;
-            case 'AMARELO':
-                classificacaoBadge.style.backgroundColor = '#ffcc00';
-                break;
-            case 'VERDE':
-                classificacaoBadge.style.backgroundColor = '#00c851';
-                break;
-            case 'AZUL':
-                classificacaoBadge.style.backgroundColor = '#33b5e5';
-                break;
-            default:
-                classificacaoBadge.style.backgroundColor = '#6c757d';
-        }
     }
 
     function adicionarAoHistorico(senhaData) {
+        const localDefaultValue = "---";
+        if((senhaData.nome == "" || senhaData.nome == null || senhaData.nome == undefined ) && senhaData.local == localDefaultValue)
+            return;
+
         const senhaItem = document.createElement('div');
         senhaItem.className = 'senha-item';
         
         if (senhaData.classificacao) {
-            senhaItem.classList.add(senhaData.classificacao.toLowerCase());
+            senhaItem.classList.add(senhaData.classificacao.toUpperCase());
         }
         
         senhaItem.innerHTML = `
@@ -134,7 +121,7 @@ $(document).ready(function () {
             </div>
             <div class="senha-local">${senhaData.local}</div>
             ${senhaData.classificacao ? 
-                `<div class="senha-classificacao ${senhaData.classificacao.toLowerCase()}">
+                `<div class="senha-classificacao ${senhaData.classificacao.toUpperCase()}">
                     ${senhaData.classificacao.toUpperCase()}
                 </div>` : ''
             }

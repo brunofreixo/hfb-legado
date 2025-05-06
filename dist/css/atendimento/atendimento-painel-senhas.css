@@ -5,6 +5,13 @@
     --cor-verde: #00c851;
     --cor-azul: #33b5e5;
     --cor-padrao: #6c757d;
+
+    --cor-VERMELHO: #ff4444;
+    --cor-LARANJA: #ff9933;
+    --cor-AMARELO: #ffcc00;
+    --cor-VERDE: #00c851;
+    --cor-AZUL: #33b5e5;
+    --cor-PADRAO: #6c757d;
 }
 
 * {
@@ -87,6 +94,31 @@ body {
     box-shadow: 0 0 10px rgba(0,0,0,0.2);
 }
 
+.classificacao-badge.AZUL{
+    color: #fff !important;
+    background-color: #17a2b8 !important;
+}
+
+.classificacao-badge.VERDE{
+    color: #fff !important;
+    background-color: #28a745 !important;
+}
+
+.classificacao-badge.AMARELO {
+    color: #1f2d3d !important;
+    background-color: #ffbf00 !important;
+}
+
+.classificacao-badge.LARANJA {
+    color: #FFF !important;
+    background-color: #fd7e14 !important;
+}
+
+.classificacao-badge.VERMELHO {
+    color: #fff !important;
+    background-color: #dc3545 !important;
+}
+
 .instrucao {
     font-size: 2vw;
     color: #495057;
@@ -151,11 +183,16 @@ body {
     background-color: var(--cor-padrao);
 }
 
-.senha-item.vermelho::before { background-color: var(--cor-vermelho); }
-.senha-item.laranja::before { background-color: var(--cor-laranja); }
-.senha-item.amarelo::before { background-color: var(--cor-amarelo); }
-.senha-item.verde::before { background-color: var(--cor-verde); }
-.senha-item.azul::before { background-color: var(--cor-azul); }
+/* .senha-item.vermelho::before { background-color: var(--cor-vermelho); } */
+.senha-item.VERMELHO::before { background-color: var(--cor-VERMELHO); }
+/* .senha-item.laranja::before { background-color: var(--cor-laranja); } */
+.senha-item.LARANJA::before { background-color: var(--cor-LARANJA); }
+/* .senha-item.amarelo::before { background-color: var(--cor-amarelo); } */
+.senha-item.AMARELO::before { background-color: var(--cor-AMARELO); }
+/* .senha-item.verde::before { background-color: var(--cor-verde); } */
+.senha-item.VERDE::before { background-color: var(--cor-VERDE); }
+/* .senha-item.azul::before { background-color: var(--cor-azul); } */
+.senha-item.AZUL::before { background-color: var(--cor-AZUL); }
 
 .senha-header {
     display: flex;
@@ -191,11 +228,16 @@ body {
     background-color: var(--cor-padrao);
 }
 
-.senha-classificacao.vermelho { background-color: var(--cor-vermelho); }
-.senha-classificacao.laranja { background-color: var(--cor-laranja); }
-.senha-classificacao.amarelo { background-color: var(--cor-amarelo); }
-.senha-classificacao.verde { background-color: var(--cor-verde); }
-.senha-classificacao.azul { background-color: var(--cor-azul); }
+/* .senha-classificacao.vermelho { background-color: var(--cor-vermelho); } */
+.senha-classificacao.VERMELHO { background-color: var(--cor-VERMELHO); }
+/* .senha-classificacao.laranja { background-color: var(--cor-laranja); } */
+.senha-classificacao.LARANJA { background-color: var(--cor-LARANJA); }
+/* .senha-classificacao.amarelo { background-color: var(--cor-amarelo); } */
+.senha-classificacao.AMARELO { background-color: var(--cor-AMARELO); }
+/* .senha-classificacao.verde { background-color: var(--cor-verde); } */
+.senha-classificacao.VERDE { background-color: var(--cor-VERDE); }
+/* .senha-classificacao.azul { background-color: var(--cor-azul); } */
+.senha-classificacao.AZUL { background-color: var(--cor-AZUL); }
 
 /* Efeito de destaque para nova senha */
 .destaque {

@@ -95,7 +95,7 @@
 							' Normaliza a classificação
 							corTexto = Trim(classificacao & "")
 							If Len(corTexto) > 0 Then
-								corTexto = LCase(corTexto) ' Padroniza para minúsculas
+								corTexto = UCase(corTexto) ' Padroniza para minúsculas
 							Else
 								corTexto = ""
 							End If

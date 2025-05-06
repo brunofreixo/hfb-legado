@@ -26,7 +26,7 @@
         <link rel="stylesheet" href="dist/css/hfb.css">
         <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
         <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-        <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"/> -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/driver.js@latest/dist/driver.css"/>
 
         <%
             abre_conexao()
@@ -262,11 +262,11 @@
                                         ' Normaliza a classificação
                                         corTexto = Trim(classificacao & "")
                                         If Len(corTexto) > 0 Then
-                                            corTexto = LCase(corTexto) ' Padroniza para minúsculas
+                                            corTexto = UCase(corTexto) ' Padroniza para minúsculas
                                         Else
                                             corTexto = ""
                                         End If
-                                        
+
                                         ' Mapeia para pesos (integração com tabela de classificação)
                                         Select Case corTexto
                                             Case "VERMELHO": corPeso = 5
@@ -485,7 +485,7 @@
                             allowClose: true,
                             overlayColor: '#000'
                         }).highlight({
-                        element: "#abacate",
+                        element: "#table-1",
                         popover: {
                             title: "Tabela de Atendimentos",
                             description: "Lista todos os atendimentos da fila atual, assim como dados de acompanhamento."

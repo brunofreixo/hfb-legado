@@ -244,9 +244,9 @@ function selectSingleRow(rowElement) {
 function restaurarSelecaoEAbrirModal() {
     if (localStorage.getItem('abrirModalPaciente') === 'true') 
     {
-        const atendimentoSelecionado = localStorage.getItem('atendimentoSelecionada');
+        const atendimentoSelecionado = localStorage.getItem('AtendimentoSelecionado');
         localStorage.removeItem('abrirModalPaciente');
-        localStorage.removeItem('atendimentoSelecionada');
+        localStorage.removeItem('AtendimentoSelecionado');
 
         $('.table-fila').each(function() 
         {
@@ -319,21 +319,25 @@ function chamarAtendimento(event, serverUrl, perfil_de_atendimento) {
 
     const nome = data.nomePaciente ? formatarNome(data.nomePaciente) : formataCodigoAtendimento(data.codAtendimento);
     const local = data.nomeFila;
+    const classificacao = data.codClassificacao;
 
-    chamarNoPainelDeSenhas(serverUrl, data.codFila, nome, local)
+    chamarNoPainelDeSenhas(serverUrl, data.codFila, nome, local, classificacao)
     .then(() => inserirRegistroDeAtendimento(dadosRegistro))
-    .then(() => showAlert('Senha chamada com sucesso!', 'success'))
+    .then(() => { 
+        showAlert('Senha chamada com sucesso!', 'success'); 
+        window.location.reload(); 
+    })
     .catch(error => {
         console.error('Erro:', error);
         showAlert('Erro ao chamar senha', 'error');
     });
 }
 
-function chamarNoPainelDeSenhas(serverUrl, codFilaAtual, nome, local) {
+function chamarNoPainelDeSenhas(serverUrl, codFilaAtual, nome, local, classificacao) {
     return fetch(`${serverUrl}/notificar-fila/${codFilaAtual}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ nome, local })
+        body: JSON.stringify({ nome, local, classificacao })
     })
     .then(handleResponse);
 }
@@ -387,30 +391,14 @@ function iniciarAtendimentoRecepcao(data)
         inserirRegistroDeAtendimento(registro)
         .then(() => {
             localStorage.setItem('abrirModalPaciente', 'true');
-            localStorage.setItem('atendimentoSelecionada', data.codAtendimento);
+            localStorage.setItem('AtendimentoSelecionado', data.codAtendimento);
             window.location.reload();
         })
         .catch(error => {
             console.error('Erro ao iniciar atendimento na recepção:', error);
             showAlert('Erro ao iniciar atendimento.', 'error');
         });
-
-        // $('#atribuirPacienteModal').modal('show');
-        // return;
     }
-
-    
-
-    // inserirRegistroDeAtendimento(registro)
-    // .then(() => {
-    //     localStorage.setItem('abrirModalPaciente', 'true');
-    //     localStorage.setItem('atendimentoSelecionada', data.codAtendimento);
-    //     window.location.reload();
-    // })
-    // .catch(error => {
-    //     console.error('Erro ao iniciar atendimento na recepção:', error);
-    //     showAlert('Erro ao iniciar atendimento.', 'error');
-    // });
 }
 
 function iniciarAtendimentoClassificacaoRisco(data) 
@@ -428,7 +416,7 @@ function iniciarAtendimentoClassificacaoRisco(data)
     inserirRegistroDeAtendimento(registro)
     .then(() => {
     localStorage.setItem('fromAtendimento', 'true');
-    localStorage.setItem('atendimentoSelecionada', data.codAtendimento);
+    localStorage.setItem('AtendimentoSelecionado', data.codAtendimento);
 
     window.location.href = 'movimentacao-incluir.asp?pid=' + encodeURIComponent(data.codPaciente);
     })
@@ -451,7 +439,7 @@ function iniciarAtendimentoConsultorio(data) {
     inserirRegistroDeAtendimento(registro)
     .then(() => {
         localStorage.setItem('fromAtendimento', 'true');
-        localStorage.setItem('atendimentoSelecionada', data.codAtendimento);
+        localStorage.setItem('AtendimentoSelecionado', data.codAtendimento);
 
         window.location.href = 'movimentacao-andamento.asp?pid=' + encodeURIComponent(data.codMovimentacao);
     })
@@ -539,7 +527,7 @@ function encerrarAtendimentoClassificacaoRisco(data) {
 
 function encerrarAtendimentoConsultorio(data) {
     localStorage.setItem('fromAtendimento', 'true');
-    localStorage.setItem('atendimentoSelecionada', data.codAtendimento);
+    localStorage.setItem('AtendimentoSelecionado', data.codAtendimento);
 
     window.location.href = 'movimentacao-desfecho.asp?pid=' + encodeURIComponent(data.codMovimentacao);
 }
