@@ -57,7 +57,7 @@ pega_data()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.prioridade,  U2.crm, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.prioridade, MP.hora, MP.justificativa, EP.sigla, U.registro_conselho, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
 sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_parecer MP "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on MP.cod_movimentacao = M.codigo "
@@ -66,6 +66,7 @@ sqlstmt = sqlstmt & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codig
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 sqlstmt = sqlstmt & " WHERE MP.codigo = " & codigo_parecer
 Set rsquery = conn.Execute(sqlstmt)
 
@@ -179,11 +180,13 @@ Set rsquery = conn.Execute(sqlstmt)
 
 		<div class="informacoes">
 			<div class="row">
-				  <div class="col-md-6">
+				<div class="col-md-6">
 					<label><strong>Usuario:</strong></label> <%response.write rsquery("nome")%>
 				</div>
-				  <div class="col-md-6">
-					<label><strong>CRM:</strong></label> <%response.write rsquery("crm")%>
+				<div class="col-md-6">
+					<% 
+						response.write rsquery("sigla")& " : " & rsquery("registro_conselho")
+					%>				
 				</div>
 				<div class="col-md-6">
 					<label><strong>Especialidade:</strong></label> <%response.write rsquery("especialidade")%>

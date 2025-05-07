@@ -69,8 +69,8 @@
 												<th>COD</th>
 												<th>NOME</th>
 												<th>USUÁRIO</th>
-												<th>Conselho</th>
-												<th>Registro</th>
+												<th>COREN</th>
+												<th>CRM</th>
 												<th>CPF</th>
 												<th>PERFIL</th>
 												<th>DETALHES</th>
@@ -78,7 +78,7 @@
 										</thead>
 										<tbody>
 											<% 
-											sqlstmt= "SELECT u.*, p.nome as perfil, E.sigla as sigla FROM usuarios u LEFT JOIN perfil p ON u.codigo_perfil = p.codigo LEFT JOIN especializacoes E ON U.codigo_especializacao = E.codigo "
+											sqlstmt= "SELECT u.*, p.nome as perfil, E.sigla as sigla FROM usuarios u LEFT JOIN perfil p ON u.codigo_perfil = p.codigo LEFT JOIN conselho E ON U.codigo_especializacao = E.codigo "
 											set rsquery=conn.execute(sqlstmt)
 											
 											while not rsquery.eof 
@@ -87,8 +87,7 @@
 												<td><%response.write rsquery("codigo")%></td>
 												<td><%response.write rsquery("nome")%></td>
 												<td><%response.write rsquery("usuario")%></td>
-												<td><%response.write rsquery("sigla")%></td>
-												<td><%response.write rsquery("registro_conselho")%></td> 
+												<td><%response.write FormatCOREN(rsquery("coren"))%><td><%response.write FormatCRM(rsquery("crm"))%></td> 
 												<td><%response.write FormatCPF(rsquery("cpf"))%></td> 
 												<td><%response.write rsquery("perfil")%></td>
 												<td>
@@ -164,6 +163,35 @@
     .buttons()
     .container()
     .appendTo('#example1_wrapper .col-md-6:eq(0)');
+    
+    $('#example1 tfoot th')
+    .each(function (i) 
+    {
+        var el = $(this);
+        
+        var title = $('#example1 thead th')
+            .eq($(this).index())
+            .text();
+        
+        var filtrable = el.attr('filtrable') === "true";
+        
+        if(filtrable)
+        {
+          $(this).html(
+            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
+          );
+        }
+    });
+
+    console.log($('#example1 tfoot input'));
+
+    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
+
+      $("#example1").DataTable()
+        .column($(this).data('index'))
+        .search(this.value)
+        .draw();
+    });
 
   });
 </script>
@@ -173,6 +201,22 @@ Function FormatCPF(cpf)
       FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
   Else
       FormatCPF = cpf
+  End If
+End Function  
+
+Function FormatCRM(crm)
+  If Len(crm) = 8 Then
+      FormatCRM = Mid(crm, 1, 6) & "-" & Mid(crm, 7, 8) 
+  Else
+      FormatCRM = crm
+  End If
+End Function  
+
+Function FormatCOREN(coren)
+  If Len(coren) = 11 Then
+      Formatcoren = Mid(coren, 1, 2) & "-" & Mid(coren, 3, 8) & "-" & Mid(coren, 9, 11) 
+  Else
+      Formatcoren = coren
   End If
 End Function  
 

@@ -22,17 +22,14 @@
 	email = request.form("email")
 	senha = request.form("senha")
 	cpf = request.form("cpf")
-	coren = request.form("coren")
-	crm = request.form("crm")
+	codigo_especializacao = request.form("codigo_especializacao")
+	registro_conselho = request.form("registro_conselho")
 	senhanova = request.form("senhanova")
 	isAdmFormValue = request.form("adm")
 	codigo_perfil = request.form("codigo_perfil")
 
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
-	coren = Replace(coren, "-", "")
-	crm = Replace(crm, "-", "")
-
 
 		if senha <> senhanova then 
 			erro = "sim"
@@ -62,14 +59,7 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & _
-		"', coren= '"& coren & _ 
-		"', crm= '"& crm & _ 
-		"', adm='" & adm & _ 
-		"', nome='" & nome & _ 
-		"', usuario='" & usuario & _ 
-		"', email='" & email & _ 
-		"', codigo_perfil='" & codigo_perfil & "'"
+		sqlstmt = "UPDATE usuarios SET registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', codigo_especializacao='" & codigo_especializacao & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
 		
 		if senha <> ""  then
 			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
