@@ -57,13 +57,14 @@ pega_data()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-sqlstmt = "SELECT ME.codigo, E.tipo, ME.evolucao, ME.data, U.coren, U.crm, ME.hora, U.nome as Unome  "
+sqlstmt = "SELECT ME.codigo, E.tipo, ME.evolucao, ME.data, EP.sigla as sigla, U.registro_conselho, ME.hora, U.nome as Unome  "
 sqlstmt = sqlstmt & " , P.nome, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_evolucao ME "
 sqlstmt = sqlstmt & " LEFT JOIN evolucao E on ME.cod_evolucao=E.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on ME.cod_movimentacao = M.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON ME.cod_usuario = U.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 sqlstmt = sqlstmt & " WHERE ME.codigo = " & codigo_parecer
 Set rsquery = conn.Execute(sqlstmt)
 
@@ -126,15 +127,9 @@ Set rsquery = conn.Execute(sqlstmt)
 						<label>Data:</label> <%response.write rsquery("data") & " - " & rsquery("hora")%>
 					</div>
 					<div class="col-md-4" >
-						<% response.write rsquery("Unome") & "<br>"
-						
-						if not isnull(rsquery("coren")) and rsquery("coren") <> "" then 
-							response.write "COREN: " & rsquery("coren") & "<br>"
-						end if
-
-						if not isnull(rsquery("crm")) and rsquery("crm") <> "" then 
-							response.write "CRM: " & rsquery("crm")
-						end if
+						<% 
+						response.write rsquery("Unome") & "<br>"
+						response.write rsquery("sigla") & " : " & rsquery("registro_conselho")
 						%>
 					</div>
 				</div>

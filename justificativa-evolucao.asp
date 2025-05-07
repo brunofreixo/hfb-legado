@@ -25,16 +25,10 @@
 							<label>Data:</label> <%response.write rsqueryL("data") & " - " & rsqueryL("hora")%>
 						</div>
                         <div class="col-md-4" >
-							<% response.write rsqueryL("nome") & "<br>"
-                            
-							if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
-								response.write "COREN: " & rsqueryL("coren") & "<br>"
-							end if
-	
-							if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
-								response.write "CRM: " & rsqueryL("crm")
-							end if
-							%>
+						<% 
+                            response.write rsqueryL("nome") & "<br>"
+                            response.write rsqueryL("sigla") & " : " & rsqueryL("registro_conselho")
+						%>
 						</div>
                     </div>
                     <div class="modal-footer">

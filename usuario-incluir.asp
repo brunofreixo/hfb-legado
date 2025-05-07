@@ -96,15 +96,26 @@
                   </div>               
                   <div class="col-md-2">
                    <div class="form-group">
-                     <label for="coren">COREN</label>
-                      <input id="coren"type="text" class="rcbfocus form-control" placeholder="Digite seu COREN" name="coren" oninput="formatarCOREN(this)"/>                      
+                     <label>CONSELHO</label>
+                        <select class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
+                          <option value="">-- Selecione o Conselho--</option>
+                          <%
+                          sqlstmt = "select codigo, sigla from conselho order by sigla"
+                          set rsquery = conn.execute(sqlstmt)
+                          Do While Not rsquery.EOF
+                          %>
+                            <option value="<%= rsquery("codigo") %>"><%= rsquery("sigla") %></option>
+                          <%
+                            rsquery.MoveNext
+                          Loop
+                          %>
+                      </select>	
                     </div>
                   </div>
-                  <!-- Campo CRM -->
                   <div class="col-md-2">
                     <div class="form-group">
-                     <label for="crm">CRM</label>
-                      <input id="crm" type="text" class="rcbfocus form-control" placeholder="Digite seu CRM" name="crm"oninput="formatarCRM(this)"/>
+                     <label >NUMERO</label>
+                      <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero" name="registro_conselho">
                     </div>
                   </div>
                 </div>               
@@ -209,8 +220,6 @@
 <script src="js/script.js"></script>
 <!-- Page specific script -->
 
-<small id="erroCOREN" class="text-danger"></small>
-<small id="erroCRM" class="text-danger"></small>
 
 <script>
   $(function () {
