@@ -76,7 +76,7 @@
 					</a>
 				</li>
 				
-				<%'if session("adm") = "S" then%>
+				<%if session("adm") = "S" then%>
 				<li class="nav-header">FILA DE ATENDIMENTO</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -103,20 +103,20 @@
 								</a>
 							</li>
 							<li class="nav-item">
-								<a href="atendimento-paineis-acolhimento.asp" class="nav-link">
+								<a href="atendimento-painel-acolhimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Painéis de Acolhimento</p>
+									<p>Painel de Acolhimento</p>
 								</a>
 							</li>
 							<li class="nav-item">
-								<a href="atendimento-paineis-chamada.asp" class="nav-link">
+								<a href="atendimento-paineis-fila.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
-									<p>Painéis de chamada</p>
+									<p>Paineis de chamada</p>
 								</a>
 							</li>
 						</ul>
 					</li>
-				<%'end if%>
+				<%end if%>
 				
 				<%if session("adm") = "S" then%>
 				<li class="nav-header">PARÂMETROS</li>
@@ -126,12 +126,7 @@
 							<p>Opções <i class="right fas fa-angle-left"></i></p>
 						</a>
 						<ul class="nav nav-treeview">
-							<li class="nav-item">
-								<a href="classificacao-de-risco-listar-criar.asp" class="nav-link">
-									<i class="nav-icon fas fa-user-md"></i>
-									<p>Classificações de Risco</p>
-								</a>
-							</li>
+
 							<li class="nav-item">
 								<a href="especialidade.asp" class="nav-link">
 									<i class="nav-icon fas fa-user-md"></i>
@@ -196,20 +191,26 @@
 									</a>
 								</li>
 								<li class="nav-item">
+									<a href="Conselho.asp" class="nav-link">
+										<i class="nav-icon fas fa-user-cog"></i>
+										<p>Conselhos</p>
+									</a>
+								</li>
+								<li class="nav-item">
 									<a href="permissao-listar-criar.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Permissões</p>
 									</a>
 								</li>
 							<%end if%>       
-							<!--<%if session("adm") = "S" then%>
+							<%if session("adm") = "S" then%>
 								<li class="nav-item">
 									<a href="./migrations/migrations-page.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Gerenciar Migrações</p>
 									</a>
 								</li>
-							<%end if%>   -->
+							<%end if%>   
 						</ul>
 					</li>
 				<%end if%>
