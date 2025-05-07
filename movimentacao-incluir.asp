@@ -66,7 +66,7 @@ sqlstmt = "SELECT codigo FROM movimentacoes WHERE cod_paciente = " & paciente & 
 set rsquery = conn.execute(sqlstmt)
 
 if not rsquery.eof then
-    response.write "<script>alert('Já existe um boletim em aberto para essa pessoa');</script>"
+    response.write "<script>alert('Já existe um boletim em aberto para esse paciente');</script>"
 end if
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
