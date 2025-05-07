@@ -85,6 +85,7 @@ function lancarUsuario()
             <!-- /.card-header -->
             <div class="card-body">
               <form name="form" method="post">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
                 <div class="row">
                   <div class="col-md-6">
                     <div class="form-group">
@@ -101,7 +102,7 @@ function lancarUsuario()
                   <div class="col-md-2">
                    <div class="form-group">
                      <label>CONSELHO</label>
-                        <select class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
+                      <select class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
                           <option value="">-- Selecione o Conselho--</option>
                           <%
                           sqlstmt = "select codigo, sigla from conselho order by sigla"
@@ -145,19 +146,25 @@ function lancarUsuario()
                       <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha" required/>
                     </div>
                   </div>
+                     <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="senha">Confirme senha</label>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova" required/>
+                    </div>
+                  </div>
                   <!-- Campo PERFIL -->
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="perfil">PERFIL</label><br>
                       <select class="form-control" name="codigo_perfil">
-                          <option></option>
+                          <option value="">-- Selecione o Perfil--</option>
                           <%
                           sqlstmt = "select codigo, nome from perfil order by nome"
                           set rsquery1 = conn.execute(sqlstmt)
                           
                           while not rsquery1.eof
                           %>
-                            <option value="<%response.write rsquery1("codigo")%>"><%response.write rsquery1("nome")%></option>
+                            <option value="<%= rsquery1("codigo")%>"<% if rsquery("codigo_perfil") = rsquery1("codigo") then response.write "selected" end if %>><%= rsquery1("nome")%></option>
                           <%
                           rsquery1.movenext
                           wend
@@ -269,6 +276,7 @@ function lancarUsuario()
     }
 }
 </script>
+
 <%
     Function FormatCPF(cpf)
        

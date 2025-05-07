@@ -264,43 +264,32 @@ end if
 								%>
 							</div>
 						</div>
-						 <%
-                 sqlstmtL = "SELECT U.nome, U.coren, U.crm " & _
-                            "FROM movimentacoes M " & _
-                            "LEFT JOIN usuarios U ON M.cod_usuario_cadastro = U.codigo " & _
-                            "WHERE M.codigo = " & codigo
+						<%
+							sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+									"FROM movimentacoes M " & _
+									"LEFT JOIN usuarios U ON M.cod_usuario_cadastro = U.codigo " & _
+									"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+									"WHERE M.codigo = " & codigo
+							Set rsqueryL = conn.Execute(sqlstmtL)
 
-            Set rsqueryL = conn.Execute(sqlstmtL)
+							If Not rsqueryL.EOF Then
+						%>
+							<div class="col-md-14">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Usuário:</label>
+										<%= rsqueryL("nome") %>
+										<br>
+											<% 
+												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+											%>	
+									</div>
+								</div>
+							</div>
+						<%
+							End If
+						%>
 
-           If Not rsqueryL.EOF Then
-           %>
-   
-          <div class="col-md-14">
-           <div class="row">
-            <div class="col-md-2">
-             <label>Usuário:</label>
-              <%= rsqueryL("nome") %>
-               </div>
-
-                <% If Not IsNull(rsqueryL("coren")) And Trim(rsqueryL("coren")) <> "" Then %>
-                 <div class="col-md-2">
-            <label>COREN:</label>
-            <%= rsqueryL("coren") %>
-        </div>
-    <% End If %>
-
-    <% If Not IsNull(rsqueryL("crm")) And Trim(rsqueryL("crm")) <> "" Then %>
-        <div class="col-md-2">
-            <label>CRM:</label>
-            <%= rsqueryL("crm") %>
-          </div>
-          <% End If %>
-        </div>
-        <%
-            Else
-
-           End If
-        %>
 					</div>
 					<!-- /.12 -->
 				</div>
@@ -637,43 +626,31 @@ end if
 						</div>
 					    <%
                     
-                    sqlstmtL = "SELECT U.nome, U.coren, U.crm " & _
-                    "FROM movimentacoes M " & _
-                    "LEFT JOIN usuarios U ON M.cod_usuario_aih = U.codigo " & _
-                    "WHERE M.codigo = " & codigo
+						sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+						"FROM movimentacoes M " & _
+						"LEFT JOIN usuarios U ON M.cod_usuario_aih = U.codigo " & _
+						"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+						"WHERE M.codigo = " & codigo
 
-                    Set rsqueryL = conn.Execute(sqlstmtL)
+						Set rsqueryL = conn.Execute(sqlstmtL)
 
-                    If Not rsqueryL.EOF Then
-                %>
-   
-                    <div class="col-md-14">
-                     <div class="row">
-                      <div class="col-md-2">
-                       <label>Usuário:</label>
-                        <%= rsqueryL("nome") %>
-                         </div>
-
-                            <% If Not IsNull(rsqueryL("coren")) And Trim(rsqueryL("coren")) <> "" Then %>
-                             <div class="col-md-2">
-                              <label>COREN:</label>
-                               <%= rsqueryL("coren") %>
-     
-	                            </div>
-                                 <% End If %>
-
-                                 <% If Not IsNull(rsqueryL("crm")) And Trim(rsqueryL("crm")) <> "" Then %>
-                                 <div class="col-md-2">
-                                 <label>CRM:</label>
-                                 <%= rsqueryL("crm") %> 
-                                 </div>
-                                 <% End If %>
-                                 </div>
-                                <%
-                            Else
-                               
-                         End If
-                            %>
+						If Not rsqueryL.EOF Then
+						%>
+							<div class="col-md-14">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Usuário:</label>
+										<%= rsqueryL("nome") %>
+										<br>
+											<% 
+												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+											%>	
+									</div>
+								</div>
+							</div>
+						<%
+							End If
+						%>
 					</div>
 				</div>
 			</div>
@@ -723,42 +700,31 @@ end if
 									</div>
 									<%
   
-    sqlstmtL = "SELECT U.nome, U.coren, U.crm " & _
-               "FROM movimentacoes M " & _
-               "LEFT JOIN usuarios U ON M.cod_usuario_fim_log = U.codigo " & _
-               "WHERE M.codigo = " & codigo
+									sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+											"FROM movimentacoes M " & _
+											"LEFT JOIN usuarios U ON M.cod_usuario_fim_log = U.codigo " & _
+											"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+											"WHERE M.codigo = " & codigo
 
-              Set rsqueryL = conn.Execute(sqlstmtL)
+									Set rsqueryL = conn.Execute(sqlstmtL)
 
-              If Not rsqueryL.EOF Then
-%>
-   
-              <div class="col-md-12">
-                <div class="row">
-                 <div class="col-md-2">
-                  <label>Usuário:</label>
-                   <%= rsqueryL("nome") %>
-                    </div>
-
-                    <% If Not IsNull(rsqueryL("coren")) And Trim(rsqueryL("coren")) <> "" Then %>
-                    <div class="col-md-2">
-                    <label>COREN:</label>
-                    <%= rsqueryL("coren") %>
-                    </div>
-                    <% End If %>
-
-                    <% If Not IsNull(rsqueryL("crm")) And Trim(rsqueryL("crm")) <> "" Then %>
-                    <div class="col-md-2">
-                   <label>CRM:</label>
-                   <%= rsqueryL("crm") %>
-                   </div>
-                   <% End If %>
-                </div>
-                <%
-                Else
-                
-              End If
-            %>
+									If Not rsqueryL.EOF Then
+									%>
+						
+									<div class="col-md-12">
+										<div class="row">
+											<div class="col-md-2">
+												<label>Usuário:</label>
+												<%= rsqueryL("nome") %>
+												<br>
+													<% 
+														response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+													%>
+											</div>
+										</div>
+									<%
+									End If
+									%>
 									<br><br><br><br><br>
 								</div>
 							</div>

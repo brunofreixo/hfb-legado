@@ -292,11 +292,41 @@
 									</div>
 									<div class="col-md-12">
 										<label>Medicações em uso:</label>
-										<%response.write rsquery("medicacao")%>
+										<%
+								medicacao = rsquery("medicacao")
+								if not isnull(medicacao) then
+									response.write replace(medicacao,chr(13),"<br>")
+								end if
+								%>
+							</div>
+						</div>
+						<%
+							sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+									"FROM movimentacoes M " & _
+									"LEFT JOIN usuarios U ON M.cod_usuario_cadastro = U.codigo " & _
+									"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+									"WHERE M.codigo = " & codigo
+							Set rsqueryL = conn.Execute(sqlstmtL)
+
+							If Not rsqueryL.EOF Then
+						%>
+							<div class="col-md-14">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Usuário:</label>
+										<%= rsqueryL("nome") %>
+										<br>
+											<% 
+												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+											%>	
 									</div>
 								</div>
-								<!-- /.row -->
 							</div>
+						<%
+							End If
+						%>
+
+					</div>
 							<!-- /.12 -->
 						</div>
 						<!-- /.card-body -->
