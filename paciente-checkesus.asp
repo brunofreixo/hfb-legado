@@ -6,7 +6,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HFB WEB | Paciente E-SUS</title>
-
 <!-- Google Font: Source Sans Pro -->
 <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
 <!-- Font Awesome -->
@@ -26,12 +25,36 @@
 <div class="wrapper">
 	<%
 	abre_conexao()
+	
+	Function IdadeAnosMeses(dataNasc,datacad)
+		Dim hoje, anos, meses
+		hoje = datacad
+
+		If Not IsDate(dataNasc) Then
+			IdadeAnosMeses = "-"
+			Exit Function
+		End If
+
+		anos = DateDiff("yyyy", dataNasc, hoje)
+		If Month(hoje) < Month(dataNasc) Or (Month(hoje) = Month(dataNasc) And Day(hoje) < Day(dataNasc)) Then
+			anos = anos - 1
+		End If
+
+		meses = Month(hoje) - Month(dataNasc)
+		If Day(hoje) < Day(dataNasc) Then
+			meses = meses - 1
+		End If
+		If meses < 0 Then
+			meses = meses + 12
+		End If
+
+		IdadeAnosMeses = anos & " anos e " & meses & " meses"
+	End Function
 	%>
 	
  <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
 	
-
 	<div class="content-wrapper">
 		<section class="content-header">
 			<div class="container-fluid">
@@ -168,7 +191,7 @@
 									linha = txt.readLINE
 									arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
 									
-									data = arrayLinha(0)
+									datacad = arrayLinha(0)
 									boletim = arrayLinha(1)
 									prontuario = arrayLinha(2)
 									nome = arrayLinha(3)
@@ -181,7 +204,11 @@
 										exit do
 									end if
 									
-									boletimT = boletimT & "|" & boletim
+									if totalreg > 0 then
+										boletimT = boletimT & "," & boletim
+									else
+										boletimT = boletim
+									end if
 									
 									totalreg = totalreg+1
 									
@@ -190,122 +217,128 @@
 								%>
 							
 								<div class="card-body">
-									<h2>Com cadastro</h2>
+									<h2>Relatório</h2>
 									<table id="example1" class="table table-bordered table-striped">
 										<thead>
 											<tr>
 												<th>Data</th>
 												<th>Hora</th>
 												<th>Nome</th>
+												<th>Idade</th>
 												<th>Prontuário</th>
 												<th>Boletim</th>
-												<th>Mov.</th>
+												<th>Class.</th>
+												<th>Evolu.</th>
+												<th>Desfe.</th>
+												<th>Saída</th>
 											</tr>
 										</thead>
 										<tbody>
 											<%
-											sqlstmt = "SELECT P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, M.codigo FROM pacientes P"
-											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.boletim = M.boletim "
+											boletinsArray = Array(boletimT) ' Exemplo
+											' Monta a string tipo "123,456,789,532,333"
+											boletinsList = Join(boletinsArray, ",")
+											sqlstmt = "SELECT P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
+											sqlstmt = sqlstmt & " FROM pacientes P" 
+											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.boletim = M.boletim " 
+											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.cod_movimentacao = M.codigo "
+											sqlstmt = sqlstmt & " WHERE P.boletim IN (" & boletinsList & ")"
+											sqlstmt = sqlstmt & " GROUP BY P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, M.data_saida, M.data_fim"
+											'response.write sqlstmt
 											set rsquery = conn.execute(sqlstmt)
 											
 											semmov = 0
 											commov = 0
 											while not rsquery.eof
-												if instr(boletimT,rsquery("boletim")) > 0 then
 											%>
-													<tr>
-														<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-														<td><%response.write rsquery("hora_cadastro")%></td>
-														<td><%response.write rsquery("nome")%></td>
-														<td><%response.write rsquery("prontuario")%></td>
-														<td><%response.write rsquery("boletim")%></td>
-														<td>
-															<%
-															
-																if isnull(rsquery("codigo")) then
-															%>
-																	<i class="fas fa-close"></i>
-															<%
-																	semmov = semmov+1
-																else
-															%>
-																	<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
-															<%
-																	commov = commov+1
-																end if
-															%>
-														</td>
-													</tr>
+												<tr>
+													<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
+													<td><%response.write rsquery("hora_cadastro")%></td>
+													<td><%response.write rsquery("nome")%></td>
+													<td>
+													<%
+													response.write IdadeAnosMeses(rsquery("data_nasc"),datacad)
+													%>
+													</td>
+													<td><%response.write rsquery("prontuario")%></td>
+													<td><%response.write rsquery("boletim")%></td>
+													<td>
+														<%
+														
+															if isnull(rsquery("codigo")) then
+														%>
+																X
+														<%
+																semmov = semmov+1
+															else
+														%>
+																<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" target="_blank">VER</a>
+														<%
+																commov = commov+1
+															end if
+														%>
+													</td>
+													<td><%response.write rsquery("tevolucao")%></td>
+													<td><%response.write rsquery("data_saida")%></td>
+													<td><%response.write rsquery("data_fim")%></td>
+												</tr>
 											<%
-													boletimE = "|"&rsquery("boletim")
-													boletimT = replace(boletimT,boletimE,"")
-												end if
+												boletimE = ","&rsquery("boletim")
+												boletimT = replace(boletimT,boletimE,"")
 											rsquery.movenext
 											Response.Flush
 											Response.clear
 											wend
-											%>
-										</tbody>
-									</table>
-									
-									<hr>
-									<h2>Sem cadastro</h2>
-									<table id="example2" class="table table-bordered table-striped">
-										<thead>
-											<tr>
-												<th>Data</th>
-												<th>Hora</th>
-												<th>Nome</th>
-												<th>Prontuário</th>
-												<th>Boletim</th>
-												<th>Mov.</th>
-											</tr>
-										</thead>
-										<tbody>
-										<%
-										boletimA = split(boletimT,"|")
-										
-										txt.close
-										
-										Set TXT = FSO.OpenTextFile(caminho)
-								
-										linha = txt.readLINE
-										linha = txt.readLINE
-										linha = txt.readLINE
-										linha = txt.readLINE
-										
-										totalsem = 0
-										for x=1 to ubound(boletimA)
-										
-											do while (not txt.AtEndOfStream)
-										
-												linha = txt.readLINE
-												arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
-												
-												data = arrayLinha(0)
-												boletim = arrayLinha(1)
-												prontuario = arrayLinha(2)
-												nome = arrayLinha(3)
-												
-												if boletim = boletimA(x) then
-													exit do
-												end if
-												
-											loop
+	
+											boletimA = split(boletimT,",")
 											
-										%>
-											<tr>
-												<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
-												<td></td>
-												<td><%response.write nome%></td>
-												<td><%response.write prontuario%></td>
-												<td><%response.write boletimA(x)%></td>
-												<td></td>
-											</tr>
-										<%
-											totalsem = totalsem+1
-										next
-										%>
+											txt.close
+											
+											Set TXT = FSO.OpenTextFile(caminho)
+									
+											linha = txt.readLINE
+											linha = txt.readLINE
+											linha = txt.readLINE
+											linha = txt.readLINE
+											
+											totalsem = 0
+											for x=1 to ubound(boletimA)
+											
+												do while (not txt.AtEndOfStream)
+											
+													linha = txt.readLINE
+													arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
+													
+													data = arrayLinha(0)
+													boletim = arrayLinha(1)
+													prontuario = arrayLinha(2)
+													nome = arrayLinha(3)
+													idadea = arrayLinha(4)
+													idadem = arrayLinha(5)
+													
+													if boletim = boletimA(x) then
+														exit do
+													end if
+													
+												loop
+												
+											%>
+												<tr>
+													<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
+													<td>-</td>
+													<td><%response.write nome%></td>
+													<td><%response.write idadea & " anos e " & idadem & " meses"%></td>
+													<td><%response.write prontuario%></td>
+													<td><%response.write boletimA(x)%></td>
+													<td>-</td>
+													<td>-</td>
+													<td>-</td>
+													<td>-</td>
+												</tr>
+											<%
+												totalsem = totalsem+1
+											next
+											%>
 										</tbody>
 									</table>
 									<script>
@@ -395,7 +428,14 @@
                     doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
 
 			}
-		} ,"copy", "csv", "excel", "print", "colvis"],
+		} ,"copy", "csv", "excel", 
+		{extend: "print",
+                text: "Imprimir",
+				title: "HFBWEB | Paciente E-SUS",
+				messageTop: "<h3>Relatório</h3>",
+				messageBottom: "Emitido em: " + new Date().toLocaleString('pt-BR'),
+			}
+		, "colvis"],
 		 "order": [[0, "desc"], [1, "desc"]],
     })
     .buttons()
@@ -426,77 +466,6 @@
     $('#example1_wrapper').on('keyup', 'tfoot input', function () {
 
       $("#example1").DataTable()
-        .column($(this).data('index'))
-        .search(this.value)
-        .draw();
-    });
-
-  });
-  
- $(function () {
-    var table = $("#example2")
-    .DataTable({
-      "columnDefs":[
-        {
-        targets: 0,
-              render: function(data, type, row) {
-            if (type === 'display' || type === 'filter') {
-                var parts = data.split('-');
-                return parts[2] + '/' + parts[1] + '/' + parts[0];
-            }
-          return data; 
-          }
-        },
-    ],
-      "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": [
-		{extend: "pdf",
-                text: "Exportar PDF",
-                customize: function (doc) {
-					 // Define a orientação para paisagem
-                    doc.pageOrientation = 'landscape';
-
-                    // Ajusta margens do documento
-                    doc.pageMargins = [10, 20, 40, 20]; // [esquerda, topo, direita, baixo]
-
-                    // Ajusta a largura das colunas automaticamente
-                    doc.defaultStyle.alignment = "left";
-
-                    // Evita que o texto ultrapasse os limites da página
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
-
-			}
-		} ,"copy", "csv", "excel", "print", "colvis"],
-		 "order": [[0, "desc"], [1, "desc"]],
-    })
-    .buttons()
-    .container()
-    .appendTo('#example2_wrapper .col-md-6:eq(0)');
-    
-    $('#example2 tfoot th')
-    .each(function (i) 
-    {
-        var el = $(this);
-        
-        var title = $('#example2 thead th')
-            .eq($(this).index())
-            .text();
-        
-        var filtrable = el.attr('filtrable') === "true";
-        
-        if(filtrable)
-        {
-          $(this).html(
-            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
-          );
-        }
-    });
-
-    console.log($('#example2 tfoot input'));
-
-    $('#example2_wrapper').on('keyup', 'tfoot input', function () {
-
-      $("#example2").DataTable()
         .column($(this).data('index'))
         .search(this.value)
         .draw();
