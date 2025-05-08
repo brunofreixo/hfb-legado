@@ -1,3 +1,4 @@
 /environment
-localServer/dist
+localServer/dist/impressao.log
+localServer/dist/USB001
 localServer/build
