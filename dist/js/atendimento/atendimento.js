@@ -20,15 +20,8 @@ function OnSelectPaciente() {
         return;
     }
 
-    var hasPaciente = data.codPaciente != null && data.codPaciente != "" && data.codPaciente != undefined;
-
-    // if (hasPaciente) {
-    //     showAlert('Atendimento já tem paciente selecionado.', 'error');
-    //     return;
-    // }
-
-    if (atendimentoSelecionado.nomeStatus !== "Em Andamento") {
-        showAlert('Status do atendimento não está em andamento.', 'error');
+    if (atendimentoSelecionado.nomeStatus !== "Em Andamento" && atendimentoSelecionado.nomeStatus !== "Chamado") {
+        showAlert('Status inválido para definição de paciente.Por favor, contate a TI.', 'error');
         return;
     }
 

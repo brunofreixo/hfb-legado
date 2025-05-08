@@ -82,14 +82,12 @@ async function tocarAudio(nomeArquivo) {
             throw new Error('Nome do arquivo de áudio inválido');
         }
 
-        const response = await fetch('http://localhost:8000/tocar_audio', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(nomeArquivo)
-        });
+        const url = `http://localhost:8000/tocar_audio?nome_arquivo=${encodeURIComponent(nomeArquivo)}`;
 
+        const response = await fetch(url, {
+            method: 'POST'
+        });
+    
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }

@@ -8,7 +8,7 @@ var config = {
                 Adicionar Novo
             </button>
             `;
-        }
+            }
         },
         escapeMarkup: function(markup) {
         return markup;
@@ -102,7 +102,7 @@ function getRowData(rowSel) {
 
     // Atributos extras no <tr data-*> (automaticamente camelCase)
     Object.entries(tr.dataset).forEach(([key, value]) => {
-        data[key] = value;
+        data[key] = value == undefined || value === "" || value === '' ? null : value;
     });
 
     return data;
@@ -295,13 +295,7 @@ function formataCodigoAtendimento(codigoAtendimento) {
 
 
 function chamarAtendimento(event, serverUrl, perfil_de_atendimento) {
-    const $clickedButton = $(event.target).closest('.btn-acao');
-    const table = $clickedButton.closest('table').DataTable();
-    const $rowElement = $clickedButton.closest('tr');
-    const $rowSel = table.row($rowElement);
-
-    selectSingleRow ($rowElement.first());
-    const data = getRowData($rowSel);
+    const data = findSelectedRowData();
 
     if (!data) {
         showAlert('Nenhuma senha selecionada', 'error');
@@ -345,13 +339,7 @@ function chamarNoPainelDeSenhas(serverUrl, codFilaAtual, nome, local, classifica
 /* iniciar Atendimento */
 
 function iniciarAtendimento(codigo_perfil) {
-    const $clickedButton = $(event.target).closest('.btn-acao');
-    const table = $clickedButton.closest('table').DataTable();
-    const $rowElement = $clickedButton.closest('tr');
-    const $rowSel = table.row($rowElement);
-
-    selectSingleRow ($rowElement.first());
-    const data = getRowData($rowSel);
+    const data = findSelectedRowData();
 
     if (!data) {
         showAlert('Nenhuma senha selecionada', 'error');
@@ -452,28 +440,99 @@ function iniciarAtendimentoConsultorio(data) {
 /* Encerrar Atendimento */
 
 function encerrarAtendimento(codigo_perfil) {
-    const $clickedButton = $(event.target).closest('.btn-acao');
-    const table = $clickedButton.closest('table').DataTable();
-    const $rowElement = $clickedButton.closest('tr');
-    const $rowSel = table.row($rowElement);
-
-    selectSingleRow ($rowElement.first());
-    const data = getRowData($rowSel);
+    const data = findSelectedRowData();
 
     if (!data) {
         showAlert('Nenhum atendimento selecionado.', 'error');
         return;
     }
 
-    switch (codigo_perfil) {
-        case config.codigos_perfil.recepcao:
-            configurarEAbrirEncerramentoModal(encerrarAtendimentoRecepcao, data);
-        break;
-        case config.codigos_perfil.consultorio:
-            encerrarAtendimentoConsultorio(data);
-        break;
-        default: showAlert('Perfil não reconhecido para encerramento.', 'error');
+    //Adicionar validações de front.
+    //TODO: Fazer validações do back.
+    if(!encerramentoEhValido(data, codigo_perfil))
+    {
+        abrirModalDeEncerramentoPrecoce();
     }
+    else
+    {
+        switch (codigo_perfil) 
+        {
+            case config.codigos_perfil.recepcao:
+                configurarEAbrirEncerramentoModal(encerrarAtendimentoRecepcao, data);
+            break;
+            case config.codigos_perfil.consultorio:
+                encerrarAtendimentoConsultorio(data);
+            break;
+            default: showAlert('Perfil não reconhecido para encerramento.', 'error');
+        }
+    }
+}
+
+function encerramentoEhValido(data, codigoPerfil) {
+
+    const statusAndamento = { codigo: 2, texto: "Em Andamento" }; //TODO: Trazer do banco
+
+    let estaEmAndamento = data.codStatus == statusAndamento.codigo;
+    let possuiPacienteAtribuido = data.codPaciente;
+    let possuiClassificacaoAtribuida = data.classificacao;
+
+    switch (codigoPerfil) 
+    {
+        case config.codigos_perfil.recepcao:
+            return possuiPacienteAtribuido && estaEmAndamento;
+
+        case config.codigos_perfil.classificacao_risco:
+            return possuiClassificacaoAtribuida && estaEmAndamento;
+
+        case config.codigos_perfil.consultorio:
+            return estaEmAndamento;
+            
+        default: false;
+    }
+}
+
+function abrirModalDeEncerramentoPrecoce() {
+    $('#encerrarAtendimentoPrecoce').modal('show');
+}
+
+function encerrarAtendimentoPrecocementeComJustificativa() {
+    const data = findSelectedRowData();
+
+    var justificativa = $("#justificativaInput")?.val();
+
+    if(justificativa == null || justificativa === '' || justificativa === "" || justificativa === undefined)
+    {
+        showAlert('Justificativa é obrigatória ao encerrar um antedimento precocemente.', 'success');
+        return;
+    }
+
+    const payload = {
+        cod_atendimento: data.codAtendimento,
+        cod_paciente:    data.codPaciente,
+        cod_fila_atual:  data.codFila,
+        cod_status_na_fila: data.codStatus,
+        justificativa: justificativa,
+        classificacao: data.classificacao,
+        perfil_atendimento: perfil_atendimento 
+    };
+
+    fetch(`${HttpEndpoint}/api/atendimento/prosseguir-atendimento`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(response => {
+        if (!response.ok) return response.json().then(err => { throw err; });
+        return response.json();
+    })
+    .then(() => {
+        showAlert('Atendimento encerrado com sucesso!', 'success');
+        setTimeout(() => window.location.reload(), 1000);
+    })
+    .catch(error => {
+        console.error('Erro:', error);
+        showAlert(error.message || 'Erro ao encerrar atendimento', 'error');
+    });
 }
 
 function configurarEAbrirEncerramentoModal(onEncerrarButtonClick, data) 
@@ -498,10 +557,14 @@ function encerrarAtendimentoRecepcao(data)
     const payload = {
         cod_atendimento: data.codAtendimento,
         cod_paciente:    data.codPaciente,
-        cod_fila_atual:  selectedProximaFila
+        cod_fila_atual:  data.codFila,
+        cod_status_na_fila: data.codStatus,
+        cod_proxima_fila: selectedProximaFila,
+        classificacao: data.classificacao,
+        perfil_atendimento: perfil_atendimento 
     };
 
-    fetch(`${HttpEndpoint}/api/atendimento/encerrar-atendimento`, {
+    fetch(`${HttpEndpoint}/api/atendimento/prosseguir-atendimento`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

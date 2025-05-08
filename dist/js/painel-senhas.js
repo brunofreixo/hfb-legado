@@ -59,6 +59,8 @@ $(document).ready(function () {
 
         // Atualizar exibição
         atualizarSenhaAtual(senhaData);
+
+        tocarAudio("chamada.wav");
     }
 
     function atualizarSenhaAtual(senhaData) {

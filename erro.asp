@@ -34,20 +34,20 @@
         }
     </style>
 </head>
-<body>
+    <body>
 
-<div class="container">
-    <h1>❌ Erro no sistema</h1>
-    <p>Infelizmente ocorreu um erro ao processar sua solicitação.</p>
-    
-    <div class="error-box">
-        <strong>Mensagem de erro:</strong>
-        <p><%= Request.QueryString("msg") %></p>
+    <div class="container">
+        <h1>❌ Erro no sistema</h1>
+        <p>Infelizmente ocorreu um erro ao processar sua solicitação.</p>
+        
+        <div class="error-box">
+            <strong>Mensagem de erro:</strong>
+            <p><%= Request.QueryString("msg") %></p>
+        </div>
+
+        <p>Se o problema persistir, entre em contato com o suporte técnico.</p>
+        <a href="javascript:history.back()">🔙 Voltar</a>
     </div>
 
-    <p>Se o problema persistir, entre em contato com o suporte técnico.</p>
-    <a href="javascript:history.back()">🔙 Voltar</a>
-</div>
-
-</body>
+    </body>
 </html>

@@ -208,7 +208,8 @@ Function Listar_atendimentos_Por_Fila(cod_fila)
     Abre_conexao()
     
     Dim sql, rs, result
-    sql = "SELECT t.*, p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
+    sql = "SELECT t.codigo, t.cod_atendimento, t.cod_paciente, t.data, t.hora, t.cod_fila_atual, t.status_na_fila, " & _
+    "p.nome as nome_paciente, tfm.nome as nome_da_fila, ts.nome as status_na_fila " & _
       "FROM atendimento t " & _
       "INNER JOIN (" & _
           "SELECT cod_atendimento, MAX(data) as ultima_data, MAX(hora) as ultima_hora " & _
@@ -254,7 +255,7 @@ Function Listar_atendimentos_Abertas_Por_Fila(cod_fila)
     
     Dim sql, rs, result
     sql = "SELECT " & _
-    "    t.*, " & _
+    "    t.codigo, t.cod_atendimento, t.cod_paciente, t.data, t.hora, t.cod_fila_atual, t.status_na_fila, " & _
     "    p.nome as nome_paciente, " & _
     "    p.data_nasc as data_nascimento, " & _
     "    tfm.nome as nome_da_fila, " & _

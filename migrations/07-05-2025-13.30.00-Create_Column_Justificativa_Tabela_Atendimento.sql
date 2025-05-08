@@ -1,0 +1,1 @@
+ALTER TABLE hfbmovimentacao.atendimento ADD justificativa varchar(255) NULL;

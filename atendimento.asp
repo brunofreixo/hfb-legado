@@ -102,6 +102,19 @@
             const cod_fila_atual = <%= cod_fila_atual %>;
             const classificacao_tempo = <%= jsonArray %>
         </script>
+        <style>
+            .btn-acao {
+                width: 40px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-shrink: 0; /* Impede que o botão diminua */
+            }
+
+            .col-md-2 {
+                padding-right: 0; /* Remove o padding direito para ficar colado na borda */
+            }
+        </style>
     </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
         <div class="wrapper">
@@ -251,6 +264,33 @@
                             </div>
                         </div>
 
+                        <!-- Modal de encerramento precoce -->
+                        <div id="encerrarAtendimentoPrecoce" class="modal fade">
+                            <div class="modal-dialog modal-xl">
+                                <div class="modal-content">
+                                    <div class="modal-header modal-success">
+                                        <h5 class="modal-title">Gostaria de Encerrar o atendimento?</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <div id="justificativa">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label>Justificativa</label>
+                                                    <textarea id="justificativaInput" class="form-control" name="justificativa" placeholder="Adicione a justificativa do encerramento." rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button id="btnEncerrarAtendimento" onclick="encerrarAtendimentoPrecocementeComJustificativa()" class="btn btn-danger">Encerrar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- TABELA -->
                         <div class="row">
                             <div class="col-12">
@@ -342,7 +382,7 @@
                                         Response.Write "            </div>"
                                         Response.Write "        </div>"
                                         Response.Write "    </td>"
-                                        
+
                                         Response.Write "    <td data-column='nomeStatus'>" & fila_status & "</td>"
 
                                         Response.Write "    <td data-column='acoes' class='text-nowrap'>"
@@ -373,6 +413,35 @@
                                         Response.Write "        </div>"
                                         Response.Write "    </div>"
                                         
+                                        ' seção de legenda
+
+                                        Response.Write "<div class=""card-body"">"
+                                        Response.Write "    <div class=""row"">"
+                                        Response.Write "        <div class=""col-md-10""></div>"
+                                        Response.Write "        <div class=""col-md-2"">"
+                                        Response.Write "            <div style=""display: flex; flex-direction: column; gap: 10px;"">"
+                                        Response.Write "                <div style=""padding-left:45px;"">"
+                                        Response.Write "                    <a data-action=""chamar"" class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" title=""Chamar Próximo Paciente"">"
+                                        Response.Write "                        <i class=""fas fa-volume-high""></i>"
+                                        Response.Write "                    </a> <b> Chamar Paciente </b> "
+                                        Response.Write "                </div>"
+                                        Response.Write "                <div style=""padding-left:45px;"">"
+                                        Response.Write "                    <a data-action=""iniciar"" class=""btn btn-sm btn-outline-success mx-1 btn-acao"" title=""Iniciar Atendimento"">"
+                                        Response.Write "                        <i class=""fas fa-play""></i>"
+                                        Response.Write "                    </a> <b> Iniciar Atendimento </b> "
+                                        Response.Write "                </div>"
+                                        Response.Write "                <div style=""padding-left:45px;"">"
+                                        Response.Write "                    <a data-action=""encerrar"" class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" title=""Encerrar Atendimento"">"
+                                        Response.Write "                        <i class=""fas fa-stop""></i>"
+                                        Response.Write "                    </a> <b> Encerrar Atendimento </b>"
+                                        Response.Write "                </div>"
+                                        Response.Write "            </div>"
+                                        Response.Write "        </div>"
+                                        Response.Write "    </div>"
+                                        Response.Write "</div>"
+
+                                        ' End Session
+
                                         Response.Write "    <div class='card-body'>"
                                         Response.Write "        <table class='table table-bordered table-striped display table-fila' data-fila-id='" & resultSet(0, index) & "'>"
                                         Response.Write "            <thead>"
@@ -433,6 +502,7 @@
             <script src="plugins/jquery/jquery.min.js"></script>
             <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
             <script src="plugins/datatables/jquery.dataTables.min.js"></script>
+            <!--TODO: UTILIZAR A BIBLIOTECA LOCALMENTE -->
             <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
             <script src="plugins/datatables-fixedcolumns/js/dataTables.fixedColumns.min.js"></script>
             <script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
