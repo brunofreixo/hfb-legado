@@ -240,9 +240,9 @@
 											boletinsList = Join(boletinsArray, ",")
 											sqlstmt = "SELECT P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
 											sqlstmt = sqlstmt & " FROM pacientes P" 
-											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.boletim = M.boletim " 
+											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.codigo = M.cod_paciente " 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.cod_movimentacao = M.codigo "
-											sqlstmt = sqlstmt & " WHERE P.boletim IN (" & boletinsList & ")"
+											sqlstmt = sqlstmt & " WHERE M.boletim IN (" & boletinsList & ")"
 											sqlstmt = sqlstmt & " GROUP BY P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, M.data_saida, M.data_fim"
 											'response.write sqlstmt
 											set rsquery = conn.execute(sqlstmt)
