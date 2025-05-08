@@ -53,7 +53,7 @@ abre_conexao()
 pega_data()
 classific = request.form("classific")
  if classific = "" then
-	 classific = "sc"
+	 classific = "cc, sc"
 end if
 %>
 
