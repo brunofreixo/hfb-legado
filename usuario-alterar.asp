@@ -178,7 +178,7 @@ function lancarUsuario()
                   <!-- Campo ADMINISTRADOR -->
                   <div style="top:30px;" class="col-md-2">
                     <div class="form-group">
-                      <input type="checkbox" name="adm" id="adm" />
+                      <input type="checkbox" name="adm" <%if rsquery("adm") = "S" then response.write "checked" end if%>/>
                       <label for="adm">ADMINISTRADOR</label>                
                     </div>
                   </div>
