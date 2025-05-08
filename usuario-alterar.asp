@@ -63,13 +63,13 @@ function lancarUsuario()
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Incluir Usuários</h1>
+            <h1>Alterar Usuários</h1>
             </div>
               <div class="col-sm-6">
               <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Usuários</li>
-			        <li class="breadcrumb-item active">Inclusão</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
@@ -80,7 +80,7 @@ function lancarUsuario()
       <div class="container-fluid">
           <div class="card card-success">
             <div class="card-header">
-              <h3 class="card-title">Inclusão</h3>
+              <h3 class="card-title">Alterar</h3>
             </div>
             <!-- /.card-header -->
             <div class="card-body">
@@ -143,13 +143,13 @@ function lancarUsuario()
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="senha">SENHA</label>
-                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha" required/>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha">
                     </div>
                   </div>
                      <div class="col-md-2">
                     <div class="form-group">
                       <label for="senha">Confirme senha</label>
-                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova" required/>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova">
                     </div>
                   </div>
                   <!-- Campo PERFIL -->
@@ -187,7 +187,7 @@ function lancarUsuario()
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">
-                    <button onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+                    <button onclick="lancarUsuario();" class="btn btn-info">Alterar</button>
                   </div>
                 </div>
               </form>

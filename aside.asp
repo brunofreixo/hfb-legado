@@ -126,7 +126,12 @@
 							<p>Opções <i class="right fas fa-angle-left"></i></p>
 						</a>
 						<ul class="nav nav-treeview">
-
+								<li class="nav-item">
+									<a href="Conselho.asp" class="nav-link">
+										<i class="nav-icon fas fa-user-cog"></i>
+										<p>Conselhos</p>
+									</a>
+								</li>
 							<li class="nav-item">
 								<a href="especialidade.asp" class="nav-link">
 									<i class="nav-icon fas fa-user-md"></i>
@@ -151,7 +156,6 @@
 									<p>Procedimentos</p>
 								</a>
 							</li>
-							<%if session("adm") = "S" then%>
 								<li class="nav-item">
 									<a href="queixa.asp" class="nav-link">
 										<i class="nav-icon fas fa-heartbeat"></i>
@@ -170,14 +174,13 @@
 										<p>Saídas</p>
 									</a>
 								</li>
-							<%end if%>  
+							
 							<li class="nav-item">
 								<a href="unidade.asp" class="nav-link">
 									<i class="nav-icon fas fa-clinic-medical"></i>
 									<p>Unidades</p>
 								</a>
 							</li>
-							<%if session("adm") = "S" then%>
 								<li class="nav-item">
 									<a href="usuario.asp" class="nav-link">
 										<i class="nav-icon fas fa-users"></i>
@@ -190,27 +193,19 @@
 										<p>Perfis</p>
 									</a>
 								</li>
-								<li class="nav-item">
-									<a href="Conselho.asp" class="nav-link">
-										<i class="nav-icon fas fa-user-cog"></i>
-										<p>Conselhos</p>
-									</a>
-								</li>
+
 								<li class="nav-item">
 									<a href="permissao-listar-criar.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Permissões</p>
 									</a>
 								</li>
-							<%end if%>       
-							<%if session("adm") = "S" then%>
 								<li class="nav-item">
 									<a href="./migrations/migrations-page.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Gerenciar Migrações</p>
 									</a>
 								</li>
-							<%end if%>   
 						</ul>
 					</li>
 				<%end if%>
