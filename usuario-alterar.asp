@@ -120,7 +120,7 @@ function lancarUsuario()
                   <div class="col-md-2">
                     <div class="form-group">
                      <label >NUMERO</label>
-                      <input  type="text" class="rcbfocus form-control" required placeholder="Digite o Numero" name="registro_conselho" value="<%response.write rsquery("registro_conselho")%>"/>
+                      <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero" name="registro_conselho" value="<%response.write rsquery("registro_conselho")%>"/>
                     </div>
                   </div>
                 </div>               
