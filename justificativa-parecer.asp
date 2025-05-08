@@ -59,9 +59,7 @@
 						usuariomedico = rsqueryL("nomemedico")
 						
 						response.write replace(rsqueryL("parecer_medico"),chr(13),"<br>")
-						if rsqueryL("crm") <> "" and isnull(rsqueryL("crm")) then
-							response.write "CRM: " & rsqueryL("crm")
-						end if
+						
 					end if
 					%>
 					<div class="row">

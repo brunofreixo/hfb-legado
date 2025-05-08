@@ -57,104 +57,150 @@ function lancarUsuario()
     <!--#INCLUDE file="nav.asp" -->
     <!--#INCLUDE file="aside.asp" -->
 
-    <div class="content-wrapper">
-        <!-- Content Header (Page header) -->
-        <section class="content-header">
-          <div class="container-fluid">
-            <div class="row mb-3">
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Alterar Usuários</h1>
+            </div>
               <div class="col-sm-6">
-                <h1>Alterar Usuários</h1>
-              </div>
+              <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item">Home</li>
+              <li class="breadcrumb-item active">Usuários</li>
+			        <li class="breadcrumb-item active">Alterar</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">Alterar</h3>
             </div>
-      
-            <div class="row">
-              <div class="col-12">
-                <div class="card card-success">
-                    <div class="card-header">
-                        <h3 class="card-title">Alteração</h3>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <form name="form" method="post">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="nome">NOME</label>
+                      <input id="nome" type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" required oninput="formatarNome(this)" value="<%response.write rsquery("nome")%>"/>
                     </div>
-                    <div class="card-body">
-                        <form name="form" method="post">
-                            <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-                            
-                            <div class="row g-3">
-                                <div class="col-md-5">
-                                    <label for="nome">Nome</label>
-                                    <input type="text" id="nome" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>"/>
-                                </div>
-                                <div class="col-md-2">
-                                    <label for="cpf">CPF</label>
-                                    <input type="text" id="cpf" class="rcbfocus form-control" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>">
-                                </div>
-                               <div class="col-md-2">
-                                   <label for="coren">COREM</label>
-                                   <input type="text" id="coren" class="rcbfocus form-control" placeholder="Digite seu COREM" name="coren" oninput="formatarCOREN(this)" value="<%response.write FormatCOREN(rsquery("coren"))%>"/>
-                                  </div>
-                            <div class="col-md-2">
-                                   <label for="crm">CRM</label>
-                                   <input type="text" id="crm" class="rcbfocus form-control"placeholder="Digite seu CRM" name="crm" oninput="formatarCRM(this)" value="<%response.write FormatCRM(rsquery("crm"))%>"/>
-                               </div>
-                             </div>                          
-                             <div class="row g-3 mt-2">
-                                <div class="col-md-4">
-                                    <label for="usuario">Usuário</label>
-                                    <input type="text" id="usuario" class="rcbfocus form-control" placeholder="Digite seu usuário" name="usuario" value="<%response.write rsquery("usuario")%>"/>
-                                </div>
-                                <div class="col-md-4">
-                                    <label for="email">Email</label>
-                                    <input type="text" id="email" class="rcbfocus form-control" placeholder="Digite seu email" name="email" value="<%response.write rsquery("email")%>"/>
-                                </div>
-                                <div class="col-md-2">
-                                    <label for="senha">Nova Senha</label>
-                                    <input type="password" id="senha" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha"/>
-                                </div>
-                                <div class="col-md-2">
-                                    <label for="senhanova">Confirme Senha</label>
-                                    <input type="password" id="senhanova" class="rcbfocus form-control" placeholder="Confirme sua senha" name="senhanova"/>
-                                </div>
-                            </div>
-                            <div class="col-md-3 column">
-                                <label for="codigo_perfil">Perfil</label>
-                                <select class="form-control" id="codigo_perfil" name="codigo_perfil" required>
-                                    <%
-									sqlstmtL = "select codigo, nome from perfil"
-									set rsqueryL = conn.execute(sqlstmtL)
-
-									while not rsqueryL.eof
-									%>
-										<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("codigo_perfil") then response.write "selecter" end if%>><%response.write rsqueryL("nome")%></option>
-									<%
-									rsqueryL.movenext
-									wend
-									%>
-                                </select>
-                            </div>
-							<div class="row" >
-							  <!-- Campo ADMINISTRADOR -->
-							  <div style="top:30px;" class="col-md-2">
-								<div class="form-group">
-								  <input type="checkbox" name="adm" id="adm" <%if rsquery("adm") = "S" then response.write "checked" end if%> />
-								  <label for="adm">ADMINISTRADOR</label>                
-								</div>
-							  </div>
-							</div>
-                            <div class="row mt-3">
-                                <div class="col-md-12" align="right">
-                                    <button onclick="lancarUsuario();" class="btn btn-info">Alterar</button>
-                                </div>
-                            </div>
-                        </form>
+                  </div>             
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="cpf">CPF</label>
+                      <input id="cpf" type="text" class="rcbfocus form-control" required placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" value="<%response.write FormatCPF(rsquery("cpf"))%>" />
                     </div>
+                  </div>               
+                  <div class="col-md-2">
+                   <div class="form-group">
+                     <label>CONSELHO</label>
+                      <select class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
+                          <option value="">-- Selecione o Conselho--</option>
+                          <%
+                          sqlstmt = "select codigo, sigla from conselho order by sigla"
+                          set rsqueryL = conn.execute(sqlstmt)
+                          Do While Not rsqueryL.EOF
+                          %>
+                            <option value="<%= rsqueryL("codigo") %>"<% if rsquery("codigo_especializacao") = rsqueryL("codigo") then response.write "selected" end if %>><%= rsqueryL("sigla") %></option>
+                          <%
+                            rsqueryL.MoveNext
+                          Loop
+                          %>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-md-2">
+                    <div class="form-group">
+                     <label >NUMERO</label>
+                      <input  type="text" class="rcbfocus form-control" required placeholder="Digite o Numero" name="registro_conselho" value="<%response.write rsquery("registro_conselho")%>"/>
+                    </div>
+                  </div>
+                </div>               
+                <div class="row">
+                  <!-- Campo USUÁRIO -->
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="usuario">USUÁRIO</label>
+                      <input id="usuario" type="text" class="rcbfocus form-control" required placeholder="Digite seu usuário" name="usuario" value="<%response.write rsquery("usuario")%>"/>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-4">
+                    <div class="form-group">
+                      <label for="email">EMAIL</label>
+                      <input id="email" type="email" class="rcbfocus form-control" required placeholder="Digite seu email" name="email" value="<%response.write rsquery("email")%>"/>
+                    </div>
+                  </div>
+                
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="senha">SENHA</label>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senha">
+                    </div>
+                  </div>
+                     <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="senha">Confirme senha</label>
+                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova">
+                    </div>
+                  </div>
+                  <!-- Campo PERFIL -->
+                  <div class="col-md-2">
+                    <div class="form-group">
+                      <label for="perfil">PERFIL</label><br>
+                      <select class="form-control" name="codigo_perfil">
+                          <option value="">-- Selecione o Perfil--</option>
+                          <%
+                          sqlstmt = "select codigo, nome from perfil order by nome"
+                          set rsquery1 = conn.execute(sqlstmt)
+                          
+                          while not rsquery1.eof
+                          %>
+                            <option value="<%= rsquery1("codigo")%>"<% if rsquery("codigo_perfil") = rsquery1("codigo") then response.write "selected" end if %>><%= rsquery1("nome")%></option>
+                          <%
+                          rsquery1.movenext
+                          wend
+                          %>
+                      </select>       
+                    </div>
+                  </div>
                 </div>
+                  
+                <div class="row" >
+                  <!-- Campo ADMINISTRADOR -->
+                  <div style="top:30px;" class="col-md-2">
+                    <div class="form-group">
+                      <input type="checkbox" name="adm" <%if rsquery("adm") = "S" then response.write "checked" end if%>/>
+                      <label for="adm">ADMINISTRADOR</label>                
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Botão de Inclusão -->
+                <div class="row">
+                  <div class="col-md-12" align="right">
+                    <button onclick="lancarUsuario();" class="btn btn-info">Alterar</button>
+                  </div>
+                </div>
+              </form>
             </div>
-        </section>
-      </div>
-      
-
-    <!--#INCLUDE file="footer.asp" -->
-
+          </div>
+      </div>  
+   </section>
+  </div>
+  
+  <!--#INCLUDE file="footer.asp" -->
+ 
   <aside class="control-sidebar control-sidebar-dark"></aside>
-
+ 
 </div>
 
 
@@ -231,71 +277,6 @@ function lancarUsuario()
 }
 </script>
 
-<script>
-function formatarCOREN(campo) {
-    let coren = campo.value.replace(/[^a-zA-Z0-9]/g, "");
-    let uf = coren.substring(0, 2).toUpperCase().replace(/[^A-Z]/g, "");
-    let numero = coren.substring(2).replace(/\D/g, "").substring(0, 6);
-    let categoria = coren.substring(8).toUpperCase().replace(/[^A-Z]/g, "").substring(0, 3);
-
-    let corenFormatado = uf;
-    if (numero.length > 0) corenFormatado += "-" + numero;
-    if (categoria.length > 0) corenFormatado += "-" + categoria;
-
-    campo.value = corenFormatado;
-
-    if (corenFormatado.length === 13) {
-        // válido
-    } else {
-        // inválido
-    }
-
-    controlarCampos();
-}
-</script>
-
-<script>
-function formatarCRM(campo) {
-    let crm = campo.value.replace(/[^a-zA-Z0-9]/g, "");
-    let numero = crm.substring(0, 6).replace(/\D/g, "");
-    let uf = crm.substring(6, 8).toUpperCase().replace(/[^A-Z]/g, "");
-
-    let crmFormatado = numero;
-    if (uf.length > 0) crmFormatado += "-" + uf;
-
-    campo.value = crmFormatado;
-
-    if (numero.length >= 4 && numero.length <= 6 && uf.length === 2) {
-        // válido
-    } else {
-        // inválido
-    }
-
-    controlarCampos();
-}
-</script>
-
-<script>
-function controlarCampos() {
-    const coren = document.getElementById("coren");
-    const crm = document.getElementById("crm");
-
-    if (coren.value.trim() !== "") {
-        crm.disabled = true;
-    } else {
-        crm.disabled = false;
-    }
-
-    if (crm.value.trim() !== "") {
-        coren.disabled = true;
-    } else {
-        coren.disabled = false;
-    }
-}
-
-window.onload = controlarCampos;
-</script>
-
 <%
     Function FormatCPF(cpf)
        
@@ -304,26 +285,7 @@ window.onload = controlarCampos;
         Else
            FormatCPF = cpf
         End If
-    End Function
-
-    Function FormatCRM(crm)
-                
-         If Len(crm) = 8 Then
-            FormatCRM = Mid(crm, 1, 6) & "-" & Mid(crm, 7, 8) 
-         Else
-            FormatCRM = crm
-         End If
-    End Function  
-
-    Function FormatCOREN(coren)
-                
-          If Len(coren) = 11 Then
-              Formatcoren = Mid(coren, 1, 2) & "-" & Mid(coren, 3, 8) & "-" & Mid(coren, 9, 11) 
-          Else
-              Formatcoren = coren
-          End If
-    End Function  
-                  
+    End Function               
 %>
 <%
 fecha_conexao()

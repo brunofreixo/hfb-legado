@@ -23,15 +23,13 @@
     usuario = request.form("usuario")
     email = request.form("email")
     senha = request.form("senha")
-    crm = request.form("crm")
     cpf = request.form("cpf")
-    coren = request.form("coren")
+    codigo_especializacao = request.form("codigo_especializacao")
+    registro_conselho = request.form("registro_conselho")
     isAdmFormValue = request.form("adm")
 
     ' Remover caracteres especiais dos documentos
     cpf = Replace(Replace(cpf, ".", ""), "-", "")
-    coren = Replace(coren, "-", "")
-    crm = Replace(crm, "-", "")
 
     ' Definir se é administrador
     If isAdmFormValue = "" Then
@@ -45,7 +43,7 @@
 
 
     ' Criar a instrução SQL corrigida
-    sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, adm, acesso, coren, cpf, crm, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "','" & adm & "', '" & primeiroacesso & "','" & coren & "','" & cpf & "','" & crm & "' ," & codigo_perfil & " )"
+    sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "', '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', '" & primeiroacesso & "','" & cpf & "'," & codigo_perfil & " )"
     response.write sqlstmt
     ' Executar a query
     conn.Execute sqlstmt

@@ -292,11 +292,41 @@
 									</div>
 									<div class="col-md-12">
 										<label>Medicações em uso:</label>
-										<%response.write rsquery("medicacao")%>
+										<%
+								medicacao = rsquery("medicacao")
+								if not isnull(medicacao) then
+									response.write replace(medicacao,chr(13),"<br>")
+								end if
+								%>
+							</div>
+						</div>
+						<%
+							sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+									"FROM movimentacoes M " & _
+									"LEFT JOIN usuarios U ON M.cod_usuario_cadastro = U.codigo " & _
+									"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+									"WHERE M.codigo = " & codigo
+							Set rsqueryL = conn.Execute(sqlstmtL)
+
+							If Not rsqueryL.EOF Then
+						%>
+							<div class="col-md-14">
+								<div class="row">
+									<div class="col-md-2">
+										<label>Usuário:</label>
+										<%= rsqueryL("nome") %>
+										<br>
+											<% 
+												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+											%>	
 									</div>
 								</div>
-								<!-- /.row -->
 							</div>
+						<%
+							End If
+						%>
+
+					</div>
 							<!-- /.12 -->
 						</div>
 						<!-- /.card-body -->
@@ -383,11 +413,12 @@
 												</thead>
 												<tbody>
 													<%
-													sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo,  U.coren, U.crm " 
+													sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, M.codigo, EP.sigla, U.registro_conselho " 
 													sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-													sqlstmtL = sqlstmtL & "LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-													sqlstmtL = sqlstmtL & "LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
-													sqlstmtL = sqlstmtL & "WHERE M.cod_movimentacao= " & codigo
+													sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+													sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
 													'response.write sqlstmtL & "<br>"
 													set rsqueryL = conn.execute(sqlstmtL)
 													
@@ -398,18 +429,11 @@
 															<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
 															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 															<td>
-																<% response.write rsqueryL("nome") %><br>
 																<% 
-																	if not isnull(rsqueryL("coren")) and rsqueryL("coren") <> "" then 
-																		response.write "COREN: " & rsqueryL("coren") & "<br>"
-																	end if
-											
-																	if not isnull(rsqueryL("crm")) and rsqueryL("crm") <> "" then 
-																		response.write "CRM: " & rsqueryL("crm")
-																	end if
+																	response.write rsqueryL("nome") & "<br>"
+																	response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
 																%>
 															</td>
-															<td><a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye"></a></td>
 															<!--#INCLUDE file="justificativa-evolucao.asp" -->
 														</tr>
 													<%
@@ -433,7 +457,6 @@
 														<thead>
 															<tr>
 																<th>Especialidade</th>
-																<th>Justificativa</th>
 																<th>Data</th>
 																<th>Usuário</th>
 																<th>Parecer</th>
@@ -442,7 +465,7 @@
 														<tbody>
 														<%
 													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-														sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U2.crm, U3.nome as nomeparecer "
+														sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
 														sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
 														sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
 														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
@@ -455,7 +478,6 @@
 												%>
 													<tr>
 														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigo")%>"></i></td>
 														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
 														<td><%response.write rsqueryL("nome")%></td>
 														<td><a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>

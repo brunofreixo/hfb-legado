@@ -62,10 +62,17 @@ if paciente = "" then
 	end if
 end if
 
+sqlstmt = "SELECT codigo FROM movimentacoes WHERE cod_paciente = " & paciente & " AND (data_fim = '' OR data_fim IS NULL)"
+set rsquery = conn.execute(sqlstmt)
+
+if not rsquery.eof then
+    response.write "<script>alert('Já existe um boletim em aberto para esse paciente');</script>"
+end if
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
 	data_entrada = wDataAtual
 end if
+
 hora_entrada = request.form("hora_entrada")
 if hora_entrada = "" then
 	hora_entrada = wHoraAtual
