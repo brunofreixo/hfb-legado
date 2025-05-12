@@ -43,7 +43,7 @@
 
 
     ' Criar a instrução SQL corrigida
-    if codigo_especializacao = "" And registro_conselho = "" Then
+    if codigo_especializacao = "" or registro_conselho = "" Then
     sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, adm, acesso, cpf, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "', '" & adm & "', '" & primeiroacesso & "','" & cpf & "'," & codigo_perfil & " )"
     else
     sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "', '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', '" & primeiroacesso & "','" & cpf & "'," & codigo_perfil & " )"

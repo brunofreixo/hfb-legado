@@ -59,7 +59,18 @@
 		
 	if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', codigo_especializacao='" & codigo_especializacao & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+
+
+   if codigo_especializacao = "" or registro_conselho = "" Then
+
+	sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+
+    else
+    sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "', '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', '" & primeiroacesso & "','" & cpf & "'," & codigo_perfil & " )"
+    End if
+
+
+
 		
 		if senha <> ""  then
 			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
