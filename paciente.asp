@@ -49,11 +49,49 @@
 <div class="wrapper">
 
 <%
+	Function IdadeAnosMeses(dataNasc,datacad)
+		Dim hoje, anos, meses
+		hoje = datacad
+
+		If Not IsDate(dataNasc) or Not IsDate(datacad) Then
+			IdadeAnosMeses = "-"
+			Exit Function
+		End If
+
+		anos = DateDiff("yyyy", dataNasc, hoje)
+		If Month(hoje) < Month(dataNasc) Or (Month(hoje) = Month(dataNasc) And Day(hoje) < Day(dataNasc)) Then
+			anos = anos - 1
+		End If
+
+		meses = Month(hoje) - Month(dataNasc)
+		If Day(hoje) < Day(dataNasc) Then
+			meses = meses - 1
+		End If
+		If meses < 0 Then
+			meses = meses + 12
+		End If
+		
+		anoNome = " ano"
+		mesNome = " mes"
+		if anos > 1 Then
+			anoNome = anoNome & "s"
+		end if
+		if meses > 1 Then
+			mesNome = mesNome & "es"
+		end if
+		IdadeAnosMeses = anos & anoNome & " e " & meses & mesNome
+	End Function
+
 abre_conexao()
 pega_data()
+
 classific = request.form("classific")
  if classific = "" then
 	 classific = "cc, sc"
+end if
+tipo = request.form("tipo")
+ if tipo = "" then
+	 tipo = "adulto, pediatria"
 end if
 %>
 
@@ -95,12 +133,6 @@ end if
 							<div class="card-body">
 								<form name="form" method="post">
 									<div class="row">
-										<div class="col-2">
-											<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
-												<i class="fas fa-edit"></i> Alterar dados<br>
-												<i class="fas fa-procedures"></i> Incluir movimentação
-											</fieldset>
-										</div>
 										<div class="col-md-2">
 											<div class="custom-control custom-checkbox">
 												<input class="custom-control-input" type="checkbox" id="customCheckbox1" name="classific" value="cc" <%if instr(classific,"cc") > 0  then response.write "checked" end if%>>
@@ -111,10 +143,26 @@ end if
 												<label for="customCheckbox2" class="custom-control-label">Sem Classificação</label>
 											</div>
 										</div>
-										<div class="col-md-8">
-											<div align="right">
-												<button class="btn btn-info">Filtrar</button>
+										<div class="col-md-2">
+											<div class="custom-control custom-checkbox">
+												<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
+												<label for="customCheckbox3" class="custom-control-label">Adulto (>= 16 anos)</label>
 											</div>
+											<div class="custom-control custom-checkbox">
+												<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
+												<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
+											</div>
+										</div>
+										<div class="col-md-2">
+											<button class="btn btn-info">Filtrar</button>
+										</div>
+										<div class="col-md-4">
+										</div>
+										<div class="col-2">
+											<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
+												<i class="fas fa-edit"></i> Alterar dados<br>
+												<i class="fas fa-procedures"></i> Incluir movimentação
+											</fieldset>
 										</div>
 									</div>
 								</form>
@@ -176,7 +224,7 @@ end if
 											<th>Hora</th>
 											<th>Nome</th>
 											<th>CPF</th>
-											<th>CNS</th>
+											<th>Prontuário/Boletim</th>
 											<th>Nascimento</th>
 											<th>Responsável</th>										
 											<th>Detalhes</th>
@@ -184,17 +232,21 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 
-										 if classific = "cc, sc" or classific = "" then
-											else
-												if classific = "cc" then 
-													sqlstmt = sqlstmt & " WHERE (M.boletim <> '' or not isnull(M.boletim)) "
-												end if
-												if classific = "sc"  then
-													sqlstmt = sqlstmt & " WHERE (M.boletim = '' or isnull(M.boletim)) "
-												end if
-											end if
+										if classific = "cc" then 
+											sqlstmt = sqlstmt & " AND (M.boletim <> '' or not isnull(M.boletim)) "
+										end if
+										if classific = "sc"  then
+											sqlstmt = sqlstmt & " AND (M.boletim = '' or isnull(M.boletim)) "
+										end if
+										if tipo = "adulto" then 
+											sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) >= 16 "
+										end if
+										if tipo = "pediatria"  then
+											sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
+										end if
 										'response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
 										
@@ -214,8 +266,8 @@ end if
 												<td><%response.write rsquery("hora_cadastro")%></td>
 												<td><%response.write rsquery("nome")%></td>
 												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
-												<td><%response.write FormatCNS(rsquery("cns"))%></td> <!-- Formata o CNS -->
-												<td><%response.write rsquery("data_nasc")%></td>
+												<td><%response.write rsquery("prontuario") & " / " & rsquery("boletimcad")%></td>
+												<td><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
