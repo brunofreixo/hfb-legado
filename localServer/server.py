@@ -20,7 +20,7 @@ class SenhaRequest(BaseModel):
     local: str  # Adicionado campo local conforme necessidade
 
 # Configurações
-PRINTER_NAME = "ZDesigner GK420d (EPL)"
+PRINTER_NAME = "ZDesigner GC420d (EPL)"
 AUDIO_FOLDER = "C:\\audios"
 LOG_FILE = "impressao.log"
 
