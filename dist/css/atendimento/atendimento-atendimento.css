@@ -133,3 +133,17 @@
     color: #333; /* Cor escura para contraste */
     text-shadow: 0 0 2px white; /* Melhora legibilidade sobre cores claras */
 }
+
+.step-arrow {
+    font-size: 5rem;
+    line-height: 1;
+    height: 80%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .caption-style {
+    font-weight: 900;
+    font-size: x-large;
+  }

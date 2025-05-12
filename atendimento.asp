@@ -414,30 +414,59 @@
                                         Response.Write "    </div>"
                                         
                                         ' seção de legenda
+                                        Response.Write "<div class='container-fluid'>"
+                                        Response.Write "  <div class='row align-items-center text-center' style='min-height: 100px; justify-content:center;'>"
 
-                                        Response.Write "<div class=""card-body"">"
-                                        Response.Write "    <div class=""row"">"
-                                        Response.Write "        <div class=""col-md-10""></div>"
-                                        Response.Write "        <div class=""col-md-2"">"
-                                        Response.Write "            <div style=""display: flex; flex-direction: column; gap: 10px;"">"
-                                        Response.Write "                <div style=""padding-left:45px;"">"
-                                        Response.Write "                    <a data-action=""chamar"" class=""btn btn-sm btn-outline-warning mx-1 btn-acao"" title=""Chamar Próximo Paciente"">"
-                                        Response.Write "                        <i class=""fas fa-volume-high""></i>"
-                                        Response.Write "                    </a> <b> Chamar Paciente </b> "
-                                        Response.Write "                </div>"
-                                        Response.Write "                <div style=""padding-left:45px;"">"
-                                        Response.Write "                    <a data-action=""iniciar"" class=""btn btn-sm btn-outline-success mx-1 btn-acao"" title=""Iniciar Atendimento"">"
-                                        Response.Write "                        <i class=""fas fa-play""></i>"
-                                        Response.Write "                    </a> <b> Iniciar Atendimento </b> "
-                                        Response.Write "                </div>"
-                                        Response.Write "                <div style=""padding-left:45px;"">"
-                                        Response.Write "                    <a data-action=""encerrar"" class=""btn btn-sm btn-outline-danger mx-1 btn-acao"" title=""Encerrar Atendimento"">"
-                                        Response.Write "                        <i class=""fas fa-stop""></i>"
-                                        Response.Write "                    </a> <b> Encerrar Atendimento </b>"
-                                        Response.Write "                </div>"
-                                        Response.Write "            </div>"
+                                        ' Passo 1
+                                        Response.Write "    <div class='col-4 d-flex justify-content-center'>"
+                                        Response.Write "      <div class='d-flex flex-row align-items-center gap-3 caption-style'>"
+                                        Response.Write "        <div class='display-4 fw-bold'>1.</div>"
+                                        Response.Write "        <div>"
+                                        Response.Write "          Chamar o paciente com o botão: "
+                                        Response.Write "          <a data-action='chamar' class='btn btn-sm btn-outline-warning btn-acao ms-2' title='Chamar Próximo Paciente'>"
+                                        Response.Write "            <i class='fas fa-volume-high'></i>"
+                                        Response.Write "          </a>"
                                         Response.Write "        </div>"
+                                        Response.Write "      </div>"
                                         Response.Write "    </div>"
+
+                                        ' Seta 1
+                                        Response.Write "    <div class='col-1 d-flex justify-content-center align-items-center'>"
+                                        Response.Write "      <i class='fas fa-angle-double-right fa-5x text-secondary'></i>"
+                                        Response.Write "    </div>"
+
+                                        ' Passo 2
+                                        Response.Write "    <div class='col-3 d-flex justify-content-center'>"
+                                        Response.Write "      <div class='d-flex flex-row align-items-center gap-3 caption-style'>"
+                                        Response.Write "        <div class='display-4 fw-bold'>2.</div>"
+                                        Response.Write "        <div>"
+                                        Response.Write "          Iniciar o atendimento com o botão"
+                                        Response.Write "          <a data-action='iniciar' class='btn btn-sm btn-outline-success btn-acao ms-2' title='Iniciar Atendimento'>"
+                                        Response.Write "            <i class='fas fa-play'></i>"
+                                        Response.Write "          </a>"
+                                        Response.Write "        </div>"
+                                        Response.Write "      </div>"
+                                        Response.Write "    </div>"
+
+                                        ' Seta 2
+                                        Response.Write "    <div class='col-1 d-flex justify-content-center align-items-center'>"
+                                        Response.Write "      <i class='fas fa-angle-double-right fa-5x text-secondary'></i>"
+                                        Response.Write "    </div>"
+
+                                        ' Passo 3
+                                        Response.Write "    <div class='col-3 d-flex justify-content-center'>"
+                                        Response.Write "      <div class='d-flex flex-row align-items-center gap-3 caption-style'>"
+                                        Response.Write "        <div class='display-4 fw-bold'>3.</div>"
+                                        Response.Write "        <div>"
+                                        Response.Write "          Encerrar o atendimento com o botão"
+                                        Response.Write "          <a data-action='encerrar' class='btn btn-sm btn-outline-danger btn-acao ms-2' title='Encerrar Atendimento'>"
+                                        Response.Write "            <i class='fas fa-stop'></i>"
+                                        Response.Write "          </a>"
+                                        Response.Write "        </div>"
+                                        Response.Write "      </div>"
+                                        Response.Write "    </div>"
+
+                                        Response.Write "  </div>"
                                         Response.Write "</div>"
 
                                         ' End Session

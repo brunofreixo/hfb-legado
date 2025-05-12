@@ -232,7 +232,7 @@
         On Error Resume Next
         
         If IsNull(texto) Or Trim(texto) = "" Then
-            FormatarnomeOuSenha = ""
+            FormatarNomeOuSenha = ""
             Exit Function
         End If
         
@@ -243,7 +243,7 @@
         ' Caso seja uma senha no formato "ddmmyyyy-XXX-NNNN"
         If UBound(partes) = 2 Then
             If IsNumeric(Replace(partes(0), "/", "")) And IsNumeric(partes(2)) Then
-                FormatarnomeOuSenha = partes(1) & "-" & partes(2) ' Retorna "XXX-NNNN"
+                FormatarNomeOuSenha = partes(1) & "-" & partes(2) ' Retorna "XXX-NNNN"
                 Exit Function
             End If
         End If
@@ -251,13 +251,13 @@
         ' Caso seja um nome ou senha em outro formato
         If InStr(texto, "-") > 0 Then
             ' Se tem hífen mas não é formato completo, trata como senha simples
-            FormatarnomeOuSenha = texto
+            FormatarNomeOuSenha = texto
         Else
             ' Formata como nome (primeiro nome + iniciais)
-            FormatarnomeOuSenha = FormatarNomeParaExibicao(texto)
+            FormatarNomeOuSenha = FormatarNomeParaExibicao(texto)
         End If
         
-        If Err.Number <> 0 Then FormatarnomeOuSenha = texto
+        If Err.Number <> 0 Then FormatarNomeOuSenha = texto
     End Function
 
     Sub TrocarPosicoesAtendimentos(arr, indice1, indice2)

@@ -1,0 +1,3 @@
+ALTER TABLE hfbmovimentacao_homolog.atendimento_fila_metadados ADD painel_de_acolhimento tinyint(1) DEFAULT 1 NOT NULL;
+ALTER TABLE hfbmovimentacao_homolog.atendimento_fila_metadados ADD filas_destino varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL COMMENT 'IDs das filas destino separados por vírgula (ex: "2,5,8")';
+ALTER TABLE hfbmovimentacao_homolog.atendimento_fila_metadados ADD prefixo varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL;

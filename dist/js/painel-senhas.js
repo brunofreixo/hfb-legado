@@ -138,10 +138,10 @@ $(document).ready(function () {
             // Caso contrário, adiciona no topo
             senhasRecentesElement.insertBefore(senhaItem, senhasRecentesElement.firstChild);
         }
-        
-        // Limita o histórico
-        if (senhasRecentesElement.children.length > maxHistorico + 1) { // +1 para o título
-            senhasRecentesElement.removeChild(senhasRecentesElement.lastChild);
+
+        const senhasAtuais = senhasRecentesElement.querySelectorAll('.senha-item');
+        if (senhasAtuais.length > maxHistorico) {
+            senhasRecentesElement.removeChild(senhasAtuais[senhasAtuais.length - 1]);
         }
     }
 });

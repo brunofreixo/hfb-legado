@@ -231,7 +231,7 @@
                                             <div class="form-group">
                                                 <label for="filas_destino">Filas de destino</label>
                                                 <div class="select2-green">
-                                                    <select class="form-control select2" id="filas_destino" name="filas_destino" multiple="multiple" data-placeholder="Selecione as filas para onde pode enviar pacientes" data-dropdown-css-class="select2-green" style="width: 100%;" required>
+                                                    <select class="form-control select2" id="filas_destino" name="filas_destino" multiple="multiple" data-placeholder="Selecione as filas para onde pode enviar pacientes" data-dropdown-css-class="select2-green" style="width: 100%;">
                                                         <option></option>
                                                         <%
                                                             Dim filas_destino_str, filas_destino_array, filas_metadados
