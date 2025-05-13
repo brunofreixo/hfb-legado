@@ -157,7 +157,7 @@ function lancarPaciente()
 									  <label>Prontuário</label>
 									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>">
 									</div>
-									<div class="col-md-1">
+									<div class="col-md-2">
 									  <label>Boletim</label>(<%response.write rsquery("boletim")%>)
 									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" >  
 									</div>
@@ -165,7 +165,7 @@ function lancarPaciente()
 										<label>Paciente</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
 									</div>
-									<div class="col-md-5">
+									<div class="col-md-4">
 										<label>Nome Social</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
 									</div>

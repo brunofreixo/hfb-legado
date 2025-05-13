@@ -153,7 +153,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label>3 - Nome do Estabelecimento EXECUTANTE</label>
+                                <label>3 - NOME DO ESTABELECIMENTO EXECUTANTE</label>
                                 <input type="text" class="form-control" name="estabelecimento_solicitante" value="HOSPITAL GERAL DE BONSUCESSO">
                             </div>
                             <div class="col-md-6">
@@ -167,7 +167,7 @@
                         <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label>5 - *NOME DO PACIENTE*</label>
+                                <label>5 - NOME DO PACIENTE*</label>
                                 <input type="text"
                                     class="rcbfocus form-control"
                                     name="nome"
@@ -216,11 +216,11 @@
                                     value="<%response.write rsquery("nome_mae")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-4">
+                              <div class="col-md-4">
                                 <label>12 - TELEFONE</label>
-                                <input type="number"
-                                    class="rcbfocus form-control" name="nm"
-                                    value="<%response.write rsquery("numero")%>"
+                                <input type="text"
+                                    class="rcbfocus form-control"
+                                    value="<%response.write rsquery("telefone")%>"
                                 readonly>
                             </div>
                             <div class="col-md-6">
@@ -235,17 +235,20 @@
                                 <label>14 - TELEFONE DE CONTATO</label>
                                 <input type="text"
                                     class="rcbfocus form-control"
-                                    name="prontuario"
-                                    value="<%response.write rsquery("prontuario")%>"
+                                    
+                                    value="<%response.write rsquery("responsavel_telefone")%>"
                                 readonly>
                             </div>
                             <div class="col-md-12">
                                 <label>15 - ENDEREÇO (RUA, N, BAIRRO)</label>
-                                <input type="text" class="rcbfocus form-control" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco")%>" readonly>
+                                <input type="text" class="rcbfocus form-control" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco") & " - " & rsquery("numero") & " - " & rsquery("complemento")%>" readonly>
                             </div>
                             <div class="col-md-6">
                                 <label>16 - CIDADE DE RESIDÊNCIA</label>
-                                <input type="text" class="rcbfocus form-control">
+                                <input type="text"
+                                name="cidade" id="cidade"
+                                value="<%response.write rsquery("cidade")%>" readonly
+                                class="rcbfocus form-control">
                             </div>
                             <div class="col-md-3">
                                 <label>17 - CÓD . IBGE MUNICIPIO</label>
