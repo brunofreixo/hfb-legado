@@ -133,35 +133,45 @@ end if
 							<div class="card-body">
 								<form name="form" method="post">
 									<div class="row">
-										<div class="col-md-2">
-											<div class="custom-control custom-checkbox">
-												<input class="custom-control-input" type="checkbox" id="customCheckbox1" name="classific" value="cc" <%if instr(classific,"cc") > 0  then response.write "checked" end if%>>
-												<label for="customCheckbox1" class="custom-control-label">Com Classificação</label>
-											</div>
-											<div class="custom-control custom-checkbox">
-												<input class="custom-control-input" type="checkbox" id="customCheckbox2" name="classific" value="sc" <%if instr(classific,"sc") > 0 then response.write "checked" end if%>>
-												<label for="customCheckbox2" class="custom-control-label">Sem Classificação</label>
-											</div>
+										<div class="col-md-10">
+											<fieldset class="border p-2"><legend class="w-auto">Filtro</legend>
+												<div class="row">
+													<div class="col-md-2">
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="customCheckbox1" name="classific" value="cc" <%if instr(classific,"cc") > 0  then response.write "checked" end if%>>
+															<label for="customCheckbox1" class="custom-control-label">Com Classificação</label>
+														</div>
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="customCheckbox2" name="classific" value="sc" <%if instr(classific,"sc") > 0 then response.write "checked" end if%>>
+															<label for="customCheckbox2" class="custom-control-label">Sem Classificação</label>
+														</div>
+													</div>
+													<div class="col-md-2">
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
+															<label for="customCheckbox3" class="custom-control-label">Adulto (>= 16 anos)</label>
+														</div>
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
+															<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
+														</div>
+													</div>
+													<div class="col-md-2" align="right">
+														<button class="btn btn-info">Filtrar</button>
+													</div>
+												</div>
+												<br>
+											</fieldset>
 										</div>
 										<div class="col-md-2">
-											<div class="custom-control custom-checkbox">
-												<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
-												<label for="customCheckbox3" class="custom-control-label">Adulto (>= 16 anos)</label>
-											</div>
-											<div class="custom-control custom-checkbox">
-												<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
-												<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
-											</div>
-										</div>
-										<div class="col-md-2">
-											<button class="btn btn-info">Filtrar</button>
-										</div>
-										<div class="col-md-4">
-										</div>
-										<div class="col-2">
 											<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
-												<i class="fas fa-edit"></i> Alterar dados<br>
-												<i class="fas fa-procedures"></i> Incluir movimentação
+												<div class="row">
+													<div class="col-12">
+														<i class="fas fa-edit" style="color:#007bff;"></i> Alterar dados<br>
+														<i class="fas fa-procedures" style="color:#007bff;"></i> Classificação<br>
+														<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar
+													</div>
+												</div>
 											</fieldset>
 										</div>
 									</div>
@@ -272,7 +282,9 @@ end if
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
 													<%if rsquery("boletim")= "" or isnull(rsquery("boletim")) then%>
-													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
+														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
+													<%else%>
+														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
 													<%end if%>
 												</td>
 											</tr>
