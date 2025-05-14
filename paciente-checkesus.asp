@@ -276,7 +276,7 @@
 											boletinsArray = Array(boletimT) ' Exemplo
 											' Monta a string tipo "123,456,789,532,333"
 											boletinsList = Join(boletinsArray, ",")
-											sqlstmt = "SELECT P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
+											sqlstmt = "SELECT P.nome, P.prontuario, M.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
 											sqlstmt = sqlstmt & " FROM pacientes P" 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.codigo = M.cod_paciente " 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.cod_movimentacao = M.codigo "
@@ -343,7 +343,7 @@
 														</tr>
 												<%
 													end if
-													boletimE = ","&rsquery("boletim")
+													boletimE = rsquery("boletim")
 													boletimT = replace(boletimT,boletimE,"")
 												rsquery.movenext
 												Response.Flush
@@ -358,14 +358,14 @@
 													else
 														commov = commov+1
 													end if
-													boletimE = ","&rsquery("boletim")
+													boletimE = rsquery("boletim")
 													boletimT = replace(boletimT,boletimE,"")
 												rsquery.movenext
 												wend
 
 											end if
-
-
+											
+											'response.write boletimT
 											boletimA = split(boletimT,",")
 											
 											txt.close
@@ -378,46 +378,48 @@
 											linha = txt.readLINE
 											
 											totalsem = 0
-											for x=1 to ubound(boletimA)
+											for x=0 to ubound(boletimA)
 											
-												do while (not txt.AtEndOfStream)
-											
-													linha = txt.readLINE
-													arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
-													
-													data = arrayLinha(0)
-													boletim = arrayLinha(1)
-													prontuario = arrayLinha(2)
-													nome = arrayLinha(3)
-													idadea = arrayLinha(4)
-													idadem = arrayLinha(5)
-													
-													if boletim = boletimA(x) then
-														exit do
-													end if
-													
-												loop
-
-												if flag = "Semcadastro" OR flag = "" then
-												'--------------SE <> CLASSIFICACAO'
+												if boletimA(x) <> "" then
+													do while (not txt.AtEndOfStream)
 												
-											%>
-												<tr>
-													<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
-													<td>-</td>
-													<td><%response.write nome%></td>
-													<td><%response.write idadea & " anos e " & idadem & " meses"%></td>
-													<td><%response.write prontuario%></td>
-													<td><%response.write boletimA(x)%></td>
-													<td>-</td>
-													<td>-</td>
-													<td>-</td>
-													<td>-</td>
-												</tr>
-											<%
-												end if
+														linha = txt.readLINE
+														arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
+														
+														data = arrayLinha(0)
+														boletim = arrayLinha(1)
+														prontuario = arrayLinha(2)
+														nome = arrayLinha(3)
+														idadea = arrayLinha(4)
+														idadem = arrayLinha(5)
+														
+														if boletim = boletimA(x) then
+															exit do
+														end if
+														
+													loop
 
-												totalsem = totalsem+1
+													if flag = "Semcadastro" OR flag = "" then
+													'--------------SE <> CLASSIFICACAO'
+													
+												%>
+													<tr>
+														<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
+														<td>-</td>
+														<td><%response.write nome%></td>
+														<td><%response.write idadea & " anos e " & idadem & " meses"%></td>
+														<td><%response.write prontuario%></td>
+														<td><%response.write boletimA(x)%></td>
+														<td>-</td>
+														<td>-</td>
+														<td>-</td>
+														<td>-</td>
+													</tr>
+												<%
+													end if
+
+													totalsem = totalsem+1
+												end if
 											next
 											%>
 										</tbody>
