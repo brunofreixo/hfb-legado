@@ -242,7 +242,7 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 
 										if classific = "cc" then 
@@ -284,7 +284,7 @@ end if
 													<%if rsquery("boletim")= "" or isnull(rsquery("boletim")) then%>
 														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
 													<%else%>
-														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
+														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>"><i class="fas fa-file-alt"></i></a>
 													<%end if%>
 												</td>
 											</tr>
