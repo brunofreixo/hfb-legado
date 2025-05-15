@@ -167,7 +167,7 @@ tipo = request.form("tipo")
 						  <li class="nav-item">
 							<a class="nav-link <%if request("aba") = "add" then response.write "active" end if%>" id="custom-tabs-one-messages-tab" data-toggle="pill" href="#custom-tabs-one-add" role="tab" aria-controls="custom-tabs-one-add" aria-selected="false">Dados adicionais</a>
 						  <li class="nav-item">
-							<a class="nav-link <%if request("aba") = "lab" then response.write "active" end if%>" id="custom-tabs-one-profile-tab" data-toggle="pill" href="#custom-tabs-one-profile" role="tab" aria-controls="custom-tabs-one-profile" aria-selected="false">Laboratório</a>
+							<a class="nav-link <%if request("aba") = "lab" then response.write "active" end if%>" id="custom-tabs-one-profile-tab" data-toggle="pill" href="#custom-tabs-one-profile" role="tab" aria-controls="custom-tabs-one-profile" aria-selected="false">EXAME</a>
 						  </li>
 						  <li class="nav-item">
 							<a class="nav-link <%if request("aba") = "sai" then response.write "active" end if%>" id="custom-tabs-one-messages-tab" data-toggle="pill" href="#custom-tabs-one-messages" role="tab" aria-controls="custom-tabs-one-messages" aria-selected="false">Dados de Desfecho</a>
@@ -390,7 +390,7 @@ tipo = request.form("tipo")
 												if rsquery1.eof then
 												%>
 													<tr>
-														<td align="center" colspan="8">Nenhum laboratório solicitado.</td>
+														<td align="center" colspan="8">Nenhum EXAME solicitado.</td>
 													</tr>
 												<%
 												end if

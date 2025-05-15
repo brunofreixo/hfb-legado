@@ -506,7 +506,7 @@
 													<table class="table table-sm">
 														<thead>
 															<tr>
-																<th>Laboratório</th>
+																<th>EXAME</th>
 																<th>Procedimento</th>
 																<th>Data solicitação</th>
 																<th>Usuário</th>
