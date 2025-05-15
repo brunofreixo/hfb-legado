@@ -1,0 +1,19 @@
+I8,A,001
+Q0001,0
+q863
+rN
+S5
+D10
+ZT
+JF
+OC1
+R127,0
+f100
+N
+A32,40,0,4,2,2,N,"Hospital Federal "
+A96,84,0,4,2,2,N,"de Bonsucesso"
+A191,218,0,4,2,2,N,"{senha}"
+A191,158,0,4,2,2,N,"{local}"
+A97,324,0,4,1,1,N,"Grupo Hospitalar Conceição"
+X0,405,1,0,406
+P1

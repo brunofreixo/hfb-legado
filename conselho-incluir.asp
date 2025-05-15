@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Conselho</title>
+  <title>HFB WEB | Conselhos</title>
 
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css"> 
@@ -59,7 +59,7 @@
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item active">Conselho</li>
+              <li class="breadcrumb-item active">Conselhos</li>
 			        <li class="breadcrumb-item active">Inclusão</li>
             </ol>
           </div>
@@ -81,11 +81,11 @@
                   <div class="row">
                       <div class="col-md-3">
                         <label>NOME</label><br>
-                        <input id="nome" type="text" oninput="this.value = this.value.toUpperCase() "class="rcbfocus form-control" placeholder="Digite o Nome" name="nome"/>							
+                        <input id="nome" type="text" oninput="this.value = this.value.toUpperCase() "class="rcbfocus form-control" placeholder="Digite o Nome" name="nome" required />							
                         </div>
                         <div class="col-md-3">
-                        <label>CONSELHO</label><br>
-                        <input id="sigla" type="text" oninput="this.value = this.value.toUpperCase() "class="rcbfocus form-control" placeholder="Digite a Sigla" name="sigla"/>							
+                        <label>SIGLA</label><br>
+                        <input id="sigla" type="text" oninput="this.value = this.value.toUpperCase() "class="rcbfocus form-control" placeholder="Digite a Sigla" name="sigla" required />							
                        </div>                    
                        <div class="col-md-2" style="top: 30px;" align="right">
                       <button onclick="lancarconselho();" class="btn btn-info">Incluir</button>
