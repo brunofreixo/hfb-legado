@@ -24,6 +24,13 @@ class SenhaRequest(BaseModel):
     senha: str
     local: str  # Adicionado campo local conforme necessidade
 
+class EtiquetaRequest(BaseModel):
+    nome_do_paciente: str
+    numero_do_prontuario: str
+    data_entrada: str
+    data_nascimento: str
+    local: str
+    hora_entrada: str
 
 # Configuração de logging
 logging.basicConfig(
@@ -66,39 +73,37 @@ def home():
     return {"status": "Servidor rodando!"}
 
 def imprimir_como_zebra_designer(senha: str, local: str):
-    """Função para impressão no formato exato do Zebra Designer 3"""
-    zpl_content = f"""I8,A,001
-        Q0001,0
-        q863
-        rN
-        S5
-        D10
-        ZT
-        JF
-        OC1
-        R127,0
-        f100
-        N
-        A32,40,0,4,2,2,N,"Hospital Federal "
-        A96,84,0,4,2,2,N,"de Bonsucesso"
-        A191,218,0,4,2,2,N,"{senha}"
-        A191,158,0,4,2,2,N,"{local}"
-        A97,324,0,4,1,1,N,"Grupo Hospitalar Conceição"
-        X0,405,1,0,406
-        P1
-        """
-    
-    temp_file = os.path.join(os.environ['TEMP'], 'senha.prn')
+    """Função para impressão no formato Zebra Designer 3 a partir do arquivo senha_atendimento.prn"""
+    import os
+
+    # Defina o encoding usado pelo ZebraDesigner (cp850 costuma funcionar bem)
+    encoding = 'cp850'
+
+    # Caminho base do template (suporta execução via PyInstaller)
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+
+    template_path = os.path.join(base_path, 'print_files', 'senha_atendimento.prn')
+
     try:
-        with open(temp_file, 'w', encoding='utf-8') as f:
+        with open(template_path, 'r', encoding=encoding) as f:
+            template = f.read()
+
+        zpl_content = template.replace("{senha}", senha).replace("{local}", local)
+
+        temp_file = os.path.join(os.environ['TEMP'], 'senha.prn')
+        with open(temp_file, 'w', encoding=encoding) as f:
             f.write(zpl_content)
-        
+
         os.system(f'copy /B "{temp_file}" "\\\\localhost\\{SENHA_PRINTER_NAME}"')
         logging.info(f"Senha {senha} impressa para {local}")
-        
+
     except Exception as e:
         logging.error(f"Erro ao imprimir: {str(e)}")
         raise
+
     finally:
         if os.path.exists(temp_file):
             os.remove(temp_file)
@@ -158,6 +163,31 @@ async def imprimir_senha(request: SenhaRequest):
         return {
             "status": "success",
             "message": f"Senha {request.senha} impressa para {request.local}",
+            "printer": ETIQUETA_PRINTER_NAME
+        }
+    
+    except Exception as e:
+        logging.error(f"Erro no endpoint /imprimir: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Erro ao imprimir senha: {str(e)}"
+        )
+
+@app.post("/imprimir-etiqueta")
+async def imprimir_senha(request: EtiquetaRequest):
+    try:
+        imprimir_etiqueta_zebra_designer(
+            request.nome_do_paciente,
+            request.numero_do_prontuario,
+            request.data_entrada,
+            request.data_nascimento,
+            request.local,
+            request.hora_entrada
+        )
+        
+        return {
+            "status": "success",
+            "message": f"({request.data_entrada} {request.hora_entrada}) Etiqueta do prontuário {request.numero_do_prontuario} impressa.",
             "printer": ETIQUETA_PRINTER_NAME
         }
     
