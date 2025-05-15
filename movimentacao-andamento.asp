@@ -635,10 +635,10 @@ tipo = request.form("tipo")
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
 											<div class="col-md-4">
-												<label>Laboratório</label>
+												<label>EXAME</label>
 												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
-													<option <%if tipo = "LABORATÓRIO / EXAME" then response.write "selected" end if%>>LABORATÓRIO / EXAME</option>
+													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
 													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
 												</select>
@@ -702,7 +702,7 @@ tipo = request.form("tipo")
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Laboratório</th>
+														<th>EXAME</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
 														<th>Usuário</th>
@@ -712,7 +712,7 @@ tipo = request.form("tipo")
 												<tbody>
 												<%
 												'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-												sqlstmtL = "SELECT P.codigo, P.tipo, P.nome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
+												sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
 												sqlstmtL = sqlstmtL & " FROM procedimentos P "
 												sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
 												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
@@ -725,7 +725,7 @@ tipo = request.form("tipo")
 												%>
 													<tr>
 														<td><%response.write rsqueryLM("tipo")%></td>
-														<td><%response.write rsqueryLM("nome")%></td>
+														<td><%response.write rsqueryLM("procedNome")%></td>
 														<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
 														<td><%response.write rsqueryLM("usuario")%></td>
 														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
@@ -749,7 +749,7 @@ tipo = request.form("tipo")
 																			<label>Tipo:</label> <%response.write rsqueryLM("tipo")%>
 																		</div>
 																		<div class="col-md-6">
-																			<label>Procedimento:</label> <%response.write rsqueryLM("nome")%>
+																			<label>Procedimento:</label> <%response.write rsqueryLM("procedNome")%>
 																		</div>
 																		<div class="col-md-6">
 																			<label>Data solicitação:</label> <%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%>
@@ -803,6 +803,7 @@ tipo = request.form("tipo")
 																	<hr>
 																	<div class="modal-footer">
 																		<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+																		<a href="procedimento-medico-imprimir.asp?pid=<%response.write rsqueryLM("codmp")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
 																		<button type="submit" id="esconde<%response.write rsqueryLM("codigo")%>" class="btn btn-primary">Salvar</button>
 																	</div>
 																</div>
