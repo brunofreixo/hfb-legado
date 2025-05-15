@@ -344,7 +344,8 @@
 												<%
 													end if
 													boletimE = rsquery("boletim")
-													boletimT = replace(boletimT,boletimE,"")
+													'response.write "replace: " & boletimT & "-" & boletimE & "-<br>"
+													boletimT = replace(boletimT,trim(boletimE),"")
 												rsquery.movenext
 												Response.Flush
 												Response.clear
