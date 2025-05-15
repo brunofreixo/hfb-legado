@@ -75,8 +75,9 @@ function formatarTempo({ horas, minutos, segundos }) {
 }
 
 // Função para avaliar status com base na classificação (usa minutos)
-function avaliarStatusClassificacao(tempoDecorrido, classificacao) {
-    const classificacaoObj = classificacao_tempo.find(x => x.nome === classificacao.toUpperCase());
+function avaliarStatusClassificacao(tempoDecorrido, classificacao) 
+{
+    const classificacaoObj = classificacao_tempo.find(x => x.nome === classificacao?.toUpperCase());
     const totalSegundos = tempoDecorrido.totalSegundos;
     const tempoMaximoSegundos = (classificacaoObj?.tempo_maximo_minutos ?? 240) * 60;
     const porcentagem = tempoMaximoSegundos > 0 

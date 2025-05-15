@@ -48,7 +48,7 @@
 			jsonArray = jsonArray & vbCrLf & "]"  ' Fecha o array com quebra de linha
 			rs.Close
 
-			ShowModal "acompanhamentoModal", "Acompanhamento", "<p>Esta página permite visualizar todas as <b>filas</b> cadastradas, assim como dados dos <b>atendimentos<b>.", False
+			ShowModal "acompanhamentoModal", "Acompanhamento", "<p>Esta página permite visualizar todas as <b>filas</b> cadastradas, assim como dados dos <b>atendimentos</b>.", False
 		%>
 
 
