@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="dist/css/adminlte.min.css">
 <link rel="stylesheet" href="dist/css/hfb.css">
 
+
   <script language="JavaScript">
     function acao1()
     {
@@ -242,7 +243,7 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 
 										if classific = "cc" then 
@@ -272,12 +273,18 @@ end if
 											end if
 										%>
 											<tr>
-												<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-												<td><%response.write rsquery("hora_cadastro")%></td>
-												<td><%response.write rsquery("nome")%></td>
+												<td data-column="data_cadastro"><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
+												<td data-column="hora_cadastro"><%response.write rsquery("hora_cadastro")%></td>
+												<td data-column="nome"><%
+													if isEmpty(rsquery("nome_social")) OR rsquery("nome_social") = "" then 
+														response.write rsquery("nome")
+													Else
+														response.write rsquery("nome_social") & " (" & rsquery("nome") & ")" 
+													End if
+												%></td>
 												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
-												<td><%response.write rsquery("prontuario") & " / " & rsquery("boletimcad")%></td>
-												<td><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
+												<td data-column="prontuario"><%response.write rsquery("prontuario") & " / " & rsquery("boletimcad")%></td>
+												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
@@ -286,6 +293,7 @@ end if
 													<%else%>
 														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>"><i class="fas fa-file-alt"></i></a>
 													<%end if%>
+													<a href="#" class="btn-print"><i class="fas fa-print"></i></a>
 												</td>
 											</tr>
 										<%
@@ -334,51 +342,133 @@ end if
 <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
 <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 <!-- Page specific script -->
 <script>
-  $(function () {
-    var table = $("#example1")
-    .DataTable({
-      "columnDefs":[
-        {
-        targets: 0,
-              render: function(data, type, row) {
-            if (type === 'display' || type === 'filter') {
-                var parts = data.split('-');
-                return parts[2] + '/' + parts[1] + '/' + parts[0];
-            }
-          return data; 
-          }
-        },
-    ],
-      "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": [
+  $(function () 
+  {
+	var table = $("#example1")
+	.DataTable({
+		"columnDefs":[
+		{
+		targets: 0,
+				render: function(data, type, row) {
+			if (type === 'display' || type === 'filter') {
+				var parts = data.split('-');
+				return parts[2] + '/' + parts[1] + '/' + parts[0];
+			}
+			return data; 
+			}
+		},
+	],
+		"responsive": true, "lengthChange": false, "autoWidth": false,
+		"buttons": [
 		{extend: "pdf",
-                text: "Exportar PDF",
-                customize: function (doc) {
-					 // Define a orientação para paisagem
-                    doc.pageOrientation = 'landscape';
+				text: "Exportar PDF",
+				customize: function (doc) {
+						// Define a orientação para paisagem
+					doc.pageOrientation = 'landscape';
 
-                    // Ajusta margens do documento
-                    doc.pageMargins = [10, 20, 40, 20]; // [esquerda, topo, direita, baixo]
+					// Ajusta margens do documento
+					doc.pageMargins = [10, 20, 40, 20]; // [esquerda, topo, direita, baixo]
 
-                    // Ajusta a largura das colunas automaticamente
-                    doc.defaultStyle.alignment = "left";
+					// Ajusta a largura das colunas automaticamente
+					doc.defaultStyle.alignment = "left";
 
-                    // Evita que o texto ultrapasse os limites da página
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
+					// Evita que o texto ultrapasse os limites da página
+					doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
 
 			}
 		} ,"copy", "csv", "excel", "print", "colvis"],
-		 "order": [[0, "desc"], [1, "desc"], [2, "asc"]],
-    })
-    .buttons()
-    .container()
-    .appendTo('#example1_wrapper .col-md-6:eq(0)');
-    
-  });
+			"order": [[0, "desc"], [1, "desc"], [2, "asc"]],
+	})
+	.buttons()
+	.container()
+	.appendTo('#example1_wrapper .col-md-6:eq(0)');
+	});
+
+	document.querySelectorAll('.btn-print').forEach(el => {
+		el.addEventListener('click', function (e) {
+			e.preventDefault();
+
+			const tr = this.closest('tr');
+			const pacienteData = getRowData(tr); // coleta os dados da linha
+
+			// Mapeia os campos esperados pela API
+			const dados_do_paciente = {
+				nome_do_paciente: pacienteData.nome,
+				numero_do_prontuario: pacienteData.prontuario.includes("/") ? pacienteData.prontuario.split("/")[0].trim() : pacienteData.prontuario.trim(),
+				data_entrada: pacienteData.data_cadastro,
+				data_nascimento: pacienteData.data_nascimento,
+				local: pacienteData.local || "Emergência", // se não existir, usa padrão
+				hora_entrada: pacienteData.hora_cadastro
+			};
+
+			ShowSweetAlertprintConfirmation(dados_do_paciente);
+		});
+	});
+
+	function getRowData(tr) {
+		let obj = {};
+		$(tr).find('td[data-column]').each(function () {
+			let key = $(this).data('column');
+			obj[key] = $(this).text().trim();
+		});
+		return obj;
+	}
+
+	async function imprimir_pulseira_paciente(dados_do_paciente){
+		try 
+		{
+			// Validação dos dados de entrada
+			if (!dados_do_paciente || !dados_do_paciente.nome_do_paciente || !dados_do_paciente.local) {
+				throw new Error('Dados de impressão incompletos');
+			}
+
+			const response = await fetch('http://localhost:8000/imprimir-etiqueta', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json'
+				},
+				body: JSON.stringify(dados_do_paciente)
+			});
+
+			if (!response.ok) {
+				throw new Error(`Erro HTTP: ${response.status}`);
+			}
+
+			const jsonResponse = await response.json();
+			
+			if (!jsonResponse || jsonResponse.status !== "success") {
+				throw new Error(jsonResponse.message || 'Erro na impressão');
+			}
+
+			return jsonResponse;
+		} catch (error) {
+			console.error('Falha ao imprimir:', error);
+			alert("Erro ao imprimir etiqueta: " + error.message);
+		}
+	}
+
+	function ShowSweetAlertprintConfirmation(dados_do_paciente)
+	{
+		Swal.fire({
+			icon: "question",
+			title: "Imprimir Pulseira",
+			text: "Gostaria de imprimir a pulseira do paciente?",
+			showCancelButton: true,
+			confirmButtonText: "Sim",
+			cancelButtonText: "Cancelar",
+			confirmButtonColor: "#28a745", // verde
+			cancelButtonColor: "#d33"       // vermelho padrão
+    	}).then((result) => {
+			if (result.isConfirmed) {
+				imprimir_pulseira_paciente(dados_do_paciente);
+			}
+		});
+	}
 </script>
 
 </body>
