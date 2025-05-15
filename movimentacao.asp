@@ -125,128 +125,133 @@ classificacao = request.form("classificacao")
 				<form name="form" method="post">
 					<input type="hidden" name="flag" value="s">
 					<div class="row">
-						
-						<div class="col-md-12">
-							
-							<div class="row">
-								<div class="col-md-2">
-									<label>Data Entrada Ini</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+						<div class="col-md-10">
+							<fieldset class="border p-3"><legend class="w-auto">Filtro</legend>
+								<div class="row">
+									<div class="col-md-2">
+										<label>Data Entrada Ini</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+											  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="dataini" class="form-control" name="dataini" value="<%response.write dataini%>"/>
 										</div>
-										<input type="text" id="dataini" class="form-control" name="dataini" value="<%response.write dataini%>"/>
 									</div>
-								</div>
-								<div class="col-md-2">
-									<label>Data Entrada Fim</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+									<div class="col-md-2">
+										<label>Data Entrada Fim</label>
+										<div class="input-group">
+											<div class="input-group-prepend">
+											  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+											</div>
+											<input type="text" id="datafim" class="form-control" name="datafim" value="<%response.write datafim%>"/>
 										</div>
-										<input type="text" id="datafim" class="form-control" name="datafim" value="<%response.write datafim%>"/>
 									</div>
-								</div>
-								<div class="col-md-2">
-									<label>Paciente</label>
-									<input type="text" class="form-control" name="paciente" 
-										value="<%= Server.HTMLEncode(paciente) %>" 
-										oninput="this.value = this.value.toUpperCase();" />
-								</div>
-								<div class="col-md-2">
-									<label>Origem</label>
-									<%
-									sqlstmt = "select codigo, origem from origens order by origem"
-									set rsquery = conn.execute(sqlstmt)
-									%>
-									<select class="form-control select2" style="width: 100%;" name="origem">
-										<option></option>
+									<div class="col-md-4">
+										<label>Paciente</label>
+										<input type="text" class="form-control" name="paciente" 
+											value="<%= Server.HTMLEncode(paciente) %>" 
+											oninput="this.value = this.value.toUpperCase();" />
+									</div>
+									<div class="col-md-2">
+										<label>Origem</label>
 										<%
-										while not rsquery.eof
+										sqlstmt = "select codigo, origem from origens order by origem"
+										set rsquery = conn.execute(sqlstmt)
 										%>
-											<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(origem) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
+										<select class="form-control select2" style="width: 100%;" name="origem">
+											<option></option>
+											<%
+											while not rsquery.eof
+											%>
+												<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(origem) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
+											<%
+											rsquery.movenext
+											wend
+											%>
+										</select>
+									</div>
+									<div class="col-md-2">
+										<label>Unidade Ent.</label>
 										<%
-										rsquery.movenext
-										wend
+										sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
+										set rsquery = conn.execute(sqlstmt)
 										%>
-									</select>
-								</div>
-								<div class="col-md-2">
-									<label>Unidade Ent.</label>
-									<%
-									sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
-									set rsquery = conn.execute(sqlstmt)
-									%>
-									<select class="form-control select2" style="width: 100%;" name="unidade">
-										<option></option>
-										<%
-										while not rsquery.eof
-										%>
-											<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(unidade) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
-										<%
-										rsquery.movenext
-										wend
-										%>
-									</select>
-								</div>
-								<div class="col-md-2">
-									<div class="custom-control custom-radio">
-									  <input class="custom-control-input custom-control-input-success" type="radio" checked>
-									  <label class="custom-control-label">- 24 h</label><br>
-									  <input class="custom-control-input custom-control-input-warning" type="radio" checked>
-									  <label class="custom-control-label">+ 24h - 48h</label><br>
-									  <input class="custom-control-input custom-control-input-danger" type="radio" checked>
-									  <label class="custom-control-label">+ 48 h</label>
+										<select class="form-control select2" style="width: 100%;" name="unidade">
+											<option></option>
+											<%
+											while not rsquery.eof
+											%>
+												<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(unidade) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
+											<%
+											rsquery.movenext
+											wend
+											%>
+										</select>
 									</div>
 								</div>
-							</div>
-							<div class="row">
-								<div class="col-md-2">
-									<div class="custom-control custom-radio">
-									  <input class="custom-control-input" type="radio" id="customRadio1" name="dados" value="entrada" <%if dados = "entrada" then response.write "checked" end if%>>
-									  <label for="customRadio1" class="custom-control-label">Dados entrada</label>
+								<div class="row">
+									<div class="col-md-2">
+										<div class="custom-control custom-radio">
+										  <input class="custom-control-input" type="radio" id="customRadio1" name="dados" value="entrada" <%if dados = "entrada" then response.write "checked" end if%>>
+										  <label for="customRadio1" class="custom-control-label">Dados entrada</label>
+										</div>
+										<div class="custom-control custom-radio">
+										  <input class="custom-control-input" type="radio" id="customRadio2" name="dados" value="saida" <%if dados = "saida" then response.write "checked" end if%>>
+										  <label for="customRadio2" class="custom-control-label">Dados destino</label>
+										</div>
 									</div>
-									<div class="custom-control custom-radio">
-									  <input class="custom-control-input" type="radio" id="customRadio2" name="dados" value="saida" <%if dados = "saida" then response.write "checked" end if%>>
-									  <label for="customRadio2" class="custom-control-label">Dados destino</label>
+									<div class="col-md-2">
+										<div class="custom-control custom-checkbox">
+										  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
+										  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+										</div>
+										<div class="custom-control custom-checkbox">
+										  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
+										  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+										</div>
 									</div>
-								</div>
-								<div class="col-md-2">
-									<div class="custom-control custom-checkbox">
-									  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
-									  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+									<div class="col-md-2">
+										<label>Classificação de risco</label>
+										<select class="form-control" name="classificacao">
+											<option></option>
+											<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
+											<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
+											<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
+											<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
+											<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
+										</select>
 									</div>
-									<div class="custom-control custom-checkbox">
-									  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
-									  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+									<div class="col-md-6" align="right">
+										<br>
+										<button class="btn btn-info">Filtrar</button>
 									</div>
-								</div>
-								<div class="col-md-2">
-									<label>Classificação de risco</label>
-									<select class="form-control" name="classificacao">
-										<option></option>
-										<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
-										<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
-										<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
-										<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
-										<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
-									</select>
-								</div>
-								<div class="col-md-4">
-								</div>
-								<div class="col-md-2">
-									<i class="fas fa-edit" style="color:#007bff;"></i> Andamento<br>
-									<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho<br>
-									<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
-								</div>
-							</div>
 
+								</div>
+							</fieldset>
 						</div>
-					</div>
-					<div class="row">
-						<div class="col-md-12" align="right">
-							<button class="btn btn-info">Filtrar</button>
-						</div>
+						<div class="col-md-2">
+							<fieldset class="border p-3"><legend class="w-auto">Legenda</legend>
+								<div class="row">
+									<div class="col-md-12">
+										<div class="custom-control custom-radio">
+										  <input class="custom-control-input custom-control-input-success" type="radio" checked>
+										  <label class="custom-control-label">- 24 h</label><br>
+										  <input class="custom-control-input custom-control-input-warning" type="radio" checked>
+										  <label class="custom-control-label">+ 24h - 48h</label><br>
+										  <input class="custom-control-input custom-control-input-danger" type="radio" checked>
+										  <label class="custom-control-label">+ 48 h</label>
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-12">
+										<i class="fas fa-edit" style="color:#007bff;"></i> Andamento<br>
+										<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho<br>
+										<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
+									</div>
+								</div>
+							</fieldset>
+						</div
 					</div>
 				</form>
 			  </div>
@@ -278,7 +283,7 @@ classificacao = request.form("classificacao")
                   <tbody>
 				  <%
 				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
-				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
+				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
@@ -378,7 +383,7 @@ classificacao = request.form("classificacao")
 						  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
 						<%else%>
 						  <td><%response.write mid(rsquery("data_fim"),7,4)&"-"&mid(rsquery("data_fim"),4,2)&"-"&mid(rsquery("data_fim"),1,2)%></td>
-						  <td><%response.write rsquery("hora_saida") & "(" & rsquery("turno_saida") & ")"%></td>
+						  <td><%response.write rsquery("hora_fim")%></td>
 						<%end if%>
 						  <td><%response.write rsquery("nome")%></td>
 						  <td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>

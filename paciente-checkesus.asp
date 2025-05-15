@@ -25,6 +25,7 @@
 <div class="wrapper">
 	<%
 	abre_conexao()
+	flag = request.form("flag")
 	
 	Function IdadeAnosMeses(dataNasc,datacad)
 		Dim hoje, anos, meses
@@ -108,9 +109,11 @@
 							<%if request("arquivo") = "sim" then%>
 							
 								<hr>
+							<form name="filtros" method="post">
 								<div class="card-body">
-									<div class="container-fluid">
+									<div class="container-fluid"> 
 										<div class="row">
+
 											<div class="col-lg-3 col-6">
 												<!-- small box -->
 												<div class="small-box bg-info">
@@ -121,9 +124,18 @@
 													<div class="icon">
 														<i class="ion ion-person-add"></i>
 													</div>
-													
+													<a class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+														<button 
+															type="submit" 
+															name="flag" 
+															value=""
+															style="all: unset; color: white; cursor: pointer; text-decoration: underline;">
+															ver planilha
+														</button>
+													</a>
 												</div>
 											</div>
+											
 											<!-- ./col -->
 											<div class="col-lg-3 col-6">
 												<!-- small box -->
@@ -135,9 +147,18 @@
 													<div class="icon">
 														<i class="ion ion-checkmark"></i>
 													</div>
-													
+													<a class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+														<button 
+															type="submit" 
+															name="flag" 
+															value="Comclassificacao"
+															style="all: unset; color: white; cursor: pointer; text-decoration: underline;">
+															ver planilha
+														</button>
+													</a>
 												</div>
 											</div>
+
 											<!-- ./col -->
 											<div class="col-lg-3 col-6">
 												<!-- small box -->
@@ -149,9 +170,18 @@
 													<div class="icon">
 														<i class="ion ion-backspace"></i>
 													</div>
-													
+													<a class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+														<button 
+															type="submit" 
+															name="flag" 
+															value="Semclassificacao"
+															style="all: unset; color: white; cursor: pointer; text-decoration: underline;">
+															ver planilha
+														</button>
+													</a>
 												</div>
 											</div>
+
 											<!-- ./col -->
 											<div class="col-lg-3 col-6">
 												<!-- small box -->
@@ -163,14 +193,22 @@
 													<div class="icon">
 														<i class="ion ion-close"></i>
 													</div>
-													
+													<a class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
+														<button 
+															type="submit" 
+															name="flag" 
+															value="Semcadastro"
+															style="all: unset; color: white; cursor: pointer; text-decoration: underline;">
+															ver planilha
+														</button>
+													</a>
 												</div>
 											</div>
 											<!-- ./col -->
 										</div>
 									</div>
 								</div>
-								
+							</form>
 								<hr>
 							
 								<%
@@ -238,58 +276,97 @@
 											boletinsArray = Array(boletimT) ' Exemplo
 											' Monta a string tipo "123,456,789,532,333"
 											boletinsList = Join(boletinsArray, ",")
-											sqlstmt = "SELECT P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
+											sqlstmt = "SELECT P.nome, P.prontuario, M.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
 											sqlstmt = sqlstmt & " FROM pacientes P" 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON P.codigo = M.cod_paciente " 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.cod_movimentacao = M.codigo "
 											sqlstmt = sqlstmt & " WHERE M.boletim IN (" & boletinsList & ")"
 											sqlstmt = sqlstmt & " GROUP BY P.nome, P.prontuario, P.boletim, P.data_cadastro, P.hora_cadastro, P.data_nasc, M.codigo, M.data_saida, M.data_fim"
-											'response.write sqlstmt
+									
+											'response.write sqlstmt & "<BR>"
 											set rsquery = conn.execute(sqlstmt)
 											
 											semmov = 0
 											commov = 0
-											while not rsquery.eof
-											%>
-												<tr>
-													<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-													<td><%response.write rsquery("hora_cadastro")%></td>
-													<td><%response.write rsquery("nome")%></td>
-													<td>
-													<%
-													response.write IdadeAnosMeses(rsquery("data_nasc"),datacad)
-													%>
-													</td>
-													<td><%response.write rsquery("prontuario")%></td>
-													<td><%response.write rsquery("boletim")%></td>
-													<td>
-														<%
-														
-															if isnull(rsquery("codigo")) then
-														%>
-																X
-														<%
-																semmov = semmov+1
-															else
-														%>
-																<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" target="_blank">VER</a>
-														<%
-																commov = commov+1
-															end if
-														%>
-													</td>
-													<td><%response.write rsquery("tevolucao")%></td>
-													<td><%response.write rsquery("data_saida")%></td>
-													<td><%response.write rsquery("data_fim")%></td>
-												</tr>
-											<%
-												boletimE = ","&rsquery("boletim")
-												boletimT = replace(boletimT,boletimE,"")
-											rsquery.movenext
-											Response.Flush
-											Response.clear
-											wend
-	
+
+											'response.write "FLAG: " & flag 
+											
+											if flag <> "Semcadastro" then
+											'--------- SEM CADASTO N'
+
+												while not rsquery.eof
+													
+													Select Case True
+														case not isnull(rsquery("codigo"))
+															commov = commov+1
+														case else
+															semmov = semmov+1
+													end select
+
+													if (flag = "" or flag = "Comclassificacao") and not isnull(rsquery("codigo")) then
+												%>
+														<tr>
+															<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
+															<td><%response.write rsquery("hora_cadastro")%></td>
+															<td><%response.write rsquery("nome")%></td>
+															<td>
+															<%
+															response.write IdadeAnosMeses(rsquery("data_nasc"),datacad)
+															%>
+															</td>
+															<td><%response.write rsquery("prontuario")%></td>
+															<td><%response.write rsquery("boletim")%></td>
+															<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" target="_blank">VER</a></td>
+															<td><%response.write rsquery("tevolucao")%></td>
+															<td><%response.write rsquery("data_saida")%></td>
+															<td><%response.write rsquery("data_fim")%></td>
+														</tr>
+												<%
+													end if
+													if (flag = "" or flag = "Semclassificacao") and isnull(rsquery("codigo")) then
+												%>
+														<tr>
+															<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
+															<td><%response.write rsquery("hora_cadastro")%></td>
+															<td><%response.write rsquery("nome")%></td>
+															<td>
+															<%
+															response.write IdadeAnosMeses(rsquery("data_nasc"),datacad)
+															%>
+															</td>
+															<td><%response.write rsquery("prontuario")%></td>
+															<td><%response.write rsquery("boletim")%></td>
+															<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" target="_blank">VER</a></td>
+															<td><%response.write rsquery("tevolucao")%></td>
+															<td><%response.write rsquery("data_saida")%></td>
+															<td><%response.write rsquery("data_fim")%></td>
+														</tr>
+												<%
+													end if
+													boletimE = rsquery("boletim")
+													'response.write "replace: " & boletimT & "-" & boletimE & "-<br>"
+													boletimT = replace(boletimT,trim(boletimE),"")
+												rsquery.movenext
+												Response.Flush
+												Response.clear
+												wend
+
+											else
+
+												while not rsquery.eof
+													if isnull(rsquery("codigo")) then
+														semmov = semmov+1
+													else
+														commov = commov+1
+													end if
+													boletimE = rsquery("boletim")
+													boletimT = replace(boletimT,boletimE,"")
+												rsquery.movenext
+												wend
+
+											end if
+											
+											'response.write boletimT
 											boletimA = split(boletimT,",")
 											
 											txt.close
@@ -302,41 +379,48 @@
 											linha = txt.readLINE
 											
 											totalsem = 0
-											for x=1 to ubound(boletimA)
+											for x=0 to ubound(boletimA)
 											
-												do while (not txt.AtEndOfStream)
-											
-													linha = txt.readLINE
-													arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
-													
-													data = arrayLinha(0)
-													boletim = arrayLinha(1)
-													prontuario = arrayLinha(2)
-													nome = arrayLinha(3)
-													idadea = arrayLinha(4)
-													idadem = arrayLinha(5)
-													
-													if boletim = boletimA(x) then
-														exit do
-													end if
-													
-												loop
+												if boletimA(x) <> "" then
+													do while (not txt.AtEndOfStream)
 												
-											%>
-												<tr>
-													<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
-													<td>-</td>
-													<td><%response.write nome%></td>
-													<td><%response.write idadea & " anos e " & idadem & " meses"%></td>
-													<td><%response.write prontuario%></td>
-													<td><%response.write boletimA(x)%></td>
-													<td>-</td>
-													<td>-</td>
-													<td>-</td>
-													<td>-</td>
-												</tr>
-											<%
-												totalsem = totalsem+1
+														linha = txt.readLINE
+														arrayLinha = Split(linha, ";", -1, 1) // le os valores em arrays[n] separados pelo ";"
+														
+														data = arrayLinha(0)
+														boletim = arrayLinha(1)
+														prontuario = arrayLinha(2)
+														nome = arrayLinha(3)
+														idadea = arrayLinha(4)
+														idadem = arrayLinha(5)
+														
+														if boletim = boletimA(x) then
+															exit do
+														end if
+														
+													loop
+
+													if flag = "Semcadastro" OR flag = "" then
+													'--------------SE <> CLASSIFICACAO'
+													
+												%>
+													<tr>
+														<td><%response.write mid(data,7,4)&"-"&mid(data,4,2)&"-"&mid(data,1,2)%></td>
+														<td>-</td>
+														<td><%response.write nome%></td>
+														<td><%response.write idadea & " anos e " & idadem & " meses"%></td>
+														<td><%response.write prontuario%></td>
+														<td><%response.write boletimA(x)%></td>
+														<td>-</td>
+														<td>-</td>
+														<td>-</td>
+														<td>-</td>
+													</tr>
+												<%
+													end if
+
+													totalsem = totalsem+1
+												end if
 											next
 											%>
 										</tbody>
@@ -442,34 +526,7 @@
     .container()
     .appendTo('#example1_wrapper .col-md-6:eq(0)');
     
-    $('#example1 tfoot th')
-    .each(function (i) 
-    {
-        var el = $(this);
-        
-        var title = $('#example1 thead th')
-            .eq($(this).index())
-            .text();
-        
-        var filtrable = el.attr('filtrable') === "true";
-        
-        if(filtrable)
-        {
-          $(this).html(
-            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
-          );
-        }
-    });
 
-    console.log($('#example1 tfoot input'));
-
-    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
-
-      $("#example1").DataTable()
-        .column($(this).data('index'))
-        .search(this.value)
-        .draw();
-    });
 
   });
 </script>
