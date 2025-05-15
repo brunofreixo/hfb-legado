@@ -55,6 +55,10 @@
 abre_conexao()
 pega_data()
 
+tipo = request.form("tipo")
+ if tipo = "" then
+	 tipo = "adulto, pediatria"
+end if
 dataini = request.form("dataini")
 if dataini = "" then
 	dataini = dateadd("m",-1,wDataAtual)
@@ -211,6 +215,17 @@ classificacao = request.form("classificacao")
 										</div>
 									</div>
 									<div class="col-md-2">
+										<div class="custom-control custom-checkbox">
+											<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
+											<label for="customCheckbox3" class="custom-control-label">Adulto (>= 16 anos)</label>
+										</div>
+										<div class="custom-control custom-checkbox">
+											<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
+											<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
+										</div>
+									</div>
+									
+									<div class="col-md-2">
 										<label>Classificação de risco</label>
 										<select class="form-control" name="classificacao">
 											<option></option>
@@ -297,7 +312,14 @@ classificacao = request.form("classificacao")
 				  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
 				  if classificacao <> "" then sqlstmt = sqlstmt & " and M.classificacao = '" & classificacao & "'" end if
-				  
+
+					if tipo = "adulto" then 
+						sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) >= 16 "
+					end if
+					if tipo = "pediatria"  then
+						sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
+					end if
+				
 				  if desfecho = "s, n" or desfecho = "" then
 				  else
 					  if instr(desfecho,"s") > 0 then 
