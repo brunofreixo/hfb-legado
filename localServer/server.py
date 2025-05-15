@@ -3,10 +3,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
 import os
+import json
 import winsound
 import logging
+import sys
 
 app = FastAPI()
+
+AUDIO_FOLDER = "C:\\audios"
+LOG_FILE = "impressao.log"
 
 # Configura CORS
 app.add_middleware(
@@ -19,10 +24,6 @@ class SenhaRequest(BaseModel):
     senha: str
     local: str  # Adicionado campo local conforme necessidade
 
-# Configurações
-PRINTER_NAME = "ZDesigner GC420d (EPL)"
-AUDIO_FOLDER = "C:\\audios"
-LOG_FILE = "impressao.log"
 
 # Configuração de logging
 logging.basicConfig(
@@ -34,6 +35,32 @@ logging.basicConfig(
     ]
 )
 
+# Configurações
+def carregar_config():
+    import sys
+    base_dir = os.path.dirname(sys.executable) if getattr(sys, 'frozen', False) else os.path.dirname(os.path.abspath(__file__))
+    config_path = os.path.join(base_dir, 'config.json')
+
+    if not os.path.exists(config_path):
+        # Cria um config de exemplo se não existir
+        default_config = {
+            "SENHA_PRINTER_NAME": "NOME_DA_IMPRESSORA_DE_SENHA",
+            "ETIQUETA_PRINTER_NAME": "NOME_DA_IMPRESSORA_DE_ETIQUETAS"
+        }
+        with open(config_path, 'w', encoding='utf-8') as f:
+            json.dump(default_config, f, indent=2)
+        print(f"⚠️ Arquivo '{config_path}' criado com configurações padrão. Edite para configurar as impressoras.")
+        logging.warning("Configuração padrão criada. Edite o config.json antes de usar a impressão.")
+        return default_config  # <- continua com default mesmo assim
+
+    with open(config_path, 'r', encoding='utf-8') as f:
+        return json.load(f)
+
+config = carregar_config()
+
+SENHA_PRINTER_NAME = config["SENHA_PRINTER_NAME"]
+ETIQUETA_PRINTER_NAME = config["ETIQUETA_PRINTER_NAME"]
+
 @app.get("/")
 def home():
     return {"status": "Servidor rodando!"}
@@ -41,37 +68,84 @@ def home():
 def imprimir_como_zebra_designer(senha: str, local: str):
     """Função para impressão no formato exato do Zebra Designer 3"""
     zpl_content = f"""I8,A,001
-Q0001,0
-q863
-rN
-S5
-D10
-ZT
-JF
-OC1
-R127,0
-f100
-N
-A32,40,0,4,2,2,N,"Hospital Federal "
-A96,84,0,4,2,2,N,"de Bonsucesso"
-A191,218,0,4,2,2,N,"{senha}"
-A191,158,0,4,2,2,N,"{local}"
-A97,324,0,4,1,1,N,"Grupo Hospitalar Conceição"
-X0,405,1,0,406
-P1
-"""
+        Q0001,0
+        q863
+        rN
+        S5
+        D10
+        ZT
+        JF
+        OC1
+        R127,0
+        f100
+        N
+        A32,40,0,4,2,2,N,"Hospital Federal "
+        A96,84,0,4,2,2,N,"de Bonsucesso"
+        A191,218,0,4,2,2,N,"{senha}"
+        A191,158,0,4,2,2,N,"{local}"
+        A97,324,0,4,1,1,N,"Grupo Hospitalar Conceição"
+        X0,405,1,0,406
+        P1
+        """
     
     temp_file = os.path.join(os.environ['TEMP'], 'senha.prn')
     try:
         with open(temp_file, 'w', encoding='utf-8') as f:
             f.write(zpl_content)
         
-        os.system(f'copy /B "{temp_file}" "\\\\localhost\\{PRINTER_NAME}"')
+        os.system(f'copy /B "{temp_file}" "\\\\localhost\\{SENHA_PRINTER_NAME}"')
         logging.info(f"Senha {senha} impressa para {local}")
         
     except Exception as e:
         logging.error(f"Erro ao imprimir: {str(e)}")
         raise
+    finally:
+        if os.path.exists(temp_file):
+            os.remove(temp_file)
+
+def imprimir_etiqueta_zebra_designer(nome_do_paciente: str, numero_do_prontuario: str, data_entrada: str, data_nascimento: str, local: str, hora_entrada: str):
+    import os
+
+    # Defina o encoding compatível com ZebraDesigner
+    # encoding = 'cp1252'
+    encoding = 'cp850'
+    
+    # Caminho base para o arquivo .prn, adaptando para EXE empacotado
+    if getattr(sys, 'frozen', False):
+        base_path = sys._MEIPASS  # PyInstaller extraction temp folder
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    
+    template_path = os.path.join(base_path, 'print_files', 'etiqueta_identificacao.prn')
+
+    # Ler template com encoding correto
+    with open(template_path, 'r', encoding=encoding) as f:
+        template = f.read()
+
+    # Fazer os replaces no conteúdo do template
+    zpl_content = template.replace("{nome_do_paciente}", nome_do_paciente)\
+                          .replace("{numero_do_prontuario}", numero_do_prontuario)\
+                          .replace("{data_entrada}", data_entrada)\
+                          .replace("{data_nascimento}", data_nascimento)\
+                          .replace("{local}", local)\
+                          .replace("{hora_entrada}", hora_entrada)
+
+    # Caminho temporário para salvar arquivo final
+    temp_file = os.path.join(os.environ['TEMP'], 'etiqueta.prn')
+
+    try:
+        with open(temp_file, 'w', encoding=encoding) as f:
+            f.write(zpl_content)
+
+        # Comando para enviar o arquivo para a impressora
+        os.system(f'copy /B "{temp_file}" "\\\\localhost\\{ETIQUETA_PRINTER_NAME}"')
+
+        logging.info(f"Etiqueta {numero_do_prontuario} impressa as {data_entrada} | {hora_entrada} para {local}")
+
+    except Exception as e:
+        logging.error(f"Erro ao imprimir: {str(e)}")
+        raise
+
     finally:
         if os.path.exists(temp_file):
             os.remove(temp_file)
@@ -84,7 +158,7 @@ async def imprimir_senha(request: SenhaRequest):
         return {
             "status": "success",
             "message": f"Senha {request.senha} impressa para {request.local}",
-            "printer": PRINTER_NAME
+            "printer": ETIQUETA_PRINTER_NAME
         }
     
     except Exception as e:
@@ -99,6 +173,15 @@ async def teste_impressao():
     """Rota para teste com valores padrão"""
     try:
         imprimir_como_zebra_designer("TESTE001", "RECEPCAO")
+        return {"status": "success", "message": "Teste de impressão enviado"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/teste-impressao-etiqueta")
+async def teste_impressao():
+    """Rota para teste com valores padrão"""
+    try:
+        imprimir_etiqueta_zebra_designer("Paciente de Teste da etiqueta", "123456-789", "15/05/2025", "19/02/1997", "Emergência", "10:00")
         return {"status": "success", "message": "Teste de impressão enviado"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
