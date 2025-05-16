@@ -360,7 +360,7 @@
 														commov = commov+1
 													end if
 													boletimE = rsquery("boletim")
-													boletimT = replace(boletimT,boletimE,"")
+													boletimT = replace(boletimT,trim(boletimE),"")
 												rsquery.movenext
 												wend
 
@@ -425,13 +425,19 @@
 											%>
 										</tbody>
 									</table>
+									<%
+									porcenttotalreg = 100
+									porcentcommov = commov*100/totalreg
+									porcentsemmov = semmov*100/totalreg
+									porcenttotalsem = totalsem*100/totalreg
+									%>
 									<script>
 										// Enviar os valores para as caixas lá em cima
 										document.addEventListener("DOMContentLoaded", function () {
-											document.getElementById("valor-x").innerText = "<%response.write totalreg%>";
-											document.getElementById("valor-y").innerText = "<%response.write commov%>";
-											document.getElementById("valor-z").innerText = "<%response.write semmov%>";
-											document.getElementById("valor-w").innerText = "<%response.write totalsem%>";
+											document.getElementById("valor-x").innerText = "<%response.write totalreg & " (" & porcenttotalreg & "%)"%>";
+											document.getElementById("valor-y").innerText = "<%response.write commov & " (" & formatnumber(porcentcommov,2) & "%)"%>";
+											document.getElementById("valor-z").innerText = "<%response.write semmov & " (" & formatnumber(porcentsemmov,2) & "%)"%>";
+											document.getElementById("valor-w").innerText = "<%response.write totalsem & " (" & formatnumber(porcenttotalsem,2) & "%)"%>";
 										});
 									</script>
 								</div>

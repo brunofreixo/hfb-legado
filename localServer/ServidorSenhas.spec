@@ -5,7 +5,7 @@ a = Analysis(
     ['server.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('audios', 'audios'), ('print_files', 'print_files')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
