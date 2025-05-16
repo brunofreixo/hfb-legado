@@ -170,7 +170,8 @@ end if
 													<div class="col-12">
 														<i class="fas fa-edit" style="color:#007bff;"></i> Alterar dados<br>
 														<i class="fas fa-procedures" style="color:#007bff;"></i> Classificação<br>
-														<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar
+														<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
+														<i class="fas fa-print" style="color:#007bff;"></i> Imprimir Pulseira
 													</div>
 												</div>
 											</fieldset>
