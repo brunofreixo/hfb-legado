@@ -635,10 +635,10 @@ tipo = request.form("tipo")
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
 											<div class="col-md-4">
-												<label>Laboratório</label>
+												<label>EXAME</label>
 												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
-													<option <%if tipo = "LABORATÓRIO / EXAME" then response.write "selected" end if%>>LABORATÓRIO / EXAME</option>
+													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
 													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
 												</select>
@@ -702,7 +702,7 @@ tipo = request.form("tipo")
 											<table class="table table-sm">
 												<thead>
 													<tr>
-														<th>Laboratório</th>
+														<th>EXAME</th>
 														<th>Procedimento</th>
 														<th>Data solicitação</th>
 														<th>Usuário</th>
