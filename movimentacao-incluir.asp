@@ -118,7 +118,8 @@ classificacao = request.form("classificacao")
 				<div class="col-sm-12" align="right">
 					<form action="paciente-incluir.asp" method="post"> <!-- TODO: Substituir pelo botão de adicionar paciente dentro do <select> igual a tela de atendimento -->
 						<button type="submit" class="btn btn-info">Incluir Paciente</button>
-					</form>
+						<button class="btn btn-info" onclick="window.print();  return false;">Imprimir</button>
+                    </form>
 				</div>
 			</div>
 		</div><!-- /.container-fluid -->
@@ -428,11 +429,11 @@ classificacao = request.form("classificacao")
 									<label class="form-label d-block">Dor (0 a 10):</label>
 									<div nome="dor" id="dor" class="d-flex flex-wrap gap-2"></div>
 								</div>
-								</div>
 							</div>
 						</div>
 					</div>
 				</div>
+				
 				
 				<div class="card card-success">
 					<div class="card-body">

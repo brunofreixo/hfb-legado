@@ -430,8 +430,7 @@
                         </fieldset>
                         <div class="col-md-12" align="center">
                             <form>
-                                <button
-                                    onclick="window.print();  return false;">Imprimir</button>
+                                <button onclick="window.print();  return false;">Imprimir</button>
                             </form>
                         </div>
                     </form>
