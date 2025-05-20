@@ -146,8 +146,14 @@ Set rsquery = conn.Execute(sqlstmt)
                 <div class="col-md-6">
 					<label><strong>Data resultado:</strong></label> <%response.write rsquery("data_resultado") & " " & rsquery("hora_resultado")%>
 				</div>
-			</div>
-		</div>
+			  </div>
+		         <br><br><br><br><br><br><br><br>
+	              </div>
+		            <div class="col-md-12" align="center">
+		             <hr style="width: 300%; max-width: 500px; border: 1px solid black; margin: 0;">
+		           <label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO MÉDICO(A)</label>
+		        </div>
+		  </div>
 		
 	</div>
 

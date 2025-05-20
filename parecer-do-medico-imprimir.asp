@@ -202,9 +202,15 @@ Set rsquery = conn.Execute(sqlstmt)
 			<div class="row">
 				<div  class="col-md-12">
 					<%response.write rsquery("justificativa")%>
-				</div>
-			</div>
-		</div>
+			 </div>
+			   </div>
+		         <br><br><br><br><br><br><br><br>
+	              </div>
+		           <div class="col-md-12" align="center">
+		            <hr style="width: 300%; max-width: 500px; border: 1px solid black; margin: 0;">
+		          <label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO MÉDICO(A)</label>
+		       </div>
+		    </div>
 		
 
 	</div>
