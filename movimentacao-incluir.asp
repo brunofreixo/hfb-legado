@@ -32,8 +32,9 @@
 			
 			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
-
+			
 			document.form.action = "movimentacao-incluir-grava.asp";
+			window.print()
 		}
       else
         return false;
@@ -118,7 +119,6 @@ classificacao = request.form("classificacao")
 				<div class="col-sm-12" align="right">
 					<form action="paciente-incluir.asp" method="post"> <!-- TODO: Substituir pelo botão de adicionar paciente dentro do <select> igual a tela de atendimento -->
 						<button type="submit" class="btn btn-info">Incluir Paciente</button>
-						<button class="btn btn-info" onclick="window.print();  return false;">Imprimir</button>
                     </form>
 				</div>
 			</div>
@@ -436,10 +436,19 @@ classificacao = request.form("classificacao")
 				
 				
 				<div class="card card-success">
+					<br><br><br><br>
 					<div class="card-body">
 						<div class="col-md-12">
 							<div class="row">
-								<div class="col-md-12"  align="center">
+								<div class="col-md-6" align="center">
+									<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
+									<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO ENFERMEIRO(A)</label>
+								</div>
+								<div class="col-md-6" align="center">
+									<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
+									<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO MEDICO(A)</label>
+								</div>
+								<div id="hide-print" class="col-md-12"  align="center">
 									<button onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
 								</div>						
 							</div>
@@ -455,13 +464,25 @@ classificacao = request.form("classificacao")
 	</form>
 </div>
 
-<!--#INCLUDE file="footer.asp" -->
 
-	
+
+	 <!--#INCLUDE file="footer.asp" -->
 	<aside class="control-sidebar control-sidebar-dark"></aside>
 	
 </div>
 
+
+<style>
+  .hide-print {
+    display: none;
+  }
+
+  @media print {
+    #hide-print {
+      display: none; /* Esconde o elemento na impressão */
+    }
+  }
+</style>
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
@@ -611,6 +632,12 @@ function calcularIdade(dataNascimento) {
   // Atualiza o valor do campo
   campo.value = valor + " mrpm";
 }
+
+function funcao1()
+{
+alert("Eu sou um alert!");
+}
+
 
 function formatarTAx(campo) {
     let tax = campo.value.replace(/\D/g, "");
