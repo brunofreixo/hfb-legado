@@ -1,0 +1,1030 @@
+// Módulo de Configurações
+const AppConfig = {
+    select2: {
+        paciente: {
+            dropdownParent: $('#atribuirPacienteModal'),
+            language: {
+                noResults: () => `
+                    <button id="addNovoPaciente" class="btn btn-success btn-sm" style="width:100%;">
+                        Adicionar Novo
+                    </button>
+                `,
+                escapeMarkup: markup => markup
+            }
+        },
+        fila: {
+            dropdownParent: $('#encerrarAtendimentoModal')
+        }
+    },
+    perfis: {
+        recepcao: 9,
+        classificacao_risco: 10,
+        consultorio: 11
+    },
+    status: {
+        aguardando: 1,
+        emAndamento: 2,
+        encerrado: 3,
+        chamado: 4
+    },
+    temposMaximos: {
+        0: 20,   // Não informado
+        1: 120,  // Normal
+        2: 60,   // Prioritário
+        3: 30    // Emergência
+    }
+};
+
+// Módulo de APIs
+const ApiEndpoints = {
+    atendimentos: {
+        listar: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
+        criar: "http://localhost:3000/api/atendimento/create",
+        prosseguir: "http://localhost:3000/api/atendimento/prosseguir-atendimento"
+    },
+    filas: "http://localhost:3000/api/filaMetadados/getByPerfilAtendimento",
+    pacientes: "http://localhost:3000/api/pacientes/create",
+    webSocket: {
+        url: "ws://localhost:3000",
+        retryInterval: 5000
+    }
+};
+
+// Módulo de Utilitários
+const Utils = {
+    formatarData: () => {
+        const now = new Date();
+        return {
+            data: `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`,
+            hora: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`,
+            horaMinutos: `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+        };
+    },
+    
+    calcularIdade: dataNascimento => {
+        if (!dataNascimento) return { anos: NaN, meses: NaN, dias: NaN };
+        
+        try {
+            const [dia, mes, ano] = dataNascimento.split('/').map(Number);
+            const nascimento = new Date(ano, mes - 1, dia);
+            const hoje = new Date();
+            
+            let anos = hoje.getFullYear() - nascimento.getFullYear();
+            let meses = hoje.getMonth() - nascimento.getMonth();
+            let dias = hoje.getDate() - nascimento.getDate();
+
+            if (meses < 0 || (meses === 0 && dias < 0)) {
+                anos--;
+                meses += 12;
+            }
+
+            if (dias < 0) {
+                dias += new Date(hoje.getFullYear(), hoje.getMonth(), 0).getDate();
+                meses--;
+            }
+
+            return { anos, meses, dias };
+        } catch {
+            return { anos: NaN, meses: NaN, dias: NaN };
+        }
+    },
+    
+    formatarTempo: ({ horas, minutos, segundos }) => {
+        return [horas, minutos, segundos]
+            .map(val => String(val).padStart(2, '0'))
+            .join(':');
+    },
+    
+    obterClassificacao: codigo => {
+        const classes = ['bg-warning', 'bg-info', 'bg-danger'];
+        const textos = ['Normal', 'Prioritário', 'Emergência'];
+        const index = Math.max(0, Math.min(codigo - 1, 2));
+
+        return {
+            peso: codigo || 0,
+            texto: codigo ? textos[index] : '',
+            classe: codigo ? classes[index] : ''
+        };
+    },
+    
+    transformarNome: nomeCompleto => {
+        if (!nomeCompleto) return '';
+        
+        const partes = nomeCompleto.split(' ').filter(parte => 
+            !['de', 'da', 'das', 'do', 'dos', 'e'].includes(parte.toLowerCase())
+        );
+        
+        if (partes.length === 0) return '';
+        
+        let nomeFormatado = partes[0];
+        
+        for (let i = 1; i < partes.length - 1; i++) {
+            nomeFormatado += ` ${partes[i].charAt(0).toUpperCase()}.`;
+        }
+        
+        if (partes.length > 1) {
+            nomeFormatado += ` ${partes[partes.length - 1].charAt(0).toUpperCase()}.`;
+        }
+        
+        return nomeFormatado;
+    }
+};
+
+// Módulo de Gerenciamento de Tabelas
+const TabelasManager = {
+    tabelas: {},
+    
+    intervalId: null,
+    
+    iniciarAtualizacaoTempos: function() {
+        // Limpa intervalo existente para evitar múltiplas instâncias
+        if (this.intervalId) clearInterval(this.intervalId);
+        
+        // Atualiza imediatamente e depois a cada segundo
+        this.atualizarTempos();
+        this.intervalId = setInterval(() => this.atualizarTempos(), 1000);
+    },
+    
+    pararAtualizacaoTempos: function() {
+        if (this.intervalId) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+        }
+    },
+    
+    atualizarTempos: function() {
+        Object.values(this.tabelas).forEach(table => {
+            table.rows().every(function() {
+                const row = this.node();
+                const $row = $(row);
+                const data = this.data();
+                
+                if (!data.data || !data.hora) return;
+                
+                // Recalcula o tempo
+                const timestamp = `${data.data} ${data.hora}`;
+                const [dataPart, horaPart] = timestamp.split(' ');
+                const [dia, mes, ano] = dataPart.split('/').map(Number);
+                const [h, m, s = 0] = horaPart.split(':').map(Number);
+                
+                const inicio = new Date(ano, mes - 1, dia, h, m, s);
+                const agora = new Date();
+                const diffSegundos = Math.floor((agora - inicio) / 1000);
+                
+                const tempoMaxSegundos = AppConfig.temposMaximos[data.classificacao] * 60;
+                const percentual = Math.min((diffSegundos / tempoMaxSegundos) * 100, 100);
+
+                const horas = Math.floor(diffSegundos / 3600);
+                const minutos = Math.floor((diffSegundos % 3600) / 60);
+                const segundos = diffSegundos % 60;
+                
+                const tempoFormatado = Utils.formatarTempo({ horas, minutos, segundos });
+                const classe = percentual < 50 ? 'bg-success' :
+                              percentual < 90 ? 'bg-warning' : 'bg-danger';
+                
+                // Atualiza apenas os elementos necessários
+                const $progressBar = $row.find('.progress-bar');
+                const $tempoText = $row.find('.tempo-espera');
+                
+                $progressBar
+                    .css('width', `${percentual}%`)
+                    .removeClass('bg-success bg-warning bg-danger')
+                    .addClass(classe);
+                
+                $tempoText.text(tempoFormatado);
+            });
+        });
+    },
+
+    inicializar: async () => {
+        try {
+            const filas = await TabelasManager.buscarFilas();
+            filas.forEach(({ codigo, nome }) => {
+                if (codigo && nome) TabelasManager.criarTabelaFila(codigo, nome);
+            });
+        } catch (erro) {
+            showPopup({ title: "", text: "Erro ao carregar filas de atendimento" });
+        }
+    },
+    
+    buscarFilas: async () => {
+        const response = await fetch(`${ApiEndpoints.filas}/${perfil_atendimento}`);
+        if (!response.ok) throw new Error('Erro na requisição das filas');
+        const { data } = await response.json();
+        return data || [];
+    },
+    
+    criarTabelaFila: (codigo, nome) => {
+        const container = document.getElementById('container-tabelas');
+        if (!container) return;
+    
+        // Cria o card principal
+        const card = document.createElement('div');
+        card.className = 'card card-success mb-4';
+        
+        // Conteúdo do card (header + legenda + body)
+        card.innerHTML = `
+            <div class="card-header">
+                <h3 class="card-title">${nome}</h3>
+                <div class="card-tools">
+                    <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="container-fluid mb-3">
+                <div class="row align-items-center text-center" style="min-height: 100px; justify-content:center;">
+                    <div class="col-3 d-flex justify-content-center">
+                        <div class="d-flex flex-row align-items-center gap-3 caption-style">
+                            <div class="display-4 fw-bold">1.</div>
+                            <div>
+                                Chamar o paciente com 
+                                <a class="btn btn-sm btn-outline-warning btn-acao ms-2" title="Chamar Próximo Paciente">
+                                    <i class="fas fa-volume-high"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-1 d-flex justify-content-center align-items-center">
+                        <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
+                    </div>
+                    <div class="col-3 d-flex justify-content-center">
+                        <div class="d-flex flex-row align-items-center gap-3 caption-style">
+                            <div class="display-4 fw-bold">2.</div>
+                            <div>
+                                Iniciar o atendimento com 
+                                <a class="btn btn-sm btn-outline-success btn-acao ms-2" title="Iniciar Atendimento">
+                                    <i class="fas fa-play"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-1 d-flex justify-content-center align-items-center">
+                        <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
+                    </div>
+                    <div class="col-3 d-flex justify-content-center">
+                        <div class="d-flex flex-row align-items-center gap-3 caption-style">
+                            <div class="display-4 fw-bold">3.</div>
+                            <div>
+                                Encerrar o atendimento com 
+                                <a class="btn btn-sm btn-outline-danger btn-acao ms-2" title="Encerrar Atendimento">
+                                    <i class="fas fa-stop"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <table id="tabela-fila-${codigo}" class="table table-bordered table-striped table-fila" style="width:100%">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Paciente</th>
+                            <th>Data</th>
+                            <th>Hora</th>
+                            <th>Classificação</th>
+                            <th>Idade</th>
+                            <th>Tempo de Espera</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        `;
+    
+        container.appendChild(card);
+        TabelasManager.inicializarDataTable(codigo, nome);
+    },
+    
+    // criarLegendaPassos: () => {
+    //     const legenda = document.createElement('div');
+    //     legenda.className = 'container-fluid mb-3';
+    //     legenda.innerHTML = `
+    //     <div class="row align-items-center text-center" style="min-height: 100px; justify-content:center;">
+    //         <div class="col-4 d-flex justify-content-center">
+    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
+    //             <div class="display-4 fw-bold">1.</div>
+    //             <div>
+    //             Chamar o paciente com o botão:
+    //             <a data-action="chamar" class="btn btn-sm btn-outline-warning btn-acao ms-2" title="Chamar Próximo Paciente">
+    //                 <i class="fas fa-volume-high"></i>
+    //             </a>
+    //             </div>
+    //         </div>
+    //         </div>
+    //         <div class="col-1 d-flex justify-content-center align-items-center">
+    //         <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
+    //         </div>
+    //         <div class="col-3 d-flex justify-content-center">
+    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
+    //             <div class="display-4 fw-bold">2.</div>
+    //             <div>
+    //             Iniciar o atendimento com o botão
+    //             <a data-action="iniciar" class="btn btn-sm btn-outline-success btn-acao ms-2" title="Iniciar Atendimento">
+    //                 <i class="fas fa-play"></i>
+    //             </a>
+    //             </div>
+    //         </div>
+    //         </div>
+    //         <div class="col-1 d-flex justify-content-center align-items-center">
+    //         <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
+    //         </div>
+    //         <div class="col-3 d-flex justify-content-center">
+    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
+    //             <div class="display-4 fw-bold">3.</div>
+    //             <div>
+    //             Encerrar o atendimento com o botão
+    //             <a data-action="encerrar" class="btn btn-sm btn-outline-danger btn-acao ms-2" title="Encerrar Atendimento">
+    //                 <i class="fas fa-stop"></i>
+    //             </a>
+    //             </div>
+    //         </div>
+    //         </div>
+    //     </div>
+    //     `;
+    //     return legenda;
+    // },
+
+    inicializarDataTable: (codigoFila, nomeFila) => {
+        const tabelaId = `#tabela-fila-${codigoFila}`;
+
+        TabelasManager.tabelas[codigoFila] = $(tabelaId).DataTable({
+            serverSide: true,
+            processing: true,
+            ajax: {
+                url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
+                dataSrc: TabelasManager.processarDados,
+                error: () => {
+                    console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
+                    $(tabelaId).closest('.card').find('.card-body')
+                        .append('<div class="alert alert-danger">Erro ao carregar dados</div>');
+                }
+            },
+            columns: TabelasManager.definirColunas(),
+            responsive: true,
+            language: {
+                url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json'
+            },
+            createdRow: (row, data) => {
+                $(row).attr({
+                    'data-cod-atendimento': data.cod_atendimento || '',
+                    'data-cod-paciente': data.cod_paciente || '',
+                    'data-cod-fila': data.cod_fila_atual || '',
+                    'data-cod-movimentacao': data.codigo_da_movimentacao || '',
+                    'data-cod-classificacao': data.classificacao || 0,
+                    'data-nascimento': data.data_nascimento || '',
+                    'data-cod-status': data.status_na_fila || ''
+                });
+            },
+            drawCallback: () => {
+                TabelasManager.iniciarAtualizacaoTempos();
+            }
+        });
+
+        TabelasManager.tabelas[codigoFila].nome = nomeFila;
+
+        TabelasManager.initRowHandlers();
+    },
+    
+    processarDados: json => {
+        if (!json?.data) return [];
+        return json.data.map(item => ({
+            ...item,
+            nome_paciente: item.nome_paciente || '',
+            data_nascimento: item.data_nascimento || null,
+            classificacao: item.classificacao || 0
+        }));
+    },
+    
+    definirColunas: () => [
+        { data: 'cod_atendimento', className: 'text-center' },
+        { 
+            data: 'nome_paciente',
+            render: data => data 
+                ? `<strong>${data}</strong>` 
+                : '<span class="text-muted">Não informado</span>'
+        },
+        { data: 'data', className: 'text-center', render: data => data || '--' },
+        { data: 'hora', className: 'text-center', render: data => data || '--' },
+        { 
+            data: 'classificacao',
+            render: data => {
+                const { peso, texto, classe } = Utils.obterClassificacao(data);
+                return peso > 0 
+                    ? `<span class="badge ${classe}">${texto}</span>` 
+                    : '--';
+            },
+            className: 'text-center'
+        },
+        { 
+            data: 'data_nascimento',
+            render: data => {
+                if(!data) return '--';
+                
+                const idade = Utils.calcularIdade(data);
+                return `${idade.anos} anos, ${idade.meses} meses, ${idade.dias} dias`;
+            },
+            className: 'text-center'
+        },
+        { 
+            data: null,
+            render: TabelasManager.renderizarTempoEspera,
+            orderable: false
+        },
+        { 
+            data: 'status_na_fila_nome',
+            className: 'text-center',
+            render: data => data || '--'
+        },
+        {
+            data: null,
+            className: 'text-center text-nowrap',
+            orderable: false,
+            render: function(data, type, row, meta) {
+                if (type === 'display' || type === undefined) {
+                    const codAtendimento = row.cod_atendimento || '';
+                    const codFila = row.cod_fila_atual || '';
+                    const classificacao = row.classificacao || 0;
+                    const nomePaciente = row.nome_paciente ? row.nome_paciente.toString().replace(/'/g, "\\'") : '';
+                    const status = row.status_na_fila || '';
+                    const codPaciente = row.cod_paciente || 'null';
+                    const codMovimentacao = row.codigo_da_movimentacao || 'null';
+            
+                    return `
+                        <div class="btn-group" role="group">
+                            <button data-action="chamar" 
+                                    class="btn btn-sm btn-outline-warning mx-1 btn-acao"
+                                    data-cod-atendimento="${row.cod_atendimento}"
+                                    data-cod-fila="${row.cod_fila_atual}"
+                                    data-status="${row.status_na_fila}"
+                                    data-classificacao="${row.classificacao}"
+                                    data-nome-paciente="${(row.nome_paciente || '').replace(/'/g, "\\'")}"
+                                    data-cod-paciente="${row.cod_paciente || ''}"
+                                    title="Chamar Paciente">
+                                <i class="fas fa-volume-high"></i>
+                            </button>
+                            <button data-action="iniciar" class="btn btn-sm btn-outline-success mx-1 btn-acao"
+                                data-cod-atendimento="${codAtendimento}"
+                                data-cod-fila="${codFila}"
+                                data-status="${status}"
+                                data-cod-paciente="${codPaciente}"
+                                title="Iniciar Atendimento">
+                                <i class="fas fa-play"></i>
+                            </button>
+                            <button data-action="encerrar" class="btn btn-sm btn-outline-danger mx-1 btn-acao"
+                                data-cod-atendimento="${codAtendimento}"
+                                data-cod-fila="${codFila}"
+                                data-status="${status}"
+                                data-classificacao="${classificacao}"
+                                data-cod-paciente="${codPaciente}"
+                                data-cod-movimentacao="${codMovimentacao}"
+                                title="Encerrar Atendimento">
+                                <i class="fas fa-stop"></i>
+                            </button>
+                        </div>
+                    `;
+                }
+                return data;
+            }
+        }
+    ],
+    
+    renderizarTempoEspera: data => {
+        if (!data.data || !data.hora) return '--';
+        
+        return `
+            <div class="progress progress-sm">
+                <div class="progress-bar" style="width: 0%"></div>
+                <div class="progress-text position-absolute w-100 text-center">
+                    <span class="tempo-espera">--:--:--</span>
+                </div>
+            </div>
+        `;
+    },
+    
+    atualizarTabelas: () => {
+        Object.values(TabelasManager.tabelas).forEach(table => {
+            table.ajax.reload(null, false);
+        });
+    },
+
+    initRowHandlers: function() {
+        $('.table-fila').off('click', 'tbody tr');
+    
+        // Adiciona o novo handler
+        $('.table-fila').on('click', 'tbody tr', function(e) {
+            // Verifica se o clique foi em um botão de ação
+            const isActionButton = $(e.target).closest('.btn-acao').length > 0;
+            
+            if (!isActionButton) {
+                // Remove seleção de outras linhas
+                $('.table-fila tr.selected').removeClass('selected');
+                
+                // Adiciona seleção à linha clicada
+                $(this).addClass('selected');
+                
+                // Armazena o código do atendimento selecionado
+                const codAtendimento = $(this).data('cod-atendimento');
+                $('#selectedAtendimentoCodigo').val(codAtendimento);
+            }
+        });
+    },
+};
+
+// Módulo de Gerenciamento de Atendimentos
+const AtendimentoManager = {
+    chamarAtendimento: async (event, codAtendimento, codFila, status, classificacao, nomePaciente, codPaciente) => { 
+        event.preventDefault();
+        event.stopPropagation();
+    
+        try {
+            const { data, hora } = Utils.formatarData();
+            
+            let nextStatus = status == AppConfig.status.aguardando ? AppConfig.status.chamado : status;
+
+            // Monta objeto com todos os dados atuais + novos
+            const dadosAtualizacao = {
+                cod_atendimento: codAtendimento,
+                data,
+                hora,
+                cod_fila_atual: codFila,
+                status_na_fila: nextStatus,
+                // Mantém o paciente se existir
+                cod_paciente: codPaciente || null
+            };
+    
+            // WebSocket
+            // if (webSocketConnection?.readyState === WebSocket.OPEN) {
+            //     const nomeExibicao = nomePaciente ? Utils.transformarNome(nomePaciente) : codAtendimento;
+            //     webSocketConnection.send(JSON.stringify({
+            //         action: 'notificar-fila',
+            //         codFila: codFila,
+            //         payload: { nome: nomeExibicao, local: TabelasManager.tabelas[codFila].nome, classificacao }
+            //     }));
+            // }
+    
+            // Atualiza no banco de dados
+            await AtendimentoManager.registrarAtendimento(dadosAtualizacao);
+            
+            showPopup({ icon: "success", title: "", text: 'Paciente chamado com sucesso!'});
+            TabelasManager.atualizarTabelas();
+            
+        } catch (error) {
+            console.error('Erro ao chamar paciente:', error);
+            showPopup({ icon: "error", title: "", text: 'Falha ao chamar paciente: ' + error.message });
+        }
+    },
+    
+    iniciarAtendimento: async (codAtendimento, codFila, statusAtual, codPaciente) => {
+        try {
+            const { data, hora } = Utils.formatarData();
+
+            let statusAtualEhChamado = parseInt(statusAtual) === AppConfig.status.chamado;
+            let statusAtualEhEmAndamento = parseInt(statusAtual) === AppConfig.status.emAndamento;
+            
+            let statusInvalidoParaIniciarAtendimento =  !statusAtualEhChamado && !statusAtualEhEmAndamento;
+
+            // Validações básicas
+            if (statusInvalidoParaIniciarAtendimento) {
+                showPopup({ icon: "error", title: "", text: "Status inválido para iniciar atendimento" });
+                return;
+            }
+            
+            await AtendimentoManager.registrarAtendimento({
+                cod_atendimento: codAtendimento,
+                cod_paciente: codPaciente || null,
+                data,
+                hora,
+                cod_fila_atual: codFila,
+                status_na_fila: AppConfig.status.emAndamento
+            });
+                
+            // Tratamentos específicos por perfil
+            if(parseInt(perfil_atendimento) === AppConfig.perfis.recepcao){
+                $('#atribuirPacienteModal').modal('show');
+                PacienteManager.clearPacienteSelection();
+                TabelasManager.atualizarTabelas();
+            }
+            else if (parseInt(perfil_atendimento) === AppConfig.perfis.classificacao_risco) {
+                localStorage.setItem('fromAtendimento', 'true');
+                localStorage.setItem('AtendimentoSelecionado', codAtendimento);
+                window.location.href = `movimentacao-incluir.asp?pid=${encodeURIComponent(codPaciente)}`;
+            } else if (parseInt(perfil_atendimento) === AppConfig.perfis.consultorio) {
+                localStorage.setItem('fromAtendimento', 'true');
+                localStorage.setItem('AtendimentoSelecionado', codAtendimento);
+                window.location.href = `movimentacao-andamento.asp?pid=${encodeURIComponent(codPaciente)}`;
+            } else {
+                showPopup({ icon: "error", title: "", text: "Perfil de atendimento inválido" });
+            }
+        } catch (error) {
+            console.error('Erro ao iniciar atendimento:', error);
+            showPopup({ icon: "error", title: "", text: "Erro ao iniciar atendimento" });
+        }
+    },
+    
+    encerrarAtendimento: async (codAtendimento, codFila, statusAtual, classificacao, codPaciente, codMovimentacao) => {
+        try {
+            const showEncerramentoPrecoce = () => { 
+                $('#encerrarAtendimentoPrecoce').modal('show') 
+            };
+    
+            const isEncerramentoPrecoce = {
+                [AppConfig.perfis.recepcao]: () => !codPaciente,
+                [AppConfig.perfis.classificacao_risco]: () => statusAtual !== AppConfig.status.emAndamento,
+                [AppConfig.perfis.consultorio]: () => statusAtual !== AppConfig.status.emAndamento
+            };
+    
+            if (isEncerramentoPrecoce[perfil_atendimento]?.()) {
+
+                showEncerramentoPrecoce();
+
+                $('#btnEncerrarAtendimentoPrecoce').off('click').on('click', async () => {
+                    var justificativa = $("#justificativaInput")?.val();
+
+                    await AtendimentoManager.prosseguirAtendimento({
+                        cod_atendimento: codAtendimento,
+                        cod_paciente: codPaciente,
+                        cod_fila_atual: codFila,
+                        cod_status_na_fila: statusAtual,
+                        cod_proxima_fila: codFila,
+                        classificacao,
+                        perfil_atendimento,
+                        justificativa
+                    }).then((result) => {
+                        $('#encerrarAtendimentoPrecoce').modal('hide'); 
+                    });
+
+                    showPopup({ icon: "success", title: "", text: "Atendimento encerrado com sucesso!" });
+
+                    TabelasManager.atualizarTabelas();
+                });
+
+                return;
+            }
+    
+            // Fluxos específicos por perfil
+            const fluxosPorPerfil = 
+            {
+                [AppConfig.perfis.recepcao]: () => {
+                    $('#btnEncerrarAtendimento').off('click').on('click', async () => {
+                        const selectedProximaFila = $('#selectProximaFila').select2('data')[0]?.id;
+                        
+                        if (!selectedProximaFila) {
+                            showPopup({ icon: "warning", title: "", text: "Selecione uma fila destino" });
+                            return;
+                        }
+                        
+                        try {
+                            await AtendimentoManager.prosseguirAtendimento({
+                                cod_atendimento: codAtendimento,
+                                cod_paciente: codPaciente,
+                                cod_fila_atual: codFila,
+                                cod_status_na_fila: statusAtual,
+                                cod_proxima_fila: selectedProximaFila,
+                                classificacao,
+                                perfil_atendimento
+                            });
+                            
+                            showPopup({ icon: "success", title: "", text: "Atendimento encerrado com sucesso!" });
+                            
+                            $('#encerrarAtendimentoModal').modal('hide');
+
+                            TabelasManager.atualizarTabelas();
+
+                        } catch (error) {
+                            console.error('Erro ao encerrar atendimento:', error);
+                            showPopup({ icon: "error", title: "", text: error.message || 'Erro ao encerrar atendimento' });
+                        }
+                    });
+                    
+                    $('#encerrarAtendimentoModal').modal('show');
+                },
+
+                [AppConfig.perfis.classificacao_risco]: () => {
+                    // Implementar fluxo específico para classificação de risco se necessário
+                    // Por padrão, segue o mesmo fluxo da recepção
+                    // fluxosPorPerfil[AppConfig.perfis.recepcao]();
+                },
+
+                [AppConfig.perfis.consultorio]: () => {
+                    localStorage.setItem('fromAtendimento', 'true');
+                    localStorage.setItem('AtendimentoSelecionado', codAtendimento);
+                    window.location.href = `movimentacao-desfecho.asp?pid=${encodeURIComponent(codMovimentacao)}`;
+                },
+            };
+    
+            // Executa o fluxo específico do perfil
+            fluxosPorPerfil[perfil_atendimento]?.();
+
+        } catch (error) {
+            console.error('Erro no processo de encerramento:', error);
+            showPopup({ icon: "error", title: "", text: "Erro ao encerrar atendimento" });
+        }
+    },
+    
+    registrarAtendimento: async dados => {
+        // Filtra apenas valores não nulos/vazios
+        const dadosFiltrados = Object.fromEntries(
+            Object.entries(dados).filter(([_, v]) => v !== null && v !== '')
+        );
+        
+        const response = await fetch(ApiEndpoints.atendimentos.criar, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(dadosFiltrados)
+        });
+        
+        if (!response.ok) throw new Error('Erro ao atualizar atendimento');
+        return response.json();
+    },
+    
+    prosseguirAtendimento: async dados => {
+        const response = await fetch(ApiEndpoints.atendimentos.prosseguir, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dados)
+        });
+        
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || 'Erro na requisição');
+        }
+        
+        return response.json();
+    }
+};
+
+// Módulo de Gerenciamento de Pacientes
+const PacienteManager = {
+    initSelect2: () => {
+        $('#selectPaciente').select2(AppConfig.select2.paciente);
+        $('#selectProximaFila').select2(AppConfig.select2.fila);
+    },
+    
+    toggleForm: show => {
+        if (show) {
+            $('#selecaoPacienteContainer').slideUp(300);
+            $('#formularioIncluirPaciente').slideDown(300, () => {
+                $('#formularioIncluirPaciente').find('input:visible:first').focus();
+            });
+            
+            if (!$('#btnVoltarSelecao').length) {
+                $('#pacienteModalFooter').prepend(`
+                    <button id="btnVoltarSelecao" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Voltar para seleção
+                    </button>
+                `);
+            }
+        } else {
+            $('#formularioIncluirPaciente').slideUp(300);
+            $('#selecaoPacienteContainer').slideDown(300, () => {
+                $('#selectPaciente').select2('open');
+            });
+        }
+    },
+    
+    registrarPaciente: async () => {
+        const selectedPaciente = $('#selectPaciente').select2('data')[0];
+        
+        if (selectedPaciente) {
+            await PacienteManager.vincularPacienteExistente(selectedPaciente.id);
+        } else {
+            await PacienteManager.criarNovoPaciente();
+        }
+    },
+
+    clearPacienteSelection: () => {
+        $('#selectPaciente').val(null).trigger('change');
+    },
+    
+    vincularPacienteExistente: async codPaciente => {
+        try {
+            const atendimentoSelecionado = $('#selectedAtendimentoCodigo').val();
+            if (!atendimentoSelecionado) {
+                showPopup({ icon: "error", title: "", text: "Nenhuma senha selecionada" });
+                return;
+            }
+            
+            const { data, hora } = Utils.formatarData();
+            
+            await AtendimentoManager.registrarAtendimento({
+                cod_atendimento: atendimentoSelecionado,
+                cod_paciente: codPaciente,
+                data,
+                hora,
+                cod_fila_atual: 1, // TODO: Definir fila correta
+                status_na_fila: AppConfig.status.emAndamento
+            });
+            
+            showPopup({ icon: "success", title: "", text: "Paciente vinculado com sucesso!" });
+            $('#atribuirPacienteModal').modal('hide');
+            TabelasManager.atualizarTabelas();
+        } catch (error) {
+            console.error('Erro ao vincular paciente:', error);
+            showPopup({ icon: "error", title: "", text: "Erro ao vincular paciente" });
+        }
+    },
+    
+    criarNovoPaciente: async () => {
+        try {
+            const form = document.forms.form;
+            const formData = new FormData(form);
+            
+            const pacienteData = {
+                nome: formData.get('nome'),
+                data_nasc: formData.get('data_nasc'),
+                cpf: formData.get('cpf')?.replace(/\D/g, ''),
+                cns: formData.get('cns')?.replace(/\D/g, ''),
+                nome_mae: formData.get('nome_mae'),
+                telefone: formData.get('telefone'),
+                responsavel: formData.get('responsavel'),
+                endereco: formData.get('rua'),
+                numero: formData.get('nm'),
+                complemento: formData.get('cp'),
+                bairro: formData.get('br'),
+                cidade: formData.get('cd'),
+                uf: formData.get('uf'),
+                cep: formData.get('cep')?.replace(/\D/g, ''),
+                prontuario: formData.get('prontuario'),
+                boletim: formData.get('boletim'),
+                nome_social: formData.get('nomesocial'),
+                responsavel_telefone: formData.get('telefone'),
+                caracteristica: document.getElementById('semIdentificacao').checked ? 
+                            'Sem identificação' : 
+                            (document.getElementById('foraDeClinica').checked ? 'Fora de clínica' : '')
+            };
+            
+            // Filtra valores vazios
+            const dadosFiltrados = Object.fromEntries(
+                Object.entries(pacienteData).filter(([_, value]) => value != null && value !== '')
+            );
+            
+            const response = await fetch(ApiEndpoints.pacientes, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(dadosFiltrados)
+            });
+            
+            if (!response.ok) {
+                const errorData = await response.json();
+                throw new Error(errorData.message || 'Erro ao cadastrar paciente');
+            }
+            
+            const { data } = await response.json();
+            
+            // Vincula o novo paciente ao atendimento
+            await PacienteManager.vincularPacienteExistente(data.cod_paciente);
+        } catch (error) {
+            console.error('Erro ao cadastrar paciente:', error);
+            showPopup({ icon: "error", title: "", text: error.message || 'Erro ao cadastrar paciente' });
+        }
+    }
+};
+
+// let webSocketConnection = null;
+
+// // Função para inicializar a conexão WebSocket
+// const initWebSocket = () => {
+//     if (webSocketConnection && webSocketConnection.readyState === WebSocket.OPEN) {
+//         return;
+//     }
+
+//     webSocketConnection = new WebSocket(ApiEndpoints.webSocket.url);
+
+//     webSocketConnection.onopen = () => {
+//         console.log('Conexão WebSocket estabelecida');
+//     };
+
+//     webSocketConnection.onmessage = function(event) {
+//         try 
+//         {
+//             const data = JSON.parse(event.data);
+
+//             if (data.action === 'atualizacao-filas') {
+//                 TabelasManager.atualizarTabelas();
+//             }
+//         } catch (e) {
+//             console.error("Erro ao processar mensagem WebSocket:", e);
+//         }
+//     };
+
+//     webSocketConnection.onerror = (error) => {
+//         console.error('Erro na conexão WebSocket:', error);
+//         // Tentar reconectar após um intervalo
+//         setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
+//     };
+
+//     webSocketConnection.onclose = () => {
+//         console.log('Conexão WebSocket fechada');
+//         // Tentar reconectar após um intervalo
+//         setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
+//     };
+// };
+
+function OnChamarAtendimento (btn, e) {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // const btn = $(this);
+    const row = btn.closest('tr');
+    
+    // Garante a seleção
+    $('.table-fila tr.selected').removeClass('selected');
+    row.addClass('selected');
+    
+    AtendimentoManager.chamarAtendimento(
+        e,
+        btn.data('cod-atendimento'),
+        btn.data('cod-fila'),
+        btn.data('status'),
+        btn.data('classificacao'),
+        btn.data('nome-paciente'),
+        btn.data('cod-paciente')
+    );
+}
+
+function OnIniciarAtendimento (btn, e) {
+        e.preventDefault();
+        e.stopPropagation();
+        // const btn = $(this);
+        const row = btn.closest('tr');
+        
+        // Seleciona a linha
+        $('.table-fila tr.selected').removeClass('selected');
+        row.addClass('selected');
+        
+        // Atualiza o campo oculto
+        $('#selectedAtendimentoCodigo').val(btn.data('cod-atendimento'));
+                
+        AtendimentoManager.iniciarAtendimento(
+            btn.data('cod-atendimento'),
+            btn.data('cod-fila'),
+            btn.data('status'),
+            btn.data('cod-paciente')
+        );
+}
+
+function OnEncerrarAtendimento (btn, e) {
+    e.stopPropagation();
+    // const btn = $(this);
+    const row = btn.closest('tr');
+    
+    // Seleciona a linha
+    $('.table-fila tr.selected').removeClass('selected');
+    row.addClass('selected');
+    
+    AtendimentoManager.encerrarAtendimento(
+        btn.data('cod-atendimento'),
+        btn.data('cod-fila'),
+        btn.data('status'),
+        btn.data('classificacao'),
+        btn.data('cod-paciente'),
+        btn.data('cod-movimentacao')
+    );
+}
+
+// Inicialização da aplicação
+$(document).ready(() => {
+    // Inicializa os componentes
+    initWebSocket();
+    TabelasManager.inicializar();
+    PacienteManager.initSelect2();
+    
+    // Configura os handlers
+    $(document)
+        .on('click', '#addNovoPaciente', e => {
+            e.preventDefault();
+            e.stopPropagation();
+            $('#selectPaciente').select2('close');
+            PacienteManager.toggleForm(true);
+        })
+        .on('click', '#btnVoltarSelecao', () => PacienteManager.toggleForm(false))
+        .on('click', '#btnRegistrarPaciente', () => PacienteManager.registrarPaciente());
+    
+    // Restaura seleção se necessário
+    if (localStorage.getItem('abrirModalPaciente') === 'true') {
+        const atendimentoSelecionado = localStorage.getItem('AtendimentoSelecionado');
+        localStorage.removeItem('abrirModalPaciente');
+        localStorage.removeItem('AtendimentoSelecionado');
+        
+        $('#atribuirPacienteModal').modal('show');
+    }
+    
+    $(document).on('click', '[data-action="chamar"]', function(e) {
+        OnChamarAtendimento($(this), e);
+    });
+    
+    $(document).on('click', '[data-action="iniciar"]', function(e) {
+        OnIniciarAtendimento($(this), e);
+    });
+    
+    $(document).on('click', '[data-action="encerrar"]', function(e) {
+        OnEncerrarAtendimento($(this), e);
+    });
+
+    // Limpa localStorage
+    localStorage.clear();
+});

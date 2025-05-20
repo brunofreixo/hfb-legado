@@ -29,7 +29,8 @@ $(document).ready(function () {
     };
 
     socket.onmessage = function(event) {
-        try {
+        try 
+        {
             const data = JSON.parse(event.data);
             
             if (filas_de_Atendimento.includes(data.filaAtual)) {

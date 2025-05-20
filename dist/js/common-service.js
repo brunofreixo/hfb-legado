@@ -49,116 +49,44 @@ function criarDateObj(dataHoraString) {
     );
 }
 
-// Função para calcular apenas o tempo decorrido
-function calcularTempoDecorrido(dataHoraString) {
-    const dataObj = criarDateObj(dataHoraString);
-    const diffMs = new Date() - dataObj;
-    const totalSegundos = Math.floor(diffMs / 1000);
-    
-    return {
-        totalSegundos: totalSegundos,
-        totalMinutos: Math.floor(totalSegundos / 60),
-        horas: Math.floor(totalSegundos / 3600),
-        minutos: Math.floor((totalSegundos % 3600) / 60),
-        segundos: totalSegundos % 60,
-        diffMs: diffMs
-    };
-}
+// async function post(url, data) 
+// {
+//     try 
+//     {
+//         const isValueValid = (value) => value != null && value !== '';
 
-// Função para formatar o tempo em HH:MM
-function formatarTempo({ horas, minutos, segundos }) {
-    return [
-        horas.toString().padStart(2, '0'),
-        minutos.toString().padStart(2, '0'),
-        segundos.toString().padStart(2, '0')
-    ].join(':');
-}
+//         const filterEmptyValues = (obj) => 
+//         Object.fromEntries(
+//             Object.entries(obj).filter(([_, value]) => isValueValid(value))
+//         );
+        
+//         const dadosFiltrados = filterEmptyValues(data);
 
-// Função para avaliar status com base na classificação (usa minutos)
-function avaliarStatusClassificacao(tempoDecorrido, classificacao) 
-{
-    const classificacaoObj = classificacao_tempo.find(x => x.nome === classificacao?.toUpperCase());
-    const totalSegundos = tempoDecorrido.totalSegundos;
-    const tempoMaximoSegundos = (classificacaoObj?.tempo_maximo_minutos ?? 240) * 60;
-    const porcentagem = tempoMaximoSegundos > 0 
-        ? Math.min((totalSegundos / tempoMaximoSegundos) * 100, 100) 
-        : 100;
+//         const response = await fetch(url, {
+//             method: 'POST',
+//             headers: {
+//                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+//             },
+//             body: new URLSearchParams(dadosFiltrados)
+//         });
 
-    return {
-        porcentagem: Math.round(porcentagem),
-        estaAtrasado: totalSegundos > tempoMaximoSegundos,
-        tempoMaximoSegundos,
-        tempoDecorridoFormatado: formatarTempo(tempoDecorrido)
-    };
-}
+//         if (!response.ok) {
+//             throw new Error(`Erro HTTP: ${response.status}`);
+//         }
 
-function atualizarTemposDeEspera() {
-    $('tbody tr').each(function() {
-        const $linha = $(this);
-        const timestamp = $linha.data('timestamp');
-        const classificacao = $linha.data('cod-classificacao'); // atualizado aqui
+//         const jsonResponse = await response.json();
+        
+//         if (!jsonResponse || typeof jsonResponse.success === 'undefined') {
+//             throw new Error('Resposta inválida');
+//         }
 
-        if (!timestamp) return;
+//         if (!jsonResponse.success) {
+//             throw new Error(jsonResponse.message || 'Erro na operação');
+//         }
 
-        const tempoDecorrido = calcularTempoDecorrido(timestamp);
-        $linha.find('.tempo-espera').text(formatarTempo(tempoDecorrido));
-
-        const status = avaliarStatusClassificacao(tempoDecorrido, classificacao);
-        const $progresso = $linha.find('.progress-bar');
-
-        $progresso.css('width', `${status.porcentagem}%`)
-                 .removeClass('bg-success bg-warning bg-danger')
-                 .addClass(status.porcentagem >= 100 ? 'bg-danger' : 
-                          status.porcentagem >= 50 ? 'bg-warning' : 'bg-success');
-
-        if (status.porcentagem > 50) {
-            $linha.find('.progress-text').addClass('text-white');
-        } else {
-            $linha.find('.progress-text').removeClass('text-white');
-        }
-    });
-}
-
-function atualizarIdade() {
-    $('tbody tr').each(function() {
-        const dataNasc = $(this).data('nascimento'); // já correto
-        if (dataNasc && dataNasc !== "00/00/0000") {
-            const partes = dataNasc.split('/');
-            if (partes.length !== 3) return null;
-            
-            const dia = parseInt(partes[0], 10);
-            const mes = parseInt(partes[1], 10) - 1;
-            const ano = parseInt(partes[2], 10);
-            
-            if (isNaN(dia) || isNaN(mes) || isNaN(ano)) return null;
-            
-            const dataNascObj = new Date(ano, mes, dia);
-            if (isNaN(dataNascObj.getTime())) return null;
-            
-            const dataAtual = new Date();
-            let idadeAno = dataAtual.getFullYear() - dataNascObj.getFullYear();
-            let diffMes = dataAtual.getMonth() - dataNascObj.getMonth();
-            let diffDia = dataAtual.getDate() - dataNascObj.getDate();
-            
-            if (diffMes < 0 || (diffMes === 0 && diffDia < 0)) {
-              idadeAno--;
-              diffMes += 12;
-            }
-            
-            if (diffDia < 0) {
-              const ultimoDiaMes = new Date(dataAtual.getFullYear(), dataAtual.getMonth(), 0).getDate();
-              diffDia += ultimoDiaMes;
-              diffMes--;
-            }
-
-            $(this).find('.idade').text(`${idadeAno} anos, ${diffMes} meses, ${diffDia} dias`);
-        }
-    });
-}
-
-// Atualizar imediatamente e depois a cada segundo
-$(document).ready(function() {
-    atualizarTemposDeEspera();
-    atualizarIdade();
-    setInterval(atualizarTemposDeEspera, 1000);
-});
+//         return jsonResponse;
+//     } catch (error) {
+//         console.error('Falha ao enviar atendimento:', error);
+//         throw error;
+//     }
+// }

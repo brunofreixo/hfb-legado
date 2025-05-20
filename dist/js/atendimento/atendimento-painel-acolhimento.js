@@ -22,7 +22,8 @@ function processarFilaRecepcao()
         status_na_fila: 1 //TODO: Pegar o codigo da fila pelas configs do usuario
     };
 
-    inserirRegistroDeAtendimento(dadosatendimento)
+    // inserirRegistroDeAtendimento(dadosatendimento)
+    post(HttpEndpoint + "/api/atendimento/create", dadosatendimento)
     .then(result => {
         var senhaGeradaDividida = result.data.cod_atendimento.toString().split('-');
         var senhaParaImpressao = "";
@@ -37,8 +38,17 @@ function processarFilaRecepcao()
             var codigo = senhaGeradaDividida[1];
             senhaParaImpressao = codigo;
         }
-        // alert("Senha Gerada!"); //TODO: USAR O SWEET ALERT!
         
+        try{
+            post(HttpEndpoint + "/realtime/broadcast", {message: `novo atendimento ${result.data.cod_atendimento.toString()} gerado!`, eventType: "newRegister" })
+        } catch(exception) {
+            console.error('Falha no broadcast do atendimento:', {
+                error: exception,
+                atendimento: result.data.cod_atendimento,
+                timestamp: new Date().toISOString()
+            });
+        }
+
         imprimirSenha({ senha: senhaParaImpressao, local: "Recepcao" })
             .then(response => console.log("Impressão:", response))
             .catch(error => console.error("Erro:", error));
@@ -49,54 +59,16 @@ function processarFilaRecepcao()
 
         iniciarContagemRegressiva();
     })
+    .then(() => {
+    })
     .catch(error => console.error('Erro:', error.message));
+
+
 }
 
-// Variáveis globais (deveriam estar em um módulo/closure na implementação real)
 let ultimoTimestamp = '';
 let contadorSequencial = 1;
 const MAX_SEQUENCIAL = 99; // Máximo de 99 senhas no mesmo segundo
-
-// function gerarSenha() {
-//     const agora = new Date();
-    
-//     // Formatação da data no padrão ddMMyyyyHHmmss
-//     const dia = String(agora.getDate()).padStart(2, '0');
-//     const mes = String(agora.getMonth() + 1).padStart(2, '0');
-//     const ano = agora.getFullYear();
-//     const horas = String(agora.getHours()).padStart(2, '0');
-//     const minutos = String(agora.getMinutes()).padStart(2, '0');
-//     const segundos = String(agora.getSeconds()).padStart(2, '0');
-    
-//     const timestampAtual = `${dia}${mes}${ano}${horas}${minutos}${segundos}`;
-    
-//     // Verifica se é o mesmo timestamp do último gerado
-//     if (timestampAtual === ultimoTimestamp) {
-//         contadorSequencial++;
-        
-//         // Se atingir o máximo, espera 1 segundo e tenta novamente
-//         if (contadorSequencial > MAX_SEQUENCIAL) {
-//             setTimeout(() => {
-//                 gerarSenha();
-//             }, 1000);
-//             return;
-//         }
-//     } else {
-//         // Novo timestamp, reinicia o contador
-//         contadorSequencial = 1;
-//         ultimoTimestamp = timestampAtual;
-//     }
-    
-//     // Formato final da senha: ddMMyyyyHHmmss-XX
-//     const senha = `${timestampAtual}-${String(contadorSequencial).padStart(2, '0')}`;
-    
-//     // Exibe a senha (implementação original)
-//     $('#senhaDisplay').text(senha);
-//     $('.instrucao').text('SENHA EMITIDA:');
-//     $('.btn-emitir').hide();
-    
-//     return senha;
-// }
 
 function iniciarContagemRegressiva() {
     let segundosRestantes = 8;

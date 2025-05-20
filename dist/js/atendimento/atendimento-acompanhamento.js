@@ -9,6 +9,7 @@ const TEMPOS_MAXIMOS = {
     3: 30    // Emergência
 };
 
+//TODO: ALTERAR PRA DADOS PASSADOS PELO SERVIDOR
 const API = {
     atendimentos: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
     filas: "http://localhost:3000/api/filaMetadados/getAll"
@@ -21,10 +22,51 @@ async function inicializar() {
         filas.forEach(({ codigo, nome }) => {
             if (codigo && nome) criarTabelaFila(codigo, nome);
         });
+
+        initWebSocket();
     } catch (erro) {
         console.error('Erro ao carregar filas:', erro);
         mostrarErro('Erro ao carregar filas de atendimento');
     }
+}
+
+let webSocketConnection = null;
+
+function initWebSocket() {
+    if (webSocketConnection && webSocketConnection.readyState === WebSocket.OPEN) {
+        return;
+    }
+
+    webSocketConnection = new WebSocket("ws://localhost:3000");
+
+    webSocketConnection.onopen = () => {
+        console.log('Conexão WebSocket estabelecida');
+    };
+
+    webSocketConnection.onmessage = function(event) {
+        try 
+        {
+            const data = JSON.parse(event.data);
+
+            if (data.action === 'atualizacao-filas') {
+                TabelasManager.atualizarTabelas();
+            }
+        } catch (e) {
+            console.error("Erro ao processar mensagem WebSocket:", e);
+        }
+    };
+
+    webSocketConnection.onerror = (error) => {
+        console.error('Erro na conexão WebSocket:', error);
+        // Tentar reconectar após um intervalo
+        setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
+    };
+
+    webSocketConnection.onclose = () => {
+        console.log('Conexão WebSocket fechada');
+        // Tentar reconectar após um intervalo
+        setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
+    };
 }
 
 async function buscarFilas() {
@@ -216,7 +258,7 @@ function criarDateObj(dataHoraString) {
     return new Date(ano, mes - 1, dia, h, m, s);
 }
 
-function calcularTempo(dataHoraString) {
+function calcularTempoPassadoAteAgora(dataHoraString) {
     const inicio = criarDateObj(dataHoraString);
     const agora = new Date();
     const diff = agora - inicio;
@@ -240,7 +282,7 @@ function renderizarTempoEspera(data) {
     const timestamp = data.data && data.hora ? `${data.data} ${data.hora}` : null;
     if (!timestamp) return '--';
 
-    const tempo = calcularTempo(timestamp);
+    const tempo = calcularTempoPassadoAteAgora(timestamp);
     const tempoMax = TEMPOS_MAXIMOS[data.classificacao] * 60;
     const percentual = Math.min((tempo.totalSegundos / tempoMax) * 100, 100);
 
