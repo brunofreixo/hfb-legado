@@ -8,9 +8,9 @@ const AppConfig = {
                     <button id="addNovoPaciente" class="btn btn-success btn-sm" style="width:100%;">
                         Adicionar Novo
                     </button>
-                `,
-                escapeMarkup: markup => markup
-            }
+                `
+            },
+            escapeMarkup: markup => markup
         },
         fila: {
             dropdownParent: $('#encerrarAtendimentoModal')
@@ -27,16 +27,12 @@ const AppConfig = {
         encerrado: 3,
         chamado: 4
     },
-    temposMaximos: {
-        0: 20,   // Não informado
-        1: 120,  // Normal
-        2: 60,   // Prioritário
-        3: 30    // Emergência
-    }
+    temposMaximos: {}
 };
 
 // Módulo de APIs
 const ApiEndpoints = {
+    atendimentoMovimentacoesURL: "http://localhost:3000/api/atendimentoMovimentacoes",
     atendimentos: {
         listar: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
         criar: "http://localhost:3000/api/atendimento/create",
@@ -52,6 +48,38 @@ const ApiEndpoints = {
 
 // Módulo de Utilitários
 const Utils = {
+
+    classificacaoMap: {},
+
+    carregarClassificacoes: async () => {
+        const resp = await fetch('http://localhost:3000/api/classificacaoDeRisco/getAll'); 
+        if (!resp.ok) throw new Error('Falha ao carregar classificações');
+        const { data } = await resp.json();
+        
+        const map = {};
+        data.data.forEach(item => {
+          map[item.codigo] = {
+            texto: item.nome,
+            classe: item.nome,
+            tempoMax: item.tempoMaximoMinutos,
+            peso: item.peso,
+            corhex: item.corhexadecimal
+          };
+          // Também preenche AppConfig.temposMaximos
+          AppConfig.temposMaximos[item.codigo] = item.tempoMaximoMinutos;
+        });
+
+        map[0] = {
+            texto: '',
+            corhex: null,
+            tempoMax: 20,
+            peso: 0
+        };
+        AppConfig.temposMaximos[0] = 20;
+
+        Utils.classificacaoMap = map;
+      },
+
     formatarData: () => {
         const now = new Date();
         return {
@@ -96,16 +124,20 @@ const Utils = {
     },
     
     obterClassificacao: codigo => {
-        const classes = ['bg-warning', 'bg-info', 'bg-danger'];
-        const textos = ['Normal', 'Prioritário', 'Emergência'];
-        const index = Math.max(0, Math.min(codigo - 1, 2));
-
+        const cfg = Utils.classificacaoMap[codigo] || Utils.classificacaoMap[0];
+        
+        if (!cfg.texto) {
+          return { peso: 0, texto: '', classe: '', tempoMax: cfg.tempoMax, corhex: cfg.corhex };
+        }
+      
         return {
-            peso: codigo || 0,
-            texto: codigo ? textos[index] : '',
-            classe: codigo ? classes[index] : ''
+          peso: cfg.peso || 0,
+          texto: cfg.texto || null,
+          classe: cfg.texto || null,
+          tempoMax: cfg.tempoMax || 0,
+          corhex: cfg.corhex || null
         };
-    },
+      },
     
     transformarNome: nomeCompleto => {
         if (!nomeCompleto) return '';
@@ -171,7 +203,7 @@ const TabelasManager = {
                 const agora = new Date();
                 const diffSegundos = Math.floor((agora - inicio) / 1000);
                 
-                const tempoMaxSegundos = AppConfig.temposMaximos[data.classificacao] * 60;
+                const tempoMaxSegundos = AppConfig.temposMaximos[data.classificacao || 0] * 60;
                 const percentual = Math.min((diffSegundos / tempoMaxSegundos) * 100, 100);
 
                 const horas = Math.floor(diffSegundos / 3600);
@@ -197,7 +229,10 @@ const TabelasManager = {
     },
 
     inicializar: async () => {
-        try {
+        try 
+        {
+            await Utils.carregarClassificacoes();
+
             const filas = await TabelasManager.buscarFilas();
             filas.forEach(({ codigo, nome }) => {
                 if (codigo && nome) TabelasManager.criarTabelaFila(codigo, nome);
@@ -299,55 +334,6 @@ const TabelasManager = {
         TabelasManager.inicializarDataTable(codigo, nome);
     },
     
-    // criarLegendaPassos: () => {
-    //     const legenda = document.createElement('div');
-    //     legenda.className = 'container-fluid mb-3';
-    //     legenda.innerHTML = `
-    //     <div class="row align-items-center text-center" style="min-height: 100px; justify-content:center;">
-    //         <div class="col-4 d-flex justify-content-center">
-    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
-    //             <div class="display-4 fw-bold">1.</div>
-    //             <div>
-    //             Chamar o paciente com o botão:
-    //             <a data-action="chamar" class="btn btn-sm btn-outline-warning btn-acao ms-2" title="Chamar Próximo Paciente">
-    //                 <i class="fas fa-volume-high"></i>
-    //             </a>
-    //             </div>
-    //         </div>
-    //         </div>
-    //         <div class="col-1 d-flex justify-content-center align-items-center">
-    //         <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
-    //         </div>
-    //         <div class="col-3 d-flex justify-content-center">
-    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
-    //             <div class="display-4 fw-bold">2.</div>
-    //             <div>
-    //             Iniciar o atendimento com o botão
-    //             <a data-action="iniciar" class="btn btn-sm btn-outline-success btn-acao ms-2" title="Iniciar Atendimento">
-    //                 <i class="fas fa-play"></i>
-    //             </a>
-    //             </div>
-    //         </div>
-    //         </div>
-    //         <div class="col-1 d-flex justify-content-center align-items-center">
-    //         <i class="fas fa-angle-double-right fa-5x text-secondary"></i>
-    //         </div>
-    //         <div class="col-3 d-flex justify-content-center">
-    //         <div class="d-flex flex-row align-items-center gap-3 caption-style">
-    //             <div class="display-4 fw-bold">3.</div>
-    //             <div>
-    //             Encerrar o atendimento com o botão
-    //             <a data-action="encerrar" class="btn btn-sm btn-outline-danger btn-acao ms-2" title="Encerrar Atendimento">
-    //                 <i class="fas fa-stop"></i>
-    //             </a>
-    //             </div>
-    //         </div>
-    //         </div>
-    //     </div>
-    //     `;
-    //     return legenda;
-    // },
-
     inicializarDataTable: (codigoFila, nomeFila) => {
         const tabelaId = `#tabela-fila-${codigoFila}`;
 
@@ -372,9 +358,10 @@ const TabelasManager = {
                 $(row).attr({
                     'data-cod-atendimento': data.cod_atendimento || '',
                     'data-cod-paciente': data.cod_paciente || '',
+                    'data-nome-fila': nomeFila || '',
                     'data-cod-fila': data.cod_fila_atual || '',
                     'data-cod-movimentacao': data.codigo_da_movimentacao || '',
-                    'data-cod-classificacao': data.classificacao || 0,
+                    'data-classificacao': data.classificacao || '',
                     'data-nascimento': data.data_nascimento || '',
                     'data-cod-status': data.status_na_fila || ''
                 });
@@ -395,7 +382,7 @@ const TabelasManager = {
             ...item,
             nome_paciente: item.nome_paciente || '',
             data_nascimento: item.data_nascimento || null,
-            classificacao: item.classificacao || 0
+            classificacao: item.classificacao || ""
         }));
     },
     
@@ -413,8 +400,8 @@ const TabelasManager = {
             data: 'classificacao',
             render: data => {
                 const { peso, texto, classe } = Utils.obterClassificacao(data);
-                return peso > 0 
-                    ? `<span class="badge ${classe}">${texto}</span>` 
+                return texto != null
+                    ? `<span class="badge ${texto}">${texto}</span>` 
                     : '--';
             },
             className: 'text-center'
@@ -447,7 +434,8 @@ const TabelasManager = {
                 if (type === 'display' || type === undefined) {
                     const codAtendimento = row.cod_atendimento || '';
                     const codFila = row.cod_fila_atual || '';
-                    const classificacao = row.classificacao || 0;
+                    const nomeDaFila = row.nome_da_fila || '';
+                    const classificacao = row.classificacao || '';
                     const nomePaciente = row.nome_paciente ? row.nome_paciente.toString().replace(/'/g, "\\'") : '';
                     const status = row.status_na_fila || '';
                     const codPaciente = row.cod_paciente || 'null';
@@ -459,9 +447,10 @@ const TabelasManager = {
                                     class="btn btn-sm btn-outline-warning mx-1 btn-acao"
                                     data-cod-atendimento="${row.cod_atendimento}"
                                     data-cod-fila="${row.cod_fila_atual}"
+                                    data-nome-fila="${row.nome_da_fila}"
                                     data-status="${row.status_na_fila}"
                                     data-classificacao="${row.classificacao}"
-                                    data-nome-paciente="${(row.nome_paciente || '').replace(/'/g, "\\'")}"
+                                    data-nome-paciente="${nomePaciente}"
                                     data-cod-paciente="${row.cod_paciente || ''}"
                                     title="Chamar Paciente">
                                 <i class="fas fa-volume-high"></i>
@@ -536,7 +525,7 @@ const TabelasManager = {
 
 // Módulo de Gerenciamento de Atendimentos
 const AtendimentoManager = {
-    chamarAtendimento: async (event, codAtendimento, codFila, status, classificacao, nomePaciente, codPaciente) => { 
+    chamarAtendimento: async (event, codAtendimento, codFila, nomeDaFila, status, classificacao, nomePaciente, codPaciente) => { 
         event.preventDefault();
         event.stopPropagation();
     
@@ -555,19 +544,15 @@ const AtendimentoManager = {
                 // Mantém o paciente se existir
                 cod_paciente: codPaciente || null
             };
-    
-            // WebSocket
-            // if (webSocketConnection?.readyState === WebSocket.OPEN) {
-            //     const nomeExibicao = nomePaciente ? Utils.transformarNome(nomePaciente) : codAtendimento;
-            //     webSocketConnection.send(JSON.stringify({
-            //         action: 'notificar-fila',
-            //         codFila: codFila,
-            //         payload: { nome: nomeExibicao, local: TabelasManager.tabelas[codFila].nome, classificacao }
-            //     }));
-            // }
+
+            const titulo_chamada = nomePaciente ? PacienteManager.transformarNomeEmAbreviacao(nomePaciente) : codAtendimento;
+            const codigo_fila_chamada = codFila;
     
             // Atualiza no banco de dados
-            await AtendimentoManager.registrarAtendimento(dadosAtualizacao);
+            await AtendimentoManager.registrarAtendimento(dadosAtualizacao)
+            .then(() => {
+                websocketClient.send("chamarPaciente", { titulo_chamada, codigo_fila_chamada, nomeDaFila, classificacao });
+            } );
             
             showPopup({ icon: "success", title: "", text: 'Paciente chamado com sucesso!'});
             TabelasManager.atualizarTabelas();
@@ -692,6 +677,8 @@ const AtendimentoManager = {
                             
                             $('#encerrarAtendimentoModal').modal('hide');
 
+                            websocketClient.send("atualizacao-filas", {});
+
                             TabelasManager.atualizarTabelas();
 
                         } catch (error) {
@@ -704,9 +691,45 @@ const AtendimentoManager = {
                 },
 
                 [AppConfig.perfis.classificacao_risco]: () => {
-                    // Implementar fluxo específico para classificação de risco se necessário
-                    // Por padrão, segue o mesmo fluxo da recepção
-                    // fluxosPorPerfil[AppConfig.perfis.recepcao]();
+                    $('#btnEncerrarAtendimento').off('click').on('click', async () => {
+                        const selectedProximaFila = $('#selectProximaFila').select2('data')[0]?.id;
+                        
+                        if (!selectedProximaFila) {
+                            showPopup({ icon: "warning", title: "", text: "Selecione uma fila destino" });
+                            return;
+                        }
+                        
+                        try {
+                            await AtendimentoManager.prosseguirAtendimento({
+                                cod_atendimento: codAtendimento,
+                                cod_paciente: codPaciente,
+                                cod_fila_atual: codFila,
+                                cod_status_na_fila: statusAtual,
+                                cod_proxima_fila: selectedProximaFila,
+                                classificacao,
+                                perfil_atendimento
+                            });
+                            
+                            showPopup({ icon: "success", title: "", text: "Atendimento encerrado com sucesso!" });
+                            
+                            $('#encerrarAtendimentoModal').modal('hide');
+
+                            websocketClient.send("atualizacao-filas", {});
+
+                            TabelasManager.atualizarTabelas();
+
+                        } catch (error) {
+                            console.error('Erro ao encerrar atendimento:', error);
+                            showPopup({ icon: "error", title: "", text: error.message || 'Erro ao encerrar atendimento' });
+                        }
+                    });
+                    
+                    apiClient.get("/getByAtendimento/" + codAtendimento).then((result) => {
+                        let existeMovimentacao = result.data.length > 0;
+                        if(existeMovimentacao){
+                            $('#encerrarAtendimentoModal').modal('show');
+                        }
+                    });
                 },
 
                 [AppConfig.perfis.consultorio]: () => {
@@ -787,12 +810,16 @@ const PacienteManager = {
     },
     
     registrarPaciente: async () => {
-        const selectedPaciente = $('#selectPaciente').select2('data')[0];
-        
-        if (selectedPaciente) {
-            await PacienteManager.vincularPacienteExistente(selectedPaciente.id);
-        } else {
+        if ($('#formularioIncluirPaciente').is(':visible')) {
             await PacienteManager.criarNovoPaciente();
+            return;
+        }
+    
+        const [selected] = $('#selectPaciente').select2('data');
+        if (selected && selected.id) {
+            await PacienteManager.vincularPacienteExistente(selected.id);
+        } else {
+            PacienteManager.toggleForm(true);
         }
     },
 
@@ -881,48 +908,26 @@ const PacienteManager = {
             console.error('Erro ao cadastrar paciente:', error);
             showPopup({ icon: "error", title: "", text: error.message || 'Erro ao cadastrar paciente' });
         }
-    }
+    },
+
+    transformarNomeEmAbreviacao: nomeCompleto => {
+        const partes = nomeCompleto.split(' ').filter(parte => 
+        !['de', 'da', 'das', 'do', 'dos', 'e'].includes(parte.toLowerCase())
+        );
+        
+        let nomeFormatado = partes[0];
+        
+        for (let i = 1; i < partes.length - 1; i++) {
+        nomeFormatado += ` ${partes[i].charAt(0).toUpperCase()}.`;
+        }
+        
+        if (partes.length > 1) {
+        nomeFormatado += ` ${partes[partes.length - 1].charAt(0).toUpperCase()}.`;
+        }
+        
+        return nomeFormatado;
+    },
 };
-
-// let webSocketConnection = null;
-
-// // Função para inicializar a conexão WebSocket
-// const initWebSocket = () => {
-//     if (webSocketConnection && webSocketConnection.readyState === WebSocket.OPEN) {
-//         return;
-//     }
-
-//     webSocketConnection = new WebSocket(ApiEndpoints.webSocket.url);
-
-//     webSocketConnection.onopen = () => {
-//         console.log('Conexão WebSocket estabelecida');
-//     };
-
-//     webSocketConnection.onmessage = function(event) {
-//         try 
-//         {
-//             const data = JSON.parse(event.data);
-
-//             if (data.action === 'atualizacao-filas') {
-//                 TabelasManager.atualizarTabelas();
-//             }
-//         } catch (e) {
-//             console.error("Erro ao processar mensagem WebSocket:", e);
-//         }
-//     };
-
-//     webSocketConnection.onerror = (error) => {
-//         console.error('Erro na conexão WebSocket:', error);
-//         // Tentar reconectar após um intervalo
-//         setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
-//     };
-
-//     webSocketConnection.onclose = () => {
-//         console.log('Conexão WebSocket fechada');
-//         // Tentar reconectar após um intervalo
-//         setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
-//     };
-// };
 
 function OnChamarAtendimento (btn, e) {
     e.preventDefault();
@@ -939,6 +944,7 @@ function OnChamarAtendimento (btn, e) {
         e,
         btn.data('cod-atendimento'),
         btn.data('cod-fila'),
+        btn.data('nome-fila'),
         btn.data('status'),
         btn.data('classificacao'),
         btn.data('nome-paciente'),
@@ -989,7 +995,6 @@ function OnEncerrarAtendimento (btn, e) {
 // Inicialização da aplicação
 $(document).ready(() => {
     // Inicializa os componentes
-    initWebSocket();
     TabelasManager.inicializar();
     PacienteManager.initSelect2();
     
@@ -998,6 +1003,7 @@ $(document).ready(() => {
         .on('click', '#addNovoPaciente', e => {
             e.preventDefault();
             e.stopPropagation();
+            PacienteManager.clearPacienteSelection();
             $('#selectPaciente').select2('close');
             PacienteManager.toggleForm(true);
         })
@@ -1023,6 +1029,28 @@ $(document).ready(() => {
     
     $(document).on('click', '[data-action="encerrar"]', function(e) {
         OnEncerrarAtendimento($(this), e);
+    });
+
+    apiClient.setBaseUrl(ApiEndpoints.atendimentoMovimentacoesURL);
+
+    websocketClient.init({
+        url: ApiEndpoints.webSocket.url,
+        retryInterval: ApiEndpoints.webSocket.retryInterval,
+        handlers: {
+            open: function() { 
+                console.log('WS Aberto'); 
+            },
+            message: function(data) { 
+                console.log('handler genérico', data); 
+                TabelasManager.atualizarTabelas();
+            },
+            'atualizacao-filas': function(payload) {
+                console.log('Filas atualizadas', payload);
+                TabelasManager.atualizarTabelas();
+            },
+            error: function(err) { console.error(err); },
+            close: function() { console.warn('WS Fechado'); }
+        }
     });
 
     // Limpa localStorage

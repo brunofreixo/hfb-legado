@@ -12,7 +12,11 @@ const TEMPOS_MAXIMOS = {
 //TODO: ALTERAR PRA DADOS PASSADOS PELO SERVIDOR
 const API = {
     atendimentos: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
-    filas: "http://localhost:3000/api/filaMetadados/getAll"
+    filas: "http://localhost:3000/api/filaMetadados/getAll",
+    webSocket: {
+        url: "ws://localhost:3000",
+        retryInterval: 5000
+    }
 };
 
 // Inicialização
@@ -23,51 +27,26 @@ async function inicializar() {
             if (codigo && nome) criarTabelaFila(codigo, nome);
         });
 
-        initWebSocket();
+        websocketClient.init({
+            url: API.webSocket.url,
+            retryInterval: API.webSocket.retryInterval,
+            handlers: {
+                open: function() { 
+                    console.log('WS Aberto'); 
+                },
+                message: function(data) { 
+                    TabelasManager.atualizarTabelas();
+                },
+                error: function(err) { console.error(err); },
+                close: function() { console.warn('WS Fechado'); }
+            }
+        });
     } catch (erro) {
         console.error('Erro ao carregar filas:', erro);
         mostrarErro('Erro ao carregar filas de atendimento');
     }
 }
 
-let webSocketConnection = null;
-
-function initWebSocket() {
-    if (webSocketConnection && webSocketConnection.readyState === WebSocket.OPEN) {
-        return;
-    }
-
-    webSocketConnection = new WebSocket("ws://localhost:3000");
-
-    webSocketConnection.onopen = () => {
-        console.log('Conexão WebSocket estabelecida');
-    };
-
-    webSocketConnection.onmessage = function(event) {
-        try 
-        {
-            const data = JSON.parse(event.data);
-
-            if (data.action === 'atualizacao-filas') {
-                TabelasManager.atualizarTabelas();
-            }
-        } catch (e) {
-            console.error("Erro ao processar mensagem WebSocket:", e);
-        }
-    };
-
-    webSocketConnection.onerror = (error) => {
-        console.error('Erro na conexão WebSocket:', error);
-        // Tentar reconectar após um intervalo
-        setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
-    };
-
-    webSocketConnection.onclose = () => {
-        console.log('Conexão WebSocket fechada');
-        // Tentar reconectar após um intervalo
-        setTimeout(initWebSocket, ApiEndpoints.webSocket.retryInterval);
-    };
-}
 
 async function buscarFilas() {
     const response = await fetch(API.filas);

@@ -22,8 +22,7 @@ function processarFilaRecepcao()
         status_na_fila: 1 //TODO: Pegar o codigo da fila pelas configs do usuario
     };
 
-    // inserirRegistroDeAtendimento(dadosatendimento)
-    post(HttpEndpoint + "/api/atendimento/create", dadosatendimento)
+    apiClient.post("/api/atendimento/create", dadosatendimento)
     .then(result => {
         var senhaGeradaDividida = result.data.cod_atendimento.toString().split('-');
         var senhaParaImpressao = "";
@@ -40,7 +39,7 @@ function processarFilaRecepcao()
         }
         
         try{
-            post(HttpEndpoint + "/realtime/broadcast", {message: `novo atendimento ${result.data.cod_atendimento.toString()} gerado!`, eventType: "newRegister" })
+            apiClient.post("/realtime/broadcast", {message: `novo atendimento ${result.data.cod_atendimento.toString()} gerado!`, eventType: "newRegister" })
         } catch(exception) {
             console.error('Falha no broadcast do atendimento:', {
                 error: exception,
@@ -62,8 +61,6 @@ function processarFilaRecepcao()
     .then(() => {
     })
     .catch(error => console.error('Erro:', error.message));
-
-
 }
 
 let ultimoTimestamp = '';
@@ -85,3 +82,7 @@ function iniciarContagemRegressiva() {
         }
     }, 1000);
 }
+
+$(document).ready(() => {
+    apiClient.setBaseUrl(HttpEndpoint);
+});

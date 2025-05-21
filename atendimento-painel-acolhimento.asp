@@ -46,6 +46,7 @@
             }
         });
     </script>
+    <script src="dist/js/apiClient.js"></script>
     <script src="dist/js/common-service.js"></script>
     <script src="dist/js/atendimento/localServerApi.js"></script>
     <script src="dist/js/atendimento/atendimento-painel-acolhimento.js"></script>

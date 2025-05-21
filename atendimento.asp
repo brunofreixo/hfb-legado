@@ -1,5 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="helpers/ExpiredSession.asp" -->
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!--#INCLUDE file="helpers/IterationHelpers.asp" -->
 <!--#INCLUDE file="helpers/commonHelpers.asp" -->
 <!--#INCLUDE file="crud/crud-atendimento.asp" -->
@@ -320,6 +321,10 @@
             <script src="dist/js/notification_service.js"></script>
             <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
             
+            <script src="dist/js/paciente/form.js"></script>
+            <script src="dist/js/apiClient.js"></script>
+            <script src="dist/js/websocketClient.js"></script>
+
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
             <script src="dist/js/common.js"></script>
             <script src="dist/js/atendimento/atendimento_core.js"></script>

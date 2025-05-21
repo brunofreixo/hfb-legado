@@ -104,7 +104,8 @@
 		<script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
 		<script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 		<script src="dist/js/adminlte.min.js"></script>
-		<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>	
+		<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+		<script src="dist/js/websocketClient.js"></script>
 		<script src="dist/js/atendimento/atendimento-acompanhamento.js"></script>
 		</div>
 		<!--#INCLUDE file="footer.asp" -->

@@ -27,11 +27,11 @@
       ws.onmessage = function(event) {
         try {
           var data = JSON.parse(event.data);
-          // Se existir handler para a ação, chama-o
-          var h = config.handlers[data.action];
-          if (typeof h === 'function') {
-            h(data.payload, data);
+          var handler = config.handlers[data.action];
+          if (typeof handler === 'function') {
+            handler(data.payload, data);
           } else if (config.handlers.message) {
+            // handler genérico
             config.handlers.message(data);
           }
         } catch (e) {
@@ -51,7 +51,7 @@
       };
     }
   
-    // Envia ação + payload ao servidor
+    // Envia ação + payload
     socketClient.send = function(action, payload) {
       if (ws && ws.readyState === WebSocket.OPEN) {
         ws.send(JSON.stringify({ action: action, payload: payload }));
@@ -61,4 +61,4 @@
     };
   
     window.websocketClient = socketClient;
-  })(window);  
+})(window);

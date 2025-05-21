@@ -1,14 +1,7 @@
 <!--#INCLUDE file="../db.asp" -->
 
 <%
-    ' Verificando se a sessão expirou
-    IF Session("codigo") = "" Then
-        Response.Redirect "index.asp?expired=true"
-        Response.End
-    END IF
-
     Dim rs, codigo_perfil, permissoes, paginas, pagina_atual
-
 
     abre_conexao()
     

@@ -1,4 +1,5 @@
-$(document).ready(function () {
+$(document).ready(function () 
+{
     // Configurações iniciais
     const params = new URLSearchParams(window.location.search);
     const filas_de_Atendimento = params.get("filas").split(',').map(Number).filter(n => !isNaN(n)) || [];
@@ -10,6 +11,26 @@ $(document).ready(function () {
     const classificacaoBadge = document.getElementById('classificacaoBadge');
     const senhasRecentesElement = document.getElementById('senhasRecentes');
 
+    websocketClient.init({
+        url: WebSocketUri,
+        retryInterval: 5000,
+        handlers: {
+            open: function() { 
+                console.log('WS Aberto'); 
+            },
+            message: function(data) { 
+                console.log('handler genérico', data); 
+            },
+            'chamarPaciente': function(data) {
+                if (filas_de_Atendimento.includes(data.codigo_fila_chamada)) {
+                    processarNovaSenha(data);
+                }
+            },
+            error: function(err) { console.error(err); },
+            close: function() { console.warn('WS Fechado'); }
+        }
+    });
+
     // Inicializar com dados do servidor
     if (typeof ultimaSenhaNome !== 'undefined') {
         atualizarSenhaAtual({
@@ -20,34 +41,6 @@ $(document).ready(function () {
     } else {
         atualizarSenhaAtual({nome: "---", local: "Aguardando chamada"});
     }
-    
-    // Conexão WebSocket
-    const socket = new WebSocket(WebSocketUri);
-
-    socket.onopen = function() {
-        console.log("Conexão WebSocket estabelecida");
-    };
-
-    socket.onmessage = function(event) {
-        try 
-        {
-            const data = JSON.parse(event.data);
-            
-            if (filas_de_Atendimento.includes(data.filaAtual)) {
-                processarNovaSenha(data);
-            }
-        } catch (e) {
-            console.error("Erro ao processar mensagem WebSocket:", e);
-        }
-    };
-
-    socket.onerror = function(error) {
-        console.error("Erro WebSocket:", error);
-    };
-
-    socket.onclose = function() {
-        console.log("Conexão WebSocket fechada");
-    };
 
     function processarNovaSenha(senhaData) {
         // Adicionar ao histórico (move o atual para o histórico)
@@ -68,8 +61,8 @@ $(document).ready(function () {
         let nomeExibicao = "---"; // Valor padrão
         
         try {
-            if (typeof senhaData?.nome === 'string') {
-                const partes = senhaData.nome.split('-');
+            if (typeof senhaData?.titulo_chamada === 'string') {
+                const partes = senhaData.titulo_chamada.split('-');
                 
                 nomeExibicao = partes.length >= 3 
                     ? `${partes[1]}-${partes[2]}`  // Formato com hífens
@@ -77,12 +70,12 @@ $(document).ready(function () {
             }
         } catch (e) {
             console.error("Erro ao processar nome da senha:", e);
-            nomeExibicao = senhaData.nome || "---"; // Fallback
+            nomeExibicao = senhaData.titulo_chamada || "---"; // Fallback
         }
         
         // Atualiza DOM
         senhaAtualElement.textContent = nomeExibicao;
-        localAtualElement.textContent = senhaData?.local || "---";
+        localAtualElement.textContent = senhaData?.nomeDaFila || "---";
         
         // Atualiza classificação
         atualizarClassificacao(senhaData?.classificacao);
@@ -107,7 +100,7 @@ $(document).ready(function () {
 
     function adicionarAoHistorico(senhaData) {
         const localDefaultValue = "---";
-        if((senhaData.nome == "" || senhaData.nome == null || senhaData.nome == undefined ) && senhaData.local == localDefaultValue)
+        if((senhaData.nome == "" || senhaData.nome == null || senhaData.nome == undefined || senhaData.nome == "---") && senhaData.local == localDefaultValue)
             return;
 
         const senhaItem = document.createElement('div');

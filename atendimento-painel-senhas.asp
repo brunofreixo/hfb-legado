@@ -555,15 +555,14 @@
                     </div>
                     <% 
                         Next
-                    Else 
+                    End If 
                     %>
-                    <div class="alert alert-info">Nenhuma senha chamada recentemente</div>
-                    <% End If %>
                 </div>
             </div>
         </div>
 
         <!-- Scripts -->
+        <script src="dist/js/websocketClient.js"></script>
         <script src="plugins/jquery/jquery.min.js"></script>
         <script src="dist/js/atendimento/localServerApi.js"></script>
         <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>

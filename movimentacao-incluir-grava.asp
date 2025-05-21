@@ -83,30 +83,13 @@
 			' response.write requestAtendimentoSelecionado <> " <br> "
 			' response.write requestAtendimentoSelecionado
 
-			If requestAtendimentoSelecionado <> "" Then
-				' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
-				' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3)"
-
-				' response.write "<br> sql:" & sqlstmt 
-				set filaQuery = conn.execute(sqlstmt)
-
-				' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
-				' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1)"
-
-				' response.write "<br> sql:" & sqlstmt 
-				set novaFilaQuery = conn.execute(sqlstmt)
-
-				' Correlacionando o atendimento com a movimentação
-				sqlstmt = "insert into Atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
-				"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
-
-				' response.write "<br> sql:" & sqlstmt 
-	            set rel_atendimento_movimentacao = conn.execute(sqlstmt)
-            End If
+			 If requestAtendimentoSelecionado <> "" Then
+			' 	' Correlacionando o atendimento com a movimentação
+				sqlstmt = "insert into atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
+			 	"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
+				
+				conn.execute(sqlstmt)
+             End If
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
 		Else
 			showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"

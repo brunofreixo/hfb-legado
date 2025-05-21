@@ -1,5 +1,14 @@
 (function(window) {
     var apiClient = {};
+    var baseUrl = '';
+  
+    /**
+     * Configura a URL base para todas as requisições.
+     * @param {string} urlBase - Ex: 'https://api.meuservidor.com'
+     */
+    apiClient.setBaseUrl = function(urlBase) {
+      baseUrl = urlBase || '';
+    };
   
     function isValueValid(value) {
       return value != null && value !== '';
@@ -15,8 +24,18 @@
       return filtered;
     }
   
-    // Método GET
-    apiClient.get = function(url) {
+    function buildUrl(path) {
+      // Se path já for absoluto, retorna direto
+      if (/^https?:\/\//i.test(path)) return path;
+      // Garante que baseUrl não tenha '/' no fim e path comece com '/'
+      var _base = baseUrl.replace(/\/+$/, '');
+      var _path = path.charAt(0) === '/' ? path : '/' + path;
+      return _base + _path;
+    }
+  
+    // GET sem body
+    apiClient.get = function(path) {
+      var url = buildUrl(path);
       return fetch(url, { method: 'GET' })
         .then(function(response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
@@ -24,29 +43,31 @@
         });
     };
   
-    // Método POST
-    apiClient.post = function(url, data, opts) {
-      return sendWithBody('POST', url, data, opts);
+    // POST
+    apiClient.post = function(path, data, opts) {
+      return sendWithBody('POST', path, data, opts);
     };
   
-    // Método PUT
-    apiClient.put = function(url, data, opts) {
-      return sendWithBody('PUT', url, data, opts);
+    // PUT
+    apiClient.put = function(path, data, opts) {
+      return sendWithBody('PUT', path, data, opts);
     };
   
-    // Método DELETE
-    apiClient.delete = function(url, data, opts) {
-      return sendWithBody('DELETE', url, data, opts);
+    // DELETE
+    apiClient.delete = function(path, data, opts) {
+      return sendWithBody('DELETE', path, data, opts);
     };
   
-    // Função interna para enviar body em POST/PUT/DELETE
-    function sendWithBody(method, url, data, opts) {
+    function sendWithBody(method, path, data, opts) {
       opts = opts || {};
+      var url = buildUrl(path);
       var filteredData = filterEmptyValues(data || {});
-      var isJson    = !!opts.json;
-      var headers   = { 'Content-Type': isJson
-                        ? 'application/json; charset=UTF-8'
-                        : 'application/x-www-form-urlencoded; charset=UTF-8' };
+      var isJson = !!opts.json;
+      var headers = {
+        'Content-Type': isJson
+          ? 'application/json; charset=UTF-8'
+          : 'application/x-www-form-urlencoded; charset=UTF-8'
+      };
       var body = isJson
         ? JSON.stringify(filteredData)
         : (new URLSearchParams(filteredData)).toString();
@@ -63,7 +84,6 @@
         return response.json();
       })
       .then(function(json) {
-        // Se existir flag 'success', valide-a
         if (typeof json.success !== 'undefined' && !json.success) {
           throw new Error(json.message || 'Operação falhou');
         }
@@ -71,6 +91,6 @@
       });
     }
   
-    // Expõe no global
+    // Expor globalmente
     window.apiClient = apiClient;
-})(window);  
+  })(window);
