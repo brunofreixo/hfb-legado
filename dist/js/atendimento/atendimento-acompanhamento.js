@@ -9,9 +9,14 @@ const TEMPOS_MAXIMOS = {
     3: 30    // Emergência
 };
 
+//TODO: ALTERAR PRA DADOS PASSADOS PELO SERVIDOR
 const API = {
     atendimentos: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
-    filas: "http://localhost:3000/api/filaMetadados/getAll"
+    filas: "http://localhost:3000/api/filaMetadados/getAll",
+    webSocket: {
+        url: "ws://localhost:3000",
+        retryInterval: 5000
+    }
 };
 
 // Inicialização
@@ -21,11 +26,27 @@ async function inicializar() {
         filas.forEach(({ codigo, nome }) => {
             if (codigo && nome) criarTabelaFila(codigo, nome);
         });
+
+        websocketClient.init({
+            url: API.webSocket.url,
+            retryInterval: API.webSocket.retryInterval,
+            handlers: {
+                open: function() { 
+                    console.log('WS Aberto'); 
+                },
+                message: function(data) { 
+                    TabelasManager.atualizarTabelas();
+                },
+                error: function(err) { console.error(err); },
+                close: function() { console.warn('WS Fechado'); }
+            }
+        });
     } catch (erro) {
         console.error('Erro ao carregar filas:', erro);
         mostrarErro('Erro ao carregar filas de atendimento');
     }
 }
+
 
 async function buscarFilas() {
     const response = await fetch(API.filas);
@@ -216,7 +237,7 @@ function criarDateObj(dataHoraString) {
     return new Date(ano, mes - 1, dia, h, m, s);
 }
 
-function calcularTempo(dataHoraString) {
+function calcularTempoPassadoAteAgora(dataHoraString) {
     const inicio = criarDateObj(dataHoraString);
     const agora = new Date();
     const diff = agora - inicio;
@@ -240,7 +261,7 @@ function renderizarTempoEspera(data) {
     const timestamp = data.data && data.hora ? `${data.data} ${data.hora}` : null;
     if (!timestamp) return '--';
 
-    const tempo = calcularTempo(timestamp);
+    const tempo = calcularTempoPassadoAteAgora(timestamp);
     const tempoMax = TEMPOS_MAXIMOS[data.classificacao] * 60;
     const percentual = Math.min((tempo.totalSegundos / tempoMax) * 100, 100);
 

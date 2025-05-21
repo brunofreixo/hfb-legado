@@ -46,10 +46,12 @@
             }
         });
     </script>
+    <script src="dist/js/apiClient.js"></script>
     <script src="dist/js/common-service.js"></script>
-    <script src="dist/js/atendimento/atendimento-common.js"></script>
-    <script src="dist/js/atendimento/atendimento-api.js"></script>
+    <script src="dist/js/atendimento/localServerApi.js"></script>
     <script src="dist/js/atendimento/atendimento-painel-acolhimento.js"></script>
     <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <!--<script src="dist/js/atendimento/atendimento.js"></script> -->
+    <!--<script src="dist/js/atendimento/atendimento-common.js"></script>-->
 </body>
 </html>

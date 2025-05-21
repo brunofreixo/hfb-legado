@@ -37,8 +37,6 @@ function NotificarPainelDeSenhas(serverPath, fila, data, onSucess, onError)
     });
 }
 
-
-
 function inseriratendimento(dadosatendimento) {
     const params = new URLSearchParams();
     for (const key in dadosatendimento) {
