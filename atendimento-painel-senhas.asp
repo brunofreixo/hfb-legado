@@ -477,6 +477,7 @@
         <script language="JavaScript">
             const WebSocketUri = "<%= configData("WebSocketUri") %>";
             const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+            const PyClientAgent = "<%= configData("PyClientAgent") %>";
             
             // Variáveis globais para os dados iniciais
             var ultimaSenhaNome = "<%= EscapeParaJavaScript(FormatarnomeOuSenha(ultimaSenhaNomeJS)) %>";

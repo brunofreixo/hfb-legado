@@ -115,6 +115,9 @@
             Set node = xmlDoc.selectSingleNode("/environment/NodeJS/HttpEndpoint")
             If Not node Is Nothing Then configData("HttpEndpoint") = node.Text
 
+            Set node = xmlDoc.selectSingleNode("/environment/Python/PyClientAgent")
+            If Not node Is Nothing Then configData("PyClientAgent") = node.Text
+
             LoadNodeJSPath = "Success"  ' Retorna um valor indicando sucesso
         End If
 

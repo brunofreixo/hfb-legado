@@ -44,6 +44,9 @@
 	<!-- Theme style -->
 	<link rel="stylesheet" href="dist/css/adminlte.min.css">
 	<link rel="stylesheet" href="dist/css/hfb.css">
+	<script language="JavaScript">
+		const PyClientAgent = "<%= configData("PyClientAgent") %>";
+	</script>
 </head>
 
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
@@ -428,7 +431,7 @@ end if
 				throw new Error('Dados de impressão incompletos');
 			}
 
-			const response = await fetch('http://localhost:8000/imprimir-etiqueta', {
+			const response = await fetch(PyClientAgent + '/imprimir-etiqueta', {
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json'

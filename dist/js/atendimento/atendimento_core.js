@@ -32,16 +32,17 @@ const AppConfig = {
 
 // Módulo de APIs
 const ApiEndpoints = {
-    atendimentoMovimentacoesURL: "http://localhost:3000/api/atendimentoMovimentacoes",
+    atendimentoMovimentacoesURL: HttpEndpoint + "/api/atendimentoMovimentacoes",
     atendimentos: {
-        listar: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
-        criar: "http://localhost:3000/api/atendimento/create",
-        prosseguir: "http://localhost:3000/api/atendimento/prosseguir-atendimento"
+        listar: HttpEndpoint + "/api/atendimento/getAtendimentosAbertosPorFila",
+        criar: HttpEndpoint + "/api/atendimento/create",
+        prosseguir: HttpEndpoint + "/api/atendimento/prosseguir-atendimento"
     },
-    filas: "http://localhost:3000/api/filaMetadados/getByPerfilAtendimento",
-    pacientes: "http://localhost:3000/api/pacientes/create",
+    classificacaoDeRisco:  HttpEndpoint + "/api/classificacaoDeRisco/getAll",
+    filas: HttpEndpoint + "/api/filaMetadados/getByPerfilAtendimento",
+    pacientes: HttpEndpoint + "/api/pacientes/create",
     webSocket: {
-        url: "ws://localhost:3000",
+        url: WebSocketUri,
         retryInterval: 5000
     }
 };
@@ -52,7 +53,7 @@ const Utils = {
     classificacaoMap: {},
 
     carregarClassificacoes: async () => {
-        const resp = await fetch('http://localhost:3000/api/classificacaoDeRisco/getAll'); 
+        const resp = await fetch(ApiEndpoints.classificacaoDeRisco); 
         if (!resp.ok) throw new Error('Falha ao carregar classificações');
         const { data } = await resp.json();
         

@@ -11,10 +11,10 @@ const TEMPOS_MAXIMOS = {
 
 //TODO: ALTERAR PRA DADOS PASSADOS PELO SERVIDOR
 const API = {
-    atendimentos: "http://localhost:3000/api/atendimento/getAtendimentosAbertosPorFila",
-    filas: "http://localhost:3000/api/filaMetadados/getAll",
+    atendimentos: HttpEndpoint + "/api/atendimento/getAtendimentosAbertosPorFila",
+    filas: HttpEndpoint + "/api/filaMetadados/getAll",
     webSocket: {
-        url: "ws://localhost:3000",
+        url: WebSocketUri,
         retryInterval: 5000
     }
 };

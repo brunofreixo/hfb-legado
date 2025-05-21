@@ -6,7 +6,10 @@
     <NodeJS>
         <!-- <WebSocketUri>ws://10.21.88.12:3000</WebSocketUri>
         <HttpEndpoint>http://10.21.88.12:3000</HttpEndpoint> -->
-          <WebSocketUri>ws://localhost:3000</WebSocketUri>
+        <WebSocketUri>ws://localhost:3000</WebSocketUri>
         <HttpEndpoint>http://localhost:3000</HttpEndpoint>
     </NodeJS>
+    <Python>
+        <PyClientAgent>http://localhost:8000</HttpEndpoint>
+    </Python>
 </environment>

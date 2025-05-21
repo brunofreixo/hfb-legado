@@ -5,7 +5,7 @@ async function imprimirSenha(dadosImpressao) {
             throw new Error('Dados de impressão incompletos');
         }
 
-        const response = await fetch('http://localhost:8000/imprimir', {
+        const response = await fetch(PyClientAgent + '/imprimir', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -40,7 +40,7 @@ async function tocarAudio(nomeArquivo) {
             throw new Error('Nome do arquivo de áudio inválido');
         }
 
-        const url = `http://localhost:8000/tocar_audio?nome_arquivo=${encodeURIComponent(nomeArquivo)}`;
+        const url = PyClientAgent + `/tocar_audio?nome_arquivo=${encodeURIComponent(nomeArquivo)}`;
 
         const response = await fetch(url, {
             method: 'POST'

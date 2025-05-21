@@ -12,6 +12,7 @@
     <script language="JavaScript">
         const WebSocketUri = "<%= configData("WebSocketUri") %>";
         const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+        const PyClientAgent = "<%= configData("PyClientAgent") %>";
     </script>
 </head>
 <body>

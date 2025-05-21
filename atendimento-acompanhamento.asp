@@ -54,6 +54,8 @@
 
 		<script language="JavaScript">
 			const classificacao_tempo = <%= jsonArray %>
+			const WebSocketUri = "<%= configData("WebSocketUri") %>";
+            const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
     	</script>
 	</head>
 	<body class="hold-transition sidebar-mini">
