@@ -62,16 +62,18 @@
       opts = opts || {};
       var url = buildUrl(path);
       var filteredData = filterEmptyValues(data || {});
-      var isJson = !!opts.json;
+      var useForm = !!opts.useForm;
+    
       var headers = {
-        'Content-Type': isJson
-          ? 'application/json; charset=UTF-8'
-          : 'application/x-www-form-urlencoded; charset=UTF-8'
+        'Content-Type': useForm
+          ? 'application/x-www-form-urlencoded; charset=UTF-8'
+          : 'application/json; charset=UTF-8'
       };
-      var body = isJson
-        ? JSON.stringify(filteredData)
-        : (new URLSearchParams(filteredData)).toString();
-  
+    
+      var body = useForm
+        ? (new URLSearchParams(filteredData)).toString()
+        : JSON.stringify(filteredData);
+    
       return fetch(url, {
         method: method,
         headers: headers,
@@ -91,6 +93,5 @@
       });
     }
   
-    // Expor globalmente
     window.apiClient = apiClient;
   })(window);
