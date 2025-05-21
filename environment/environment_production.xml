@@ -7,4 +7,7 @@
         <WebSocketUri>ws://<!--ip_maquina_nome-->:<!--porta que direciona para o node--></WebSocketUri>
         <HttpEndpoint>http://<!--ip_maquina_nome-->:<!--porta que direciona para o node--></HttpEndpoint>
     </NodeJS>
+    <Python>
+        <PyClientAgent>http://<!--ip_maquina_nome-->:<!--porta que direciona para o client python--></PyClientAgent>
+    </Python>
 </environment>

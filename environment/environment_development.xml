@@ -10,6 +10,6 @@
         <HttpEndpoint>http://localhost:3000</HttpEndpoint>
     </NodeJS>
     <Python>
-        <PyClientAgent>http://localhost:8000</HttpEndpoint>
+        <PyClientAgent>http://localhost:8000</PyClientAgent>
     </Python>
 </environment>
