@@ -234,9 +234,22 @@ const TabelasManager = {
             await Utils.carregarClassificacoes();
 
             const filas = await TabelasManager.buscarFilas();
-            filas.forEach(({ codigo, nome }) => {
-                if (codigo && nome) TabelasManager.criarTabelaFila(codigo, nome);
-            });
+
+            if(filas.length > 0)
+            {
+                filas.forEach(({ codigo, nome }) => {
+                    if (codigo && nome) TabelasManager.criarTabelaFila(codigo, nome);
+                });
+            }
+            else
+            {
+                const container = document.getElementById('container-tabelas');
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'alert alert-warning';
+                infoDiv.innerHTML = 'Seu usuário não possui acesso a nenhuma fila de Atendimento.';
+                container.appendChild(infoDiv);
+            }
+
         } catch (erro) {
             showPopup({ title: "", text: "Erro ao carregar filas de atendimento" });
         }
