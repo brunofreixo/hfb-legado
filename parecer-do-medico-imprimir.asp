@@ -208,7 +208,7 @@ Set rsquery = conn.Execute(sqlstmt)
 	              </div>
 		           <div class="col-md-12" align="center">
 		            <hr style="width: 300%; max-width: 500px; border: 1px solid black; margin: 0;">
-		          <label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO MÉDICO(A)</label>
+		          <label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO </label>
 		       </div>
 		    </div>
 		
