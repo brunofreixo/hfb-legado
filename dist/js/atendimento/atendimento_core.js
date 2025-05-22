@@ -352,7 +352,7 @@ const TabelasManager = {
         const tabelaId = `#tabela-fila-${codigoFila}`;
 
         TabelasManager.tabelas[codigoFila] = $(tabelaId).DataTable({
-            serverSide: true,
+            serverSide: false,
             processing: true,
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,

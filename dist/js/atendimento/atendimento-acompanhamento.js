@@ -97,7 +97,7 @@ function inicializarDataTable(codigoFila) {
     const tabelaId = `#tabela-fila-${codigoFila}`;
 
     tabelasAtendimentos[codigoFila] = $(tabelaId).DataTable({
-        serverSide: true,
+        serverSide: false,
         processing: true,
         ajax: {
             url: `${API.atendimentos}/${codigoFila}`,
