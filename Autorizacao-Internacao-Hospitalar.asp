@@ -259,8 +259,7 @@
                                 <label>18 - UF</label>
                                 <input type="text"
                                     class="rcbfocus form-control" id="cep"
-                                    name="cep" oninput="formatarCEP(this)"
-                                    value="<%response.write rsquery("uf")%>"
+                                    name="cep"value="<%response.write rsquery("uf")%>"
                                 readonly >
                             </div>
                             <div class="col-md-1">
@@ -447,9 +446,9 @@
 
              /* Estilo Padrão */
             body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                padding: 20px;
             }
 
             .ficha {
@@ -505,60 +504,14 @@
                     }
 
 
-            button { display: none; /* Esconde o botão na impressão */ }
-        }
+                    button { display: none; /* Esconde o botão na impressão */ }
+                }
+            </style>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 
-<script>
-  function formatarTelefone(lugar) {
-      let val = lugar.value.replace(/\D/g, ""); // Remove tudo que não for número
 
-      if (val.length > 11) {
-        val = val.substring(0, 11);
-    }
-      // Garante que a formatação ocorra apenas quando necessário
-      if (val.length <= 11) { 
-          val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
-              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
-          });
-      } 
-
-      lugar.value = val;
-  }
-</script>
-
-<script>
-  function formatarCPF(campo) {
-    // Remove todos os caracteres não numéricos
-    let cpf = campo.value.replace(/\D/g, "");
-
-    // Limita o CPF a 11 dígitos
-    if (cpf.length > 11) {
-        cpf = cpf.substring(0, 11);
-    }
-
-    // Formata o CPF (XXX.XXX.XXX-XX)
-    if (cpf.length > 9) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "." + cpf.substring(9, 11);
-    } else if (cpf.length > 6) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6);
-    } else if (cpf.length > 3) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3);
-    }
-
-    // Atualiza o valor do campo
-    campo.value = cpf;
-
-    // Valida se o CPF está completo
-    if (cpf.length === 14) { // 11 dígitos + 3 pontos + 1 hífen
-        document.getElementById("erroCPF").textContent = ""; // Limpa a mensagem de erro
-    } else {
-        document.getElementById("erroCPF").textContent = "CPF inválido. Digite 11 dígitos.";
-    }
-}
-</script>
 
 <script>
   function formatarCNS(campo) {
@@ -589,9 +542,7 @@
         document.getElementById("erroCNS").textContent = "CNS inválido. Digite 15 dígitos.";
     }
 }
-</script>
 
-<script>
   function formatarCEP(campo) {
       // Remove todos os caracteres não numéricos
       let cep = campo.value.replace(/\D/g, "");
@@ -616,8 +567,7 @@
           document.getElementById("erroCEP").textContent = "CEP inválido. Digite 8 dígitos.";
       }
   }
-  </script>
-  <script>
+
     function formataDATA(campo) {
       // Remove todos os caracteres não numéricos   
       let data = campo.value.replace(/\D/g, "");
