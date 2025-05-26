@@ -312,13 +312,11 @@
 						%>
 							<div class="col-md-14">
 								<div class="row">
-									<div class="col-md-2">
+									<div class="col-md-12">
 										<label>Usuário:</label>
-										<%= rsqueryL("nome") %>
-										<br>
-											<% 
-												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-											%>	
+										 <span>
+											 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+										 </span>										
 									</div>
 								</div>
 							</div>
