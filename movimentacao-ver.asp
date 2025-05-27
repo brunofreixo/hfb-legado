@@ -362,46 +362,48 @@ end if
 						<div class="callout callout-success">
 							<div class="row">
 								<div class="col-md-12">
-									<table class="table table-sm">
-										<thead>
-											<tr>
-												<th>Tipo</th>
-												<th>Evolução</th>
-												<th>Data</th>
-												<th>Usuário</th>
-											</tr>
-										</thead>
-										<tbody>
-											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, EP.sigla, E.tipo, M.codigo, U.registro_conselho " 
-											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-											sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-											sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
-											sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-											sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
-											'response.write sqlstmtL & "<br>"
-											set rsqueryL = conn.execute(sqlstmtL)
-											  
-											while not rsqueryL.eof
-											%>
+									<div style="max-height: 270px; overflow-y: auto;">
+										<table class="table table-sm">
+											<thead>
 												<tr>
-													<td><%response.write rsqueryL("tipo")%></td>  
-													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
-													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-													<td>
-														<% 
-															response.write rsqueryL("nome") & "<br>"
-															response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-														%>
-													</td>
-													<!--#INCLUDE file="justificativa-evolucao.asp" -->
+													<th>Tipo</th>
+													<th>Evolução</th>
+													<th>Data</th>
+													<th>Usuário</th>
 												</tr>
-											<%
-											rsqueryL.movenext
-											wend
-											%>
-											</tbody>
-									</table>
+											</thead>
+											<tbody>
+												<%
+												sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, EP.sigla, E.tipo, M.codigo, U.registro_conselho " 
+												sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
+												'response.write sqlstmtL & "<br>"
+												set rsqueryL = conn.execute(sqlstmtL)
+												
+												while not rsqueryL.eof
+												%>
+													<tr>
+														<td><%response.write rsqueryL("tipo")%></td>  
+														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
+														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														<td>
+															<% 
+																response.write rsqueryL("nome") & "<br>"
+																response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+															%>
+														</td>
+														<!--#INCLUDE file="justificativa-evolucao.asp" -->
+													</tr>
+												<%
+												rsqueryL.movenext
+												wend
+												%>
+												</tbody>
+										</table>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -413,43 +415,45 @@ end if
 								<div class="col-md-12">
 									<div class="row">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Especialidade</th>
-														<th>Data</th>
-														<th>Usuário</th>
-														<th>Parecer</th>
+											<div style="max-height: 270px; overflow-y: auto;">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Especialidade</th>
+															<th>Data</th>
+															<th>Usuário</th>
+															<th>Parecer</th>
 
-													</tr>
-												</thead>
-												<tbody>
-												<%
-												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
-												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
-												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
-												sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
-												set rsqueryL = conn.execute(sqlstmtL)
-												  
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-														<td><a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
-														<!--#INCLUDE file="justificativa-parecer.asp" -->
-													</tr>
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+													sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+													sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
+													sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("especialidade")%></td>
+															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+															<td><%response.write rsqueryL("nome")%></td>
+															<td><a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="fa fa-eye" target="_blank"></a></td>
+															<!--#INCLUDE file="justificativa-parecer.asp" -->
+														</tr>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -463,44 +467,46 @@ end if
 								<div class="col-md-12">
 									<div class="row">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>EXAME</th>
-														<th>Procedimento</th>
-														<th>Data solicitação</th>
-														<th>Usuário solicitação</th>
-														<th>Data Resultado</th>
-														<th>Usuário Resultado</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-													sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
-													sqlstmtL = sqlstmtL & " FROM procedimentos P "
-													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
-													set rsqueryL = conn.execute(sqlstmtL)
+											<div style="max-height: 270px; overflow-y: auto;">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>EXAME</th>
+															<th>Procedimento</th>
+															<th>Data solicitação</th>
+															<th>Usuário solicitação</th>
+															<th>Data Resultado</th>
+															<th>Usuário Resultado</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+														sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
+														sqlstmtL = sqlstmtL & " FROM procedimentos P "
+														sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
+														sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+														set rsqueryL = conn.execute(sqlstmtL)
+															
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("tipo")%></td>
+															<td><%response.write rsqueryL("nome")%></td>
+															<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
+															<td><%response.write rsqueryL("usuario")%></td>
+															<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
+															<td><%response.write rsqueryL("usuarioresult")%></td>
+														</tr>
 														
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("tipo")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-														<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
-														<td><%response.write rsqueryL("usuario")%></td>
-														<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
-														<td><%response.write rsqueryL("usuarioresult")%></td>
-													</tr>
-													
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -514,41 +520,43 @@ end if
 								<div class="col-md-12">
 									<div class="row">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Destino</th>
-														<th>Leito</th>
-														<th>Data</th>
-														<th>Usuário</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-													sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
-													sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
-													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
-													set rsqueryL = conn.execute(sqlstmtL)
+											<div style="max-height: 270px; overflow-y: auto;">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Destino</th>
+															<th>Leito</th>
+															<th>Data</th>
+															<th>Usuário</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+														sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
+														sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
+														sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
+														sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+														set rsqueryL = conn.execute(sqlstmtL)
+															
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("unidade")%></td>
+															<td><%response.write rsqueryL("leito")%></td>
+															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+															<td><%response.write rsqueryL("nome")%></td>
+														</tr>
 														
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("unidade")%></td>
-														<td><%response.write rsqueryL("leito")%></td>
-														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-													</tr>
-													
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
