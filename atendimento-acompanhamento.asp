@@ -19,6 +19,7 @@
 		<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
 		<link rel="stylesheet" href="dist/css/adminlte.min.css">
 		<link rel="stylesheet" href="dist/css/hfb.css">
+		<link rel="stylesheet" href="plugins/toastr/toastr.min.css">
 		<link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
 		<!--#INCLUDE file="helpers/modals.asp" -->
 		<%
@@ -107,7 +108,9 @@
 		<script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 		<script src="dist/js/adminlte.min.js"></script>
 		<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+		<script src="dist/js/common.js"></script>
 		<script src="dist/js/websocketClient.js"></script>
+		<script src="plugins/toastr/toastr.min.js"></script>
 		<script src="dist/js/atendimento/atendimento-acompanhamento.js"></script>
 		</div>
 		<!--#INCLUDE file="footer.asp" -->

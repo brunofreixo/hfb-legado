@@ -23,6 +23,7 @@
         <link rel="stylesheet" href="plugins/datatables-select/css/select.bootstrap4.min.css">
         <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
         <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/toastr/toastr.min.css">
         <link rel="stylesheet" href="dist/css/adminlte.min.css">
         <link rel="stylesheet" href="dist/css/hfb.css">
         <link rel="stylesheet" href="dist/css/Atendimento/Atendimento-atendimento.css">
@@ -320,6 +321,7 @@
             <script src="dist/js/adminlte.min.js"></script>
             <script src="dist/js/notification_service.js"></script>
             <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
+            <script src="plugins/toastr/toastr.min.js"></script>
             
             <script src="dist/js/paciente/form.js"></script>
             <script src="dist/js/apiClient.js"></script>

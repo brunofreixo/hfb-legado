@@ -394,6 +394,7 @@ const TabelasManager = {
         if (!json?.data) return [];
         return json.data.map(item => ({
             ...item,
+            cod_atendimento: `${item.cod_atendimento.split("-")[1]}-${item.cod_atendimento.split("-")[2]}`,
             nome_paciente: item.nome_paciente || '',
             data_nascimento: item.data_nascimento || null,
             classificacao: item.classificacao || ""
@@ -1052,11 +1053,12 @@ $(document).ready(() => {
         retryInterval: ApiEndpoints.webSocket.retryInterval,
         handlers: {
             open: function() { 
-                console.log('WS Aberto'); 
+                // console.log('WS Aberto'); 
             },
             message: function(data) { 
                 // console.log('handler genérico', data); 
                 TabelasManager.atualizarTabelas();
+                showPageNotification(data.data, "success", "Novos Atendimentos");
             },
             'atualizacao-filas': function(payload) {
                 console.log('Filas atualizadas', payload);

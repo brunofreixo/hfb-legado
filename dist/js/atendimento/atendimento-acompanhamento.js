@@ -35,7 +35,8 @@ async function inicializar() {
                     // console.log('WS Aberto'); 
                 },
                 message: function(data) { 
-                    TabelasManager.atualizarTabelas();
+                    atualizarTabelas();
+                    showPageNotification(data.data, "success", "Novos Atendimentos");
                 },
                 error: function(err) { console.error(err); },
                 close: function() { console.warn('WS Fechado'); }
@@ -117,10 +118,17 @@ function inicializarDataTable(codigoFila) {
     });
 }
 
+function atualizarTabelas(){
+    Object.values(tabelasAtendimentos).forEach(table => {
+        table.ajax.reload(null, false);
+    });
+}
+
 function processarDados(json) {
     if (!json?.data) return [];
     return json.data.map(item => ({
         ...item,
+        cod_atendimento: `${item.cod_atendimento.split("-")[1]}-${item.cod_atendimento.split("-")[2]}`,
         nome_paciente: item.nome_paciente || '',
         data_nascimento: item.data_nascimento || null,
         classificacao: item.classificacao || 0
