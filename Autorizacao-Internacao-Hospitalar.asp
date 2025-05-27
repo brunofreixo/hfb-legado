@@ -30,35 +30,35 @@
             href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
         <link rel="stylesheet"
             href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-        <link rel="stylesheet" href="dist/css/hfb.css">
+        
 
         <style>
             label {
-                font-size: 22px;   
+                font-size: 20px;   
+            }
+            legend{
+                font-size: 24px;   
+            }
+            h2{
+                font-size: 30px;   
             }
         @media print {
             body {
-                zoom: 60%;
+                zoom: 40%;
             }
             form {
                 width: 100%;
                 font-size: 14px;
-				margin: 5px;
             }
             input, select, textarea {
                 font-size: 13px;
-				margin: 5px;
             }
             .no-print {
                 display: none;
             }
-			fieldset {
-				margin: 5px;
-				padding: 5px;
-			}
+
         }
         form {
-            margin: auto;
 			font-size: 14px;
         }
 </style>
@@ -166,42 +166,42 @@
                     <fieldset class="border p-3 mb-3">
                         <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
                         <div class="row">
-                            <div class="col-md-6">
-                                <label>5 - NOME DO PACIENTE*</label>
+                            <div class="col-md-3">
+                                <label>5 - NOME DO PACIENTE</label>
                                 <input type="text"
                                     class="rcbfocus form-control"
                                     name="nome"
                                     value="<%response.write rsquery("nome")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-6">
-                                <label>6 - PRONTUARIO</label>
+                            <div class="col-md-2">
+                                <label>6 - PRONT</label>
                                 <input type="text"
                                     class="rcbfocus form-control"
                                     name="prontuario"
                                     value="<%response.write rsquery("prontuario")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label>7 - (CNS)</label>
                                 <input type="text" maxlength="15" class="rcbfocus form-control" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-3">
-                                <label>8 - DATA DE NASCIMENTO</label>
+                            <div class="col-md-2">
+                                <label>8 - NASC</label>
                                 <input id="data" class="form-control"
                                     name="data_nasc"
                                     oninput="formataDATA(this)"
                                     value="<%response.write rsquery("data_nasc")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label>9 - SEXO</label>
                                 <input id="data" class="form-control"
                                     placeholder="Masc:               Fem:"
                                     readonly>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-1">
                                 <label>10 - RAÇA/COR</label>
                                 <input id="data" class="form-control"
                                     readonly>
@@ -239,18 +239,18 @@
                                     value="<%response.write rsquery("responsavel_telefone")%>"
                                 readonly>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-5">
                                 <label>15 - ENDEREÇO (RUA, N, BAIRRO)</label>
                                 <input type="text" class="rcbfocus form-control" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco") & " - " & rsquery("numero") & " - " & rsquery("complemento")%>" readonly>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <label>16 - CIDADE DE RESIDÊNCIA</label>
                                 <input type="text"
                                 name="cidade" id="cidade"
                                 value="<%response.write rsquery("cidade")%>" readonly
                                 class="rcbfocus form-control">
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <label>17 - CÓD . IBGE MUNICIPIO</label>
                                 <input type="text"
                                     class="rcbfocus form-control">
@@ -259,11 +259,10 @@
                                 <label>18 - UF</label>
                                 <input type="text"
                                     class="rcbfocus form-control" id="cep"
-                                    name="cep" oninput="formatarCEP(this)"
-                                    value="<%response.write rsquery("uf")%>"
+                                    name="cep"value="<%response.write rsquery("uf")%>"
                                 readonly >
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-md-1">
                                 <label>19 - CEP</label>
                                 <input type="text"
                                     class="rcbfocus form-control" id="cep"
@@ -324,13 +323,13 @@
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-2">
-                                    <label>31 - DOCUMENTO</label>
+                                    <label>31 - DOCS</label>
                                     <input type="text"
                                         placeholder=" (  )CNS  (  )CPF"
                                         class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>32 - N DOCUMENTO (CNS/CPF) DO PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
+                                    <label>32 - Nº DOCS PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
                                     <input type="text" class="form-control">
                                 </div>
                                 <div class="col-md-6">
@@ -345,7 +344,7 @@
                                         class="form-control">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>35 - ASSINATURA E CARIMBO(N DO REGISTRO DO CONSELHO)</label>
+                                    <label>35 - ASSIN E CARIMBO(N DO REGISTRO DO CONSELHO)</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
@@ -359,56 +358,59 @@
                                     <label>37 - ( ) ACIDENTE TRABALHO TÍPICO</label>
                                     <label>38 - ( ) ACIDENTE TRABALHO TRAJETO</label>
                                 </div>
-                                <div class="col-md-4">
-                                    <label>39 - CNPJ DA SEGURADORA</label>
+                                <div class="col-md-2">
+                                    <label>39 - CNPJ SEGURADORA</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label>40 - Nº DO BILHETE</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-2">
                                     <label>41 - SÉRIE</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <label>42 - CNPJ EMPRESA</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <label>43 - CNAE DA EMPRESA</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <label>44 - CBOR</label>
                                     <input type="text" class="form-control">
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <label>45 - VÍNCULO COM A
-                                    PREVIDÊNCIA</label>
-                                <input type="text" class="form-control">
+                                    <label>45 - VINCULO</label>
+                                    <label>( ) EMPREGADO</label>
+                                    <label>( ) EMPREGADOR</label>
+                                    <label>( ) AUTÔNOMO</label>
+                                    <label>( ) DESEMPREGADO</label>
+                                    <label>( ) APOSENTADO</label>
+                                    <label>( ) NÃO SEGURADO</label>
+                                </div>
                             </div>
                         </fieldset>
                         <fieldset class="border p-3 mb-3">
                             <legend class="w-auto">AUTORIZAÇÃO</legend>
                             <div class="row">
-                                <div class="col-md-8">
+                                <div class="col-md-4">
                                     <label>46 - NOME DO PROFISSIONAL AUTORIZADOR</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-4">
+                                <div class="col-md-2">
                                     <label>47 - CÓD. ÓRGÃO EMISSOR</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-4">
-                                    <label>48 - DOCUMENTO</label>
-                                    <input type="text"
-                                        placeholder="(   )CNS (   )CPF"
-                                        class="form-control">
+                                <div style="top:40px;"class="col-md-2">
+                                    <label>48 - DOCS</label>
+                                    <label> ( ) CNS  ( ) CPF </label>
                                 </div>
-                                <div class="col-md-8">
-                                    <label>49 - Nº DOCUMENTO (CNS/CPF) DO
+                                <div class="col-md-4">
+                                    <label>49 - Nº (CNS/CPF) DO
                                         PROFISSIONAL AUTORIZADOR</label>
                                     <input type="text" class="form-control">
                                 </div>
@@ -418,12 +420,12 @@
                                         placeholder="                            /                           /"
                                         class="form-control">
                                 </div>
-                                <div class="col-md-6">
-                                    <label>51 - ASSINATURA E CARIMBO (Nº DO
+                                <div class="col-md-4">
+                                    <label>51 - ASSIN/CARIMBO (Nº DO
                                         REGISTRO DO CONSELHO)</label>
                                     <input type="text" class="form-control">
                                 </div>
-                                <div class="col-md-3">
+                                <div class="col-md-4">
                                     <label>52 - NOME DO PROFISSIONAL
                                         AUTORIZADOR</label>
                                     <input type="text" class="form-control">
@@ -444,9 +446,9 @@
 
              /* Estilo Padrão */
             body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f4;
+                padding: 20px;
             }
 
             .ficha {
@@ -502,60 +504,14 @@
                     }
 
 
-            button { display: none; /* Esconde o botão na impressão */ }
-        }
+                    button { display: none; /* Esconde o botão na impressão */ }
+                }
+            </style>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
 
-<script>
-  function formatarTelefone(lugar) {
-      let val = lugar.value.replace(/\D/g, ""); // Remove tudo que não for número
 
-      if (val.length > 11) {
-        val = val.substring(0, 11);
-    }
-      // Garante que a formatação ocorra apenas quando necessário
-      if (val.length <= 11) { 
-          val = val.replace(/(\d{0,2})(\d{0,5})(\d{0,4})/, function(match, ddd, prefixo, sufixo) {
-              return (ddd ? `(${ddd}` : "") + (prefixo ? `) ${prefixo}` : "") + (sufixo ? `-${sufixo}` : "");
-          });
-      } 
-
-      lugar.value = val;
-  }
-</script>
-
-<script>
-  function formatarCPF(campo) {
-    // Remove todos os caracteres não numéricos
-    let cpf = campo.value.replace(/\D/g, "");
-
-    // Limita o CPF a 11 dígitos
-    if (cpf.length > 11) {
-        cpf = cpf.substring(0, 11);
-    }
-
-    // Formata o CPF (XXX.XXX.XXX-XX)
-    if (cpf.length > 9) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6, 9) + "." + cpf.substring(9, 11);
-    } else if (cpf.length > 6) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3, 6) + "." + cpf.substring(6);
-    } else if (cpf.length > 3) {
-        cpf = cpf.substring(0, 3) + "." + cpf.substring(3);
-    }
-
-    // Atualiza o valor do campo
-    campo.value = cpf;
-
-    // Valida se o CPF está completo
-    if (cpf.length === 14) { // 11 dígitos + 3 pontos + 1 hífen
-        document.getElementById("erroCPF").textContent = ""; // Limpa a mensagem de erro
-    } else {
-        document.getElementById("erroCPF").textContent = "CPF inválido. Digite 11 dígitos.";
-    }
-}
-</script>
 
 <script>
   function formatarCNS(campo) {
@@ -586,9 +542,7 @@
         document.getElementById("erroCNS").textContent = "CNS inválido. Digite 15 dígitos.";
     }
 }
-</script>
 
-<script>
   function formatarCEP(campo) {
       // Remove todos os caracteres não numéricos
       let cep = campo.value.replace(/\D/g, "");
@@ -613,8 +567,7 @@
           document.getElementById("erroCEP").textContent = "CEP inválido. Digite 8 dígitos.";
       }
   }
-  </script>
-  <script>
+
     function formataDATA(campo) {
       // Remove todos os caracteres não numéricos   
       let data = campo.value.replace(/\D/g, "");

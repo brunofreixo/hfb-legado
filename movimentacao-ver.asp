@@ -276,13 +276,11 @@ end if
 						%>
 							<div class="col-md-14">
 								<div class="row">
-									<div class="col-md-2">
+									<div class="col-md-12">
 										<label>Usuário:</label>
-										<%= rsqueryL("nome") %>
-										<br>
-											<% 
-												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-											%>	
+										 <span>
+											 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+										 </span>										
 									</div>
 								</div>
 							</div>
@@ -637,17 +635,15 @@ end if
 						If Not rsqueryL.EOF Then
 						%>
 							<div class="col-md-14">
-								<div class="row">
-									<div class="col-md-2">
-										<label>Usuário:</label>
-										<%= rsqueryL("nome") %>
-										<br>
-											<% 
-												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-											%>	
-									</div>
-								</div>
-							</div>
+    						  <div class="row">
+       						    <div class="col-md-12">
+           					      <label>Usuário:</label>
+            						<span>
+                					 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+            						</span>
+        						</div>
+    						  </div>
+						    </div>
 						<%
 							End If
 						%>
@@ -709,20 +705,20 @@ end if
 									Set rsqueryL = conn.Execute(sqlstmtL)
 
 									If Not rsqueryL.EOF Then
-									%>
-						
-									<div class="col-md-12">
-										<div class="row">
-											<div class="col-md-2">
-												<label>Usuário:</label>
-												<%= rsqueryL("nome") %>
-												<br>
-													<% 
-														response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-													%>
-											</div>
-										</div>
-									<%
+
+										%>
+						                	<div class="col-md-12">
+    						                  <div class="row">
+       						                    <div class="col-md-12">
+           					                      <label>Usuário:</label>
+            						              <span>
+                					               <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+            						              </span>
+        						                </div>
+    						                  </div>
+						                    </div>
+						                 <%
+
 									End If
 									%>
 									<br><br><br><br><br>
