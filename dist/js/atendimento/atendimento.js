@@ -159,7 +159,7 @@
         const tabelaId = `#tabela-fila-${codigoFila}`;
 
         tabelasAtendimentos[codigoFila] = $(tabelaId).DataTable({
-            serverSide: false,
+            serverSide: true,
             processing: true,
             ajax: {
                 url: `${APIS.atendimentos.listar}/${codigoFila}`,

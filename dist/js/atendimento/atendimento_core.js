@@ -352,7 +352,7 @@ const TabelasManager = {
         const tabelaId = `#tabela-fila-${codigoFila}`;
 
         TabelasManager.tabelas[codigoFila] = $(tabelaId).DataTable({
-            serverSide: false,
+            serverSide: true,
             processing: true,
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
@@ -1055,7 +1055,7 @@ $(document).ready(() => {
                 console.log('WS Aberto'); 
             },
             message: function(data) { 
-                console.log('handler genérico', data); 
+                // console.log('handler genérico', data); 
                 TabelasManager.atualizarTabelas();
             },
             'atualizacao-filas': function(payload) {

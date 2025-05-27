@@ -49,7 +49,7 @@ function processarFilaRecepcao()
         }
 
         imprimirSenha({ senha: senhaParaImpressao, local: "Recepcao" })
-            .then(response => console.log("Impressão:", response))
+            // .then(response => console.log("Impressão:", response))
             .catch(error => console.error("Erro:", error));
 
         $('#senhaDisplay').text(senhaParaImpressao);

@@ -32,7 +32,7 @@ async function inicializar() {
             retryInterval: API.webSocket.retryInterval,
             handlers: {
                 open: function() { 
-                    console.log('WS Aberto'); 
+                    // console.log('WS Aberto'); 
                 },
                 message: function(data) { 
                     TabelasManager.atualizarTabelas();
@@ -97,7 +97,7 @@ function inicializarDataTable(codigoFila) {
     const tabelaId = `#tabela-fila-${codigoFila}`;
 
     tabelasAtendimentos[codigoFila] = $(tabelaId).DataTable({
-        serverSide: false,
+        serverSide: true,
         processing: true,
         ajax: {
             url: `${API.atendimentos}/${codigoFila}`,

@@ -20,7 +20,7 @@
       ws = new WebSocket(config.url);
   
       ws.onopen = function() {
-        console.log('WebSocket conectado');
+        // console.log('WebSocket conectado');
         if (config.handlers.open) config.handlers.open();
       };
   

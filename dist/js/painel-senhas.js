@@ -16,10 +16,10 @@ $(document).ready(function ()
         retryInterval: 5000,
         handlers: {
             open: function() { 
-                console.log('WS Aberto'); 
+                // console.log('WS Aberto'); 
             },
             message: function(data) { 
-                console.log('handler genérico', data); 
+                // console.log('handler genérico', data); 
             },
             'chamarPaciente': function(data) {
                 if (filas_de_Atendimento.includes(data.codigo_fila_chamada)) {
