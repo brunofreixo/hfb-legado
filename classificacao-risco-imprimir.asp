@@ -328,20 +328,13 @@ set rsquery = conn.execute(sqlstmt)
 					<div class="col-md-12">
                         <br><br><br><br><br>
 							<div class="row" >
-								<div class="col-md-6" align="center">
+								<div class="col-md-12" align="center">
 									<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
-									<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO DO MÉDICO(A)</label>
-								</div>
-								
-								<div class="col-md-6"  align="center">
-									<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
-									<label for="assinatura_enfermeira" style="font-weight: bold;">ASSINATURA / CARIMBO DO ENFERMEIRO(A)</label>
+									<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO</label>
 								</div>
 							</div>
-						
 					</div>
 				</div>
-
 		</div>
 		<!-- /.container-fluid -->
 	</section>
