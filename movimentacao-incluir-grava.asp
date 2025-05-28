@@ -92,7 +92,11 @@
              End If
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
 		Else
-			showAlertAndGoTo "Inserido com sucesso!", "movimentacao.asp"
+			sqlstmt = "select codigo from movimentacoes where cod_paciente = "& paciente &" and data_entrada = '" & data_entrada & "' and hora_entrada = '" & hora_entrada & "'"
+			set rsquery2 = conn.execute(sqlstmt)
+			codigo_movimentacao = rsquery2("codigo")
+
+			showAlertAndGoTo "Inserido com sucesso!", "paciente.asp?classific=sc&flag=sim&codigo_movimentacao=" & codigo_movimentacao
 		End If
 
 	fecha_conexao()

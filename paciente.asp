@@ -89,7 +89,20 @@
 abre_conexao()
 pega_data()
 
-classific = request.form("classific")
+flag = request("flag")
+
+if flag = "sim" then 
+	codigo_movimentacao =  request("codigo_movimentacao")
+%>
+	<script>
+			window.open('evolucao-imprimir.asp?pid=<%response.write codigo_movimentacao%>', '_blank');
+	</script>
+
+<%
+end if
+
+classific = request("classific")
+
  if classific = "" then
 	 classific = "cc, sc"
 end if
