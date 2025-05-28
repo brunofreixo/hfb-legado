@@ -375,7 +375,7 @@ classificacao = request.form("classificacao")
 									<div class="input-group">
 										<input type="text" required class="form-control" name="pa" placeholder="mmHg">
 										<div class="input-group-append">
-											<span class="input-group-text">pa</span>
+											<span class="input-group-text">mmHg</span>
 										</div>
                  					</div>
 								</div>
@@ -384,7 +384,7 @@ classificacao = request.form("classificacao")
 									<div class="input-group">
 										<input type="text" required class="form-control" name="fc" placeholder="bpm">
 										<div class="input-group-append">
-											<span class="input-group-text">fc</span>
+											<span class="input-group-text">bpm</span>
 										</div>
                  				 	</div>
 								</div>
@@ -393,7 +393,7 @@ classificacao = request.form("classificacao")
 									<div class="input-group">
 										<input type="text" required class="form-control" name="fr" placeholder="mrpm">
 										<div class="input-group-append">
-											<span class="input-group-text">fr</span>
+											<span class="input-group-text">mrpm</span>
 										</div>
                 			  		</div>
 								</div>
@@ -402,9 +402,9 @@ classificacao = request.form("classificacao")
 								<div class="col-md-3">
 									<label>TAx</label>
 									<div class="input-group">
-										<input type="text" required class="form-control" name="tax" placeholder="ºC">
+										<input type="text" required class="form-control" name="tax" placeholder="TAx">
 										<div class="input-group-append">
-											<span class="input-group-text">tax</span>
+											<span class="input-group-text">TAx</span>
 										</div>
                  			 		</div>
 								</div>
@@ -413,7 +413,7 @@ classificacao = request.form("classificacao")
 									<div class="input-group">
 										<input type="text"required  class="form-control" name="sao2" placeholder="%">
 										<div class="input-group-append">
-											<span class="input-group-text">sao2</span>
+											<span class="input-group-text">%</span>
 										</div>
                  				 	</div>
 								</div>
@@ -422,7 +422,7 @@ classificacao = request.form("classificacao")
 									<div class="input-group">
 										<input type="text" required class="form-control" name="hgt" placeholder="mg/dL">
 										<div class="input-group-append">
-											<span class="input-group-text">hgt</span>
+											<span class="input-group-text">mg/dL</span>
 										</div>
                   					</div>
 								</div>
@@ -434,8 +434,6 @@ classificacao = request.form("classificacao")
 						</div>
 					</div>
 				</div>
-				
-				
 				<div class="card card-success">
 					<div class="card-body">
 						<div class="col-md-12">
