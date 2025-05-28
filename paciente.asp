@@ -95,7 +95,7 @@ if flag = "sim" then
 	codigo_movimentacao =  request("codigo_movimentacao")
 %>
 	<script>
-			window.open('evolucao-imprimir.asp?pid=<%response.write codigo_movimentacao%>', '_blank');
+			window.open('classificacao-risco-imprimir.asp?pid=<%response.write codigo_movimentacao%>', '_blank');
 	</script>
 
 <%
