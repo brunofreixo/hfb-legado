@@ -81,9 +81,8 @@
 											<th>CÓDIGO</th>
 											<th>NOME</th>
 											<th>SIGLA</th>
-                                            
-											
-											
+											<th>DETALHES</th>
+                                            			
 										</tr>
 									</thead>
 									<tbody>
@@ -98,8 +97,8 @@
 											    <td><%response.write rsquery("codigo")%></td>
 												<td><%response.write rsquery("nome")%></td>
                                                 <td><%response.write rsquery("sigla")%></td>
-												<td>
-													<a href="conselho-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
+												<td><a href="conselho-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a></td>
+												
 												</td>
 											</tr>
 										<%
@@ -124,13 +123,11 @@
 	fecha_conexao()
 	%>
 
-
+ 
   <aside class="control-sidebar control-sidebar-dark"></aside>
 
-</div>
+ </div>
 
-
-<!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -157,45 +154,47 @@
     .DataTable({
       "columnDefs":[
         {
-        targets: 0,
-              render: function(data, type, row) {
-            if (type === 'display' || type === 'filter') {
-                var parts = data.split('-');
-                return parts[2] + '/' + parts[1] + '/' + parts[0];
-            }
-          return data; 
-          }
+        targets: 1,
+       
         },
     ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
-      "buttons": [
-		{extend: "pdf",
-                text: "Exportar PDF",
-                customize: function (doc) {
-					 // Define a orientação para paisagem
-                    doc.pageOrientation = 'landscape';
-
-                    // Ajusta margens do documento
-                    doc.pageMargins = [10, 20, 40, 20]; // [esquerda, topo, direita, baixo]
-
-                    // Ajusta a largura das colunas automaticamente
-                    doc.defaultStyle.alignment = "left";
-
-                    // Evita que o texto ultrapasse os limites da página
-                    doc.content[1].table.widths = Array(doc.content[1].table.body[0].length + 1).join('*').split('');
-
-			}
-		} ,"copy", "csv", "excel", "print", "colvis"],
-		 "order": [[0, "desc"], [1, "desc"], [2, "asc"]],
+      "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
     })
     .buttons()
     .container()
     .appendTo('#example1_wrapper .col-md-6:eq(0)');
     
-    
+    $('#example1 tfoot th')
+    .each(function (i) 
+    {
+        var el = $(this);
+        
+        var title = $('#example1 thead th')
+            .eq($(this).index())
+            .text();
+        
+        var filtrable = el.attr('filtrable') === "true";
+        
+        if(filtrable)
+        {
+          $(this).html(
+            '<input type="text" placeholder="Filtrar ' + title + '" data-index="' + i + '" />'
+          );
+        }
+    });
+
+    console.log($('#example1 tfoot input'));
+
+    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
+
+      $("#example1").DataTable()
+        .column($(this).data('index'))
+        .search(this.value)
+        .draw();
+    });
 
   });
 </script>
-
 </body>
 </html>
