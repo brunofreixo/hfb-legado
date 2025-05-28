@@ -21,6 +21,11 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <!-- Dual Listbox CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/bootstrap-duallistbox.min.css">
+
 
   <script language="JavaScript">
 
@@ -336,11 +341,13 @@ tipo = request.form("tipo")
 						%>
 							<div class="col-md-14">
 								<div class="row">
-									<div class="col-md-12">
+									<div class="col-md-2">
 										<label>Usuário:</label>
-										 <span>
-											 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
-										 </span>										
+										<%= rsqueryL("nome") %>
+										<br>
+											<% 
+												response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+											%>	
 									</div>
 								</div>
 							</div>
@@ -468,46 +475,48 @@ tipo = request.form("tipo")
 										</div>
 									</div>
 									<div class="col-md-6">
-										<table class="table table-sm">
-											<thead>
-												<tr>
-													<th>Tipo</th>
-													<th>Evolução</th>
-													<th>Data</th>
-													<th>Usuário</th>
-												</tr>
-											</thead>
-											<tbody>
-											<%
-											sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
-											sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-											sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-											sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
-											sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-											sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
-											'response.write sqlstmtL & "<br>"
-											set rsqueryL = conn.execute(sqlstmtL)
-											  
-											while not rsqueryL.eof
-											%>
-												<tr>
-													<td><%response.write rsqueryL("tipo")%></td>  
-													<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
-													<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-													<td>
-														<% 
-															response.write rsqueryL("nome") & "<br>"
-															response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
-														%>
-													</td>
-													<!--#INCLUDE file="justificativa-evolucao.asp" -->
-												</tr>
-											<%
-											rsqueryL.movenext
-											wend
-											%>
-											</tbody>
-										</table>
+										<div style="max-height: 270px; overflow-y: auto; ">
+											<table class="table table-sm">
+												<thead>
+													<tr>
+														<th>Tipo</th>
+														<th>Evolução</th>
+														<th>Data</th>
+														<th>Usuário</th>
+													</tr>
+												</thead>
+												<tbody>
+												<%
+												sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
+												sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
+												'response.write sqlstmtL & "<br>"
+												set rsqueryL = conn.execute(sqlstmtL)
+												
+												while not rsqueryL.eof
+												%>
+													<tr>
+														<td><%response.write rsqueryL("tipo")%></td>  
+														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
+														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+														<td>
+															<% 
+																response.write rsqueryL("nome") & "<br>"
+																response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+															%>
+														</td>
+														<!--#INCLUDE file="justificativa-evolucao.asp" -->
+													</tr>
+												<%
+												rsqueryL.movenext
+												wend
+												%>
+												</tbody>
+											</table>
+										</div>
 									</div>
 								</div>
 							</div>
@@ -547,8 +556,25 @@ tipo = request.form("tipo")
 													<option>P6 (6 horas)</option>
 												</select>
 											</div>
+											<div class="col-md-3">
+											<label>Local</label>
+												<select class="form-control" name="local" required>
+													<option value="0"></option>
+													<%
+													sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
+													set rsquery = conn.execute(sqlstmt)
+													
+													while not rsquery.eof
+													%>
+														<option value="<%response.write rsquery("codigo")%>" <%if cint(unidade) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
+													<%
+													rsquery.movenext
+													wend
+													%>
+												</select>
+											</div>
 											<div class="col-md-12">
-												<label>Justificativa</label>
+												<label>Justificativa Do Solicitante</label>
 												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
 											<div class="col-md-4">
@@ -580,44 +606,49 @@ tipo = request.form("tipo")
 								<div class="col-md-6">
 									<div class="row">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Especialidade</th>
-														<th>Data</th>
-														<th>Usuário</th>
-														<th>Prioridade</th>
-														<th>Parecer</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-												'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-												sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.prioridade, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
-												sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
-												sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
-												sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
-												set rsqueryL = conn.execute(sqlstmtL)
-												  
-												while not rsqueryL.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryL("especialidade")%></td>
-														<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-														<td><%response.write rsqueryL("nome")%></td>
-														<td><%response.write rsqueryL("prioridade")%></td>
-														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
-														<!--#INCLUDE file="justificativa-parecer.asp" -->
-													</tr>
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+											<div style="max-height: 270px; overflow-y: auto; ">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Especialidade</th>
+															<th>Data</th>
+															<th>Usuário</th>
+															<th>Prioridade</th>
+															<th>Parecer</th>
+															<th>Local</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
+													sqlstmtL = "select MP.codigo, MP.parecer, UN.unidade, MP.data, MP.hora, MP.prioridade, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+													sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
+													sqlstmtL = sqlstmtL & " LEFT JOIN unidades UN on MP.cod_local=UN.codigo"
+													sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryL("especialidade")%></td>
+															<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+															<td><%response.write rsqueryL("nome")%></td>
+															<td><%response.write rsqueryL("prioridade")%></td>
+															<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
+															<td><%response.write rsqueryL("unidade")%></td>
+															<!--#INCLUDE file="justificativa-parecer.asp" -->
+														</tr>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -641,33 +672,6 @@ tipo = request.form("tipo")
 													<option <%if tipo = "PROCEDIMENTO" then response.write "selected" end if%>>PROCEDIMENTO</option>
 												</select>
 											</div>
-											<div class="col-md-8">
-												<label>Procedimento</label>
-												<select name="procedimento" class="form-control" required>
-													<%
-													sqlstmtL = "select codigo, nome from procedimentos "
-													if tipo = "" then
-														sqlstmtL = sqlstmtL & " where codigo=0"
-													%>
-														<option value="">Selecione o tipo</option>
-													<%
-													else
-														sqlstmtL = sqlstmtL & " where tipo='" & tipo & "' order by nome"
-													%>
-														<option value="">Selecione o procedimento</option>
-													<%
-													end if
-													set rsqueryL = conn.execute(sqlstmtL)
-													
-													while not rsqueryL.eof
-													%>
-														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("nome")%></option>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
-												</select>
-											</div>
 											<div class="col-md-4">
 												<label>Data solicitação</label>
 												<div class="input-group">
@@ -686,9 +690,33 @@ tipo = request.form("tipo")
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required/>
 												</div>
 											</div>
+											<div class="col-md-8">
+												<label>Procedimento</label>
+												<select multiple="multiple" size="5" name="procedimento" id="procedimento_list" class="form-control" required>
+													<%
+													sqlstmtL = "select codigo, nome from procedimentos "
+													if tipo = "" then
+														sqlstmtL = sqlstmtL & " where codigo=0"
+													%>
+														<option value="">Selecione o tipo</option>
+													<%
+													else
+														sqlstmtL = sqlstmtL & " where tipo='" & tipo & "' order by nome"
+													end if
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("nome")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+												</select>
+											</div>
 											<div class="col-md-4" align="center">
 												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
 											</div>
 										</div>
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
@@ -696,127 +724,48 @@ tipo = request.form("tipo")
 								
 								<div class="col-md-6">
 									<div class="row">
-										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>EXAME</th>
-														<th>Procedimento</th>
-														<th>Data solicitação</th>
-														<th>Usuário</th>
-														<th>Resultado</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-												'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-												sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
-												sqlstmtL = sqlstmtL & " FROM procedimentos P "
-												sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
-												sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
-												'response.write sqlstmtL
-												set rsqueryLM = conn.execute(sqlstmtL)
-												  
-												while not rsqueryLM.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryLM("tipo")%></td>
-														<td><%response.write rsqueryLM("procedNome")%></td>
-														<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
-														<td><%response.write rsqueryLM("usuario")%></td>
-														<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
+										<div class="col-md-12"> 
+											<div style="max-height: 300px; overflow-y: auto; ">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>EXAME</th>
+															<th>Procedimento</th>
+															<th>Data solicitação</th>
+															<th>Usuário</th>
+															<th>Resultado</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
+													sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
+													sqlstmtL = sqlstmtL & " FROM procedimentos P "
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
+													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+													'response.write sqlstmtL
+													set rsqueryLM = conn.execute(sqlstmtL)
+													
+													while not rsqueryLM.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryLM("tipo")%></td>
+															<td><%response.write rsqueryLM("procedNome")%></td>
+															<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
+															<td><%response.write rsqueryLM("usuario")%></td>
+															<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
+															<!--#INCLUDE file="resultado-procedimento.asp" -->
+														</tr>
 
-													</tr>
-													<div class="modal fade" id="modal1-default<%response.write rsqueryLM("codigo")%>">
-														<div class="modal-dialog modal-xl">
-														  <div class="modal-content">
-															<div class="modal-header">
-															  <h4 class="modal-title">Procedimento</h4>
-															  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-																<span aria-hidden="true">&times;</span>
-															  </button>
-															</div>
-															<form name="procedimento<%response.write rsqueryLM("codigo")%>" method="post" action="movimentacao-andamento-procedimento-medico.asp"> <!-- FORM CADASTRO PROCEDIMENTO DATA RESULTADO -->
-																<input type="hidden" name="codigo" value="<%response.write rsqueryLM("codmp")%>">
-																<input type="hidden" name="codmovimentacao" value="<%response.write codigo%>">
-																<div class="modal-body">
-																	<div class="row">
-																		<div class="col-md-6">
-																			<label>Tipo:</label> <%response.write rsqueryLM("tipo")%>
-																		</div>
-																		<div class="col-md-6">
-																			<label>Procedimento:</label> <%response.write rsqueryLM("procedNome")%>
-																		</div>
-																		<div class="col-md-6">
-																			<label>Data solicitação:</label> <%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%>
-																		</div>
-																		<div class="col-md-6">
-																			<label>Usuário sol.:</label> <%response.write rsqueryLM("usuario")%>
-																		</div>
-																		<div class="col-md-6">
-																			<label>Data resultado:</label>
-																			<%
-																			if rsqueryLM("data_resultado") = "" or isnull(rsqueryLM("data_resultado")) then
-																			%>
-																			<div class="input-group">
-																				<div class="input-group-prepend">
-																				<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-																				</div>
-																				<input type="text" id="dataevo" class="form-control" name="data_resultado" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
-																			</div>
-																			<%
-																			else
-																				response.write rsqueryLM("data_resultado") & " " & rsqueryLM("hora_resultado")
-																				%>	
-																				<style>
-																					#esconde<%response.write rsqueryLM("codigo")%> { display: none; } /* Oculta o botão */
-																				</style>																	
-																				<%
-																			end if
-																			%>
-																		</div>
-																		<div class="col-md-6">
-																			<%
-																			if rsqueryLM("hora_resultado") = "" or isnull(rsqueryLM("hora_resultado")) then
-																			%>
-																			<label>Hora Resultado</label>
-																			<div class="input-group">
-																				<div class="input-group-prepend">
-																					<span class="input-group-text"><i class="far fa-clock"></i></span>
-																				</div>
-																				<input type="text" class="form-control" placeholder="hh:mm" name="hora_resultado" value="<%response.write wHoraAtual%>" required/>
-																			</div>
-																			<%
-																			else
-																			%>
-																				<label>Usuário res.:</label>
-																			<%
-																				response.write rsqueryLM("usuarioresult")
-																			end if
-																			%>
-																		</div>
-																	</div>
-																	<hr>
-																	<div class="modal-footer">
-																		<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-																		<a href="procedimento-medico-imprimir.asp?pid=<%response.write rsqueryLM("codmp")%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
-																		<button type="submit" id="esconde<%response.write rsqueryLM("codigo")%>" class="btn btn-primary">Salvar</button>
-																	</div>
-																</div>
-															</form> <!-- FIM FORM CADASTRO PROCEDIMENTO DATA RESULTADO -->
-														  </div>
-														  <!-- /.modal-content -->
-														</div>
-														<!-- /.modal-dialog -->
-													</div>
-												<%
-												rsqueryLM.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+													<%
+													rsqueryLM.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -888,41 +837,43 @@ tipo = request.form("tipo")
 								<div class="col-md-6">
 									<div class="row">
 										<div class="col-md-12">
-											<table class="table table-sm">
-												<thead>
-													<tr>
-														<th>Destino</th>
-														<th>Leito</th>
-														<th>Data</th>
-														<th>Usuário</th>
-													</tr>
-												</thead>
-												<tbody>
-												<%
-												sqlstmtL = "SELECT MU.codigo, U.unidade, L.leito, MU.data, MU.hora, US.nome "
-												sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
-												sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = M.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
-												sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
-												'response.write sqlstmtL
-												set rsqueryLM = conn.execute(sqlstmtL)
-												  
-												while not rsqueryLM.eof
-												%>
-													<tr>
-														<td><%response.write rsqueryLM("unidade")%></td>
-														<td><%response.write rsqueryLM("leito")%></td>
-														<td><%response.write rsqueryLM("data") & " " & rsqueryLM("hora")%></td>
-														<td><%response.write rsqueryLM("nome")%></td>
-													</tr>
-												<%
-												rsqueryLM.movenext
-												wend
-												%>
-												</tbody>
-											</table>
+											<div style="max-height: 270px; overflow-y: auto; ">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Destino</th>
+															<th>Leito</th>
+															<th>Data</th>
+															<th>Usuário</th>
+														</tr>
+													</thead>
+													<tbody>
+													<%
+													sqlstmtL = "SELECT MU.codigo, U.unidade, L.leito, MU.data, MU.hora, US.nome "
+													sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = M.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
+													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
+													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+													'response.write sqlstmtL
+													set rsqueryLM = conn.execute(sqlstmtL)
+													
+													while not rsqueryLM.eof
+													%>
+														<tr>
+															<td><%response.write rsqueryLM("unidade")%></td>
+															<td><%response.write rsqueryLM("leito")%></td>
+															<td><%response.write rsqueryLM("data") & " " & rsqueryLM("hora")%></td>
+															<td><%response.write rsqueryLM("nome")%></td>
+														</tr>
+													<%
+													rsqueryLM.movenext
+													wend
+													%>
+													</tbody>
+												</table>
+											</div>
 										</div>
 									</div>
 								</div>
@@ -1067,6 +1018,34 @@ $( "#datapar" ).datepicker();
     }
 }
 </script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Dual Listbox JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/jquery.bootstrap-duallistbox.min.js"></script>
+
+  <!-- Inicialização -->
+  <script>
+    $(document).ready(function () {
+      $('#procedimento_list').bootstrapDualListbox({
+		infoText:"Quantidade {0}",
+		infoTextEmpty:"Lista vazia",
+		filterPlaceHolder:"Filtro",
+        //nonSelectedListLabel: 'Disponíveis', mostra o nome da lista para selecionar
+        //selectedListLabel: 'Selecionados', mostra o nome da lista selecionada
+       // moveOnSelect: false, ele obriga dar dois clicks para selecionar a exame
+        //filterPlaceHolder: 'Filtrar...',
+       // infoText: 'Mostrando todos {0}',
+        //infoTextEmpty: 'Lista vazia',
+        //infoTextFiltered: '<span class="badge badge-warning">Filtrado</span> {0} de {1}'
+      });
+    });
+  </script>
+
 <%
 fecha_conexao()
 %>
