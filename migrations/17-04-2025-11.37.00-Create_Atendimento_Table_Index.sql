@@ -1,1 +1,0 @@
-CREATE INDEX idx_cod_atendimento ON atendimentos (cod_atendimento);

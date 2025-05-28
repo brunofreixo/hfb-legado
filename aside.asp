@@ -207,13 +207,12 @@
 										<p>Permissões</p>
 									</a>
 								</li>
-								<!--
 								<li class="nav-item">
-									<a href="./migrations/migrations-page.asp" class="nav-link">
+									<a href="migrations-page.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Gerenciar Migrações</p>
 									</a>
-								</li> -->
+								</li>
 						</ul>
 					</li>
 				</li>

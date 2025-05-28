@@ -1,1 +1,0 @@
-ALTER TABLE hfbmovimentacao.atendimento_fila_metadados ADD prefixo varchar(10) NULL;

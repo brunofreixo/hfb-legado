@@ -1,14 +1,35 @@
-<%
-' Inclui o arquivo de conexão
-<!--#INCLUDE file="../db.asp" -->
+<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!-- #INCLUDE file="db.asp" -->
 
+<%
 ' Abre a conexão corretamente
 abre_conexao()
+
+Function VerifyAndCreateMigrationsTable()
+    Dim sql, rs, result
+    result = ""
+
+    ' Verifica se a tabela de migrations existe
+    sql = "SHOW TABLES LIKE 'migrations'"
+    Set rs = conn.Execute(sql)
+
+    If rs.EOF Then
+            conn.Execute("CREATE TABLE migrations (" & _
+        "id INT AUTO_INCREMENT PRIMARY KEY, " & _
+        "name VARCHAR(255) NOT NULL, " & _
+        "executed_at DATETIME DEFAULT CURRENT_TIMESTAMP, " & _
+        "status VARCHAR(20) DEFAULT 'success', " & _
+        "error_message TEXT)")
+    End If
+    rs.Close
+End Function
 
 ' Função para listar as migrations
 Function ListMigrations()
     Dim sql, rs, result
     result = ""
+
+   VerifyAndCreateMigrationsTable()
 
     sql = "SELECT * FROM migrations ORDER BY executed_at DESC"
     Set rs = conn.Execute(sql)
@@ -27,13 +48,14 @@ Function ListMigrations()
 End Function
 
 If Request.Form("rodar_migrations") <> "" Then
-    Server.Execute("../migrations/migrations-runner.asp")
+    Server.Execute("migrations-runner.asp")
 End If
 %>
 
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
     <title>Gerenciar Migrations</title>
 </head>
 <body>

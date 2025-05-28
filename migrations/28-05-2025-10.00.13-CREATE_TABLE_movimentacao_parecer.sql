@@ -1,0 +1,21 @@
+CREATE TABLE `movimentacao_parecer` (
+  `codigo` int NOT NULL AUTO_INCREMENT,
+  `cod_movimentacao` int DEFAULT NULL,
+  `parecer` varchar(3) DEFAULT NULL,
+  `cod_especialidade` int DEFAULT NULL,
+  `justificativa` text,
+  `data` varchar(10) DEFAULT NULL,
+  `hora` varchar(5) DEFAULT NULL,
+  `cod_usuario` int DEFAULT NULL,
+  `parecer_medico` text,
+  `data_medico` varchar(10) DEFAULT NULL,
+  `hora_medico` varchar(5) DEFAULT NULL,
+  `cod_usuario_medico` int DEFAULT NULL,
+  `observacao` text,
+  `data_parecer` varchar(10) DEFAULT NULL,
+  `hora_parecer` varchar(5) DEFAULT NULL,
+  `cod_usuario_parecer` int DEFAULT NULL,
+  `prioridade` int DEFAULT NULL,
+  `cod_local` int DEFAULT NULL,
+  PRIMARY KEY (`codigo`)
+) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
