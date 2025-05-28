@@ -714,65 +714,72 @@ tipo = request.form("tipo")
 													%>
 												</select>
 											</div>
-											<div class="col-md-4" align="center">
+											<div class="col-md-2">
 												<br>
 												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
 											</div>
 										</div>
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
-								
 								<div class="col-md-6">
-									<div class="row">
-										<div class="col-md-12"> 
-											<div style="max-height: 300px; overflow-y: auto; ">
-												<table class="table table-sm">
-													<thead>
-														<tr>
-															<th>EXAME</th>
-															<th>Procedimento</th>
-															<th>Data solicitação</th>
-															<th>Usuário</th>
-															<th>Resultado</th>
-														</tr>
-													</thead>
-													<tbody>
-													<%
-													'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-													sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
-													sqlstmtL = sqlstmtL & " FROM procedimentos P "
-													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
-													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
-													'response.write sqlstmtL
-													set rsqueryLM = conn.execute(sqlstmtL)
-													
-													while not rsqueryLM.eof
-													%>
-														<tr>
-															<td><%response.write rsqueryLM("tipo")%></td>
-															<td><%response.write rsqueryLM("procedNome")%></td>
-															<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
-															<td><%response.write rsqueryLM("usuario")%></td>
-															<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
-															<!--#INCLUDE file="resultado-procedimento.asp" -->
-														</tr>
+									<form method="post" action="procedimento-medico-imprimir.asp">
+											<div class="row">
+												<div class="col-md-12"> 
+													<div style="max-height: 300px; overflow-y: auto; ">
+														<table class="table table-sm">
+															<thead>
+																<tr>
+																	<th>Imprimir</th>
+																	<th>EXAME</th>
+																	<th>Procedimento</th>
+																	<th>Data solicitação</th>
+																	<th>Usuário</th>
+																	<th>Resultado</th>
+																</tr>
+															</thead>
+															<tbody>
+																<%
+																'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
+																sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
+																sqlstmtL = sqlstmtL & " FROM procedimentos P "
+																sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+																sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
+																sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
+																sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+																'response.write sqlstmtL
+																set rsqueryLM = conn.execute(sqlstmtL)
+																
+																while not rsqueryLM.eof
+																%>
+																	<tr>
+																		<td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>"></td>
+																		<td><%response.write rsqueryLM("tipo")%></td>
+																		<td><%response.write rsqueryLM("procedNome")%></td>
+																		<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
+																		<td><%response.write rsqueryLM("usuario")%></td>
+																		<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
+																		<!--#INCLUDE file="resultado-procedimento.asp" -->
+																	</tr>
 
-													<%
-													rsqueryLM.movenext
-													wend
-													%>
-													</tbody>
-												</table>
+																<%
+																rsqueryLM.movenext
+																wend
+																%>
+															</tbody>
+														</table>
+													</div>
+												</div>
+												<div align="center"  class="col-md-12">
+													<br>
+													<button class="btn btn-info">Imprimir</button>
+												</div>
 											</div>
 										</div>
-									</div>
+									</form>
 								</div>
 							</div>
-						</div>
-						<!-- /.row -->
-						
+							
+
 						<div><h5><b>Destino</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row" id="unidade">
@@ -830,6 +837,7 @@ tipo = request.form("tipo")
 													<button type="button" class="btn btn-info" onclick="salvaUnidade();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											</div>
+
 										</div>
 									</form> <!-- FIM FORM CADASTRO UNIDADES -->
 								</div>

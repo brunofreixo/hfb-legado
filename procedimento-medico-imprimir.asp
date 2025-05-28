@@ -55,7 +55,11 @@ abre_conexao()
 pega_data()
 
 ' Captura o parâmetro "pid" da URL
-codigo_parecer = Request.QueryString("pid")
+codigo_parecer = Request.form("pid")
+codigo_parecer = Replace(codigo_parecer, " ", "")
+Arraycodpar = Split(codigo_parecer, ",")
+
+x=0
 
 sqlstmt = "SELECT MP.codigo, MP.data_solicitacao, MP.hora_solicitacao, MP.data_resultado, MP.hora_resultado, EP.sigla,  EP2.sigla as siglaf, PC.tipo as tipo, PC.nome as nompreced, U2.nome as nomeresult, U.registro_conselho, U2.registro_conselho as registro, U.nome "
 sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
@@ -67,21 +71,27 @@ sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.cod
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP2 ON U2.codigo_especializacao = EP2.codigo"
-sqlstmt = sqlstmt & " WHERE MP.codigo = " & codigo_parecer
+sqlstmt = sqlstmt & " WHERE  MP.codigo = " & Arraycodpar(x)
+
+For x = 1 To UBound(Arraycodpar)
+	sqlstmt = sqlstmt & " OR MP.codigo = " & Arraycodpar(x)
+next
+
+'response.write sqlstmt & "<br>"
 Set rsquery = conn.Execute(sqlstmt)
+
 
 %>
 
 <!--#INCLUDE file="logo.asp" -->
 
-<div class="container">
+<div style="position: relative; left: 50px;"  class="container">
 	<h4>Paciente</h4>
 	<div class="informacoes">
 		<div class="row">
 			<div class="col-md-6">
 				<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
 			</div>
-		   
 			<div class="col-md-3">
 				<label>Prontuário:</label>
 				<%response.write rsquery("prontuario")%>
@@ -126,36 +136,51 @@ Set rsquery = conn.Execute(sqlstmt)
 						response.write rsquery("sigla")& " : " & rsquery("registro_conselho")
 					%>				
 				</div>
+
 				<div class="col-md-6">
-					<label><strong>Exame:</strong></label> <%response.write rsquery("tipo")%>
+					<div class="row">
+						<div class="col-md-12"> 
+								<table class="table table-sm">
+									<thead>
+										<tr>
+											<th>EXAME</th>
+											<th>Procedimento</th>
+											<th>Data solicitação</th>
+											<th>Usuario Solicitante</th>
+										</tr>
+									</thead>
+									<tbody>
+										<%while not rsquery.eof%>
+										<tr>
+											<td><%response.write rsquery("tipo")%></td>
+											<td><%response.write rsquery("nompreced")%></td>
+											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
+											<td><%response.write rsquery("nome")%></td>
+
+										</tr>
+										<%
+										rsquery.movenext
+										wend
+										%>
+									</tbody>
+								</table>
+						</div>
+					</div>
 				</div>
-				   <div class="col-md-6">
-					<label><strong>Procedimento:</strong></label> <%response.write rsquery("nompreced")%>
-				</div>
-				<div class="col-md-12">
-					<label><strong>Data solicitação:</strong></label> <%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%>
-				</div>
-				<div class="col-md-6">
-					<label><strong>Usuário resultado:</strong></label> <%response.write rsquery("nomeresult")%>
-				</div>
-				<div class="col-md-6">
-					<% 
-						response.write rsquery("siglaf")& " : " & rsquery("registro")
-					%>				
-				</div>
-                <div class="col-md-6">
-					<label><strong>Data resultado:</strong></label> <%response.write rsquery("data_resultado") & " " & rsquery("hora_resultado")%>
-				</div>
-			  </div>
 		         <br><br><br><br><br><br><br><br>
-	              </div>
-		            <div class="col-md-12" align="center">
-		             <hr style="width: 300%; max-width: 500px; border: 1px solid black; margin: 0;">
-		           <label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO </label>
-		        </div>
-		  </div>
-		
+	        </div>
+				<br><br><br><br><br><br><br><br>
+		</div>
+
 	</div>
+
+
+</div>
+			<div class="col-md-12" align="center">
+				<hr style="width: 300%; max-width: 500px; border: 1px solid black; margin: 0;">
+				<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO </label>
+			</div>
+</div>
 
 	<style>
 		.formulario-impressao {
