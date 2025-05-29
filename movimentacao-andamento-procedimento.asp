@@ -20,15 +20,12 @@
 
 		codigo = request.form("codigo")
 		procedimento = request.form("procedimento")
-		ArrayProced = split(procedimento,", ")
 		data = request.form("data_procedimento")
 		hora = request.form("hora_procedimento")
 		
-		for x=0 to ubound(ArrayProced)
-			sqlstmt = "INSERT INTO movimentacao_procedimentos (cod_movimentacao, cod_procedimento, data_solicitacao, hora_solicitacao, cod_usuario_solicitacao) VALUES (" & codigo & ", " & ArrayProced(x) & ", '" & data & "', '" & hora & "', " & session("codigo") & ")"
-			'response.write sqlstmt & "<br>"
-			set rsquery = conn.execute(sqlstmt)
-		next
+		sqlstmt = "INSERT INTO movimentacao_procedimentos (cod_movimentacao, cod_procedimento, data_solicitacao, hora_solicitacao, cod_usuario_solicitacao) VALUES (" & codigo & ", " & procedimento & ", '" & data & "', '" & hora & "', " & session("codigo") & ")"
+		'response.write sqlstmt & "<br>"
+		set rsquery = conn.execute(sqlstmt)
 		
 		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#procedimento"
 
