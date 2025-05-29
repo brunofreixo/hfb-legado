@@ -196,7 +196,7 @@ Set rsquery = conn.Execute(sqlstmt)
 					<label><strong>Prioridade:</strong></label> <%response.write rsquery("prioridade")%>
 				</div>
 				<div class="col-md-6">
-					<label><strong>local:</strong></label> <%response.write local%>
+					<label><strong>Local:</strong></label> <%response.write local%>
 				</div>
 				<div class="col-md-6">
 					<label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>

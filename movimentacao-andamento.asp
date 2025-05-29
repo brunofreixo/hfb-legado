@@ -31,7 +31,7 @@
 
 	function exibeLeito(codigo)
 	{
-		document.unidades.action = "movimentacao-andamento.asp?pid="+codigo+"#cid";
+		document.unidades.action = "movimentacao-andamento.asp?pid="+codigo+"#evolucao";
 		document.unidades.submit();
 	}
     function salvaCID()
@@ -815,7 +815,7 @@ tipo = request.form("tipo")
 								</div>
 								<div class="col-md-6">
 									<form method="post" action="procedimento-medico-imprimir.asp">
-										<input type="hidden" name="local" value="<%= local %>">
+										<input type="hidden" name="local" value="<%=local%>">
 											<div class="row">
 												<div class="col-md-12"> 
 													<div style="max-height: 300px; overflow-y: auto; ">
@@ -866,7 +866,7 @@ tipo = request.form("tipo")
 												</div>
 												<div align="center"  class="col-md-12">
 													<br>
-													<button class="btn btn-info">Imprimir</button>
+													<button type="submit" class="btn btn-info">Imprimir</button>
 												</div>
 											</div>
 										</div>

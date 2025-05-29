@@ -6,7 +6,7 @@
 					<h4 class="modal-title">Parecer</h4>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
-						<a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%> & local=<%= local %>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
+						<a href="parecer-do-medico-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>&local=<%=local%>" class="btn btn-default" style="margin:10px; text-decoration: none;" target="_blank">Imprimir</a>
 						<button type="submit" id ="sumir<%response.write rsqueryL("codigo")%>" class="btn btn-primary">Salvar</button>
 					</div>
 				</div>
