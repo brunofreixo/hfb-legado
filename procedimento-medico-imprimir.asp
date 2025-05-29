@@ -54,6 +54,8 @@
 abre_conexao()
 pega_data()
 
+local = request.Form("local")
+
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.form("pid")
 codigo_parecer = Replace(codigo_parecer, " ", "")
@@ -79,7 +81,6 @@ next
 
 'response.write sqlstmt & "<br>"
 Set rsquery = conn.Execute(sqlstmt)
-
 
 %>
 
@@ -147,6 +148,7 @@ Set rsquery = conn.Execute(sqlstmt)
 											<th>Procedimento</th>
 											<th>Data solicitação</th>
 											<th>Usuario Solicitante</th>
+											<th>Local</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -156,7 +158,7 @@ Set rsquery = conn.Execute(sqlstmt)
 											<td><%response.write rsquery("nompreced")%></td>
 											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
 											<td><%response.write rsquery("nome")%></td>
-
+											<td><%response.write local%></td>
 										</tr>
 										<%
 										rsquery.movenext

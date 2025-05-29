@@ -56,6 +56,7 @@ pega_data()
 
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
+local = request("local")
 
 sqlstmt = "SELECT MP.codigo, MP.parecer, MP.data, MP.prioridade, MP.hora, MP.justificativa, EP.sigla, U.registro_conselho, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
 sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
@@ -193,6 +194,9 @@ Set rsquery = conn.Execute(sqlstmt)
 				</div>
 				   <div class="col-md-6">
 					<label><strong>Prioridade:</strong></label> <%response.write rsquery("prioridade")%>
+				</div>
+				<div class="col-md-6">
+					<label><strong>local:</strong></label> <%response.write local%>
 				</div>
 				<div class="col-md-6">
 					<label><strong>Data:</strong></label> <%response.write rsquery("data") & " " & rsquery("hora")%>
