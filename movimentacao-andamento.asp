@@ -42,8 +42,10 @@
     }
     function salvaUnidade()
     {
+	if(confirm('Deseja inserir o Destino? Essa operação é irreversível.'))
 		document.unidades.action = "movimentacao-andamento-unidade.asp";
-		document.unidades.submit();
+	  else
+		return false;
     }
 	function adicionaEvolucao()
 	{
@@ -364,7 +366,7 @@ tipo = request.form("tipo")
 			<div class="card card-success">
 				<div class="card-header">
 					<h3 class="card-title">Sinais vitais</h3>
-					<div class="card-tools">
+					<div  id="sn" class="card-tools">
 					  <button type="button" class="btn btn-tool" data-card-widget="collapse">
 						<i class="fas fa-minus"></i>
 					  </button>
@@ -576,14 +578,14 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-4" align="center">
 												<br>
-												<div style ="top:5px;" align="center">
-													<button type="button" class="btn btn-info" onclick="salvaUnidade();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+												<div style ="margin:10px; top:5px;" align="center">
+													<button type="submit" class="btn btn-info" onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											</div>
 
 										</div>
 									</form> <!-- FIM FORM CADASTRO UNIDADES -->
-								</div>
+								</div> 
 								
 								<div class="col-md-6">
 									<div class="row">
@@ -757,7 +759,7 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-4">
 												<label>EXAME</label>
-												<select name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
+												<select required name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
 													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
