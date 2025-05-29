@@ -740,7 +740,7 @@ tipo = request.form("tipo")
 															<tbody>
 																<%
 																'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
-																sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U2.nome as usuarioresult "
+																sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult "
 																sqlstmtL = sqlstmtL & " FROM procedimentos P "
 																sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
 																sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
@@ -752,7 +752,9 @@ tipo = request.form("tipo")
 																while not rsqueryLM.eof
 																%>
 																	<tr>
+																		<% if session("codigo") = rsqueryLM("codus") then %> 
 																		<td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>"></td>
+																		<%end if%>
 																		<td><%response.write rsqueryLM("tipo")%></td>
 																		<td><%response.write rsqueryLM("procedNome")%></td>
 																		<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
