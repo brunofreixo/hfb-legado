@@ -1,16 +1,15 @@
 <!--#INCLUDE file="alert.asp" -->
 
-<%
-'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
-'Esse "common.asp" deve ter uma série de verificações para evitar reimportar páginas de maneira repetida
-'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
-'em todas as páginas.
+' <%
+' 'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
+' 'Esse "common.asp" deve ter uma série de verificações para evitar reimportar páginas de maneira repetida
+' 'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
+' 'em todas as páginas.
 if session("nome") = "" then
   response.redirect("index.asp?expired=true")
   response.end
-  ' showAlertAndGoTo "Você não está logado!", "index.asp?expired=true"
 end if
-%>
+' %>
 
   <!-- Navbar -->
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
