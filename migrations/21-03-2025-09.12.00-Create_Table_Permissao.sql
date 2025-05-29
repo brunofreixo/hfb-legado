@@ -1,4 +1,0 @@
-CREATE TABLE permissao (
-    codigo INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(255) NOT NULL
-);

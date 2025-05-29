@@ -1058,7 +1058,6 @@ $(document).ready(() => {
             message: function(data) { 
                 // console.log('handler genérico', data); 
                 TabelasManager.atualizarTabelas();
-                showPageNotification(data.data, "success", "Novos Atendimentos");
             },
             'atualizacao-filas': function(payload) {
                 console.log('Filas atualizadas', payload);

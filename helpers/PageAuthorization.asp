@@ -10,10 +10,20 @@
     pagina_atual = arrCaminho(UBound(arrCaminho)) ' Pega o último elemento do array
     codigo_perfil = Session("codigo_perfil") ' Pegue o perfil da sessão ou request
 
+    If IsNull(codigo_perfil) Or codigo_perfil = "" Or Not IsNumeric(codigo_perfil) Then
+        ' Sem perfil válido, bloqueia acesso direto
+        Response.Redirect "unauthorized.asp"
+        Response.End
+    End If
+
     ' 1. Buscar permissões do perfil
     Set rs = conn.Execute("SELECT permissoes FROM perfil_permissao WHERE codigo_perfil = " & codigo_perfil)
     If Not rs.EOF Then
         permissoes = rs("permissoes")
+    Else
+        ' Se não achar permissões para o perfil, negar acesso
+        Response.Redirect "unauthorized.asp"
+        Response.End
     End If
     rs.Close
 

@@ -36,7 +36,6 @@ async function inicializar() {
                 },
                 message: function(data) { 
                     atualizarTabelas();
-                    showPageNotification(data.data, "success", "Novos Atendimentos");
                 },
                 error: function(err) { console.error(err); },
                 close: function() { console.warn('WS Fechado'); }
