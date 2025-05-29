@@ -72,7 +72,7 @@ Set rsquery = conn.Execute(sqlstmt)
 
 <!--#INCLUDE file="logo.asp" -->
 
-<div class="container">
+<div style="position: relative; left: 50px;" class="container">
 	<h4>Paciente</h4>
 	<div class="informacoes">
 		<div class="row">

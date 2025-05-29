@@ -556,23 +556,6 @@ tipo = request.form("tipo")
 													<option>P6 (6 horas)</option>
 												</select>
 											</div>
-											<div class="col-md-3">
-											<label>Local</label>
-												<select class="form-control" name="local" required>
-													<option value="0"></option>
-													<%
-													sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
-													set rsquery = conn.execute(sqlstmt)
-													
-													while not rsquery.eof
-													%>
-														<option value="<%response.write rsquery("codigo")%>" <%if cint(unidade) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
-													<%
-													rsquery.movenext
-													wend
-													%>
-												</select>
-											</div>
 											<div class="col-md-12">
 												<label>Justificativa Do Solicitante</label>
 												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
@@ -623,12 +606,16 @@ tipo = request.form("tipo")
 													'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
 													sqlstmtL = "select MP.codigo, MP.parecer, UN.unidade, MP.data, MP.hora, MP.prioridade, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
 													sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
-													sqlstmtL = sqlstmtL & " LEFT JOIN unidades UN on MP.cod_local=UN.codigo"
 													sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
-													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MP.cod_movimentacao = M.codigo"
+													sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_unidades MU ON M.codigo = MU.cod_movimentacao"
+													sqlstmtL = sqlstmtL & " LEFT JOIN unidades UN on MU.cod_unidade =UN.codigo"
+													sqlstmtL = sqlstmtL & " where MP.cod_movimentacao= " & codigo  
+													sqlstmtL = sqlstmtL & " AND (MU.codigo = (SELECT MAX(codigo) FROM movimentacao_unidades WHERE cod_movimentacao = " & codigo & ") or MU.codigo is null)"
+													'response.write sqlstmtL
 													set rsqueryL = conn.execute(sqlstmtL)
 													
 													while not rsqueryL.eof
@@ -722,7 +709,7 @@ tipo = request.form("tipo")
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
 								<div class="col-md-6">
-									<form method="post" action="procedimento-medico-imprimir.asp">
+									<form method="post" target="_blank" action="procedimento-medico-imprimir.asp">
 											<div class="row">
 												<div class="col-md-12"> 
 													<div style="max-height: 300px; overflow-y: auto; ">
@@ -734,7 +721,6 @@ tipo = request.form("tipo")
 																	<th>Procedimento</th>
 																	<th>Data solicitação</th>
 																	<th>Usuário</th>
-																	<th>Resultado</th>
 																</tr>
 															</thead>
 															<tbody>
@@ -757,10 +743,7 @@ tipo = request.form("tipo")
 																		<td><%response.write rsqueryLM("procedNome")%></td>
 																		<td><%response.write rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
 																		<td><%response.write rsqueryLM("usuario")%></td>
-																		<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal1-default<%response.write rsqueryLM("codigo")%>"></i></td>
-																		<!--#INCLUDE file="resultado-procedimento.asp" -->
 																	</tr>
-
 																<%
 																rsqueryLM.movenext
 																wend
@@ -769,10 +752,12 @@ tipo = request.form("tipo")
 														</table>
 													</div>
 												</div>
+
 												<div align="center"  class="col-md-12">
 													<br>
 													<button class="btn btn-info">Imprimir</button>
 												</div>
+
 											</div>
 										</div>
 									</form>
