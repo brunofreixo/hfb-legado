@@ -424,10 +424,10 @@ tipo = request.form("tipo")
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						<input type="hidden" name="codigo" value="<%response.write codigo%>">
 						<div><h5><b>Evolução</b></h5></div>
 						<div class="callout callout-success">
 							<form name="evolucao" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
 								<div class="row" id="evolucao">
 									<div class="col-md-6">
 										<div class="row">
