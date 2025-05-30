@@ -751,7 +751,7 @@ tipo = request.form("tipo")
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
 													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
-															set rsqueryL = conn.execute(sqlstmtL)
+													set rsqueryL = conn.execute(sqlstmtL)
 															
 															while not rsqueryL.eof
 														%>
@@ -876,7 +876,7 @@ tipo = request.form("tipo")
 																%>
 																	<tr>
 																		<% if session("codigo") = rsqueryLM("codus") then %> 
-																		<td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>"></td>
+																		<td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>"onclick="toggleLinhaSelecionada(this)"></td>
 																		<%Else%>
 																		<td></td>
 																		<%end if%>
@@ -942,7 +942,11 @@ tipo = request.form("tipo")
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
-
+<style>
+.tr-selecionada {
+	background-color: #d1e7dd; /* verde claro, você pode mudar para a cor que quiser */
+}
+</style>
 <!-- Page specific script -->
 
 <!-- CALENDÁRIO DATA -->
@@ -1043,6 +1047,17 @@ function validarCheckbox() {
     return true; // permite o envio caso o medico tenha preenchido algum checkedbox
 }
 </script>
+<script>
+function toggleLinhaSelecionada(checkbox) {
+	var linha = checkbox.closest("tr");
+	if (checkbox.checked) {
+		linha.classList.add("tr-selecionada");
+	} else {
+		linha.classList.remove("tr-selecionada");
+	}
+}
+</script>
+
 
 <%
 fecha_conexao()
