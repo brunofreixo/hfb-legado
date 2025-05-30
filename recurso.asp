@@ -77,8 +77,8 @@
                       <%
                       sqlstmt = "SELECT R.codigo, R.pagina, R.recurso, R.descricao, "
 					  sqlstmt = sqlstmt & " GROUP_CONCAT(P.nome ORDER BY P.nome SEPARATOR ', ') AS perfis "
-					  sqlstmt = sqlstmt & " FROM recurso_permissao RP "
-					  sqlstmt = sqlstmt & " LEFT JOIN recursos R ON RP.codigo_recurso = R.codigo "
+					  sqlstmt = sqlstmt & " FROM recursos R "
+					  sqlstmt = sqlstmt & " LEFT JOIN recurso_permissao RP ON R.codigo = RP.codigo_recurso "
 					  sqlstmt = sqlstmt & " LEFT JOIN perfil P ON RP.codigo_perfil = P.codigo "
 					  sqlstmt = sqlstmt & " GROUP BY R.codigo, R.pagina, R.recurso, R.descricao "
 					  sqlstmt = sqlstmt & " ORDER BY R.recurso "
