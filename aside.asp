@@ -208,6 +208,12 @@
 									</a>
 								</li>
 								<li class="nav-item">
+									<a href="recurso.asp" class="nav-link">
+										<i class="nav-icon fas fa-user"></i>
+										<p>Recursos</p>
+									</a>
+								</li>
+								<li class="nav-item">
 									<a href="migrations-page.asp" class="nav-link">
 										<i class="nav-icon fas fa-user"></i>
 										<p>Gerenciar Migrações</p>
