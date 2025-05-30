@@ -534,8 +534,8 @@ tipo = request.form("tipo")
 										<div class="row">
 											<div class="col-md-4">
 												<label>Destino</label>
-												<select class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);" required>
-													<option value="0"></option>
+												<select required class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);" >
+													<option></option>
 													<%
 													sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
 													set rsqueryL = conn.execute(sqlstmtL)
@@ -551,7 +551,7 @@ tipo = request.form("tipo")
 											</div>
 											<div class="col-md-4">
 												<label>Leito</label>
-												<select class="form-control" name="leito">
+												<select class="form-control" name="leito" required>
 													<%
 													sqlstmtL = "select codigo, leito from leitos where status='LIVRE'"
 													if unidade <> 0 then
@@ -816,7 +816,7 @@ tipo = request.form("tipo")
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
 								<div class="col-md-6">
-									<form method="post" action="procedimento-medico-imprimir.asp">
+									<form method="post" action="procedimento-medico-imprimir.asp" target="_blank" onsubmit="return validarCheckbox();" id="formProcedimento">
 										<input type="hidden" name="local" value="<%=local%>">
 											<div class="row">
 												<div class="col-md-12"> 
@@ -1041,6 +1041,16 @@ $( "#datapar" ).datepicker();
       });
     });
   </script>
+  <script>
+function validarCheckbox() {
+    const checkboxes = document.querySelectorAll('input[name="pid"]:checked');
+    if (checkboxes.length === 0) {
+        alert("Por favor, selecione pelo menos um procedimento para imprimir.");
+        return false; // cancela o envio do formulário antes de ser enviado
+    }
+    return true; // permite o envio caso o medico tenha preenchido algum checkedbox
+}
+</script>
 
 <%
 fecha_conexao()

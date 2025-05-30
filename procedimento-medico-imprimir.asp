@@ -138,7 +138,7 @@ Set rsquery = conn.Execute(sqlstmt)
 					%>				
 				</div>
 
-				<div class="col-md-6">
+				<div class="col-md-12">
 					<div class="row">
 						<div class="col-md-12"> 
 								<table class="table table-sm">
