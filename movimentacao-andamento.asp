@@ -424,10 +424,10 @@ tipo = request.form("tipo")
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
-						<form name="evolucao" method="post">
-							<input type="hidden" name="codigo" value="<%response.write codigo%>">
-							<div><h5><b>Evolução</b></h5></div>
-							<div class="callout callout-success">
+						<input type="hidden" name="codigo" value="<%response.write codigo%>">
+						<div><h5><b>Evolução</b></h5></div>
+						<div class="callout callout-success">
+							<form name="evolucao" method="post">
 								<div class="row" id="evolucao">
 									<div class="col-md-6">
 										<div class="row">
@@ -521,36 +521,36 @@ tipo = request.form("tipo")
 										</div>
 									</div>
 								</div>
-								<form name="cid" method="post">
-									<input type="hidden" name="codigo" value="<%response.write codigo%>">
-									<div class="row">
-										<div class="col-md-6">
-											<label>CID</label>
-											<select name="cid" class="select2" style="width:100%;" required>
-												<option option value="0"></option>
-												<%
-												sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-												set rsqueryL = conn.execute(sqlstmtL)
-												
-												while not rsqueryL.eof
-												%>
-													<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-												<%
-												rsqueryL.movenext
-												wend
-												%>
-											</select>
-										</div>
+							</form>
+							<form name="cid" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
+								<div class="row">
+									<div class="col-md-6">
+										<label>CID</label>
+										<select name="cid" class="select2" style="width:100%;" required>
+											<option option value="0"></option>
+											<%
+											sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
 									</div>
-									<div class="row">
-										<div class="col-md-6" align="center">
-											<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
-										</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6" align="center">
+										<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
 									</div>
-									<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-								</form>
-							</div>
-						</form>
+								</div>
+								<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+							</form>
+						</div>
 						<!-- /.row -->
 
 						<div><h5><b>Destino</b></h5></div>
