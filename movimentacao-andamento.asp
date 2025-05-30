@@ -677,7 +677,7 @@ tipo = request.form("tipo")
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="datapar" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -772,7 +772,7 @@ tipo = request.form("tipo")
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="datapro" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -981,6 +981,7 @@ jQuery(function($){
 $(function() {
 $( "#dataevo" ).datepicker();
 $( "#datapar" ).datepicker();
+$( "#datapro" ).datepicker();
 });
 </script>
 <script>
@@ -1014,9 +1015,6 @@ $( "#datapar" ).datepicker();
     }
 }
 </script>
-
-  <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
