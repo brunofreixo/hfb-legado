@@ -63,11 +63,12 @@ if paciente = "" then
 	end if
 end if
 
-sqlstmt = "SELECT codigo FROM movimentacoes WHERE cod_paciente = " & paciente & " AND (data_fim = '' OR data_fim IS NULL)"
+sqlstmt = "SELECT codigo, boletim FROM movimentacoes WHERE cod_paciente = " & paciente & " AND (data_fim = '' OR data_fim IS NULL)"
 set rsquery = conn.execute(sqlstmt)
 
 if not rsquery.eof then
-    response.write "<script>alert('Já existe um boletim em aberto para esse paciente');</script>"
+	existe = "sim"
+    'response.write "<script>alert('Já existe um boletim em aberto para esse paciente');</script>"
 end if
 data_entrada = request.form("data_entrada")
 if data_entrada = "" then
@@ -116,7 +117,23 @@ classificacao = request.form("classificacao")
 						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>
-				<div class="col-sm-12" align="right">
+				<div class="col-sm-6">
+					<%if existe = "sim" then%>
+						<div class="alert alert-warning alert-dismissible">
+							<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+							<h6><i class="icon fas fa-exclamation-triangle"></i> Já existe boletim aberto para esse paciente:
+							<%
+							while not rsquery.eof
+							%>
+								| <a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" style="color:#000000;"><%response.write rsquery("boletim")%></a>
+							<%
+							rsquery.movenext
+							wend
+							%></h6>
+						</div>
+					<%end if%>
+				</div>
+				<div class="col-sm-6" align="right">
 					<form action="paciente-incluir.asp" method="post"> <!-- TODO: Substituir pelo botão de adicionar paciente dentro do <select> igual a tela de atendimento -->
 						<button type="submit" class="btn btn-info">Incluir Paciente</button>
 						<button class="btn btn-info" onclick="window.print();  return false;">Imprimir</button>
