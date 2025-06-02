@@ -553,6 +553,8 @@ tipo = request.form("tipo")
 						</div>
 						<!-- /.row -->
 
+
+
 						<div><h5><b>Destino</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row" id="unidade">
@@ -607,7 +609,8 @@ tipo = request.form("tipo")
 											<div class="col-md-4" align="center">
 												<br>
 												<div style ="margin:10px; top:5px;" align="center">
-													<button type="submit" class="btn btn-info" onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="submit" class="btn btn-info " onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
+
 												</div>
 											</div>
 
@@ -717,10 +720,17 @@ tipo = request.form("tipo")
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_parecer" value="<%response.write wHoraAtual%>" required/>
 												</div>
 											</div>
-											<div class="col-md-4" align="center">
-												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
-											</div>
+											<%if local = "" or local = "NULL" then%>
+												<div class="col-md-4" align="center">
+													<br>
+													<button type="button" class="btn btn-info toastsDefaultWarning"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%Else%>
+												<div class="col-md-4" align="center">
+													<br>
+													<button type="submit" class="btn btn-info" onclick="adicionaParecer();"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%End if%>
 										</div>
 									</form>
 								</div>
@@ -834,11 +844,18 @@ tipo = request.form("tipo")
 													wend
 													%>
 												</select>
-											</div>
-											<div class="col-md-2">
-												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
-											</div>
+											</div> 
+											<%if local = "" or local = "NULL" then%>
+												<div class="col-md-2">
+													<br>
+													<button type="button" class="btn btn-info toastsDefaultWarning" style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%Else%>
+												<div class="col-md-2">
+													<br>
+													<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%End if%>
 										</div>
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
@@ -1055,6 +1072,16 @@ function toggleLinhaSelecionada(checkbox) {
 		linha.classList.remove("tr-selecionada");
 	}
 }
+
+    $('.toastsDefaultWarning').click(function() {
+      $(document).Toasts('create', {
+        class: 'bg-warning',
+        title: 'Destino',
+		autohide: true,
+        delay: 10000,
+        body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
+      })
+    });
 </script>
 
 
