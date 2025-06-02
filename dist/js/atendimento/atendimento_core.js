@@ -578,7 +578,7 @@ const AtendimentoManager = {
         }
     },
     
-    iniciarAtendimento: async (codAtendimento, codFila, statusAtual, codPaciente) => {
+    iniciarAtendimento: async (codAtendimento, codFila, statusAtual, codPaciente, codMovimentacao) => {
         try {
             const { data, hora } = Utils.formatarData();
 
@@ -615,7 +615,7 @@ const AtendimentoManager = {
             } else if (parseInt(perfil_atendimento) === AppConfig.perfis.consultorio) {
                 localStorage.setItem('fromAtendimento', 'true');
                 localStorage.setItem('AtendimentoSelecionado', codAtendimento);
-                window.location.href = `movimentacao-andamento.asp?pid=${encodeURIComponent(codPaciente)}`;
+                window.location.href = `movimentacao-andamento.asp?pid=${encodeURIComponent(codMovimentacao)}`;
             } else {
                 showPopup({ icon: "error", title: "", text: "Perfil de atendimento inválido" });
             }
@@ -984,7 +984,8 @@ function OnIniciarAtendimento (btn, e) {
             btn.data('cod-atendimento'),
             btn.data('cod-fila'),
             btn.data('status'),
-            btn.data('cod-paciente')
+            btn.data('cod-paciente'),
+            btn.data('cod-movimentacao')
         );
 }
 
