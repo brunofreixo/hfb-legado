@@ -952,22 +952,30 @@ const PacienteManager = {
     },
 
     transformarNomeEmAbreviacao: nomeCompleto => {
-        const partes = nomeCompleto.split(' ').filter(parte => 
-        !['de', 'da', 'das', 'do', 'dos', 'e'].includes(parte.toLowerCase())
-        );
-        
+        // Limpa espaços antes/depois e múltiplos espaços entre palavras
+        const nomeLimpo = nomeCompleto.trim().replace(/\s+/g, ' ');
+
+        // Divide o nome e remove preposições irrelevantes
+        const partes = nomeLimpo
+            .split(' ')
+            .filter(parte =>
+                parte && !['de', 'da', 'das', 'do', 'dos', 'e'].includes(parte.toLowerCase())
+            );
+
+        if (partes.length === 0) return '';
+
         let nomeFormatado = partes[0];
-        
+
         for (let i = 1; i < partes.length - 1; i++) {
-        nomeFormatado += ` ${partes[i].charAt(0).toUpperCase()}.`;
+            nomeFormatado += ` ${partes[i].charAt(0).toUpperCase()}.`;
         }
-        
+
         if (partes.length > 1) {
-        nomeFormatado += ` ${partes[partes.length - 1].charAt(0).toUpperCase()}.`;
+            nomeFormatado += ` ${partes[partes.length - 1].charAt(0).toUpperCase()}.`;
         }
-        
+
         return nomeFormatado;
-    },
+    }
 };
 
 function OnChamarAtendimento (btn, e) {

@@ -522,14 +522,14 @@
             </div>
             
             <div class="sidebar">
-                <h3 class="mb-3">Últimas senhas chamadas:</h3>
+                <h1 class="mb-3">Últimas senhas:</h1>
                 <div class="senhas-recentes" id="senhasRecentes">
                     <% 
                     ' Substituir atendimentosAtivos por colecaoAtendimentosAtivos
                     If ArrayContemDados(colecaoAtendimentosAtivos) Then  
                         Dim i, senhaNome, senhaHora, senhaLocal, senhaClassificacao
                         For i = 0 To UBound(colecaoAtendimentosAtivos, 2)
-                            If i >= 10 Then Exit For ' Limitar a 10 itens
+                            If i >= 4 Then Exit For ' Limitar a 10 itens
                             ' Ajustar os índices conforme a estrutura do seu array
                             ' (Verifique se os índices abaixo correspondem à estrutura real)
                             senhaNome = colecaoAtendimentosAtivos(7, i)

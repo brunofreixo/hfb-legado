@@ -3,7 +3,7 @@ $(document).ready(function ()
     // Configurações iniciais
     const params = new URLSearchParams(window.location.search);
     const filas_de_Atendimento = params.get("filas").split(',').map(Number).filter(n => !isNaN(n)) || [];
-    const maxHistorico = 10;
+    const maxHistorico = 4;
     
     // Elementos DOM
     const senhaAtualElement = document.getElementById('senhaAtual');
