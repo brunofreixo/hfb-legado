@@ -57,7 +57,7 @@ if erro <> "sim" then
 	pSenha = replace(pSenha,"update","")
 	pSenha = replace(pSenha,"delete","")
 
-	sqlstmt = "select codigo, nome, status, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "'"
+	sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
 	'response.write sqlstmt
 	'response.write "<BR>" & md5(pSenha)
 	set rsquery = conn.execute(sqlstmt) 
@@ -73,15 +73,6 @@ if erro <> "sim" then
 			</script>
 		<%
 		else
-
-			if rsquery("status") = "INATIVO" then
-		%> 
-			<script language="javascript">      
-				window.alert ("Usuário Desativado");
-				window.history.go(-1);
-			</script>
-		<%
-	else
 
 			Session.Timeout = 880
 			Session("codigo") = rsquery("codigo")
@@ -100,7 +91,7 @@ if erro <> "sim" then
 				response.redirect("home.asp")
 			end if
 		end if
-	end if
+
 end if
 
 fecha_conexao()
