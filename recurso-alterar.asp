@@ -117,7 +117,7 @@
 								</div>
 								<div class="col-md-12">
 									<label>Descrição</label>
-									<textarea class="rcbfocus form-control" name="descricao" placeholder="Informe um descritivo sobre o recurso" rows="5"><%response.write rsquery("recurso")%></textarea>
+									<textarea class="rcbfocus form-control" name="descricao" placeholder="Informe um descritivo sobre o recurso" rows="5"><%response.write rsquery("descricao")%></textarea>
 								</div>
 							</div>
 						</div>

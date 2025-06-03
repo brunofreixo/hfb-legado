@@ -1,3 +1,7 @@
+<!--#INCLUDE file="crud/crud-recursos.asp" -->
+<%
+recursos = List_recursos("aside.asp", Session("codigo_perfil"))
+%>
 <head>
 	<meta charset="UTF-8">
 	<title>HFB WEB</title>
@@ -76,7 +80,7 @@
 					</a>
 				</li>
 				
-				<%'if session("adm") = "S" then%>
+				<%If Exibe_recurso(recursos, "exibir-fila-de-atendimento") Then%>
 				<li class="nav-header">FILA DE ATENDIMENTO</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
@@ -117,9 +121,11 @@
 						</ul>
 					</li>
 				</li>
-				<%'end if%>
+				<%end if%>
 				
-				<%if session("adm") = "S" then%>
+				<%
+				
+				If Exibe_recurso(recursos, "exibir-parametros") Then%>
 				<li class="nav-header">PARÂMETROS</li>
 					<li class="nav-item">
 						<a href="#" class="nav-link">
