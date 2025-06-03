@@ -94,16 +94,17 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 									<p>Atendimento</p>
 								</a>
 							</li>
-							<li class="nav-item">
-								<a href="atendimento-configuracoes.asp" class="nav-link">
-									<i class="nav-icon fa fa-gear"></i>
-									<p>Configurações</p>
-								</a>
-							</li>
+							<% If Exibe_recurso(recursos, "exibir-configuracoes-de-fila-atendimento") Then %>
 							<li class="nav-item">
 								<a href="atendimento-acompanhamento.asp" class="nav-link">
 									<i class="nav-icon fas fa-list-check"></i>
 									<p>Acompanhamento</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="atendimento-configuracoes.asp" class="nav-link">
+									<i class="nav-icon fa fa-gear"></i>
+									<p>Configurações</p>
 								</a>
 							</li>
 							<li class="nav-item">
@@ -118,6 +119,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 									<p>Painéis de chamada</p>
 								</a>
 							</li>
+							<%end if%>
 						</ul>
 					</li>
 				</li>
