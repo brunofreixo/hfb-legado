@@ -38,9 +38,11 @@ const ApiEndpoints = {
         criar: HttpEndpoint + "/api/atendimento/create",
         prosseguir: HttpEndpoint + "/api/atendimento/prosseguir-atendimento"
     },
-    classificacaoDeRisco:  HttpEndpoint + "/api/classificacaoDeRisco/getAll",
+    classificacaoDeRisco: HttpEndpoint + "/api/classificacaoDeRisco/getAll",
     filas: HttpEndpoint + "/api/filaMetadados/getByPerfilAtendimento",
-    pacientes: HttpEndpoint + "/api/pacientes/create",
+    pacientes: {
+        create: HttpEndpoint + "/api/pacientes/create",
+    },
     webSocket: {
         url: WebSocketUri,
         retryInterval: 5000
@@ -363,6 +365,12 @@ const TabelasManager = {
                         .append('<div class="alert alert-danger">Erro ao carregar dados</div>');
                 }
             },
+            // order: [
+            //     [2, 'asc'],
+            //     [3, 'asc'], 
+            //     [6, 'desc'], 
+            //     [5, 'desc'], 
+            // ],
             columns: TabelasManager.definirColunas(),
             responsive: true,
             language: {
@@ -402,17 +410,19 @@ const TabelasManager = {
     },
     
     definirColunas: () => [
-        { data: 'cod_atendimento', className: 'text-center' },
+        { data: 'cod_atendimento', className: 'text-center', orderable: false },
         { 
             data: 'nome_paciente',
+            orderable: false,
             render: data => data 
                 ? `<strong>${data}</strong>` 
                 : '<span class="text-muted">Não informado</span>'
         },
-        { data: 'data', className: 'text-center', render: data => data || '--' },
-        { data: 'hora', className: 'text-center', render: data => data || '--' },
+        { data: 'data', className: 'text-center', orderable: false, render: data => data || '--' },
+        { data: 'hora', className: 'text-center', orderable: false, render: data => data || '--' },
         { 
             data: 'classificacao',
+            orderable: false,
             render: data => {
                 const { peso, texto, classe } = Utils.obterClassificacao(data);
                 return texto != null
@@ -423,6 +433,7 @@ const TabelasManager = {
         },
         { 
             data: 'data_nascimento',
+            orderable: false,
             render: data => {
                 if(!data) return '--';
                 
@@ -433,17 +444,20 @@ const TabelasManager = {
         },
         { 
             data: null,
+            orderable: false,
             render: TabelasManager.renderizarTempoEspera,
             orderable: false
         },
         { 
             data: 'status_na_fila_nome',
+            orderable: false,
             className: 'text-center',
             render: data => data || '--'
         },
         {
             data: null,
             className: 'text-center text-nowrap',
+            
             orderable: false,
             render: function(data, type, row, meta) {
                 if (type === 'display' || type === undefined) {
@@ -829,12 +843,22 @@ const PacienteManager = {
             await PacienteManager.criarNovoPaciente();
             return;
         }
-    
-        const [selected] = $('#selectPaciente').select2('data');
-        if (selected && selected.id) {
-            await PacienteManager.vincularPacienteExistente(selected.id);
-        } else {
-            PacienteManager.toggleForm(true);
+        else
+        {
+            const boletim = $('#pacienteBoletim').val().trim();
+            const [selected] = $('#selectPaciente').select2('data');
+            
+            if (selected && selected.id) {
+                if(!boletim)
+                {
+                    showPopup({ icon: "error", title: "Campo Boletim não preenchido.", text: 'Boletim é um campo obrigatório!'});
+                    return;
+                }
+
+                await PacienteManager.vincularPacienteExistente(boletim, selected.id);
+            } else {
+                PacienteManager.toggleForm(true);
+            }
         }
     },
 
@@ -842,8 +866,9 @@ const PacienteManager = {
         $('#selectPaciente').val(null).trigger('change');
     },
     
-    vincularPacienteExistente: async codPaciente => {
-        try {
+    vincularPacienteExistente: async (codBoletim, codPaciente )=> {
+        try 
+        {
             const atendimentoSelecionado = $('#selectedAtendimentoCodigo').val();
             if (!atendimentoSelecionado) {
                 showPopup({ icon: "error", title: "", text: "Nenhuma senha selecionada" });
@@ -858,9 +883,10 @@ const PacienteManager = {
                 data,
                 hora,
                 cod_fila_atual: 1, // TODO: Definir fila correta
-                status_na_fila: AppConfig.status.emAndamento
+                status_na_fila: AppConfig.status.emAndamento,
+                boletim: codBoletim
             });
-            
+
             showPopup({ icon: "success", title: "", text: "Paciente vinculado com sucesso!" });
             $('#atribuirPacienteModal').modal('hide');
             TabelasManager.atualizarTabelas();
@@ -904,7 +930,7 @@ const PacienteManager = {
                 Object.entries(pacienteData).filter(([_, value]) => value != null && value !== '')
             );
             
-            const response = await fetch(ApiEndpoints.pacientes, {
+            const response = await fetch(ApiEndpoints.pacientes.create, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(dadosFiltrados)

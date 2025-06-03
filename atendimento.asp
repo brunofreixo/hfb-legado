@@ -148,8 +148,12 @@
                             <div class="modal-body">
                                 <div id="selecaoPacienteContainer">
                                     <div class="row">
-                                        <div class="col-md-12">
-                                            <label>Paciente</label>
+                                        <div class="col-md-4">
+                                            <label>Boletim *</label>
+                                            <input id="pacienteBoletim" type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <label>Paciente *</label>
                                             <select id="selectPaciente" class="form-control campoDefault select2" style="width: 100%;" name="paciente">
                                                 <option value=""></option>
                                                 <%
