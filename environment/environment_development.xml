@@ -1,11 +1,13 @@
 <environment> <!-- Esse enviroment precisa ser alterado localmente para apontar para o banco de dados na máquina do desenvolvedor-->
-    <DATABASE>emergencia_dev</DATABASE> 
-    <UID>root</UID>
-    <password>root</password>
-    <server>localhost</server>
+    <DATABASE>hfbmovimentacao</DATABASE> 
+    <UID>hfbmovimentacao</UID>
+    <password>HFBmov@2025</password>
+    <server>10.21.88.12</server>
     <NodeJS>
-        <WebSocketUri>ws:///localhost:3000</WebSocketUri>
-        <HttpEndpoint>http://localhost:3000</HttpEndpoint>
+        <WebSocketUri>ws://hfbweb:3000</WebSocketUri>
+        <HttpEndpoint>http://hfbweb/emergencia_api_dev</HttpEndpoint>
+        <!-- <WebSocketUri>ws:///localhost:3000</WebSocketUri>
+        <HttpEndpoint>http://localhost:3000</HttpEndpoint> -->
     </NodeJS>
     <Python>
         <PyClientAgent>http://localhost:8000</PyClientAgent>
