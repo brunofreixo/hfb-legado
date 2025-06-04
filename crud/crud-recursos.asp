@@ -8,7 +8,7 @@
 ' ------------------------------------------
 ' Configurações
 ' ------------------------------------------
-Dim recurso_table_name
+Dim recurso_table_name, recurso_table_name_join
 recurso_table_name = "recursos"
 recurso_table_name_join = "recurso_permissao"
 
@@ -35,13 +35,14 @@ End Sub
 Function List_recursos(pagina,cod_perfil)
     On Error Resume Next
     CarregarDB()
-    
+    Abre_conexao()
+
     Dim sql, rs, lista
     sql = "SELECT R.recurso FROM " & recurso_table_name & " R LEFT JOIN " & recurso_table_name_join & " RP ON R.codigo=RP.codigo_recurso WHERE R.pagina='" & pagina & "' and RP.codigo_perfil=" & cod_perfil
     Set rs = conn.Execute(sql)
     
     If Err.Number <> 0 Then
-        Response.Write "Erro ao listar recursos: " & Err.Description
+        ' Response.Write "Erro ao listar recursos: " & Err.Description
         List_recursos = Array()
     ElseIf Not rs.EOF Then
         Dim dados, i, total
@@ -65,7 +66,6 @@ Function List_recursos(pagina,cod_perfil)
         rs.Close
         Set rs = Nothing
     End If
-    
 End Function
 
 ' ------------------------------------------

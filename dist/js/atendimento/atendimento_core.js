@@ -603,7 +603,9 @@ const AtendimentoManager = {
 
             // Validações básicas
             if (statusInvalidoParaIniciarAtendimento) {
-                showPopup({ icon: "error", title: "", text: "Status inválido para iniciar atendimento" });
+                showPopup({ icon: "error", title: "", 
+                    text: !statusAtualEhChamado ? 
+                    "É necessário chamar o paciente antes de iniciar o atendimento." : "Status inválido para iniciar atendimento." });
                 return;
             }
             
