@@ -1,14 +1,11 @@
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="helpers/ExpiredSession.asp" -->
 
 ' <%
 ' 'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
 ' 'Esse "common.asp" deve ter uma série de verificações para evitar reimportar páginas de maneira repetida
 ' 'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
 ' 'em todas as páginas.
-if session("nome") = "" then
-  response.redirect("index.asp?expired=true")
-  response.end
-end if
 ' %>
 
   <!-- Navbar -->

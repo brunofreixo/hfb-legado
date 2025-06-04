@@ -360,7 +360,11 @@
                                             "LEFT JOIN atendimento_fila_metadados afm ON FIND_IN_SET(afm.codigo, apc.filas_chamadas) > 0 " & _ 
                                             "GROUP BY apc.codigo, apc.nome, apc.filas_chamadas ", Conn
 
-                                            filas_chamadas = filasChamadasRsQuery("filas_chamadas")
+                                            If Not filasChamadasRsQuery.EOF Then
+                                                filas_chamadas = filasChamadasRsQuery("filas_chamadas")
+                                            Else
+                                                filas_chamadas = ""
+                                            End If
                                         %>
                                             <div class="form-group">
                                                 <label for="filas_chamadas">Chamadas Exibidas neste painel</label>
