@@ -330,8 +330,9 @@ function lancarboletim()
 
 						  <div style="margin-top:35px;" class="col-md-12 colum">
                 <%
-                sqlstmt = "SELECT MB.boletim, MB.data, MB.hora, M.codigo, M.data_entrada, M.hora_entrada, M.data_saida, M.hora_saida FROM movimentacao_boletim MB "
-                sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.cod_paciente = M.cod_paciente WHERE MB.cod_paciente='" & rsquery("codigo") & "'"
+                sqlstmt = "SELECT MB.boletim, MB.data as dt, MB.hora as hr, M.codigo, M.data_entrada as mdt, M.hora_entrada as mhr, M.data_saida, M.hora_saida FROM movimentacao_boletim MB "
+                sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.cod_paciente = M.cod_paciente and MB.boletim = M.boletim WHERE MB.cod_paciente='" & rsquery("codigo") & "'"
+                'response.write sqlstmt
                 set rsquery = conn.execute(sqlstmt)
               
                 %>
@@ -339,6 +340,7 @@ function lancarboletim()
                   <tr>
                     <th>Boletim</th>
                     <th>Data e Hora de Entrada</th>
+                    <th>Data e Hora de Classificação</th>
                     <th>Data e Hora do Desfecho</th>
                   </tr>
                   <%
@@ -346,7 +348,8 @@ function lancarboletim()
                   %>
                   <tr>
                     <td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
-                    <td><%response.write rsquery("data_entrada") & " " & rsquery("hora_entrada")%></td>
+                    <td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
+                    <td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
                     <td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
                   </tr>
                   <%
