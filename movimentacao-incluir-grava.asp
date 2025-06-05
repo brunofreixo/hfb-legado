@@ -88,6 +88,8 @@
 				sqlstmt = "insert into atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
 			 	"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
 				
+				'response.write sqlstmt & "<br>"
+
 				conn.execute(sqlstmt)
              End If
 			showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"

@@ -58,10 +58,10 @@ const Utils = {
         const resp = await fetch(ApiEndpoints.classificacaoDeRisco); 
         if (!resp.ok) throw new Error('Falha ao carregar classificações');
         const { data } = await resp.json();
-        
+
         const map = {};
         data.data.forEach(item => {
-          map[item.codigo] = {
+          map[item.nome] = {
             texto: item.nome,
             classe: item.nome,
             tempoMax: item.tempoMaximoMinutos,
@@ -69,7 +69,7 @@ const Utils = {
             corhex: item.corhexadecimal
           };
           // Também preenche AppConfig.temposMaximos
-          AppConfig.temposMaximos[item.codigo] = item.tempoMaximoMinutos;
+          AppConfig.temposMaximos[item.nome] = item.tempoMaximoMinutos;
         });
 
         map[0] = {
@@ -426,7 +426,7 @@ const TabelasManager = {
             render: data => {
                 const { peso, texto, classe } = Utils.obterClassificacao(data);
                 return texto != null
-                    ? `<span class="badge ${texto}">${texto}</span>` 
+                    ? `<span class="badge badge-${texto}">${texto}</span>` 
                     : '--';
             },
             className: 'text-center'
@@ -472,33 +472,39 @@ const TabelasManager = {
             
                     return `
                         <div class="btn-group" role="group">
-                            <button data-action="chamar" 
-                                    class="btn btn-sm btn-outline-warning mx-1 btn-acao"
-                                    data-cod-atendimento="${row.cod_atendimento}"
-                                    data-cod-fila="${row.cod_fila_atual}"
-                                    data-nome-fila="${row.nome_da_fila}"
-                                    data-status="${row.status_na_fila}"
-                                    data-classificacao="${row.classificacao}"
+                            <button data-action="chamar" class="btn btn-sm btn-outline-warning mx-1 btn-acao"
+                                    data-cod-atendimento="${codAtendimento}"
+                                    data-cod-fila="${codFila}"
+                                    data-nome-fila="${nomeDaFila}"
+                                    data-classificacao="${classificacao}"
                                     data-nome-paciente="${nomePaciente}"
-                                    data-cod-paciente="${row.cod_paciente || ''}"
+                                    data-status="${status}"
+                                    data-cod-paciente="${codPaciente}"
+                                    data-cod-movimentacao="${codMovimentacao}"
                                     title="Chamar Paciente">
                                 <i class="fas fa-volume-high"></i>
                             </button>
                             <button data-action="iniciar" class="btn btn-sm btn-outline-success mx-1 btn-acao"
-                                data-cod-atendimento="${codAtendimento}"
-                                data-cod-fila="${codFila}"
-                                data-status="${status}"
-                                data-cod-paciente="${codPaciente}"
+                                    data-cod-atendimento="${codAtendimento}"
+                                    data-cod-fila="${codFila}"
+                                    data-nome-fila="${nomeDaFila}"
+                                    data-classificacao="${classificacao}"
+                                    data-nome-paciente="${nomePaciente}"
+                                    data-status="${status}"
+                                    data-cod-paciente="${codPaciente}"
+                                    data-cod-movimentacao="${codMovimentacao}"
                                 title="Iniciar Atendimento">
                                 <i class="fas fa-play"></i>
                             </button>
                             <button data-action="encerrar" class="btn btn-sm btn-outline-danger mx-1 btn-acao"
-                                data-cod-atendimento="${codAtendimento}"
-                                data-cod-fila="${codFila}"
-                                data-status="${status}"
-                                data-classificacao="${classificacao}"
-                                data-cod-paciente="${codPaciente}"
-                                data-cod-movimentacao="${codMovimentacao}"
+                                    data-cod-atendimento="${codAtendimento}"
+                                    data-cod-fila="${codFila}"
+                                    data-nome-fila="${nomeDaFila}"
+                                    data-classificacao="${classificacao}"
+                                    data-nome-paciente="${nomePaciente}"
+                                    data-status="${status}"
+                                    data-cod-paciente="${codPaciente}"
+                                    data-cod-movimentacao="${codMovimentacao}"
                                 title="Encerrar Atendimento">
                                 <i class="fas fa-stop"></i>
                             </button>
@@ -946,7 +952,7 @@ const PacienteManager = {
             const { data } = await response.json();
             
             // Vincula o novo paciente ao atendimento
-            await PacienteManager.vincularPacienteExistente(data.cod_paciente);
+            await PacienteManager.vincularPacienteExistente(pacienteData.boletim, data.cod_paciente);
         } catch (error) {
             console.error('Erro ao cadastrar paciente:', error);
             showPopup({ icon: "error", title: "", text: error.message || 'Erro ao cadastrar paciente' });
