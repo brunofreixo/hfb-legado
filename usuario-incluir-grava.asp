@@ -48,7 +48,7 @@
     else
     sqlstmt = "insert into usuarios (nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil) values ('" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "','" & avatar & "', '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', '" & primeiroacesso & "','" & cpf & "'," & codigo_perfil & " )"
     End if
-    response.write sqlstmt
+    'response.write sqlstmt
     ' Executar a query
     conn.Execute sqlstmt
 

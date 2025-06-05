@@ -165,10 +165,6 @@ function lancarboletim()
 									  <label>Prontuário</label>
 									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>">
 									</div>
-									<div class="col-md-2">
-									  <label>Boletim</label>(<%response.write rsquery("boletim")%>)
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" >  
-									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
 										<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
@@ -334,7 +330,8 @@ function lancarboletim()
 
 						  <div style="margin-top:35px;" class="col-md-12 colum">
                 <%
-                sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida  FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
+                sqlstmt = "SELECT MB.boletim, MB.data, MB.hora, M.codigo, M.data_entrada, M.hora_entrada, M.data_saida, M.hora_saida FROM movimentacao_boletim MB "
+                sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.cod_paciente = M.cod_paciente WHERE MB.cod_paciente='" & rsquery("codigo") & "'"
                 set rsquery = conn.execute(sqlstmt)
               
                 %>
