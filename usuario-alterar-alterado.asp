@@ -17,6 +17,10 @@
 
 	codigo_perfil = request.form("cod_perfil")
 	codigo = request.form("codigo")
+	if codigo = "" then
+		codigo = request("pid")
+	end if
+	statu = request("status")
 	nome = request.form("nome")
 	usuario = request.form("usuario")
 	email = request.form("email")
@@ -56,32 +60,33 @@
 		senhanova = replace(senhanova,"insert","")
 		senhanova = replace(senhanova,"update","")
 		senhanova = replace(senhanova,"delete","")
-		
-	if erro <> "sim" then
 
+	if statu <> "" then
 
-	if codigo_especializacao = "" or registro_conselho = "" Then
+		sqlstmt = "UPDATE usuarios SET status= '" & statu & "' "
 
-		sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
-	else
+	Else
+		if erro <> "sim" then
 
-		sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
-	End if
+			if codigo_especializacao = "" or registro_conselho = "" Then
 
+				sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+			else
 
+				sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+			End if
 
-		
-		if senha <> ""  then
-			sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
+			if senha <> ""  then
+				sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
+			end if
+			
 		end if
-		
-		sqlstmt = sqlstmt & " WHERE codigo= " & codigo
-		response.write sqlstmt & "<br>"
-		set rsquery = conn.execute(sqlstmt)
-		
-		showAlertAndGoTo "Alterado com sucesso!", "usuario.asp"	
-		
 	end if
+	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
+	response.write sqlstmt & "<br>"
+	set rsquery = conn.execute(sqlstmt)
+	
+	showAlertAndGoTo "Alterado com sucesso!", "usuario.asp"	
 
 fecha_conexao()
 %>
