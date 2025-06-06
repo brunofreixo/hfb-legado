@@ -34,7 +34,7 @@ const AppConfig = {
 const ApiEndpoints = {
     atendimentoMovimentacoesURL: HttpEndpoint + "/api/atendimentoMovimentacoes",
     atendimentos: {
-        listar: HttpEndpoint + "/api/atendimento/getAtendimentosAbertosPorFila",
+        listar: HttpEndpoint + "/api/atendimento/getAtendimentosAbertosPorFilaEAtendente",
         criar: HttpEndpoint + "/api/atendimento/create",
         prosseguir: HttpEndpoint + "/api/atendimento/prosseguir-atendimento"
     },
@@ -897,7 +897,8 @@ const PacienteManager = {
                 hora,
                 cod_fila_atual: 1, // TODO: Definir fila correta
                 status_na_fila: AppConfig.status.emAndamento,
-                boletim: codBoletim
+                boletim: codBoletim,
+                cod_usuario_atendente: cod_usuario_cadastro,
             });
 
             showPopup({ icon: "success", title: "", text: "Paciente vinculado com sucesso!" });
