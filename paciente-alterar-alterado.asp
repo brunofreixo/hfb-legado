@@ -35,6 +35,8 @@ cep = request.form("cep")
 prontuario = request.form("prontuario")
 boletim = request.form("boletim")
 caracteristica = request.form("caracteristica")
+teste = request.form("teste")
+
 
 cpf = Replace(cpf, ".", "")
 cpf = Replace(cpf, "-", "")
@@ -50,17 +52,25 @@ Else
     cns_sql = "'" & cns & "'"
 End If
 
+if teste = "sim" then 
+
+    sqlstmt = "UPDATE pacientes SET boletim = " & boletim & " WHERE codigo = " & codigo
+    conn.Execute(sqlstmt)
+
+    sqlstmts = "INSERT INTO movimentacao_boletim (cod_paciente, boletim, data, hora, cod_usuario) VALUES (" & codigo & ", " & boletim & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & Session("codigo") & ")"
+    conn.Execute(sqlstmts)
+else
+
 sqlstmt = "UPDATE pacientes SET "
-if caracteristica <> "" Then
-	sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
-end if
-sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', boletim='" & boletim & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
+    if caracteristica <> "" Then
+        sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
+        set rsquery = conn.execute(sqlstmt)
+    end if
+    sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', boletim='" & boletim & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
+    set rsquery = conn.execute(sqlstmt)
 
+End if
 
-' Apenas para debug:
-' response.write sqlstmt & "<br>"
-
-set rsquery = conn.execute(sqlstmt)
 
 If Err.Number <> 0 Then
     Response.Write "Erro: " & Err.Description

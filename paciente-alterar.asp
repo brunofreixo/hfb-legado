@@ -64,6 +64,14 @@ function lancarPaciente()
 	else
 		return false;
 }
+
+function lancarboletim() 
+{
+	if(confirm('Deseja finalizar essa operação?'))
+		document.dede.action = "paciente-alterar-alterado.asp";
+	else
+		return false;
+}
 </script>
 
 </head>
@@ -156,10 +164,6 @@ function lancarPaciente()
 									<div class="col-md-1">
 									  <label>Prontuário</label>
 									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="prontuario" value="<%response.write rsquery("prontuario")%>">
-									</div>
-									<div class="col-md-2">
-									  <label>Boletim</label>(<%response.write rsquery("boletim")%>)
-									  <input type="text" class="rcbfocus form-control" placeholder="Número" required name="boletim" >  
 									</div>
 									<div class="col-md-5">
 										<label>Paciente</label><br>
@@ -307,9 +311,28 @@ function lancarPaciente()
               <h3 class="card-title">Registro de Boletim</h3>
             </div>
 					  <div class="card-body">
-						  <div class="col-md-12 colum">
+
+
+              <form name="dede" method="post">
+                <input type="hidden" name="teste" value="sim">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+
+                <div class="row">
+                  <div class="col-md-4">
+                    <input type="text" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
+                  </div>
+                  <div class="col-md-6">
+                    <button type="submit" onclick="lancarboletim();" class="btn btn-info">Inserir novo boletim</button>
+                  </div>
+                </div>
+              </form>
+
+
+						  <div style="margin-top:35px;" class="col-md-12 colum">
                 <%
-                sqlstmt = "SELECT codigo, boletim, data_entrada, hora_entrada, data_saida, hora_saida  FROM movimentacoes WHERE cod_paciente='" & rsquery("codigo") & "'"
+                sqlstmt = "SELECT MB.boletim, MB.data as dt, MB.hora as hr, M.codigo, M.data_entrada as mdt, M.hora_entrada as mhr, M.data_saida, M.hora_saida FROM movimentacao_boletim MB "
+                sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.cod_paciente = M.cod_paciente and MB.boletim = M.boletim WHERE MB.cod_paciente='" & rsquery("codigo") & "'"
+                'response.write sqlstmt
                 set rsquery = conn.execute(sqlstmt)
               
                 %>
@@ -317,6 +340,7 @@ function lancarPaciente()
                   <tr>
                     <th>Boletim</th>
                     <th>Data e Hora de Entrada</th>
+                    <th>Data e Hora de Classificação</th>
                     <th>Data e Hora do Desfecho</th>
                   </tr>
                   <%
@@ -324,7 +348,8 @@ function lancarPaciente()
                   %>
                   <tr>
                     <td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
-                    <td><%response.write rsquery("data_entrada") & " " & rsquery("hora_entrada")%></td>
+                    <td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
+                    <td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
                     <td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
                   </tr>
                   <%
