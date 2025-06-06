@@ -51,12 +51,15 @@
 			rs.Close
 
 			ShowModal "acompanhamentoModal", "Acompanhamento", "<p>Esta página permite visualizar todas as <b>filas</b> cadastradas, assim como dados dos <b>atendimentos</b>.", False
+			
+			cod_usuario_cadastro = session("codigo")
 		%>
 
 		<script language="JavaScript">
 			const classificacao_tempo = <%= jsonArray %>
 			const WebSocketUri = "<%= configData("WebSocketUri") %>";
             const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+			const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
     	</script>
 	</head>
 	<body class="hold-transition sidebar-mini">

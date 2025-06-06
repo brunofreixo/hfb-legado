@@ -930,7 +930,7 @@ const PacienteManager = {
                 uf: formData.get('uf'),
                 cep: formData.get('cep')?.replace(/\D/g, ''),
                 prontuario: formData.get('prontuario'),
-                boletim: formData.get('boletim'),
+                boletim: formData.get('pacienteBoletim'),
                 nome_social: formData.get('nomesocial'),
                 responsavel_telefone: formData.get('telefone'),
                 caracteristica: document.getElementById('semIdentificacao').checked ? 
@@ -1055,6 +1055,30 @@ function OnEncerrarAtendimento (btn, e) {
     );
 }
 
+function LimparFormularioCadastro() {
+    document.querySelector('[name="prontuario"]').value = '';
+    document.querySelector('[name="boletim"]').value = '';
+    document.querySelector('[name="nome"]').value = '';
+    document.querySelector('[name="nomesocial"]').value = '';
+    document.querySelector('[name="data_nasc"]').value = '';
+    document.querySelector('[name="cpf"]').value = '';
+    document.querySelector('[name="telefone"]').value = '';
+    document.querySelector('[name="nome_mae"]').value = '';
+    document.querySelector('[name="responsavel"]').value = '';
+    document.querySelector('[name="responsavel_telefone"]').value = '';
+    document.querySelector('[name="rua"]').value = '';
+    document.querySelector('[name="nm"]').value = '';
+    document.querySelector('[name="cns"]').value = '';
+    document.querySelector('[name="cp"]').value = '';
+    document.querySelector('[name="br"]').value = '';
+    document.querySelector('[name="cd"]').value = '';
+    document.querySelector('[name="uf"]').value = '';
+    document.querySelector('[name="cep"]').value = '';
+
+  // Se tiver Select2, dispara o evento de mudança para atualizar o componente
+  $('.select2').trigger('change');
+}
+
 // Inicialização da aplicação
 $(document).ready(() => {
     // Inicializa os componentes
@@ -1092,6 +1116,12 @@ $(document).ready(() => {
     
     $(document).on('click', '[data-action="encerrar"]', function(e) {
         OnEncerrarAtendimento($(this), e);
+    });
+
+    $('#atribuirPacienteModal').on('hide.bs.modal', function (e) {
+        document.querySelector('[name="pacienteBoletim"]').value = '';
+        PacienteManager.clearPacienteSelection();
+        LimparFormularioCadastro();
     });
 
     apiClient.setBaseUrl(ApiEndpoints.atendimentoMovimentacoesURL);
