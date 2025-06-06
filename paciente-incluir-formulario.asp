@@ -1,5 +1,4 @@
-
-<form name="form" method="post" class="form-responsive" >
+<form name="form" method="post" class="form-responsive">
     <style>
         /* Estilos responsivos para o formulário */
         .form-responsive {
@@ -86,7 +85,7 @@
                 align-items: flex-start;
                 margin-top: 10px;
             }
-            
+
             #pacienteIncluir {
                 margin-top: 10px;
                 justify-content: flex-start;
@@ -98,27 +97,27 @@
     <!-- end hidden fields -->
 
     <div class="row">
-        <div class="col-md-1 form-group"> 
+        <div class="col-12 col-md-1 form-group">
             <label>Prontuário</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Número" id="prontuario" name="prontuario" required onblur="verificarProntuario()" oninput="PatientForm.limite(this)"> 
-        <!-- esse anblur é diferente do oninput, é usado quando o campo perde o foco exemplo clicar fora do campo e o oninput sempre que ouver 
-         alteração tipo tempo real não achei bom o oninput pq vai que a pessoa não terminou de digitar mas bate um prontuario existente-->
+            <input type="text" class="rcbfocus form-control" placeholder="Número" id="prontuario" name="prontuario" required onblur="verificarProntuario()" oninput="PatientForm.limite(this)">
+            <!-- esse onblur é diferente do oninput, é usado quando o campo perde o foco; oninput dispara a cada alteração em tempo real -->
         </div>
-        <div class="col-md-1 form-group">  
+        <div class="col-12 col-md-1 form-group">
             <label>Boletim</label>
             <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="PatientForm.limite(this)">
         </div>
-        <div class="col-md-4 form-group">  
+        <div class="col-12 col-md-4 form-group">
             <label>Paciente</label>
             <input type="text" class="rcbfocus form-control" required oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome" name="nome">
-        </div> 
-        <div class="col-md-6 form-group">  
+        </div>
+        <div class="col-12 col-md-6 form-group">
             <label>Nome Social</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
         </div>
     </div>
+
     <div class="row">
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>Nascimento</label>
             <div class="input-group">
                 <div class="input-group-prepend">
@@ -127,65 +126,68 @@
                 <input id="data" class="form-control" required name="data_nasc" oninput="PatientForm.formataDATA(this)" />
             </div>
         </div>
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>Idade</label>
             <input type="text" id="idade" class="form-control" readonly>
         </div>
-        <div class="col-md-3 form-group">  
+        <div class="col-12 col-md-3 form-group">
             <label for="cpf">CPF</label>
-            <input type="text" class="rcbfocus form-control" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this)" oninput="PatientForm.validarCpf(this)">
+            <input type="text" class="rcbfocus form-control" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this); PatientForm.validarCpf(this)">
         </div>
-        <div class="col-md-3 form-group"> 
+        <div class="col-12 col-md-3 form-group">
             <label>CNS</label>
             <input type="text" class="rcbfocus form-control" placeholder="Digite o Numero Da CNS" name="cns" oninput="PatientForm.formatarCNS(this)">
         </div>
-          <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>Telefone de contato</label>
             <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="telefone" oninput="PatientForm.formatarTelefone(this)">
         </div>
     </div>
+
     <div class="row" style="margin-top: 35px;">
-        <div class="col-md-3 form-group"> 
+        <div class="col-12 col-md-3 form-group">
             <label>Nome Da Mãe</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" required placeholder="Digite o Nome da Mãe" name="nome_mae">
         </div>
-        <div class="col-md-3 form-group">  
+        <div class="col-12 col-md-3 form-group">
             <label>Responsável</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Nome Do Responsável" name="responsavel" oninput="PatientForm.validarResponsavel(this)">
         </div>
-        <div class="col-md-2 form-group"> 
+        <div class="col-12 col-md-2 form-group">
             <label>Telefone do Responsavel</label>
-            <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="responsavel_telefone"  oninput="PatientForm.formatarTelefone(this)">
+            <input type="text" class="rcbfocus form-control" required placeholder="Digite o Numero De Contato" name="responsavel_telefone" oninput="PatientForm.formatarTelefone(this)">
         </div>
-    </div> 
+    </div>
+
     <div class="row" style="margin-top: 35px;">
-        <div class="col-md-3 form-group">  
+        <div class="col-12 col-md-3 form-group">
             <label>Endereço</label>
             <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua">
         </div>
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>Número</label>
             <input type="number" class="rcbfocus form-control" required placeholder="Nº do Endereço" name="nm">
         </div>
-        <div class="col-md-4 form-group">  
+        <div class="col-12 col-md-4 form-group">
             <label>Complemento</label>
             <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp">
         </div>
-        <div class="col-md-3 form-group"> 
+        <div class="col-12 col-md-3 form-group">
             <label>Bairro</label>
             <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required>
         </div>
     </div>
+
     <div class="row">
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>Cidade</label>
             <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required>
         </div>
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>CEP</label>
             <input type="text" id="cep" class="rcbfocus form-control" required name="cep" placeholder="12345-678" oninput="PatientForm.formatarCEP(this)">
         </div>
-        <div class="col-md-2 form-group">  
+        <div class="col-12 col-md-2 form-group">
             <label>UF</label>
             <select class="rcbfocus form-control" required name="uf">
                 <option value="">Estado</option>
@@ -219,25 +221,25 @@
                 <option value="EX">EX</option>
             </select>
         </div>
-        <div style="display: none;" id="sumir" class="col-md-8">
+        <div style="display: none;" id="sumir" class="col-12 col-md-8">
             <label>Características</label>
             <textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
         </div>
-        <div class="col-md-4" style="left=10%" style="top:30px;" >
+        <div class="col-12 col-md-4" style="left=10%" style="top:30px;">
             <div class="row" align="right">
-                <input type="radio" id="identificado" name="escolha" value="nao"  onchange="PatientForm.Identificado()" checked>
+                <input type="radio" id="identificado" name="escolha" value="nao" onchange="PatientForm.Identificado()" checked>
                 <label for="identificado">Identificado</label>
             </div>
             <div class="row" align="right">
-                <input type="radio" id="semIdentificacao" name="escolha" value="sim" onchange="PatientForm.preencherSemIdentificacao()">  
+                <input type="radio" id="semIdentificacao" name="escolha" value="sim" onchange="PatientForm.preencherSemIdentificacao()">
                 <label for="semIdentificacao">Sem Identificação</label>
             </div>
             <div class="row" align="right">
-                <input type="radio" id="foraDeClinica" name="escolha" value="sim" onchange="PatientForm.preencherForaDeClinica()">  
-                <label for="foraDeClinica">Fora de clinica</label>
+                <input type="radio" id="foraDeClinica" name="escolha" value="sim" onchange="PatientForm.preencherForaDeClinica()">
+                <label for="foraDeClinica">Fora de clínica</label>
             </div>
-        </div>   
-        <div class="col-md-6" id="pacienteIncluir" align="right">
+        </div>
+        <div class="col-12 col-md-6" id="pacienteIncluir" align="right">
             <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
     </div>

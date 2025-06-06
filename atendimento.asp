@@ -333,6 +333,7 @@
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
             <script src="dist/js/common.js"></script>
             <script src="dist/js/atendimento/atendimento_core.js"></script>
+            <script src="dist/js/debug/form-debug.js"></script>
 
             <!--#INCLUDE file="footer.asp" -->
         </div>

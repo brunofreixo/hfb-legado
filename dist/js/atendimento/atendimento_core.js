@@ -359,6 +359,9 @@ const TabelasManager = {
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
                 dataSrc: TabelasManager.processarDados,
+                data: function(dados) {
+                    dados.cod_usuario_atendente = cod_usuario_cadastro;
+                },
                 error: () => {
                     console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
                     $(tabelaId).closest('.card').find('.card-body')
@@ -577,7 +580,8 @@ const AtendimentoManager = {
                 cod_fila_atual: codFila,
                 status_na_fila: nextStatus,
                 // Mantém o paciente se existir
-                cod_paciente: codPaciente || null
+                cod_paciente: codPaciente || null,
+                cod_usuario_atendente: cod_usuario_cadastro,
             };
 
             const titulo_chamada = nomePaciente ? PacienteManager.transformarNomeEmAbreviacao(nomePaciente) : codAtendimento;
@@ -621,7 +625,8 @@ const AtendimentoManager = {
                 data,
                 hora,
                 cod_fila_atual: codFila,
-                status_na_fila: AppConfig.status.emAndamento
+                status_na_fila: AppConfig.status.emAndamento,
+                cod_usuario_atendente: cod_usuario_cadastro
             });
                 
             // Tratamentos específicos por perfil
