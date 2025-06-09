@@ -86,7 +86,15 @@
 
 			sqlstmt = "UPDATE pacientes SET prontuario='" & prontuario & "' WHERE codigo=" & rsquery("codigo")
 			'set rsquery = conn.execute(sqlstmt)
+			
 		end if
+		
+		sqlstmt = "SELECT codigo FROM pacientes WHERE nome='" & nome & "' and prontuario='" & prontuario & "' and  boletim='" & boletim & "'"
+		set rsquery = conn.execute(sqlstmt)
+
+		sqlstmt = "INSERT INTO movimentacao_boletim (cod_paciente, boletim, data, hora, cod_usuario) VALUES (" & rsquery("codigo") & ", " & boletim & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & Session("codigo") & ")"
+		conn.Execute(sqlstmt)
+
 
 		If requestFromAtendimento = False then
 			showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
