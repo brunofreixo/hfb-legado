@@ -100,6 +100,7 @@
             const identificador = <%= identificador %>;
             const WebSocketUri = "<%= configData("WebSocketUri") %>";
             const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+            const PyClientAgent = "<%= configData("PyClientAgent") %>";
             const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
             // const cod_fila_atual = <%= cod_fila_atual %>;
             const classificacao_tempo = <%= jsonArray %>
