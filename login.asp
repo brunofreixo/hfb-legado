@@ -57,39 +57,43 @@ if erro <> "sim" then
 	pSenha = replace(pSenha,"update","")
 	pSenha = replace(pSenha,"delete","")
 
-	sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "'"
+	sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
 	'response.write sqlstmt
 	'response.write "<BR>" & md5(pSenha)
 	set rsquery = conn.execute(sqlstmt) 
 
-	if rsquery.eof then
-		erro = "sim"
-	%> 
-		<script language="javascript">      
-			window.alert ("Usuário e/ou senha não encontrada!");
-			window.history.go(-1);
-		</script>
-	<%
-	else
 
-		Session.Timeout = 880
-		Session("codigo") = rsquery("codigo")
-		Session("nome") = rsquery("nome")
-		Session("email") = rsquery("email")
-		Session("usuario") = rsquery("usuario")
-		Session("avatar") = rsquery("avatar")
-		Session("adm") = rsquery("adm")
-		Session("acesso") = rsquery("acesso")
-		Session("codigo_perfil") = rsquery("codigo_perfil")
 
-		if Session("acesso")<>1 then 
-			response.redirect("alterar-senha.asp")
+		if rsquery.eof then
+			erro = "sim"
+		%> 
+			<script language="javascript">      
+				window.alert ("Usuário e/ou senha não encontrada!");
+				window.history.go(-1);
+			</script>
+		<%
+		else
+
+			Session.Timeout = 880
+			Session("codigo") = rsquery("codigo")
+			Session("nome") = rsquery("nome")
+			Session("email") = rsquery("email")
+			Session("usuario") = rsquery("usuario")
+			Session("avatar") = rsquery("avatar")
+			Session("adm") = rsquery("adm")
+			Session("acesso") = rsquery("acesso")
+			Session("codigo_perfil") = rsquery("codigo_perfil")
+
+			if Session("acesso")<>1 then 
+				response.redirect("alterar-senha.asp")
+			end if
+			if erro <> "sim" then
+				response.redirect("home.asp")
+			end if
 		end if
-		if erro <> "sim" then
-			response.redirect("home.asp")
-		end if
-	end if
+
 end if
+
 fecha_conexao()
 %>
 </body>

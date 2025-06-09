@@ -100,6 +100,7 @@
             const identificador = <%= identificador %>;
             const WebSocketUri = "<%= configData("WebSocketUri") %>";
             const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
+            const PyClientAgent = "<%= configData("PyClientAgent") %>";
             const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
             // const cod_fila_atual = <%= cod_fila_atual %>;
             const classificacao_tempo = <%= jsonArray %>
@@ -149,7 +150,7 @@
                                     <div class="row">
                                         <div class="col-md-4">
                                             <label>Boletim *</label>
-                                            <input id="pacienteBoletim" type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required>
+                                            <input id="pacienteBoletim" type="text" class="rcbfocus form-control" name="pacienteBoletim" placeholder="Digite o Boletim" required>
                                         </div>
                                         <div class="col-md-8">
                                             <label>Paciente *</label>
@@ -333,6 +334,7 @@
             <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
             <script src="dist/js/common.js"></script>
             <script src="dist/js/atendimento/atendimento_core.js"></script>
+            <script src="dist/js/debug/form-debug.js"></script>
 
             <!--#INCLUDE file="footer.asp" -->
         </div>

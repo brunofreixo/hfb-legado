@@ -19,10 +19,10 @@ function gerarCPF() {
   }
 
   function gerarDataNascimento() {
-    const ano = rand(80) + 1940; // entre 1940 e 2020
+    const ano = rand(85) + 1940; // entre 1940 e 2020
     const mes = rand(11) + 1;
     const dia = rand(27) + 1;
-    return `${ano}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+    return `${String(dia).padStart(2, '0')}/${String(mes).padStart(2, '0')}/${ano}`;
   }
 
   function gerarTelefone() {
@@ -30,6 +30,8 @@ function gerarCPF() {
   }
 
   function preencherFormularioPacienteIncluir() {
+    document.querySelector('[name="prontuario"]').value = rand(99999999);
+    document.querySelector('[name="boletim"]').value = rand(99999999);
     document.querySelector('[name="nome"]').value = gerarNomeAleatorio();
     document.querySelector('[name="nomesocial"]').value = gerarNomeAleatorio();
     document.querySelector('[name="data_nasc"]').value = gerarDataNascimento();
@@ -41,6 +43,8 @@ function gerarCPF() {
     // document.querySelector('[name="sexo"]').value = rand(1) ? "M" : "F";
     document.querySelector('[name="rua"]').value = "Rua " + gerarNomeAleatorio();
     document.querySelector('[name="nm"]').value = rand(9999);
+    document.querySelector('[name="nm"]').value = rand(9999999);
+    document.querySelector('[name="cns"]').value = rand(9999999);
     document.querySelector('[name="cp"]').value = gerarNomeAleatorio();
     document.querySelector('[name="br"]').value = gerarNomeAleatorio();
     document.querySelector('[name="cd"]').value = "Rio de Janeiro";

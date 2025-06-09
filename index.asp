@@ -24,7 +24,7 @@
     }
   </style>
 </head>
-<body class="  <% response.Write(environment) %> hold-transition login-page" style="z-index: -100;">
+<body class="<%response.Write(environment)%> hold-transition login-page" style="z-index: -100;">
   <% 
     Dim expired
     Set expired = Request.QueryString("expired")

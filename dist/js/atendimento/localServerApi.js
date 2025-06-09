@@ -62,3 +62,36 @@ async function tocarAudio(nomeArquivo) {
         throw error;
     }
 }
+
+async function imprimir_pulseira_paciente(dados_do_paciente){
+    try 
+    {
+        // Validação dos dados de entrada
+        if (!dados_do_paciente || !dados_do_paciente.nome_do_paciente || !dados_do_paciente.local) {
+            throw new Error('Dados de impressão incompletos');
+        }
+
+        const response = await fetch(PyClientAgent + '/imprimir-etiqueta', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados_do_paciente)
+        });
+
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+
+        const jsonResponse = await response.json();
+        
+        if (!jsonResponse || jsonResponse.status !== "success") {
+            throw new Error(jsonResponse.message || 'Erro na impressão');
+        }
+
+        return jsonResponse;
+    } catch (error) {
+        console.error('Falha ao imprimir:', error);
+        alert("Erro ao imprimir etiqueta: " + error.message);
+    }
+}

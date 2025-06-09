@@ -82,6 +82,7 @@ function criarTabelaFila(codigo, nome) {
                         <th>Idade</th>
                         <th>Tempo de Espera</th>
                         <th>Status</th>
+                        <th>Nome do Atendente</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -102,6 +103,9 @@ function inicializarDataTable(codigoFila) {
         ajax: {
             url: `${API.atendimentos}/${codigoFila}`,
             dataSrc: processarDados,
+            data: function(dados) {
+                    dados.cod_usuario_atendente = cod_usuario_cadastro;
+            },
             error: () => {
                 console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
                 $(tabelaId).closest('.card').find('.card-body')
@@ -130,7 +134,8 @@ function processarDados(json) {
         // cod_atendimento: `${item.cod_atendimento.split("-")[1]}-${item.cod_atendimento.split("-")[2]}`,
         nome_paciente: item.nome_paciente || '',
         data_nascimento: item.data_nascimento || null,
-        classificacao: item.classificacao || 0
+        classificacao: item.classificacao || 0,
+        nome_atendente: item.nome_atendente ||'',
     }));
 }
 
@@ -174,7 +179,12 @@ function definirColunas() {
             data: 'status_na_fila_nome',
             className: 'text-center',
             render: data => data || '--'
-        }
+        },
+        { 
+            data: 'nome_atendente',
+            className: 'text-center',
+            render: data => data || '--'
+        },
     ];
 }
 
