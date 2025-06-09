@@ -77,7 +77,7 @@ else
         sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
         set rsquery = conn.execute(sqlstmt)
     end if
-    sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', boletim='" & boletim & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
+    sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
     set rsquery = conn.execute(sqlstmt)
 
 	msg = "Dados alterado com sucesso!"
