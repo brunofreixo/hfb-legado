@@ -31,6 +31,8 @@
 	senhanova = request.form("senhanova")
 	isAdmFormValue = request.form("adm")
 	codigo_perfil = request.form("codigo_perfil")
+	avatar= request.form("avatar")
+
 
 	cpf = Replace(cpf, ".", "")
 	cpf = Replace(cpf, "-", "")
@@ -60,26 +62,31 @@
 		senhanova = replace(senhanova,"insert","")
 		senhanova = replace(senhanova,"update","")
 		senhanova = replace(senhanova,"delete","")
+	
+	if cpf = "" And codigo_perfil = "" then
 
-	if statu <> "" then
-
-		sqlstmt = "UPDATE usuarios SET status= '" & statu & "' "
+	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & md5(senha) &"'"
 
 	Else
-		if erro <> "sim" then
+		if statu <> "" then
+			sqlstmt = "UPDATE usuarios SET status= '" & statu & "' "
 
-			if codigo_especializacao = "" or registro_conselho = "" Then
+		Else
+			if erro <> "sim" then
 
-				sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
-			else
+				if codigo_especializacao = "" or registro_conselho = "" Then
 
-				sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
-			End if
+					sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+				else
 
-			if senha <> ""  then
-				sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
+					sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+				End if
+
+				if senha <> ""  then
+					sqlstmt = sqlstmt & ", senha = '" & md5(senha) & "'"
+				end if
+				
 			end if
-			
 		end if
 	end if
 	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
