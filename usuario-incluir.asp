@@ -91,7 +91,7 @@
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="cpf">CPF</label>
-                      <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" name="cpf" oninput="formatarCPF(this)" required/>
+                      <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" onblur="verificarCPFUSU()" name="cpf" required/>
                     </div>
                   </div>               
                   <div class="col-md-2">
@@ -202,6 +202,8 @@
 <!-- InputMask -->
 <script src="plugins/moment/moment.min.js"></script>
 <script src="plugins/inputmask/jquery.inputmask.min.js"></script>
+<script src="dist/js/paciente/form.js"></script>
+
 <!-- date-range-picker -->
 <script src="plugins/daterangepicker/daterangepicker.js"></script>
 <!-- bootstrap color picker -->

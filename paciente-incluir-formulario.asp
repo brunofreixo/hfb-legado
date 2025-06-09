@@ -1,4 +1,4 @@
-<form name="form" method="post" class="form-responsive">
+<form name="form" method="post" class="form-responsive" >
     <style>
         /* Estilos responsivos para o formulário */
         .form-responsive {
