@@ -356,11 +356,17 @@ const TabelasManager = {
         TabelasManager.tabelas[codigoFila] = $(tabelaId).DataTable({
             serverSide: true,
             processing: true,
+            searchDelay: 500,
+            search: {
+                smart: true, // Busca inteligente
+                regex: false // Não usar regex por padrão
+            },
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
                 dataSrc: TabelasManager.processarDados,
                 data: function(dados) {
                     dados.cod_usuario_atendente = cod_usuario_cadastro;
+                    return dados;
                 },
                 error: () => {
                     console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
@@ -368,12 +374,12 @@ const TabelasManager = {
                         .append('<div class="alert alert-danger">Erro ao carregar dados</div>');
                 }
             },
-            // order: [
-            //     [2, 'asc'],
-            //     [3, 'asc'], 
-            //     [6, 'desc'], 
-            //     [5, 'desc'], 
-            // ],
+            order: [
+                [2, 'asc'],  // Ordena pela coluna de Data (índice 2)
+                [3, 'asc'],  // Ordena pela coluna de Hora (índice 3)
+                [6, 'desc'], // Ordena pela coluna de Tempo de Espera (índice 6)
+                [5, 'desc']  // Ordena pela coluna de Idade (índice 5)
+            ],
             columns: TabelasManager.definirColunas(),
             responsive: true,
             language: {
