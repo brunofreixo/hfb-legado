@@ -522,45 +522,38 @@ tipo = request.form("tipo")
 									</div>
 								</div>
 							</form>
-
+							<form name="cid" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
+								<div class="row">
+									<div class="col-md-6">
+										<label>CID</label>
+										<select name="cid" class="select2" style="width:100%;" required>
+											<option option value="0"></option>
+											<%
+											sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+											set rsqueryL = conn.execute(sqlstmtL)
+											
+											while not rsqueryL.eof
+											%>
+												<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+											<%
+											rsqueryL.movenext
+											wend
+											%>
+										</select>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-6" align="center">
+										<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
+									</div>
+								</div>
+								<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+							</form>
 						</div>
 						<!-- /.row -->
 
-						<div><h5><b>CID</b></h5></div>
-						<div class="callout callout-success">
-							<div class="row" id="unidade">
-								<div class="col-md-12">
-									<form name="cid" method="post">
-										<input type="hidden" name="codigo" value="<%response.write codigo%>">
-										<div class="row">
-											<div class="col-md-6">
-												<label>CID</label>
-												<select name="cid" class="select2" style="width:100%;" required>
-													<option option value="0"></option>
-													<%
-													sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-													set rsqueryL = conn.execute(sqlstmtL)
-													
-													while not rsqueryL.eof
-													%>
-														<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
-												</select>
-											</div>
-										</div>
-										<div class="row">
-											<div class="col-md-6" align="center">
-												<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
-											</div>
-										</div>
-										<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-									</form>
-								</div>
-							</div>
-						</div>
+
 
 						<div><h5><b>Destino</b></h5></div>
 						<div class="callout callout-success">
@@ -616,7 +609,8 @@ tipo = request.form("tipo")
 											<div class="col-md-4" align="center">
 												<br>
 												<div style ="margin:10px; top:5px;" align="center">
-													<button type="submit" class="btn btn-info" onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="submit" class="btn btn-info " onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
+
 												</div>
 											</div>
 
@@ -726,10 +720,17 @@ tipo = request.form("tipo")
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_parecer" value="<%response.write wHoraAtual%>" required/>
 												</div>
 											</div>
-											<div class="col-md-4" align="center">
-												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaParecer();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
-											</div>
+											<%if local = "" or local = "NULL" then%>
+												<div class="col-md-4" align="center">
+													<br>
+													<button type="button" class="btn btn-info toastsDefaultWarning"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%Else%>
+												<div class="col-md-4" align="center">
+													<br>
+													<button type="submit" class="btn btn-info" onclick="adicionaParecer();"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%End if%>
 										</div>
 									</form>
 								</div>
@@ -843,11 +844,18 @@ tipo = request.form("tipo")
 													wend
 													%>
 												</select>
-											</div>
-											<div class="col-md-2">
-												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
-											</div>
+											</div> 
+											<%if local = "" or local = "NULL" then%>
+												<div class="col-md-2">
+													<br>
+													<button type="button" class="btn btn-info toastsDefaultWarning" style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%Else%>
+												<div class="col-md-2">
+													<br>
+													<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+												</div>
+											<%End if%>
 										</div>
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
@@ -1072,6 +1080,16 @@ function toggleLinhaSelecionada(checkbox) {
 		linha.classList.remove("tr-selecionada");
 	}
 }
+
+    $('.toastsDefaultWarning').click(function() {
+      $(document).Toasts('create', {
+        class: 'bg-warning',
+        title: 'Destino',
+		autohide: true,
+        delay: 10000,
+        body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
+      })
+    });
 </script>
 
 
