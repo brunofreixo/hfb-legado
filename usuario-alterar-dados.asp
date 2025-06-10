@@ -111,7 +111,7 @@ end if
                             <label>Avatar</label>
                             <div class="col-md-4" >
                                 <%for x = 1 to 5%>
-                                    <img src="dist/img/avatar<%response.write x%>.png" style="width: 80px; height: 80px;"><input type="radio" name="avatar" value="<%response.write x%>">
+                                  <img src="dist/img/avatar<%response.write x%>.png" style="width: 80px; height: 80px;"><input type="radio" name="avatar" value="<%response.write x%>" <%if rsquery("avatar") = x then response.write "checked" end if%>>
                                 <%next%>
                             </div>
                             <label>Email</label>
