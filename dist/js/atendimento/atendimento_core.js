@@ -165,6 +165,10 @@ const Utils = {
         }
         
         return nomeFormatado;
+    },
+
+    escapeHtmlAttr: (str) => {
+        return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 };
 
@@ -389,7 +393,10 @@ const TabelasManager = {
                 url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json'
             },
             createdRow: (row, data) => {
+                const data_atual = Utils.formatarData();
                 $(row).attr({
+                    'data-data-boletim': data.data_boletim || data_atual.data,
+                    'data-hora-boletim': data.hora_boletim || data_atual.horaMinutos,
                     'data-cod-atendimento': data.cod_atendimento || '',
                     'data-cod-prontuario': data.paciente_prontuario  || '',
                     'data-cod-paciente': data.cod_paciente || '',
@@ -476,34 +483,18 @@ const TabelasManager = {
             render: function(data, type, row, meta) {
                 if (type === 'display' || type === undefined) 
                 {
-                    function formatarDataHora() {
-                        const now = new Date();
-                        const pad = n => String(n).padStart(2, '0');
-
-                        return {
-                            data: `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`,
-                            hora: `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`
-                        };
-                    }
-
-                    function escapeHtmlAttr(str) {
-                        return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-                    }
-
-                     const { data: dataEntradaFormatada, hora: horaEntradaFormatada } = formatarDataHora();
-
                     const codAtendimento   = row.cod_atendimento || '';
                     const codFila          = row.cod_fila_atual || '';
-                    const nomeDaFila       = escapeHtmlAttr(row.nome_da_fila);
-                    const prontuario       = escapeHtmlAttr(row.paciente_prontuario);
-                    const classificacao    = escapeHtmlAttr(row.classificacao);
-                    const nomePaciente     = escapeHtmlAttr(row.nome_paciente);
-                    const status           = escapeHtmlAttr(row.status_na_fila);
+                    const nomeDaFila       = Utils.escapeHtmlAttr(row.nome_da_fila);
+                    const prontuario       = Utils.escapeHtmlAttr(row.paciente_prontuario);
+                    const classificacao    = Utils.escapeHtmlAttr(row.classificacao);
+                    const nomePaciente     = Utils.escapeHtmlAttr(row.nome_paciente);
+                    const status           = Utils.escapeHtmlAttr(row.status_na_fila);
                     const codPaciente      = row.cod_paciente || 'null';
                     const codMovimentacao  = row.codigo_da_movimentacao || 'null';
-                    const dataNascimento   = escapeHtmlAttr(row.data_nascimento);
-                    const dataEntrada      = row.data || dataEntradaFormatada;
-                    const horaEntrada      = row.hora || horaEntradaFormatada;
+                    const dataNascimento   = Utils.escapeHtmlAttr(row.data_nascimento);
+                    const dataBoletim      = row.data_boletim || Utils.formatarData().data ;
+                    const horaBoletim      = row.hora_boletim || Utils.formatarData().horaMinutos;
 
                     const chamarButton = `
                         <button data-action="chamar" class="btn btn-sm btn-outline-warning mx-1 btn-acao"
@@ -551,8 +542,8 @@ const TabelasManager = {
                         <button data-action="imprimirPulseira" class="btn btn-sm btn-outline-info mx-1 btn-acao"
                             data-nome-paciente="${nomePaciente}"
                             data-prontuario="${prontuario}"
-                            data-data-entrada="${dataEntrada}"
-                            data-hora-entrada="${horaEntrada}"
+                            data-data-boletim="${dataBoletim}"
+                            data-hora-boletim="${horaBoletim}"
                             data-data-nascimento="${dataNascimento}"
                             data-local="${nomeDaFila}"
                             title="Imprimir Pulseira">
@@ -848,22 +839,22 @@ const AtendimentoManager = {
     imprimirPulseiraAtendimento: async (
         nome_paciente, 
         prontuario,
-        dataEntrada,
-        horaEntrada,
+        dataBoletim,
+        horaBoletim,
         dataNascimento,
         nomeDaFila
     ) => 
     {
         try{
-			if (!nome_paciente || !prontuario || !dataEntrada || !horaEntrada || !dataNascimento || !nomeDaFila) {
+			if (!nome_paciente || !prontuario || !dataBoletim || !horaBoletim || !dataNascimento || !nomeDaFila) {
 				throw new Error('Dados de impressão incompletos');
 			}
 
             let dados_do_paciente = {
                 nome_do_paciente: nome_paciente,
-				numero_do_prontuario: prontuario,
-				data_entrada: dataEntrada,
-				hora_entrada: horaEntrada,
+				numero_do_prontuario: "" + prontuario + "",
+				data_entrada: dataBoletim,
+				hora_entrada: horaBoletim,
 				data_nascimento: dataNascimento,
 				local: nomeDaFila, // se não existir, usa padrão
             }
@@ -1160,8 +1151,8 @@ function OnImprimirPulseira (btn, e) {
     AtendimentoManager.imprimirPulseiraAtendimento(
         btn.data('nome-paciente'),
         btn.data('prontuario'),
-        btn.data('data-entrada'),
-        btn.data('hora-entrada'),
+        btn.data('data-boletim'),
+        btn.data('hora-boletim'),
         btn.data('data-nascimento'),
         btn.data('local'),
     );
