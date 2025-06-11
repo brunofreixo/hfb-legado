@@ -260,7 +260,28 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario FROM pacientes P left join movimentacoes M on P.boletim = M.boletim"
+										sqlstmt = "SELECT " &_
+											"P.codigo, " &_
+											"P.cpf, " &_
+											"P.telefone, " &_
+											"P.nome_mae, " &_
+											"P.responsavel, " &_
+											"P.cns, " &_
+											"P.nome, " &_
+											"P.nome_social, " &_
+											"P.data_nasc, " &_
+											"P.data_cadastro, " &_
+											"P.hora_cadastro, " &_
+											"M.boletim, " &_
+											"M.codigo as codmov, " &_
+											"P.boletim as boletimcad, " &_
+											"P.prontuario, " &_
+											"mb.data as data_boletim, " &_
+											"mb.hora as hora_boletim " &_
+											"FROM pacientes P " &_
+											"LEFT JOIN movimentacoes M ON P.boletim = M.boletim " &_
+											"LEFT JOIN movimentacao_boletim mb ON p.boletim = mb.boletim"
+
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 
 										if classific = "cc" then 
@@ -277,7 +298,6 @@ end if
 										end if
 										'response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
-										
 											
 										while not rsquery.eof
 											cpf = rsquery("cpf")
@@ -289,7 +309,7 @@ end if
 												end if
 											end if
 										%>
-											<tr>
+											<tr data-data-boletim="<%= rsquery("data_boletim") %>" data-hora-boletim="<%= rsquery("hora_boletim") %>" >
 												<td data-column="data_cadastro"><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
 												<td data-column="hora_cadastro"><%response.write rsquery("hora_cadastro")%></td>
 												<td data-column="nome"><%
@@ -411,15 +431,16 @@ end if
 			e.preventDefault();
 
 			const tr = this.closest('tr');
+			const attr = $(tr).data();
 			const pacienteData = getRowData(tr); // coleta os dados da linha
 
 			// Mapeia os campos esperados pela API
 			const dados_do_paciente = {
 				nome_do_paciente: pacienteData.nome,
 				numero_do_prontuario: pacienteData.prontuario.includes("/") ? pacienteData.prontuario.split("/")[0].trim() : pacienteData.prontuario.trim(),
-				data_entrada: pacienteData.data_cadastro,
 				data_nascimento: pacienteData.data_nascimento,
-				local: pacienteData.local || "Emergência", // se não existir, usa padrão
+				local: pacienteData.local || "Emergencia", // se não existir, usa padrão
+				data_entrada: pacienteData.data_cadastro,
 				hora_entrada: pacienteData.hora_cadastro
 			};
 

@@ -1019,6 +1019,8 @@ const PacienteManager = {
             const form = document.forms.form;
             const formData = new FormData(form);
             
+            const data_atual = Utils.formatarData();
+
             const pacienteData = {
                 nome: formData.get('nome'),
                 data_nasc: formData.get('data_nasc'),
@@ -1035,9 +1037,12 @@ const PacienteManager = {
                 uf: formData.get('uf'),
                 cep: formData.get('cep')?.replace(/\D/g, ''),
                 prontuario: formData.get('prontuario'),
-                boletim: formData.get('pacienteBoletim'),
+                boletim: formData.get('boletim'),
                 nome_social: formData.get('nomesocial'),
                 responsavel_telefone: formData.get('telefone'),
+                data_cadastro: data_atual.data,
+                hora_cadastro: data_atual.horaMinutos,
+                cod_usuario_cadastro: cod_usuario_cadastro,
                 caracteristica: document.getElementById('semIdentificacao').checked ? 
                             'Sem identificação' : 
                             (document.getElementById('foraDeClinica').checked ? 'Fora de clínica' : '')
