@@ -19,7 +19,7 @@
 	pega_data()
     
 	responsavel_telefone = request.form("responsavel_telefone")
-	nome = trim(request.form("nome")
+	nome = trim(request.form("nome"))
 	nomesocial = request.form("nomesocial")
 	nomesocial = trim(request.form("nomesocial")
 	cpf = request.form("cpf")
