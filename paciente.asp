@@ -293,7 +293,7 @@ end if
 												<td data-column="data_cadastro"><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
 												<td data-column="hora_cadastro"><%response.write rsquery("hora_cadastro")%></td>
 												<td data-column="nome"><%
-													if isEmpty(rsquery("nome_social")) OR rsquery("nome_social") = "" then 
+													if isnull(rsquery("nome_social")) OR rsquery("nome_social") = "" then 
 														response.write rsquery("nome")
 													Else
 														response.write rsquery("nome_social") & " (" & rsquery("nome") & ")" 
