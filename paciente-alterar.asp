@@ -57,18 +57,18 @@
 
 <script language="JavaScript">
 
-function lancarPaciente() 
+function alteraPaciente() 
 {
 	if(confirm('Deseja finalizar essa operação?'))
-		document.form.action = "paciente-alterar-alterado.asp";
+		document.paciente.action = "paciente-alterar-alterado.asp";
 	else
 		return false;
 }
 
-function lancarboletim() 
+function lancarBoletim() 
 {
 	if(confirm('Deseja finalizar essa operação?'))
-		document.dede.action = "paciente-alterar-alterado.asp";
+		document.boletim.action = "paciente-alterar-alterado.asp";
 	else
 		return false;
 }
@@ -113,8 +113,8 @@ function lancarboletim()
 				</div>
 				<div class="card-body">
 
-					<form name="dede" method="post">
-						<input type="hidden" name="teste" value="sim">
+					<form name="boletim" method="post">
+						<input type="hidden" name="novoboletim" value="sim">
 						<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
 
 						<div class="row">
@@ -122,7 +122,7 @@ function lancarboletim()
 								<input type="text" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
 							</div>
 							<div class="col-md-6">
-								<button type="submit" onclick="lancarboletim();" class="btn btn-info">Inserir novo boletim</button>
+								<button type="submit" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
 							</div>
 						</div>
 					</form>
@@ -178,7 +178,7 @@ function lancarboletim()
 				
 				<!-- /.card-header -->
 				<div class="card-body">
-					<form name="form" method="post">
+					<form name="paciente" method="post">
 						<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
 						<div class="col-md-12 colum">
 							<div class="row">
@@ -319,7 +319,7 @@ function lancarboletim()
 							<div class="row">
 								<div class="col-md-12" style="margin-top:35px;">
 									<div class="modal-footer">
-										<button onclick="lancarPaciente();" class="btn btn-info">Alterar</button>
+										<button onclick="alteraPaciente();" class="btn btn-info">Alterar</button>
 									</div>
 								</div>
 							</div>
@@ -353,10 +353,22 @@ function lancarboletim()
 						  while not rsquery.eof
 						  %>
 						  <tr>
-							<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
-							<td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
-							<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
-							<td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
+							<%if not isnull(rsquery("codigo")) then%>
+								<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
+							<%else%>
+								<td><b><%response.write rsquery("boletim")%></a></b></td>
+							<%end if%>
+								<td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
+							<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
+								<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
+							<%else%>
+								<td style="color:red;">Sem classificação</td>
+							<%end if%>
+							<%if not isnull(rsquery("data_saida")) or rsquery("data_saida") = "" then%>
+								<td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
+							<%else%>
+								<td style="color:red;">Sem desfecho</td>
+							<%end if%>	
 						  </tr>
 						  <%
 							  ultimaDataSaida = rsquery("data_saida")

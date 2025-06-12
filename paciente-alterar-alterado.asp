@@ -35,7 +35,7 @@ cep = request.form("cep")
 prontuario = request.form("prontuario")
 boletim = request.form("boletim")
 caracteristica = request.form("caracteristica")
-teste = request.form("teste")
+novoboletim = request.form("novoboletim")
 
 
 cpf = Replace(cpf, ".", "")
@@ -52,7 +52,7 @@ Else
     cns_sql = "'" & cns & "'"
 End If
 
-if teste = "sim" then
+if novoboletim = "sim" then
 
 	sqlstmt = "select boletim from movimentacao_boletim where boletim=" & boletim
 	set rsquery = conn.execute(sqlstmt)
@@ -67,7 +67,7 @@ if teste = "sim" then
 		msg = "Boletim inserido com sucesso!"
 		link = "paciente-alterar.asp?pid=" & codigo
 	Else
-		msg = "Número de boletim já está cadastrado!"
+		msg = "Número do boletim já está cadastrado no sistema!"
 		link = "paciente-alterar.asp?pid=" & codigo
 	end if
 else
@@ -77,11 +77,12 @@ else
         sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
         set rsquery = conn.execute(sqlstmt)
     end if
-    sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "', data_cadastro='" & wDataAtual & "', hora_cadastro='" & wHoraAtual & "', cod_usuario_cadastro=" & session("codigo") & " WHERE codigo=" & codigo
+    sqlstmt = sqlstmt & " nome='" & nome & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "' WHERE codigo=" & codigo
     set rsquery = conn.execute(sqlstmt)
 
 	msg = "Dados alterado com sucesso!"
 	link = "paciente-alterar.asp?pid=" & codigo
+
 End if
 
 
