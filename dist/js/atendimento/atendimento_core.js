@@ -488,7 +488,7 @@ const TabelasManager = {
                     const nomeDaFila       = Utils.escapeHtmlAttr(row.nome_da_fila);
                     const prontuario       = Utils.escapeHtmlAttr(row.paciente_prontuario);
                     const classificacao    = Utils.escapeHtmlAttr(row.classificacao);
-                    const nomePaciente     = Utils.escapeHtmlAttr(row.nome_paciente);
+                    const nomePaciente     = Utils.escapeHtmlAttr(row.nome_social ? row.nome_social : row.nome_paciente );
                     const status           = Utils.escapeHtmlAttr(row.status_na_fila);
                     const codPaciente      = row.cod_paciente || 'null';
                     const codMovimentacao  = row.codigo_da_movimentacao || 'null';
@@ -896,9 +896,15 @@ const AtendimentoManager = {
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
             body: new URLSearchParams(dadosFiltrados)
         });
+
+        const responseData = await response.json();
         
-        if (!response.ok) throw new Error('Erro ao atualizar atendimento');
-        return response.json();
+        if (!response.ok) {
+            const error = new Error(responseData.message || 'O servidor retornou um erro desconhecido.');
+            error.response = responseData;
+            throw error;
+        }
+        return responseData;
     },
     
     prosseguirAtendimento: async dados => {
@@ -999,9 +1005,19 @@ const PacienteManager = {
             showPopup({ icon: "success", title: "", text: "Paciente vinculado com sucesso!" });
             $('#atribuirPacienteModal').modal('hide');
             TabelasManager.atualizarTabelas();
-        } catch (error) {
-            console.error('Erro ao vincular paciente:', error);
-            showPopup({ icon: "error", title: "", text: "Erro ao vincular paciente" });
+        } catch (error) 
+        {
+            if (error.response) 
+            {
+                console.log('Detalhes da resposta da API:', error.response.message);
+                showPopup({ icon: "error", title: "", text: error.response.message });
+            }
+            else
+            {
+                console.error('Erro ao vincular paciente existente:', error);
+                showPopup({ icon: "error", title: "", text: "Erro ao vincular paciente existente." });
+            }
+
         }
     },
     
