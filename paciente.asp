@@ -32,18 +32,6 @@
     }
   </script>
 
-	<!-- Google Font: Source Sans Pro -->
-	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
-	<!-- Font Awesome -->
-	<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-	<!-- DataTables -->
-	<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-	<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-	<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-	<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-	<!-- Theme style -->
-	<link rel="stylesheet" href="dist/css/adminlte.min.css">
-	<link rel="stylesheet" href="dist/css/hfb.css">
 	<script language="JavaScript">
 		const PyClientAgent = "<%= configData("PyClientAgent") %>";
 	</script>
@@ -85,6 +73,52 @@
 		end if
 		IdadeAnosMeses = anos & anoNome & " e " & meses & mesNome
 	End Function
+	
+	' Função para formatar o telefone
+	Function formata(telefone)
+	
+		telefone = Replace(telefone, " ", "")
+
+		' Verifica se o telefone tem o formato correto (contando os números)
+		If Len(telefone) = 11 Then
+			' Formata o telefone como (DDD) XXXXX-XXXX
+			formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
+		ElseIf Len(telefone) = 10 Then
+			' Formata o telefone como (DDD) XXXX-XXXX
+			formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
+		Else
+			' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
+			formata = telefone
+		End If
+	End Function
+
+	' Função para formatar o CPF
+	Function FormatCPF(cpf)
+		cpf = Replace(cpf, ".", "")
+		cpf = Replace(cpf, "-", "")
+		If Len(cpf) = 11 Then
+			FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
+		Else
+			FormatCPF = cpf
+		End If
+	End Function
+		
+	' Função para formatar o CNS
+	Function FormatCNS(cns)
+		If IsNull(cns) Or Trim(cns) = "" Then
+			FormatCNS = ""
+			Exit Function
+		End If
+
+		cns = Replace(cns, ". ", "")
+		cns = Replace(cns, ".", "") ' Garante que todos os pontos sejam removidos
+
+		If Len(cns) = 15 Then
+			FormatCNS = Mid(cns, 1, 4) & "." & Mid(cns, 5, 4) & "." & Mid(cns, 9, 5) & "." & Mid(cns, 14, 2)
+		Else
+			FormatCNS = cns
+		End If
+	End Function
 
 abre_conexao()
 pega_data()
@@ -102,12 +136,12 @@ if flag = "sim" then
 end if
 
 classific = request("classific")
-
- if classific = "" then
+if classific = "" then
 	 classific = "cc, sc"
 end if
+
 tipo = request.form("tipo")
- if tipo = "" then
+if tipo = "" then
 	 tipo = "adulto, pediatria"
 end if
 %>
@@ -195,54 +229,6 @@ end if
 									</div>
 								</form>
 							</div>
-							
-							<%
-								' Função para formatar o telefone
-								Function formata(telefone)
-								
-								telefone = Replace(telefone, " ", "")
-
-									' Verifica se o telefone tem o formato correto (contando os números)
-									If Len(telefone) = 11 Then
-										' Formata o telefone como (DDD) XXXXX-XXXX
-										formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 5) & "-" & Mid(telefone, 8, 4)
-									ElseIf Len(telefone) = 10 Then
-										' Formata o telefone como (DDD) XXXX-XXXX
-										formata = "(" & Mid(telefone, 1, 2) & ") " & Mid(telefone, 3, 4) & "-" & Mid(telefone, 7, 4)
-									Else
-										' Caso o número de telefone não tenha o formato esperado, retorna o telefone sem formatação
-										formata = telefone
-									End If
-								End Function
-
-								' Função para formatar o CPF
-								Function FormatCPF(cpf)
-									cpf = Replace(cpf, ".", "")
-									cpf = Replace(cpf, "-", "")
-									If Len(cpf) = 11 Then
-										FormatCPF = Mid(cpf, 1, 3) & "." & Mid(cpf, 4, 3) & "." & Mid(cpf, 7, 3) & "-" & Mid(cpf, 10, 2)
-									Else
-										FormatCPF = cpf
-									End If
-								End Function
-								
-								' Função para formatar o CNS
-								Function FormatCNS(cns)
-	                            If IsNull(cns) Or Trim(cns) = "" Then
-	                    	    FormatCNS = ""
-		                        Exit Function
-	                            End If
-
-	                                cns = Replace(cns, ". ", "")
-	                                cns = Replace(cns, ".", "") ' Garante que todos os pontos sejam removidos
-
-	                            If Len(cns) = 15 Then
-		                               FormatCNS = Mid(cns, 1, 4) & "." & Mid(cns, 5, 4) & "." & Mid(cns, 9, 5) & "." & Mid(cns, 14, 2)
-	                            Else
-		                                 FormatCNS = cns
-	                                 End If
-                                End Function
-								%>
 
 							<div class="card-body">
 								<table id="example1" class="table table-bordered table-striped">
@@ -336,7 +322,7 @@ end if
 										<%
 										rsquery.movenext
 										Response.Flush
-										Response.clear
+
 										wend
 										%>
 									</tbody>
