@@ -43,6 +43,8 @@
             configFile = "environment_homologation.xml"
         ElseIf environment = "production" Then
             configFile = "environment_production.xml"
+        ElseIf environment = "local" Then
+            configFile = "environment_local.xml"
         Else
             LoadEnvironmentConfig = ""  ' Retorna uma string vazia caso o ambiente não seja válido
             Exit Function
