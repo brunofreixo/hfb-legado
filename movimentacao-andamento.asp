@@ -28,7 +28,6 @@
 
 
   <script language="JavaScript">
-
 	function exibeLeito(codigo)
 	{
 		document.unidades.action = "movimentacao-andamento.asp?pid="+codigo+"#evolucao";
@@ -36,16 +35,18 @@
 	}
     function salvaCID()
     {
-		document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+		preencherHiddenFields()
 		document.cid.action = "movimentacao-andamento-cid.asp";
 		document.cid.submit();
     }
     function salvaUnidade()
     {
-	if(confirm('Deseja inserir o Destino? Essa operação é irreversível.'))
-		document.unidades.action = "movimentacao-andamento-unidade.asp";
-	  else
-		return false;
+		preencherHiddenFields()
+		if(confirm('Deseja inserir o Destino? Essa operação é irreversível.')){
+			document.unidades.action = "movimentacao-andamento-unidade.asp";
+		}
+		else
+			return false;
     }
 	function adicionaEvolucao()
 	{
@@ -73,6 +74,23 @@
       else
         return false;
     }
+
+	function preencherHiddenFields(){
+		const fromAtendimento = localStorage.getItem('fromAtendimento');
+    	const atendimentoSelecionado = localStorage.getItem('AtendimentoSelecionado');
+    	const codigoPaciente = typeof codigo_paciente !== 'undefined' ? codigo_paciente : null;
+
+		document.querySelectorAll('form').forEach(form => {
+			const fromField = form.querySelector('[name="fromAtendimento"]');
+			if (fromField) fromField.value = fromAtendimento;
+
+			const atendimentoField = form.querySelector('[name="AtendimentoSelecionado"]');
+			if (atendimentoField) atendimentoField.value = atendimentoSelecionado;
+
+			const pacienteField = form.querySelector('[name="codigo_paciente"]');
+			if (pacienteField && codigoPaciente !== null) pacienteField.value = codigoPaciente;
+		});
+	}
     </script>
 
 
@@ -80,53 +98,56 @@
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 
 <div class="wrapper">
-<%
-abre_conexao()
-pega_data()
+	<%
+		abre_conexao()
+		pega_data()
 
-codigo = request("pid")
+		codigo = request("pid")
 
-sqlstmt = "SELECT M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
-sqlstmt = sqlstmt & " FROM movimentacoes M "
-sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
-sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
-' response.write sqlstmt & "<br>"
-set rsquery = conn.execute(sqlstmt)
+		sqlstmt = "SELECT M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+		sqlstmt = sqlstmt & " FROM movimentacoes M "
+		sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
+		sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
+		' response.write sqlstmt & "<br>"
+		set rsquery = conn.execute(sqlstmt)
 
-if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then
-	response.redirect "movimentacao-ver.asp?pid=" & codigo
-end if
+		if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then
+			response.redirect "movimentacao-ver.asp?pid=" & codigo
+		end if
 
-if isnull(rsquery("cod_unidade_entrada")) or rsquery("cod_unidade_entrada") = "" or request.form("unidade") <> "" then
-	unidade = request.form("unidade")
-	if unidade = "" then
-		unidade = 0
-	end if
-else
-	unidade = rsquery("cod_unidade_entrada")
-end if
-if isnull(rsquery("cod_leito_entrada")) or rsquery("cod_leito_entrada") = "" or request.form("leito") <> "" then
-	leito = request.form("leito")
-	if leito = "" then
-		leito = 0
-	end if
-else
-	leito = rsquery("cod_leito_entrada")
-end if
-if isnull(rsquery("cod_cid_entrada")) or rsquery("cod_cid_entrada") = "" or request.form("cid") <> "" then
-	cid = request.form("cid")
-	if cid = "" then
-		cid = 0
-	end if
-else
-	cid = rsquery("cod_cid_entrada")
-end if
+		if isnull(rsquery("cod_unidade_entrada")) or rsquery("cod_unidade_entrada") = "" or request.form("unidade") <> "" then
+			unidade = request.form("unidade")
+			if unidade = "" then
+				unidade = 0
+			end if
+		else
+			unidade = rsquery("cod_unidade_entrada")
+		end if
+		if isnull(rsquery("cod_leito_entrada")) or rsquery("cod_leito_entrada") = "" or request.form("leito") <> "" then
+			leito = request.form("leito")
+			if leito = "" then
+				leito = 0
+			end if
+		else
+			leito = rsquery("cod_leito_entrada")
+		end if
+		if isnull(rsquery("cod_cid_entrada")) or rsquery("cod_cid_entrada") = "" or request.form("cid") <> "" then
+			cid = request.form("cid")
+			if cid = "" then
+				cid = 0
+			end if
+		else
+			cid = rsquery("cod_cid_entrada")
+		end if
 
-tipo = request.form("tipo")
-%>
+		tipo = request.form("tipo")
+	%>
+	<script>
+		const codigo_paciente = <%= rsquery("codpaciente") %>
+	</script>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
 
@@ -549,6 +570,8 @@ tipo = request.form("tipo")
 									</div>
 								</div>
 								<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+								<input type="hidden" id="codigo_paciente" name="codigo_paciente">
+								<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 							</form>
 						</div>
 						<!-- /.row -->
@@ -610,11 +633,12 @@ tipo = request.form("tipo")
 												<br>
 												<div style ="margin:10px; top:5px;" align="center">
 													<button type="submit" class="btn btn-info " onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
-
 												</div>
 											</div>
-
 										</div>
+										<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
+										<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 									</form> <!-- FIM FORM CADASTRO UNIDADES -->
 								</div> 
 								

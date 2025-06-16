@@ -423,7 +423,7 @@ const TabelasManager = {
         return json.data.map(item => ({
             ...item,
             // cod_atendimento: `${item.cod_atendimento.split("-")[1]}-${item.cod_atendimento.split("-")[2]}`,
-            nome_paciente: item.nome_paciente || '',
+            nome_paciente: (item.nome_social ? item.nome_social + "("+ item.nome_paciente +")" : item.nome_paciente) || '',
             data_nascimento: item.data_nascimento || null,
             prontuario:item.prontuario || '', 
             classificacao: item.classificacao || ""
@@ -637,7 +637,7 @@ const AtendimentoManager = {
             await AtendimentoManager.registrarAtendimento(dadosAtualizacao)
             .then(() => {
                 websocketClient.send("chamarPaciente", { titulo_chamada, codigo_fila_chamada, nomeDaFila, classificacao });
-            } );
+            });
             
             showPopup({ icon: "success", title: "", text: 'Paciente chamado com sucesso!'});
             TabelasManager.atualizarTabelas();
@@ -1025,7 +1025,7 @@ const PacienteManager = {
         try {
             const form = document.forms.form;
             const formData = new FormData(form);
-            
+
             const data_atual = Utils.formatarData();
 
             const pacienteData = {
@@ -1050,31 +1050,38 @@ const PacienteManager = {
                 data_cadastro: data_atual.data,
                 hora_cadastro: data_atual.horaMinutos,
                 cod_usuario_cadastro: cod_usuario_cadastro,
-                caracteristica: document.getElementById('semIdentificacao').checked ? 
-                            'Sem identificação' : 
-                            (document.getElementById('foraDeClinica').checked ? 'Fora de clínica' : '')
+                caracteristica: document.getElementById('semIdentificacao').checked
+                    ? 'Sem identificação'
+                    : (document.getElementById('foraDeClinica').checked ? 'Fora de clínica' : '')
             };
-            
-            // Filtra valores vazios
+
+            // Remove campos nulos ou vazios
             const dadosFiltrados = Object.fromEntries(
                 Object.entries(pacienteData).filter(([_, value]) => value != null && value !== '')
             );
-            
+
             const response = await fetch(ApiEndpoints.pacientes.create, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(dadosFiltrados)
             });
-            
+
             if (!response.ok) {
-                const errorData = await response.json();
+                const errorData = await response.json().catch(() => ({}));
                 throw new Error(errorData.message || 'Erro ao cadastrar paciente');
             }
-            
-            const { data } = await response.json();
-            
-            // Vincula o novo paciente ao atendimento
-            await PacienteManager.vincularPacienteExistente(pacienteData.boletim, data.cod_paciente);
+
+            const text = await response.text();
+            if (text) {
+                const data = JSON.parse(text);
+
+                if (data && data.data.cod_paciente) {
+                    await PacienteManager.vincularPacienteExistente(
+                        pacienteData.boletim,
+                        data.data.cod_paciente
+                    );
+                }
+            }
         } catch (error) {
             console.error('Erro ao cadastrar paciente:', error);
             showPopup({ icon: "error", title: "", text: error.message || 'Erro ao cadastrar paciente' });

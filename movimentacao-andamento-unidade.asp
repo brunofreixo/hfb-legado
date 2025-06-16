@@ -15,19 +15,40 @@
 <body>
 <div class="wrapper">
 <%
+	cod_usuario_atendente = session("codigo")
+
 	abre_conexao()
 	pega_data()
 
+	requestFromAtendimento = (LCase(request.form("fromAtendimento")) = "true")
+	requestAtendimentoSelecionado = (UCase(request.form("AtendimentoSelecionado")))
+	paciente = request.form("codigo_paciente")
 
-		codigo = request.form("codigo")
-		unidade = request.form("unidade")
-		leito = request.form("leito")
+	codigo = request.form("codigo")
+	unidade = request.form("unidade")
+	leito = request.form("leito")
 
-		sqlstmt = "INSERT INTO movimentacao_unidades (cod_movimentacao, cod_unidade, cod_leito, data, hora, cod_usuario) VALUES (" & codigo & ", " & unidade & ", " & leito & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ")"
-		'response.write sqlstmt & "<br>"
-		set rsquery = conn.execute(sqlstmt)
-		
+	sqlstmt = "INSERT INTO movimentacao_unidades (cod_movimentacao, cod_unidade, cod_leito, data, hora, cod_usuario)" & _
+	"VALUES (" & codigo & ", " & unidade & ", " & leito & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & cod_usuario_atendente & ")"
+	'response.write sqlstmt & "<br>"
+	set rsquery = conn.execute(sqlstmt)
+
+	' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
+	sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
+	"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtual & "', 3, 3, " & cod_usuario_atendente & ")"
+	
+	response.write requestFromAtendimento & "<br>"
+	response.write requestAtendimentoSelecionado & "<br>"
+	response.write paciente & "<br>"
+	response.write sqlstmt & "<br>"
+
+	set rsquery = conn.execute(sqlstmt)
+
+	' If requestFromAtendimento = False then
 		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#sn"
+	' Else
+	' 	response.redirect "atendimento.asp"
+	' End If
 
 	fecha_conexao()
 %>

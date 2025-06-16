@@ -31,7 +31,7 @@ function gerarCPF() {
 
   function preencherFormularioPacienteIncluir() {
     document.querySelector('[name="prontuario"]').value = rand(99999999);
-    document.querySelector('[name="boletim"]').value = rand(99999999);
+    document.querySelector('[name="boletim"]').value = rand(9999999);
     document.querySelector('[name="nome"]').value = gerarNomeAleatorio();
     document.querySelector('[name="nomesocial"]').value = gerarNomeAleatorio();
     document.querySelector('[name="data_nasc"]').value = gerarDataNascimento();

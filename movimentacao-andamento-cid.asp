@@ -30,11 +30,11 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		If requestFromAtendimento = False then
-			response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
-		Else
-			response.redirect "atendimento.asp"
-		End If
+		' If requestFromAtendimento = False then
+		 	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
+		' Else
+		' 	response.redirect "atendimento.asp"
+		' End If
 
 	fecha_conexao()
 %>
