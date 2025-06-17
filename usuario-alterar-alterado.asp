@@ -63,7 +63,7 @@
 		senhanova = replace(senhanova,"update","")
 		senhanova = replace(senhanova,"delete","")
 	
-	if cpf = "" And codigo_perfil = "" then
+	if cpf = "" And codigo_perfil = "" And statu = "" then
 
 	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & md5(senha) &"'"
 
