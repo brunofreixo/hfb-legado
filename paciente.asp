@@ -234,7 +234,7 @@ end if
 								<table id="example1" class="table table-bordered table-striped">
 									<thead>
 										<tr>
-											<th>Data</th>
+											<th>cad. ultimo boletim</th>
 											<th>Hora</th>
 											<th>Nome</th>
 											<th>CPF</th>
@@ -246,30 +246,14 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT " &_
-											"P.codigo, " &_
-											"P.cpf, " &_
-											"P.telefone, " &_
-											"P.nome_mae, " &_
-											"P.responsavel, " &_
-											"P.cns, " &_
-											"P.nome, " &_
-											"P.nome_social, " &_
-											"P.data_nasc, " &_
-											"P.data_cadastro, " &_
-											"P.hora_cadastro, " &_
-											"M.boletim, " &_
-											"M.codigo as codmov, " &_
-											"P.boletim as boletimcad, " &_
-											"P.prontuario, " &_
-											"mb.data as data_boletim, " &_
-											"mb.hora as hora_boletim " &_
-											"FROM pacientes P " &_
+										sqlstmt = "SELECT P.codigo,P.cpf,P.telefone,P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
+											"P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario, " &_
+											"mb.data as data_boletim, mb.hora as hora_boletim FROM pacientes P " &_
 											"LEFT JOIN movimentacoes M ON P.boletim = M.boletim " &_
 											"LEFT JOIN movimentacao_boletim mb ON p.boletim = mb.boletim"
 
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
-
+							
 										if classific = "cc" then 
 											sqlstmt = sqlstmt & " AND (M.boletim <> '' or not isnull(M.boletim)) "
 										end if
@@ -296,8 +280,8 @@ end if
 											end if
 										%>
 											<tr data-data-boletim="<%= rsquery("data_boletim") %>" data-hora-boletim="<%= rsquery("hora_boletim") %>" >
-												<td data-column="data_cadastro"><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-												<td data-column="hora_cadastro"><%response.write rsquery("hora_cadastro")%></td>
+												<td data-column="data_cadastro"><%response.write mid(rsquery("data_boletim"),7,4)&"-"&mid(rsquery("data_boletim"),4,2)&"-"&mid(rsquery("data_boletim"),1,2)%></td>
+												<td data-column="hora_cadastro"><%response.write rsquery("hora_boletim")%></td>
 												<td data-column="nome"><%
 													if isnull(rsquery("nome_social")) OR rsquery("nome_social") = "" then 
 														response.write rsquery("nome")
