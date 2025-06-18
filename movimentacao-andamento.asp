@@ -543,6 +543,11 @@
 									</div>
 								</div>
 							</form>
+						</div>
+						<!-- /.row -->
+
+						<div><h5><b>CID</b></h5></div>
+						<div class="callout callout-success">
 							<form name="cid" method="post">
 								<input type="hidden" name="codigo" value="<%response.write codigo%>">
 								<div class="row">
@@ -574,9 +579,6 @@
 								<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 							</form>
 						</div>
-						<!-- /.row -->
-
-
 
 						<div><h5><b>Destino</b></h5></div>
 						<div class="callout callout-success">
