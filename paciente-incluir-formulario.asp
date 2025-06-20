@@ -104,15 +104,25 @@
         </div>
         <div class="col-12 col-md-1 form-group">
             <label>Boletim</label>
-            <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="PatientForm.limite(this)">
+            <input type="number" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="PatientForm.limite(this)">
         </div>
         <div class="col-12 col-md-4 form-group">
             <label>Paciente</label>
             <input type="text" class="rcbfocus form-control" required oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome" name="nome">
         </div>
-        <div class="col-12 col-md-6 form-group">
+        <div class="col-12 col-md-2 form-group">
             <label>Nome Social</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
+        </div>
+        <div class="col-12 col-md-2 form-group">
+            <label>etnia</label>
+            <select type="text" class="rcbfocus form-control" id="etnia"  name="etnia" required > 
+                <option value="">-- Selecione --</option>
+                <option>PRETA</option>
+                <option>BRANCA</option>
+                <option>INDIGENA</option>
+                <option>AMARELA</option>
+            </select>        
         </div>
     </div>
 

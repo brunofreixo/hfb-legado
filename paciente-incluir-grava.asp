@@ -18,6 +18,7 @@
 	abre_conexao()
 	pega_data()
     
+	etnia = request.form("etnia")
 	responsavel_telefone = request.form("responsavel_telefone")
 	nome = trim(request.form("nome"))
 	nomesocial = request.form("nomesocial")
@@ -70,14 +71,14 @@
 
 			sqlstmt = "INSERT INTO pacientes (" & _
 			  "responsavel_telefone, nome, nome_social, cpf, cns, " & _
-			  "telefone, responsavel, nome_mae, data_nasc, endereco, " & _
+			  "telefone, etnia, responsavel, nome_mae, data_nasc, endereco, " & _
 			  "numero, complemento, bairro, cidade, uf, cep, " & _
 			  "prontuario, boletim, data_cadastro, hora_cadastro, " & _
 			  "cod_usuario_cadastro" & _
 			  ") VALUES (" & _
 			  "'" & responsavel_telefone & "','" & nome & "', " & _
 			  "'" & nomesocial & "','" & cpf & "', " & cns & ", " & _
-			  "'" & telefone & "', '" & responsavel & "', " & _
+			  "'" & telefone & "', '" & etnia & "','" & responsavel & "', " & _
 			  "'" & nome_mae & "', '" & data_nasc & "', " & _
 			  "'" & endereco & "', '" & numero & "', " & _
 			  "'" & complemento & "', '" & bairro & "', " & _

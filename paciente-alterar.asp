@@ -119,7 +119,7 @@ function lancarBoletim()
 
 						<div class="row">
 							<div class="col-md-3">
-								<input type="text" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
+								<input type="Number" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
 							</div>
 							<div class="col-md-6">
 								<button type="submit" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
@@ -190,9 +190,19 @@ function lancarBoletim()
 									<label>Paciente</label><br>
 									<input type="text" class="rcbfocus form-control" placeholder="Digite o nome" required name="nome"  value="<%response.write rsquery("nome")%>">
 								</div>
-								<div class="col-md-4">
+								<div class="col-md-2">
 									<label>Nome Social</label><br>
 									<input type="text" class="rcbfocus form-control" placeholder="Digite o nome social" name="nomesocial"  value="<%response.write rsquery("nome_social")%>">
+								</div>
+								<div class="col-12 col-md-2 form-group">
+									<label>Sexo</label>
+									<select type="text" class="rcbfocus form-control" id="etnia"  name="etnia" required > 
+										<option value="">-- Selecione --</option>
+										<option <% if rsquery("etnia") = "PRETA" then response.write "selected" end if %>>PRETA</option>
+										<option <% if rsquery("etnia") = "BRANCA" then response.write "selected" end if %>>BRANCA</option>
+										<option <% if rsquery("etnia") = "INDIGENA" then response.write "selected" end if %>>INDIGENA</option>
+										<option <% if rsquery("etnia") = "AMARELA" then response.write "selected" end if %>>AMARELA</option>
+									</select>        
 								</div>
 							</div>
 							<div class="row">
