@@ -8,28 +8,24 @@
         <title>HFB WEB | Paciente Alterar</title>
 
         <!-- Google Font: Source Sans Pro -->
-        <link rel="stylesheet"
-            href="plugins/fonts-googleapis/fonts.googleapis.css">
+        <link rel="stylesheet"href="plugins/fonts-googleapis/fonts.googleapis.css">
         <!-- Font Awesome -->
-        <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+        <link rel="stylesheet"href="plugins/fontawesome-free/css/all.min.css">
         <!-- Select2 -->
-        <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-        <link rel="stylesheet"
-            href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+        <link rel="stylesheet"href="plugins/select2/css/select2.min.css">
+        <link rel="stylesheet"href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+
         <!-- BS Stepper -->
-        <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
+        <link rel="stylesheet"href="plugins/bs-stepper/css/bs-stepper.min.css">
         <!-- Theme style -->
-        <link rel="stylesheet" href="dist/css/adminlte.min.css">
-        <link rel="stylesheet" href="dist/css/hfb.css">
+        <link rel="stylesheet"href="dist/css/adminlte.min.css">
+        <link rel="stylesheet"href="dist/css/hfb.css">
         <!-- DataTables -->
-        <link rel="stylesheet"
-            href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-        <link rel="stylesheet"
-            href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-        <link rel="stylesheet"
-            href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-        <link rel="stylesheet"
-            href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+        <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+        <link rel="stylesheet"href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+        <link rel="stylesheet"href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+        <link rel="stylesheet"href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
         
 
         <style>
@@ -40,7 +36,7 @@
                 font-size: 24px;   
             }
             h2{
-                font-size: 30px;   
+                font-size: 20px;   
             }
         @media print {
             body {
@@ -62,17 +58,37 @@
 			font-size: 14px;
         }
 </style>
-
+ <script language="JavaScript">
+	function adicionaaih()
+	{
+	  if(confirm('Deseja Salvar a AIH? Essa operação é irreversível.'))
+		document.evolucao.action = "aih-grava.asp";
+	  else
+		return false;
+	}
+    </script>
     </head>
     <body
         class=" <% response.Write(environment) %> hold-transition sidebar-mini">
         <div class="wrapper">
             <%
             abre_conexao()
+            pega_data()
             
-            sqlstmt = "select * from pacientes where codigo=" & request("pid")
-            set rsquery = conn.execute(sqlstmt)
-            
+ 	    request("blt")
+
+		sqlstmt = "SELECT P.*"
+		sqlstmt = sqlstmt & " FROM movimentacoes M "
+		sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
+		sqlstmt = sqlstmt & " WHERE M.boletim = " & request("blt")
+		'response.write sqlstmt & "<br>"
+		set rsquery = conn.execute(sqlstmt)
+
+        usuario = "SELECT * FROM usuarios WHERE codigo =" & session("codigo")
+        'response.write usuario & "<br>"
+        set dados = conn.execute(usuario)
+
+
                       ' Função para formatar o telefone
                       Function formata(telefone)
                       
@@ -113,192 +129,159 @@
                       End Function
                       %>
 
-            <fieldset class="border p-3 mb-3">
-                <div class="container-fluid">
-                    <div class="header-section">
-                        <fieldset class=" col-md-12 border p-3 mb-3">
-                            <div class=" row col-md-12 left-header">
-                                <div class="col-md-6 row">
-                                    <div style="top:30px;"class="col-md-4">
-                                    <!--#INCLUDE file="sus.asp" -->
-                                    </div>
-                                    <div  class="col-md-4">
-                                    <!--#INCLUDE file="ministerio.asp" -->
-                                    </div>
-                                    <div class="col-md-4">
-                                    <!--#INCLUDE file="govfederal.asp" -->
-                                    </div>
-                                </div>
-                                <div style="top:30px;" class="col-md-6 right-header">
-                                    <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE INTERNAÇÃO HOSPITALAR</h2>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-                <form>
-                    <fieldset class="border p-3 mb-3">
-                        <legend class="w-auto">IDENTIFICAÇÃO DO
-                            ESTABELECIMENTO DE SAÚDE</legend>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label>1 - NOME DO ESTABELECIMENTO SOLICITANTE</label>
-                                <input type="text" class="form-control" name="estabelecimento_solicitante" value="HOSPITAL GERAL DE BONSUCESSO">
-                            </div>
-                            <div class="col-md-6">
-                                <label>2 - CNES</label>
-                                <input type="text" class="form-control" name="cnes_solicitante" value="2269880">
 
+                    <fieldset class=" col-md-12 border p-3 mb-3">
+                        <div class=" row col-md-12 left-header">
+                            <div class="col-md-6 row">
+                                <div style="top:30px;"class="col-md-4">
+                                <!--#INCLUDE file="sus.asp" -->
+                                </div>
+                                <div  class="col-md-4">
+                                <!--#INCLUDE file="ministerio.asp" -->
+                                </div>
+                                <div class="col-md-4">
+                                <!--#INCLUDE file="govfederal.asp" -->
+                                </div>
                             </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label>3 - NOME DO ESTABELECIMENTO EXECUTANTE</label>
-                                <input type="text" class="form-control" name="estabelecimento_solicitante" value="HOSPITAL GERAL DE BONSUCESSO">
-                            </div>
-                            <div class="col-md-6">
-                                <label>4 - CNES</label>
-                                <input type="text" class="form-control" name="cnes_solicitante" value="2269880">
+                            <div style="top:30px;" class="col-md-6 right-header">
+                                <h2>LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO DE INTERNAÇÃO HOSPITALAR</h2>
                             </div>
                         </div>
                     </fieldset>
+                    <form name="evolucao" method="post">
+                    <input type="hidden" name="codigo" value="<%response.write request("blt")%>">
+                    <input type="hidden" name="doc_profic_solic" value="<%=dados("cpf")%>">
+                    <input type="hidden" name="nome_profi_solic" value="<%=dados("NOME")%>">
 
-                    <fieldset class="border p-3 mb-3">
-                        <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
-                        <div class="row">
-                            <div class="col-md-3">
-                                <label>5 - NOME DO PACIENTE</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    name="nome"
-                                    value="<%response.write rsquery("nome")%>"
-                                readonly>
+                        <fieldset class="border p-3 mb-3">
+                            <legend class="w-auto">IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE</legend>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>NOME DO ESTABELECIMENTO SOLICITANTE</label><br>
+                                    <h2> HOSPITAL GERAL DE BONSUCESSO</h2> 
+                                </div>
+                                <div class="col-md-6">
+                                    <label>CNES</label><br>
+                                    <h2> 2269880</h2> 
+                                </div>
                             </div>
-                            <div class="col-md-2">
-                                <label>6 - PRONT</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    name="prontuario"
-                                    value="<%response.write rsquery("prontuario")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-2">
-                                <label>7 - (CNS)</label>
-                                <input type="text" maxlength="15" class="rcbfocus form-control" name="cns" oninput="formatarCNS(this)" value="<%response.write rsquery("cns")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-2">
-                                <label>8 - NASC</label>
-                                <input id="data" class="form-control"
-                                    name="data_nasc"
-                                    oninput="formataDATA(this)"
-                                    value="<%response.write rsquery("data_nasc")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-2">
-                                <label>9 - SEXO</label>
-                                <input id="data" class="form-control"
-                                    placeholder="Masc:               Fem:"
-                                    readonly>
-                            </div>
-                            <div class="col-md-1">
-                                <label>10 - RAÇA/COR</label>
-                                <input id="data" class="form-control"
-                                    readonly>
-                            </div>
-
-                            <div class="col-md-8">
-                                <label>11 - NOME DA MÃE</label>
-                                <input id="inputQuantidade" type="text"
-                                    class="rcbfocus form-control"
-                                    oninput="this.value = this.value.toUpperCase() "
-                                    name="nome_mae"
-                                    value="<%response.write rsquery("nome_mae")%>"
-                                readonly>
-                            </div>
-                              <div class="col-md-4">
-                                <label>12 - TELEFONE</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    value="<%response.write rsquery("telefone")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-6">
-                                <label>13 - NOME DO RESPONSAVEL</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    name="responsavel" id="responsavel"
-                                    value="<%response.write rsquery("responsavel")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-6">
-                                <label>14 - TELEFONE DE CONTATO</label>
-                                <input type="text"
-                                    class="rcbfocus form-control"
-                                    
-                                    value="<%response.write rsquery("responsavel_telefone")%>"
-                                readonly>
-                            </div>
-                            <div class="col-md-5">
-                                <label>15 - ENDEREÇO (RUA, N, BAIRRO)</label>
-                                <input type="text" class="rcbfocus form-control" oninput="permitirLetrasESpeciais(this)" value="<%response.write rsquery("endereco") & " - " & rsquery("numero") & " - " & rsquery("complemento")%>" readonly>
-                            </div>
-                            <div class="col-md-3">
-                                <label>16 - CIDADE DE RESIDÊNCIA</label>
-                                <input type="text"
-                                name="cidade" id="cidade"
-                                value="<%response.write rsquery("cidade")%>" readonly
-                                class="rcbfocus form-control">
-                            </div>
-                            <div class="col-md-2">
-                                <label>17 - CÓD . IBGE MUNICIPIO</label>
-                                <input type="text"
-                                    class="rcbfocus form-control">
-                            </div>
-                            <div class="col-md-1">
-                                <label>18 - UF</label>
-                                <input type="text"
-                                    class="rcbfocus form-control" id="cep"
-                                    name="cep"value="<%response.write rsquery("uf")%>"
-                                readonly >
-                            </div>
-                            <div class="col-md-1">
-                                <label>19 - CEP</label>
-                                <input type="text"
-                                    class="rcbfocus form-control" id="cep"
-                                    name="cep" oninput="formatarCEP(this)"
-                                    value="<%response.write rsquery("cep")%>"
-                                readonly>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label>NOME DO ESTABELECIMENTO EXECUTANTE</label><br>
+                                    <h2> HOSPITAL GERAL DE BONSUCESSO</h2> 
+                                </div>
+                                <div class="col-md-6">
+                                    <label>CNES</label><br>
+                                    <h2> 2269880</h2> 
+                                </div>
                             </div>
                         </fieldset>
 
                         <fieldset class="border p-3 mb-3">
-                            <legend class="w-auto">Justificativa da Internação</legend>
-                            <label>20 - Principais Sinais e Sintomas Clínicos</label>
-                            <textarea class="form-control" rows="5"
-                                name="sintomas"></textarea>
+                            <legend class="w-auto">IDENTIFICAÇÃO DO PACIENTE</legend>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>NOME DO PACIENTE</label><br>
+                                        <h2><%response.write rsquery("nome")%></h2>   
+                                </div>
+                                <div class="col-md-1">
+                                    <label>NASC</label><br>
+                                    <h2><%response.write rsquery("data_nasc")%></h2>  
+                                </div>
+                                <div class="col-md-2">
+                                    <label>PRONTUARIO</label><br>
+                                    <h2><%response.write rsquery("prontuario")%></h2>  
+                                </div>
+                                <div class="col-md-2">
+                                    <label>BOLETIM</label><br>
+                                    <h2><%response.write rsquery("boletim")%></h2>  
+                                </div>
+                                <div class="col-md-1">
+                                    <label>(CNS)</label><br>
+                                    <h2><%response.write rsquery("cns")%></h2>  
+                                </div>
 
-                            <label>21 - CONDIÇÕES QUE JUSTIFICAM A INTERNAÇÃO</label>
-                            <textarea class="form-control" rows="3" name="sintomas"></textarea>
-                            <label>22 - PRINCIPAIS RESULTADOS DE PROVAS DIAGNÓSTICAS (RESULTADOS DE EXAMES REALIZADOS)</label>
-                            <textarea class="form-control" rows="3" name="sintomas"></textarea>
+                                <div class="col-md-1">
+                                    <label>SEXO</label>
+                                    <h2><%response.write rsquery("sex")%></h2>  
+                                </div>
+                                <div class="col-md-1">
+                                    <label>ETNIA</label>
+                                    <h2><%response.write rsquery("etnia")%></h2>  
+                                </div>
+                                <div class="col-md-3">
+                                    <label>NOME DA MÃE</label><br>
+                                    <h2> <%response.write rsquery("nome_mae")%></h2> 
+                                </div>
+                                <div class="col-md-3">
+                                    <label>TELEFONE</label><br>
+                                <h2>  <%response.write rsquery("telefone")%></h2> 
+                                </div>
+                                <div class="col-md-3">
+                                    <label>NOME DO RESPONSAVEL</label><br>
+                                <h2>  <%response.write rsquery("responsavel")%></h2> 
+                                </div>
+                                <div class="col-md-3">
+                                    <label>TELEFONE DE CONTATO</label><br>
+                                <h2>  <%response.write rsquery("responsavel_telefone")%></h2> 
+                                </div>
+                                <div class="col-md-5">
+                                    <label>ENDEREÇO (RUA, N, BAIRRO)</label><br>
+                                <h2>  <%response.write rsquery("endereco") & " - " & rsquery("numero") & " - " & rsquery("complemento")%></h2> 
+                                </div>
+                                <div class="col-md-3">
+                                    <label>CIDADE DE RESIDÊNCIA</label><br>
+                                    <h2> <%response.write rsquery("cidade")%></h2> 
+                                </div>
+                                <div class="col-md-1">
+                                    <label>UF</label><br>
+                                    <h2> <%response.write rsquery("uf")%></h2> 
+                                </div>
+                                <div class="col-md-1">
+                                    <label>CEP</label><br>
+                                    <h2> <%response.write rsquery("cep")%></h2> 
+                                </div>  
+                            </div>  
+                        </fieldset>
+
+                        <fieldset class="border p-3 mb-3">
+                            <legend class="w-auto">Justificativa da Internação</legend>
+                            <label>Principais Sinais e Sintomas Clínicos</label>
+                                <textarea required class="form-control" rows="5"name="sintomas"></textarea>
+                            <label>CONDIÇÕES QUE JUSTIFICAM A INTERNAÇÃO</label>
+                                <textarea required class="form-control" rows="3" name="motiv_intern"></textarea>
+                            <label>PRINCIPAIS RESULTADOS DE PROVAS DIAGNÓSTICAS (RESULTADOS DE EXAMES REALIZADOS)</label>
+                                <textarea required class="form-control" rows="3" name="result_exames"></textarea>
                             <div class="row">
                                 <div class="col-md-5">
-                                    <label>23 - DIAGNÓSTICO INICIAL</label>
-                                    <input type="text" class="rcbfocus form-control">
+                                    <label>DIAGNÓSTICO INICIAL</label>
+                                    <input required type="text" class="rcbfocus form-control"  name="diagno_inicial">
                                     <p></p>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>24 - CID 10 PRINCIPAL</label>
-                                    <input type="text" class="rcbfocus form-control">
+                                    <label>CID PRINCIPAL</label>
+                                        <select name="cid_principal" class="form-control select2" style="width:100%;" required>
+                                            <option option value="0"></option>
+                                            <%
+                                            sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+                                            set rsqueryL = conn.execute(sqlstmtL)
+                                            
+                                            while not rsqueryL.eof
+                                            %>
+                                                <option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+                                            <%
+                                            rsqueryL.movenext
+                                            wend
+                                            %>
+                                        </select>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>25 - CID 10 SECUNDÁRIO</label>
-                                    <input type="text" class="rcbfocus form-control">
+                                    <label>CID SECUNDÁRIO</label>
+                                    <input type="text" class="rcbfocus form-control" name="cid_secundario">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>26 - CID 10 CAUSAS ASSOCIADAS</label>
-                                    <input type="text" class="rcbfocus form-control">
+                                    <label>CID CAUSAS ASSOCIADAS</label>
+                                    <input type="text" class="rcbfocus form-control" name="cid_causas">
                                 </div>
                             </div>
                         </fieldset>
@@ -306,46 +289,87 @@
                         <fieldset class="border p-3 mb-3">
                             <legend class="w-auto">PROCEDIMENTO SOLICITADO</legend>
                             <div class="row">
+                                <div class="col-md-4">
+                                    <label>CÓDIGO DO PROCEDIMENTO</label>
+                                    <select name="cod_proc" id="cod_proced" required class="form-control select2">
+                                        <option option value="0"></option>
+                                        <%
+                                        sqlstmtP = "select codigo, codproced, descricao from procedimentos_aih order by codproced"
+                                        set rsqueryP = conn.execute(sqlstmtP)
+                                        
+                                        while not rsqueryP.eof
+                                        %>
+                                            <option value="<%response.write rsqueryP("codigo")%>" 
+                                            data-descricao="<%response.write Replace(rsqueryP("descricao"), """", "&quot;")%>"
+                                            <%if cint(cid) = cint(rsqueryP("codigo")) then response.write "selected" end if%>>
+                                            <%response.write rsqueryP("codproced")%></option>
+
+                                        <%
+                                        rsqueryP.movenext
+                                        wend
+                                        %>
+                                    </select>
+                                    
+                                </div>
                                 <div class="col-md-8">
-                                    <label>27 - DESCRIÇÃO DO PROCEDIMENTO SOLICITADO</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                                <div class="col-md-4">
-                                    <label>28 - CÓDIGO DO PROCEDIMENTO</label>
-                                    <input type="text" class="form-control">
+                                    <label>DESCRIÇÃO DO PROCEDIMENTO SOLICITADO</label>
+                                    <input required type="text" id="descr_proc_solict" class="form-control" name="descr_proc_solict">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>29 - CLINICA</label>
-                                    <input type="text" class="form-control">
+                                    <label>CLINICA</label>
+                                    <select name="clinica" required class="form-control select2">
+                                        <option></option>
+                                        <%
+                                        sqlstmtL = "select codigo, especialidade from especialidades order by especialidade"
+                                        set rsqueryL = conn.execute(sqlstmtL)
+                                        
+                                        while not rsqueryL.eof
+                                        %>
+                                            <option value="<%response.write rsqueryL("especialidade")%>"><%response.write rsqueryL("especialidade")%></option>
+
+                                        <%
+                                        rsqueryL.movenext
+                                        wend
+                                        %>
+                                    </select>
                                 </div>
                                 <div class="col-md-3">
-                                    <label>30 - CARÁTER DA INTERNAÇÃO</label>
-                                    <input type="text" class="form-control">
+                                    <label>CARÁTER DA INTERNAÇÃO</label>
+                                    <input required type="text" class="form-control" name="carater_interna">
                                 </div>
                                 <div class="col-md-2">
-                                    <label>31 - DOCS</label>
-                                    <input type="text"
-                                        placeholder=" (  )CNS  (  )CPF"
-                                        class="form-control">
+                                    <label>DOCS</label>
+                                    <h2>CPF</h2>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>32 - Nº DOCS PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
-                                    <input type="text" class="form-control">
+                                    <label>Nº DOCS PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
+                                    <h2> <%response.write dados("cpf")%></h2>
                                 </div>
-                                <div class="col-md-6">
-                                    <label>33 - NOME DO PROFISSIONAL
-                                        SOLICITANTE/ASSISTENTE</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-4">
+                                    <label>NOME DO PROFISSIONAL SOLICITANTE/ASSISTENTE</label>
+                                    <h2> <%response.write dados("nome")%></h2> 
                                 </div>
                                 <div class="col-md-2">
-                                    <label>34 - DATA DA SOLICITAÇÃO</label>
-                                    <input type="text"
-                                        placeholder="                  /                          /                              "
-                                        class="form-control">
+                                    <label>DATA DA SOLICITAÇÃO</label>
+                                    <div class="input-group">
+                                     <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        </div>
+                                        <input type="text" oninput="formataDATA(this)" class="form-control" name="data_solic" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                <label>HORA SOLICITAÇÃO</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="far fa-clock"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" placeholder="hh:mm" name="hora_solic" value="<%response.write wHoraAtual%>" required/>
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>35 - ASSIN E CARIMBO(N DO REGISTRO DO CONSELHO)</label>
-                                    <input type="text" class="form-control">
+                                    <label>35 - ASSIN/CARIMBO(N DO REGISTRO DO CONSELHO)</label>
+                                    <hr style="max-width: 1000px; margin-top: 30px; border: 1px solid black;">
                                 </div>
                             </div>
                         </fieldset>
@@ -353,89 +377,106 @@
                         <fieldset class="border p-3 mb-3">
                             <legend class="w-auto">PREENCHER EM CASO DE CAUSAS EXTERNAS (ACIDENTES OU VIOLÊNCIAS)</legend>
                             <div class="row">
-                                <div class="col-md-12">
-                                    <label>36 - ( ) ACIDENTE DE TRÂNSITO</label>
-                                    <label>37 - ( ) ACIDENTE TRABALHO TÍPICO</label>
-                                    <label>38 - ( ) ACIDENTE TRABALHO TRAJETO</label>
+                                <div class="col-md-3">
+                                    <label>TIPO DE ACIDENTE</label>
+                                    <select type="text" class="rcbfocus form-control"  name="tipo_de_acidente"> 
+                                        <option value="">-- Selecione --</option>
+                                        <option>ACIDENTE DE TRANSITO</option>
+                                        <option>ACIDENTE DE TRABALHO TIPICO</option>
+                                        <option>ACIDENTE DE TRABALHO TRAJETO</option>
+                                    </select>
                                 </div>
-                                <div class="col-md-2">
-                                    <label>39 - CNPJ SEGURADORA</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>CNPJ SEGURADORA</label>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-control" name="cnpj_segura">
                                 </div>
-                                <div class="col-md-2">
-                                    <label>40 - Nº DO BILHETE</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>Nº DO BILHETE</label>
+                                    <input type="text" class="form-control" name="num_bilhete">
                                 </div>
-                                <div class="col-md-2">
-                                    <label>41 - SÉRIE</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>SÉRIE</label>
+                                    <input type="text" class="form-control" name="serie">
                                 </div>
-                                <div class="col-md-2">
-                                    <label>42 - CNPJ EMPRESA</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>CNPJ EMPRESA</label>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-control" name="cnpj_empresa">
                                 </div>
-                                <div class="col-md-2">
-                                    <label>43 - CNAE DA EMPRESA</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>CNAE DA EMPRESA</label>
+                                    <input type="text" class="form-control" name="cnae">
                                 </div>
-                                <div class="col-md-2">
-                                    <label>44 - CBOR</label>
-                                    <input type="text" class="form-control">
+                                <div class="col-md-3">
+                                    <label>CBOR</label>
+                                    <input type="text" class="form-control" name="cbor">
+                                </div>
+                                <div class="col-md-3">
+                                    <label>VINCULO</label>
+                                    <select type="text" class="rcbfocus form-control" name="vinculo_previdencia"> 
+                                        <option value="">-- Selecione --</option>
+                                        <option>EMPREGADO</option>
+                                        <option>EMPREGADOR</option>
+                                        <option>AUTONOMO</option>
+                                        <option>DESEMPREGADO</option>
+                                        <option>APOSENTADO</option>
+                                        <option>NAO SEGURADO</option>
+                                    </select>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                    <label>45 - VINCULO</label>
-                                    <label>( ) EMPREGADO</label>
-                                    <label>( ) EMPREGADOR</label>
-                                    <label>( ) AUTÔNOMO</label>
-                                    <label>( ) DESEMPREGADO</label>
-                                    <label>( ) APOSENTADO</label>
-                                    <label>( ) NÃO SEGURADO</label>
-                                </div>
-                            </div>
+
                         </fieldset>
+
                         <fieldset class="border p-3 mb-3">
                             <legend class="w-auto">AUTORIZAÇÃO</legend>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <label>46 - NOME DO PROFISSIONAL AUTORIZADOR</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                                <div class="col-md-2">
-                                    <label>47 - CÓD. ÓRGÃO EMISSOR</label>
-                                    <input type="text" class="form-control">
-                                </div>
-                                <div style="top:40px;"class="col-md-2">
-                                    <label>48 - DOCS</label>
-                                    <label> ( ) CNS  ( ) CPF </label>
-                                </div>
-                                <div class="col-md-4">
-                                    <label>49 - Nº (CNS/CPF) DO
-                                        PROFISSIONAL AUTORIZADOR</label>
-                                    <input type="text" class="form-control">
+                                    <label>NOME DO PROFISSIONAL AUTORIZADOR</label>
+                                    <input type="text" class="form-control" name="nome_profi_autori">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>50-DATA DA AUTORIZAÇÃO</label>
-                                    <input type="text"
-                                        placeholder="                            /                           /"
-                                        class="form-control">
+                                    <label>CÓD. ÓRGÃO EMISSOR</label>
+                                    <input type="text" class="form-control" name="cod_orgao">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>DOCS</label>
+                                    <h2>CPF</h2>
+                                </div>
+                                <div class="col-md-3">
+                                    <label>Nº (CNS/CPF) DO PROF. AUTORIZADOR</label>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '')" class="form-control" name="num_doc_autor">
+                                </div>
+                                <div class="col-md-2">
+                                    <label>DATA DA AUTORIZAÇÃO</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+                                        </div>
+                                        <input type="text" oninput="formataDATA(this)" class="form-control" name="data_autor" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>"/>
+                                    </div>
+                                </div>
+                                <div class="col-md-2">
+                                <label>HORA AUTORIZAÇÃO</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text"><i class="far fa-clock"></i></span>
+                                        </div>
+                                        <input type="text" class="form-control" placeholder="hh:mm" name="hora_autor" value="<%response.write wHoraAtual%>" required/>
+                                    </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>51 - ASSIN/CARIMBO (Nº DO
-                                        REGISTRO DO CONSELHO)</label>
-                                    <input type="text" class="form-control">
+                                    <label>ASSIN/CARIMBO (Nº DO REGISTRO DO CONSELHO)</label>
+                                    <hr style="width: 300%; max-width: 500px; margin-top: 30px; border: 1px solid black;">
                                 </div>
                                 <div class="col-md-4">
-                                    <label>52 - NOME DO PROFISSIONAL
-                                        AUTORIZADOR</label>
-                                    <input type="text" class="form-control">
+                                    <label>Nº DA AUTORIZAÇÃO DE INTERNAÇÃO(AIH)</label>
+                                    <input type="text" oninput="this.value = this.value.replace(/[^0-9]/g, '')"class="form-control" name="nume_autiriza_inter">
                                 </div>
-
+                                
                             </div>
                         </fieldset>
-                        <div class="col-md-12" align="center">
+                        <div class="col-md-12 no-print" align="center">
                             <form>
-                                <button onclick="window.print();  return false;">Imprimir</button>
+                                <button  onclick="adicionaaih();" class="btn btn-primary no-print">Salvar</button>
                             </form>
                         </div>
                     </form>
@@ -509,8 +550,16 @@
             </style>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="plugins/jquery/jquery.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
 
+<script>
+    $(document).ready(function() {
+        $('.select2').select2();
+    });
+</script>
 
 
 <script>
@@ -592,7 +641,48 @@
           document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
       }
   }
-  </script>
+  
+jQuery(function($){
+	$.datepicker.regional['pt-BR'] = {
+		closeText: 'Fechar',
+		prevText: '&#x3c;Anterior',
+		nextText: 'Pr&oacute;ximo&#x3e;',
+		currentText: 'Hoje',
+		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
+		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
+		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
+		'Jul','Ago','Set','Out','Nov','Dez'],
+		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
+		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
+		weekHeader: 'Sm',
+		dateFormat: 'dd/mm/yy',
+		firstDay: 0,
+		isRTL: false,
+		showMonthAfterYear: false,
+		yearSuffix: ''};
+	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
+});
+$(function() {
+$( "#dataevo" ).datepicker();
+$( "#datapar" ).datepicker();
+$( "#datapro" ).datepicker();
+});
+
+    $(document).ready(function () {
+        // Inicializa o Select2 (caso não esteja inicializando ainda)
+        $('.select2').select2();
+
+        // Quando o valor do select mudar
+        $('#cod_proced').on('change', function () {
+            // Pega o atributo data-descricao da opção selecionada
+            var descricao = $('#cod_proced option:selected').data('descricao');
+            
+            // Atualiza o campo de descrição com esse valor
+            $('#descr_proc_solict').val(descricao);
+        });
+    });
+</script>
 
 <%
 fecha_conexao()

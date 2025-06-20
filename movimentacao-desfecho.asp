@@ -711,9 +711,24 @@
 											%>
 										</select>
 									</div>
+									<%
+									sqltmtA = "select boletim from aih where boletim = " & rsquery("boletim")
+									Set dados = conn.Execute(sqltmtA)
+
+									If dados.EOF Then
+									%>
 									<div style ="top:22px;" class="col-md-3">
-										<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?pid=<%response.write rsquery("codpaciente")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
+										<a target="_blank" href="Autorizacao-Internacao-Hospitalar.asp?blt=<%response.write rsquery("boletim")%>" class="btn btn-info" style="margin:10px;"> Autorização de Internação Hospitalar</a>
 									</div>
+									<%
+									Else
+									%>
+									<div style ="top:22px;" class="col-md-3">
+										<a target="_blank" href="aih-imprimir.asp?blt=<%response.write rsquery("boletim")%>" class="btn btn-info" style="margin:10px;"> Imprimir Autorização de Internação Hospitalar </a>
+									</div>
+									<%
+									End If
+									%>
 									<div class="col-md-2 row">
 										<label>O (AIH) FOI IMPRESSO</label>
 										<select name="impresso" class=" form-control" required>
