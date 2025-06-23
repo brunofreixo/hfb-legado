@@ -33,19 +33,24 @@
 	'response.write sqlstmt & "<br>"
 	set rsquery = conn.execute(sqlstmt)
 
-	' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
-	sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
-	"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtual & "', 3, 3, " & cod_usuario_atendente & ")"
-	
-	response.write requestFromAtendimento & "<br>"
-	response.write requestAtendimentoSelecionado & "<br>"
-	response.write paciente & "<br>"
-	response.write sqlstmt & "<br>"
+	If requestFromAtendimento = True then
 
-	set rsquery = conn.execute(sqlstmt)
+		If requestAtendimentoSelecionado <> "" Then
+			' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
+			sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
+			"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 3, " & cod_usuario_atendente & ")"
 
+			set rsquery = conn.execute(sqlstmt)
+
+			'response.write requestFromAtendimento & "<br>"
+			'response.write requestAtendimentoSelecionado & "<br>"
+			'response.write paciente & "<br>"
+			'response.write sqlstmt & "<br>"
+
+		end if
+	end if
 	' If requestFromAtendimento = False then
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#sn"
+	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#sn"
 	' Else
 	' 	response.redirect "atendimento.asp"
 	' End If

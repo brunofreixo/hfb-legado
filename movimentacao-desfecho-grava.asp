@@ -77,6 +77,11 @@
 				
 				set addAtendimento = conn.execute(sqlstmt)
 
+				'response.write requestFromAtendimento & "<br>"
+				'response.write requestAtendimentoSelecionado & "<br>"
+				'response.write paciente & "<br>"
+				'response.write sqlstmt & "<br>"
+
 				showAlertAndGoTo "Salvo com sucesso!", "atendimento.asp"
 			end if
 		end if
