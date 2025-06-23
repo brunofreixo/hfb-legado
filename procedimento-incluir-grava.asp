@@ -30,7 +30,7 @@
 
 	if rsquery.eof then
 		sqlstmt = "insert into procedimentos (nome, tipo, prazo, status) values ('" & nome & "', '" & tipo & "',  " & prazo & ", 'ATIVO')"
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "procedimento.asp"

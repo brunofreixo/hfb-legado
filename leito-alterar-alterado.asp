@@ -20,7 +20,7 @@
 		
 	
 		sqlstmt = "UPDATE leitos SET leito='" & leito & "', status ='" & status  & "' WHERE codigo= " & codigo
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
 		If Err.Number <> 0 Then

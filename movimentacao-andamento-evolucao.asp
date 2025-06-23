@@ -25,7 +25,7 @@
 		tipo = request.form("tipo")
 		
 		sqlstmt = "INSERT INTO movimentacao_evolucao (cod_movimentacao, cod_evolucao, evolucao, data, hora, cod_usuario) values (" & codigo & "," & tipo & ",'" & evolucao & "','" & data & "','" & hora & "'," & session("codigo") & ")"
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
 		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#sn"

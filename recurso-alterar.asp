@@ -130,7 +130,7 @@
 								sqlstmt1 = sqlstmt1 & " FROM perfil P "
 								sqlstmt1 = sqlstmt1 & " ORDER BY P.nome "
 								set rsquery1 = conn.execute(sqlstmt1)
-								response.write sqlstmt1
+								'response.write sqlstmt1
 								while not rsquery1.eof
 								%>
 									<option value="<%response.write rsquery1("codigo")%>" <%if rsquery1("possui_recurso") = "S" then response.write "selected" end if%>><%response.write rsquery1("nome")%></option>

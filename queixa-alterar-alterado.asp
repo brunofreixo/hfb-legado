@@ -27,7 +27,7 @@
 			sqlstmt = "UPDATE queixa_principal SET queixa ='" & queixa & "' WHERE codigo= " & codigo
 		end if
 		
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
 		If Err.Number <> 0 Then

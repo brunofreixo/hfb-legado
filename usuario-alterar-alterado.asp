@@ -67,6 +67,12 @@
 
 	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & md5(senha) &"'"
 
+	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
+	'response.write sqlstmt & "<br>"
+	set rsquery = conn.execute(sqlstmt)
+	
+	showAlertAndGoTo "Alterado com sucesso!", "home.asp"	
+
 	Else
 		if statu <> "" then
 			sqlstmt = "UPDATE usuarios SET status= '" & statu & "' "
@@ -88,12 +94,13 @@
 				
 			end if
 		end if
-	end if
 	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
-	response.write sqlstmt & "<br>"
+	'response.write sqlstmt & "<br>"
 	set rsquery = conn.execute(sqlstmt)
 	
 	showAlertAndGoTo "Alterado com sucesso!", "usuario.asp"	
+	end if
+
 
 fecha_conexao()
 %>
