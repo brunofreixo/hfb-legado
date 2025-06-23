@@ -24,7 +24,7 @@
 		sqlstmt = "UPDATE usuario_perfil SET perfil ='" & perfil & "' WHERE codigo= " & codigo
 	
 		
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
 	

@@ -27,7 +27,7 @@
 
 	if rsquery.eof then
 		sqlstmt = "insert into evolucao (tipo, status) values ('" & tipo & "', 'ATIVO')"
-		response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
 		showAlertAndGoTo "Inserido com sucesso!", "evolucao.asp"

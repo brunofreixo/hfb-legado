@@ -34,7 +34,6 @@
 	set rsquery = conn.execute(sqlstmt)
 
 	If requestFromAtendimento = True then
-
 		If requestAtendimentoSelecionado <> "" Then
 			' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
 			sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
@@ -46,7 +45,6 @@
 			'response.write requestAtendimentoSelecionado & "<br>"
 			'response.write paciente & "<br>"
 			'response.write sqlstmt & "<br>"
-
 		end if
 	end if
 	' If requestFromAtendimento = False then

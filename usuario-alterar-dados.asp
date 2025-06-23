@@ -37,7 +37,7 @@
   
 <script language="JavaScript">
 
-function lancarDispensacao() 
+function alterarusuario() 
 {
 	if(confirm(' Deseja Finalizar?'))
 		document.form.action = "usuario-alterar-alterado.asp";
@@ -76,10 +76,9 @@ end if
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
-           <li class="breadcrumb-item">Home</li>
-
+              <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Usuário</li>
-			  <li class="breadcrumb-item active">Alterar</li>
+			        <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>
@@ -127,7 +126,6 @@ end if
                             </span>
                             </div> 
                             </div>
-
                             <label>Confirme Senha</label>
                             <div class="input-group col-md-3">
                                 <input id="confsenha" type="password" class="form-control" placeholder="Confirme sua senha" name="senhanova"  />
@@ -147,7 +145,7 @@ end if
                             <div class="col-md-12">
                             <div class="row">
                             <div class="col-md-12" align="right">
-                                <button onclick="lancarDispensacao();" class="btn btn-info">Alterar</button>
+                                <button onclick="alterarusuario();" class="btn btn-info">Alterar</button>
                             </div>
                         </div>
                     </div>
