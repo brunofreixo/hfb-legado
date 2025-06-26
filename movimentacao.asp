@@ -61,7 +61,7 @@ tipo = request.form("tipo")
 end if
 dataini = request.form("dataini")
 if dataini = "" then
-	dataini = dateadd("m",-1,wDataAtual)
+	dataini = dateadd("d",-15,wDataAtual)
 end if
 datafim = request.form("datafim")
 origem = request.form("origem")
