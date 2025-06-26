@@ -276,7 +276,7 @@
 											boletinsArray = Array(boletimT) ' Exemplo
 											' Monta a string tipo "123,456,789,532,333"
 											boletinsList = Join(boletinsArray, ",")
-											sqlstmt = "SELECT P.nome, P.prontuario, M.boletim, MB.data, MB.hora, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
+											sqlstmt = "SELECT P.nome, P.prontuario, MB.boletim, MB.data, MB.hora, P.data_nasc, M.codigo, count(ME.cod_evolucao) as tevolucao, M.data_saida, M.data_fim "
 											sqlstmt = sqlstmt & " FROM pacientes P" 
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON P.boletim = MB.boletim "
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.boletim = M.boletim "
