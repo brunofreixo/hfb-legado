@@ -281,7 +281,7 @@
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON P.boletim = MB.boletim "
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.boletim = M.boletim "
 											sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.cod_movimentacao = M.codigo "
-											sqlstmt = sqlstmt & " WHERE M.boletim IN (" & boletinsList & ")"
+											sqlstmt = sqlstmt & " WHERE MB.boletim IN (" & boletinsList & ")"
 											sqlstmt = sqlstmt & " GROUP BY P.nome, P.prontuario, P.boletim, MB.data, MB.hora, P.data_nasc, M.codigo, M.data_saida, M.data_fim"
 									
 											'response.write sqlstmt & "<BR>"
