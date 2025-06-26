@@ -337,7 +337,7 @@
 															</td>
 															<td><%response.write rsquery("prontuario")%></td>
 															<td><%response.write rsquery("boletim")%></td>
-															<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" target="_blank">VER</a></td>
+															<td>-</td>
 															<td><%response.write rsquery("tevolucao")%></td>
 															<td><%response.write rsquery("data_saida")%></td>
 															<td><%response.write rsquery("data_fim")%></td>
