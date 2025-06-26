@@ -284,7 +284,7 @@
 											sqlstmt = sqlstmt & " WHERE M.boletim IN (" & boletinsList & ")"
 											sqlstmt = sqlstmt & " GROUP BY P.nome, P.prontuario, P.boletim, MB.data, MB.hora, P.data_nasc, M.codigo, M.data_saida, M.data_fim"
 									
-											response.write sqlstmt & "<BR>"
+											'response.write sqlstmt & "<BR>"
 											set rsquery = conn.execute(sqlstmt)
 											
 											semmov = 0
@@ -307,8 +307,8 @@
 													if (flag = "" or flag = "Comclassificacao") and not isnull(rsquery("codigo")) then
 												%>
 														<tr>
-															<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-															<td><%response.write rsquery("hora_cadastro")%></td>
+															<td><%response.write mid(rsquery("data"),7,4)&"-"&mid(rsquery("data"),4,2)&"-"&mid(rsquery("data"),1,2)%></td>
+															<td><%response.write rsquery("hora")%></td>
 															<td><%response.write rsquery("nome")%></td>
 															<td>
 															<%
@@ -327,8 +327,8 @@
 													if (flag = "" or flag = "Semclassificacao") and isnull(rsquery("codigo")) then
 												%>
 														<tr>
-															<td><%response.write mid(rsquery("data_cadastro"),7,4)&"-"&mid(rsquery("data_cadastro"),4,2)&"-"&mid(rsquery("data_cadastro"),1,2)%></td>
-															<td><%response.write rsquery("hora_cadastro")%></td>
+															<td><%response.write mid(rsquery("data"),7,4)&"-"&mid(rsquery("data"),4,2)&"-"&mid(rsquery("data"),1,2)%></td>
+															<td><%response.write rsquery("hora")%></td>
 															<td><%response.write rsquery("nome")%></td>
 															<td>
 															<%
