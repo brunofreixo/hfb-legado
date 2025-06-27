@@ -25,6 +25,30 @@ function verificarProntuario() {
 
 
 
+function verificarboletim() {
+    const boletim = document.getElementById("boletim").value;
+
+    $.ajax({
+        url: 'verifica-boletim.asp', // <-- aqui o novo arquivo
+        method: 'POST',
+        data: { boletim: boletim },
+        success: function(response) {
+            if (response.trim() !== "NAO_ENCONTRADO") {
+
+                var achobouletim = confirm("Esse boletim já foi cadastrado");
+                if (achobouletim){
+                    window.location.href = "paciente-incluir.asp"
+                }
+
+            }
+        },
+        error: function() {
+            alert("Erro na verificação do boletim.");
+        }
+    });
+}
+
+
 function verificarCPFUSU(callback = null) {
     const cpf = document.getElementById("cpf").value.trim();
 
