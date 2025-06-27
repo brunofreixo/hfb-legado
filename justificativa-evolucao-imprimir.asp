@@ -115,7 +115,7 @@ Set rsquery = conn.Execute(sqlstmt)
 			<label><strong>Evolução:</strong></label>
 					<div class="row">
 						<div class="col-md-12">
-							<%response.write rsquery("evolucao")%>
+							<%response.write replace(rsquery("evolucao"),chr(13),"<br>")%>
 						</div>
 					</div>
 				<hr>
