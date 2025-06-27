@@ -20,6 +20,7 @@
 	if codigo = "" then
 		codigo = request("pid")
 	end if
+	senhacerta = request("senhacerta")
 	statu = request("status")
 	nome = request.form("nome")
 	usuario = request.form("usuario")
@@ -54,6 +55,9 @@
 		adm = "S"
 	end if 
 
+	if senha = "" then
+		senha = request("senhacerta")
+	end if 
 		senha = replace(senha,"select","")
 		senha = replace(senha,"insert","")
 		senha = replace(senha,"update","")
@@ -65,7 +69,7 @@
 	
 	if cpf = "" And codigo_perfil = "" And statu = "" then
 
-	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & md5(senha) &"'"
+	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & senha &"'"
 
 	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
 	'response.write sqlstmt & "<br>"

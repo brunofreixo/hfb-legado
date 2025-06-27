@@ -95,6 +95,7 @@ end if
           <!-- /.card-header -->
           <div class="card-body">
             <form name="form" method="post">
+                <input type="hidden" name="senhacerta" value="<%response.write rsquery("senha")%>"> 
                 <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
                 <div class="row">
                     <div class="col-md-12">
