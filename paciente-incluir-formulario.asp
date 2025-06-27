@@ -104,7 +104,7 @@
         </div>
         <div class="col-12 col-md-1 form-group">
             <label>Boletim</label>
-            <input type="text" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required oninput="PatientForm.limite(this)">
+            <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()"oninput="PatientForm.limite(this)">
         </div>
         <div class="col-12 col-md-4 form-group">
             <label>Paciente</label>
