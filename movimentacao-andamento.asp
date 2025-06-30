@@ -48,6 +48,13 @@
 		else
 			return false;
     }
+	function adicionaPrescricao()
+	{
+	  if(confirm('Deseja inserir esse Medicamento? Essa operação é irreversível.'))
+		document.prescricao.action = "movimentacao-andamento-prescricao.asp";
+	  else
+		return false;
+	}
 	function adicionaEvolucao()
 	{
 	  if(confirm('Deseja inserir evolução? Essa operação é irreversível.'))
@@ -111,7 +118,7 @@
 		sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
 		sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
-		' response.write sqlstmt & "<br>"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
 		if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then
@@ -574,9 +581,6 @@
 								<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 							</form>
 						</div>
-						<!-- /.row -->
-
-
 
 						<div><h5><b>Destino</b></h5></div>
 						<div class="callout callout-success">
@@ -645,7 +649,7 @@
 								<div class="col-md-6">
 									<div class="row">
 										<div class="col-md-12">
-											<div style="max-height: 150px; overflow-y: auto; ">
+											<div style="max-height: 300px; overflow-y: auto;">
 												<table class="table table-sm">
 													<thead>
 														<tr>
@@ -685,6 +689,180 @@
 											</div>
 										</div>
 									</div>
+								</div>
+							</div>
+						</div>
+
+						<div><h5><b>Prescrição</b></h5></div>
+						<div class="callout callout-success">
+							<div class="row" id="prescricao">
+								<div class="col-md-6">
+									<form name="prescricao" method="post"> 
+										<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>"> 
+										<input type="hidden" name="codpaciente" value="<%response.write rsquery("codpaciente")%>"> 
+										<input type="hidden" name="codigo" value="<%response.write codigo %>">
+										<div class="row">
+											<div class="col-md-9">
+											<label>Medicamento</label>
+												<select name="medi_camento" id="medi_camento" required class="form-control select2">
+													<option option value="0"></option>
+													<%
+													sqlstmtP = "select codigo, medicamento, tipo from medicamentos order by medicamento"
+													set rsqueryP = conn.execute(sqlstmtP)
+													
+													while not rsqueryP.eof
+													%>
+														<option value="<%response.write rsqueryP("codigo")%>" 
+														data-tipo="<%response.write Replace(rsqueryP("tipo"), """", "&quot;")%>"
+														<%if cint(cid) = cint(rsqueryP("codigo")) then response.write "selected" end if%>>
+														<%response.write rsqueryP("medicamento")%></option>
+
+													<%
+													rsqueryP.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div class="col-md-3">
+												<label>Tipo</label>
+												<input required type="text" id="tipo_med_solict" class="form-control" name="tipo_med_solict">
+											</div>
+											<div class="col-md-2">
+												<label>Dose</label>
+												<input type="number" class="form-control" name="dose" min="1" max="24" required/>
+											</div>
+
+											<div class="col-md-3">
+												<label>Administração</label>
+												<select type="text" class="form-control select2" id="via"  name="via" required > 
+													<option value=""></option>
+													<option>Oral</option>
+													<option>Intravenosa</option>
+													<option>Intramuscular</option>
+													<option>Subcutânea</option>
+													<option>Sublingual</option>
+													<option>Retal</option>
+													<option>Vaginal</option>
+													<option>Tópica</option>
+													<option>Transdérmica</option>
+													<option>Inalatória</option>
+													<option>Oftálmica</option>
+													<option>Ótica</option>
+													<option>Intratecal</option>
+													<option>Intraóssea</option>
+													<option>Nasogástrica</option>
+													<option>Sonda Enteral</option>
+												</select>
+											</div>
+											<div class="col-md-2">
+												<label>Intervalo</label>
+												<input type="number" class="form-control" name="intervalo" min="1" max="24" />
+											</div>
+											<div class="col-md-2">
+											<label>Intervalo em</label>
+												<select type="text" class="form-control" name="ini_imedi" required > 
+													<option value=""></option>
+													<option>HORA/s</option>
+													<option>DIA/S</option>
+													<option>SEMANA/S</option>
+													<option>MES/S</option>
+												</select>
+											</div>	
+											<div class="col-md-12">
+												<label>Observações</label>
+												<textarea class="form-control" name="obs" placeholder="Adicione uma observação clara para auxiliar o paciente no uso correto do medicamento, incentivando a adesão ao tratamento." rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+											</div>
+											<div class="col-md-3">
+												<label>Data inicio de uso</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+													</div>
+													<input type="text" oninput="formataDATA(this)" class="form-control" id="data_ini_med" name="data_ini_med" placeholder="dd/mm/aaaa" required/>
+												</div>
+											</div>
+											<div class="col-md-3">
+												<label>Hora inicio de uso</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-clock"></i></span>
+													</div>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_ini" required/>
+												</div>
+											</div>
+											<div class="col-md-3">
+												<label>Data final de uso</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+													</div>
+													<input type="text" oninput="formataDATA(this)" class="form-control" id="data_fim_med" name="data_fim_med" placeholder="dd/mm/aaaa" required/>
+												</div>
+											</div>
+											<div class="col-md-3">
+												<label>Hora final de uso</label>
+												<div class="input-group">
+													<div class="input-group-prepend">
+													  <span class="input-group-text"><i class="far fa-clock"></i></span>
+													</div>
+													<input type="text" class="form-control"  placeholder="hh:mm" name="hora_fim" required/>
+												</div>
+											</div>
+											<div class="col-md-12" align="center">
+												<br>
+												<button type="submit"  onclick="adicionaPrescricao();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										</div>
+									</form> <!-- FIM FORM CADASTRO UNIDADES -->
+								</div> 
+								
+								<div class="col-md-6">
+									<form method="post" action="prescricao-medica-imprimir.asp" target="_blank" id="formProcedimento">
+									<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
+									<div class="row">
+										<div class="col-md-12">
+											<div style="max-height: 300px; overflow-y: auto;">
+												<table class="table table-sm">
+													<thead>
+														<tr>
+															<th>Medicamento</th>
+															<th>Intervalo</th>
+															<th>Fim uso</th>
+															<th>Usuario</th>
+														</tr>
+													</thead>
+													<tbody>
+														<%
+														sqlstmtL = "SELECT M.codigo, M.medicamento as mediNome, MP.ini_imedi, MP.data_fim_med, MP.hora_fim_med, MP.codigo as codmp, MP.intervalo, MP.data_ini_med, MP.hora_ini_med, U.nome as usuario"
+														sqlstmtL = sqlstmtL & " FROM medicamentos M "
+														sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao MP ON M.codigo = MP.medicamento "
+														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usu = U.codigo "
+														sqlstmtL = sqlstmtL & " WHERE MP.boletim=" & rsquery("boletim")
+														'response.write sqlstmtL
+														set rsqueryLM = conn.execute(sqlstmtL)
+														
+														while not rsqueryLM.eof
+														%>
+															<tr>
+																<td><%response.write rsqueryLM("mediNome")%></td>
+																<td><%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%></td>
+																<td><%response.write rsqueryLM("data_fim_med") & " " & rsqueryLM("hora_fim_med")%></td>
+																<td><%response.write rsqueryLM("usuario")%></td>
+															</tr>
+														<%
+														rsqueryLM.movenext
+														wend
+														%>
+													</tbody>
+												</table>
+											</div>
+										</div>
+										<div align="center"  class="col-md-12">
+											<br>
+											<button type="submit" class="btn btn-info">visualizar</button>
+										</div>
+									</div>
+									</form>
 								</div>
 							</div>
 						</div>
@@ -902,7 +1080,6 @@
 															</thead>
 															<tbody>
 																<%
-																'sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_solicitacao, MP.hora_solicitacao FROM procedimentos P LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento where cod_movimentacao=" & codigo
 																sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult "
 																sqlstmtL = sqlstmtL & " FROM procedimentos P "
 																sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
@@ -1029,13 +1206,13 @@ $( "#dataevo" ).datepicker();
 $( "#datapar" ).datepicker();
 $( "#datapro" ).datepicker();
 });
-</script>
-<script>
+
+
     $(function () {
       $('.select2').select2()
     });
-</script>
-<script>
+
+
   function formataDATA(campo) {
     // Remove todos os caracteres não numéricos   
     let data = campo.value.replace(/\D/g, "");
@@ -1075,17 +1252,10 @@ $( "#datapro" ).datepicker();
 		infoText:"Quantidade {0}",
 		infoTextEmpty:"Lista vazia",
 		filterPlaceHolder:"Filtro",
-        //nonSelectedListLabel: 'Disponíveis', mostra o nome da lista para selecionar
-        //selectedListLabel: 'Selecionados', mostra o nome da lista selecionada
-       // moveOnSelect: false, ele obriga dar dois clicks para selecionar a exame
-        //filterPlaceHolder: 'Filtrar...',
-       // infoText: 'Mostrando todos {0}',
-        //infoTextEmpty: 'Lista vazia',
-        //infoTextFiltered: '<span class="badge badge-warning">Filtrado</span> {0} de {1}'
       });
     });
-  </script>
-  <script>
+	
+
 function validarCheckbox() {
     const checkboxes = document.querySelectorAll('input[name="pid"]:checked');
     if (checkboxes.length === 0) {
@@ -1094,8 +1264,7 @@ function validarCheckbox() {
     }
     return true; // permite o envio caso o medico tenha preenchido algum checkedbox
 }
-</script>
-<script>
+
 function toggleLinhaSelecionada(checkbox) {
 	var linha = checkbox.closest("tr");
 	if (checkbox.checked) {
@@ -1113,6 +1282,19 @@ function toggleLinhaSelecionada(checkbox) {
         delay: 10000,
         body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
       })
+    });
+
+
+
+	    $(document).ready(function () {
+        $('.select2').select2();
+
+        // Quando o valor do select mudar
+        $('#medi_camento').on('change', function () {
+            var tipo = $('#medi_camento option:selected').data('tipo');
+            
+            $('#tipo_med_solict').val(tipo);
+        });
     });
 </script>
 
