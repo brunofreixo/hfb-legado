@@ -194,7 +194,7 @@
 
                                 <div class="col-md-1">
                                     <label>SEXO</label>
-                                    <h2><%response.write rsquery("sex")%></h2>  
+                                    <h2><%response.write rsquery("sexo")%></h2>  
                                 </div>
                                 <div class="col-md-1">
                                     <label>ETNIA</label>
