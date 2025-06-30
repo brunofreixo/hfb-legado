@@ -11,7 +11,7 @@
 
         ' Verifica se o XML foi carregado corretamente
         If xmlDoc.ParseError.ErrorCode <> 0 Then
-            Response.Write "Erro ai carregar environment.xml: " & xmlDoc.ParseError.Reason
+            Response.Write "Erro ao carregar environment.xml: " & xmlDoc.ParseError.Reason
             LoadCurrentEnvironment = ""  ' Retorna uma string vazia em caso de erro
         Else
             ' Tenta acessar o nó <current> que contém o nome do ambiente (dev ou prod)

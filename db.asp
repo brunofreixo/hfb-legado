@@ -7,7 +7,7 @@ Dim wDataAtual, wHoraAtual, wHoraAtualCompleta, wDataAtualInvertida, wIPAtual, w
 function abre_conexao()
 
 set conn = server.createobject("adodb.connection") '- abre a conexao com a DLL de acesso aos dados
-	conn.Open "Driver={MySQL ODBC 3.51 Driver};" & _
+	conn.Open "Driver={MySQL ODBC 8.4 ANSI Driver};" & _
 	"DATABASE=" + configData("DATABASE") & _
 	";SERVER=" + configData("server") & _
 	";UID=" + configData("UID") & _
