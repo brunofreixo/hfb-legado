@@ -47,7 +47,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
           <img src="dist/img/avatar<%response.write session("avatar")%>.png" class="img-circle elevation-2" alt="User Image">
         </div>
         <div class="info">
-          <a class="d-block" href="usuario-alterar-dados.asp?pid=<%response.write session("codigo")%>"><%response.write session("nome")%>
+          <a class="d-block" href="usuario-alterar-dados.asp?pid=<%response.write session("codigo")%>"><%response.write session("nome")%></a>
         </div>
       </div>
 

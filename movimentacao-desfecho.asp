@@ -57,7 +57,7 @@
 
 	codigo = request("pid")
 
-	sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, aih, data_aih, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, M.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
+	sqlstmt = "SELECT M.data_saida, M.turno_saida , M.peso, M.altura, aih, data_aih, M.desfecho, M.hora_saida, S.saida,  M.cod_unidade_saida, M.data_fim_log, M.hora_fim_log, M.classificacao, M.data_entrada, M.cod_saida, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, M.cod_cid_saida, P.codigo as codpaciente, P.nome, P.prontuario, M.boletim, P.cpf, P.data_nasc, P.cns, P.codigo, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade,  U2.unidade, L.leito, C.cid, C.descricao, C2.cid as cid_saida, C2.descricao as descricao_saida "
 	sqlstmt = sqlstmt & " FROM movimentacoes M "
 	sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 	sqlstmt = sqlstmt & " LEFT JOIN saidas S ON M.cod_saida = S.codigo "
@@ -136,8 +136,7 @@
 							<div class="col-md-12">
 								<div class="row">
 									<div class="col-md-6">
-										<label>Paciente:</label>
-										<%response.write rsquery("nome")%>
+										<label>Paciente: <a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("nome")%></a> </label>
 									</div>
 									<div class="col-md-3">
 										<label>Prontuário:</label>
