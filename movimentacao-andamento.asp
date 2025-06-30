@@ -725,7 +725,7 @@
 											</div>
 											<div class="col-md-3">
 												<label>Tipo</label>
-												<input required type="text" id="tipo_med_solict" class="form-control" name="tipo_med_solict">
+												<input required type="text" id="tipo_med_solict" class="form-control" name="tipo_med_solict" readonly>
 											</div>
 											<div class="col-md-2">
 												<label>Dose</label>
@@ -758,7 +758,7 @@
 												<label>Intervalo</label>
 												<input type="number" class="form-control" name="intervalo" min="1" max="24" />
 											</div>
-											<div class="col-md-2">
+											<div class="col-md-3">
 											<label>Intervalo em</label>
 												<select type="text" class="form-control" name="ini_imedi" required > 
 													<option value=""></option>
@@ -1283,7 +1283,6 @@ function toggleLinhaSelecionada(checkbox) {
         body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
       })
     });
-
 
 
 	    $(document).ready(function () {

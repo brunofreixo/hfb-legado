@@ -63,7 +63,7 @@ Arraycodpar = Split(codigo_parecer, ",")
 
 x=0
 
-sqlstmt = "SELECT MP.codigo, MP.data_solicitacao, MP.hora_solicitacao, MP.data_resultado, MP.hora_resultado, EP.sigla,  EP2.sigla as siglaf, PC.tipo as tipo, PC.nome as nompreced, U2.nome as nomeresult, U.registro_conselho, U2.registro_conselho as registro, U.nome "
+sqlstmt = "SELECT MP.codigo, MP.data_solicitacao, MP.hora_solicitacao, MP.data_resultado, MP.hora_resultado, EP.sigla, PC.tipo as tipo, PC.nome as nompreced, U2.nome as nomeresult, U.registro_conselho, U.nome "
 sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_procedimentos MP "
 sqlstmt = sqlstmt & " LEFT JOIN procedimentos PC ON MP.cod_procedimento = PC.codigo "
@@ -72,7 +72,6 @@ sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " LEFT JOIN conselho EP2 ON U2.codigo_especializacao = EP2.codigo"
 sqlstmt = sqlstmt & " WHERE  MP.codigo = " & Arraycodpar(x)
 
 For x = 1 To UBound(Arraycodpar)

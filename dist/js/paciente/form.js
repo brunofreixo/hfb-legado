@@ -24,7 +24,6 @@ function verificarProntuario() {
 }
 
 
-
 function verificarCPFUSU(callback = null) {
     const cpf = document.getElementById("cpf").value.trim();
 
