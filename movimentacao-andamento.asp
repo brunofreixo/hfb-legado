@@ -953,32 +953,40 @@
 									</form>
 								</div>
 							</div>
-					
-					
-
+						</div>
 					</div>
-					<!-- /.12 -->
 				</div>
-				<!-- /.card-body -->
 	
-			<!-- /.card -->
-	
-		</div>
-		<!-- /.container-fluid -->
+				<div class="card card-success"  id="navega">
+					<div class="card-header">
+						<h3 class="card-title">Navegação entre Paginas</h3>
+					</div>
+					<div class="card-body">
+						<div class="col-md-12">
+							<div class="row">
+								<div align="center"  class="col-md-6">
+									<form action="movimentacao.asp" method="post">
+										<button type="submit" class="btn btn-info">VOLTAR PARA TELA DE MOVIMENTAÇÕES</button>
+									</form>
+								</div>
+								<div align="center"  class="col-md-6">
+									<form action="movimentacao-desfecho.asp?pid=<%response.write codigo%>#navega" method="post">
+										<button type="submit" class="btn btn-info">SEGUIR PARA TELA DE DESFECHO</button>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
 	</section>
-	<!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
 
 <!--#INCLUDE file="footer.asp" -->
 
-	<!-- Control Sidebar -->
-	<aside class="control-sidebar control-sidebar-dark">
-		<!-- Control sidebar content goes here -->
-	</aside>
-	<!-- /.control-sidebar -->
+	<aside class="control-sidebar control-sidebar-dark"></aside>
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
