@@ -104,7 +104,7 @@
 
 		codigo = request("pid")
 
-		sqlstmt = "SELECT M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente,  P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+		sqlstmt = "SELECT M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo as codpaciente, P.sexo, P.etnia, P.nome, P.prontuario, P.boletim, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, P.prontuario, P.boletim, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
 		sqlstmt = sqlstmt & " FROM movimentacoes M "
 		sqlstmt = sqlstmt & " LEFT JOIN pacientes P ON M.cod_paciente = P.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN origens O ON M.cod_origem = O.codigo "
@@ -190,6 +190,14 @@
 							<div class="col-md-6">
 								<label>Paciente:</label>
 								<%response.write rsquery("nome")%>
+							</div>
+							<div class="col-md-2">
+								<label>Sexo:</label>
+								<%response.write rsquery("sexo")%>
+							</div>
+							<div class="col-md-2">
+								<label>Etnia:</label>
+								<%response.write rsquery("etnia")%>
 							</div>
 							<div class="col-md-3">
 								<label>Prontuário:</label>

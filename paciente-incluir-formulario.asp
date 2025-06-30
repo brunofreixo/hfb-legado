@@ -116,7 +116,7 @@
         </div>
         <div class="col-12 col-md-2 form-group">
             <label>Sexo</label>
-            <select type="text" class="rcbfocus form-control" id="sex"  name="sex" required > 
+            <select type="text" class="rcbfocus form-control" id="sexo"  name="sexo required > 
                 <option value="">-- Selecione --</option>
                 <option>Feminino</option>
                 <option>Masculino</option>

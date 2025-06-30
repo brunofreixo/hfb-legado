@@ -196,10 +196,10 @@ function lancarBoletim()
 								</div>
 								    <div class="col-12 col-md-2 form-group">
 									<label>Sexo</label>
-									<select type="text" class="rcbfocus form-control" id="sex"  name="sex" required > 
+									<select type="text" class="rcbfocus form-control" id="sexo"  name="sexo" required > 
 										<option value="">-- Selecione --</option>
-										<option <% if rsquery("sex") = "Feminino" then response.write "selected" end if %>>Feminino</option>
-										<option <% if rsquery("sex") = "Masculino" then response.write "selected" end if %>>Masculino</option>
+										<option <% if rsquery("sexo") = "Feminino" then response.write "selected" end if %>>Feminino</option>
+										<option <% if rsquery("sexo") = "Masculino" then response.write "selected" end if %>>Masculino</option>
 									</select>        
 								</div>
 							</div>

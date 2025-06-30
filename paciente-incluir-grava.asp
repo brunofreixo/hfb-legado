@@ -37,7 +37,7 @@
 	cep = request.form("cep")
 	prontuario = request.form("prontuario")
 	boletim = request.form("boletim")
-	sex = request.form("sex")
+	sexo = request.form("sexo")
 	if boletim = "" Then
 		erro = "sim"
 		response.write "<script>"
@@ -70,13 +70,13 @@
 		if rsquery.eof then
 
 			sqlstmt = "INSERT INTO pacientes (" & _
-			  "responsavel_telefone, sex, nome, nome_social, cpf, cns, " & _
+			  "responsavel_telefone, sexo, nome, nome_social, cpf, cns, " & _
 			  "telefone, responsavel, nome_mae, data_nasc, endereco, " & _
 			  "numero, complemento, bairro, cidade, uf, cep, " & _
 			  "prontuario, boletim, data_cadastro, hora_cadastro, " & _
 			  "cod_usuario_cadastro" & _
 			  ") VALUES (" & _
-			  "'" & responsavel_telefone & "','" & sex & "','" & nome & "', " & _
+			  "'" & responsavel_telefone & "','" & sexo & "','" & nome & "', " & _
 			  "'" & nomesocial & "','" & cpf & "', " & cns & ", " & _
 			  "'" & telefone & "', '" & responsavel & "', " & _
 			  "'" & nome_mae & "', '" & data_nasc & "', " & _

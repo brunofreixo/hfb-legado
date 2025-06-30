@@ -17,7 +17,7 @@ pega_data()
 
 responsavel_telefone = request.form("responsavel_telefone")    
 codigo = request.form("codigo")
-sex = request.form("sex")
+sexo = request.form("sexo")
 nome = request.form("nome")
 nomesocial = request.form("nomesocial")
 cpf = request.form("cpf")
@@ -78,7 +78,7 @@ else
         sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
         set rsquery = conn.execute(sqlstmt)
     end if
-    sqlstmt = sqlstmt & " nome='" & nome & "',sex='" & sex & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "' WHERE codigo=" & codigo
+    sqlstmt = sqlstmt & " nome='" & nome & "',sexo='" & sexo & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "' WHERE codigo=" & codigo
     set rsquery = conn.execute(sqlstmt)
 
 	msg = "Dados alterado com sucesso!"
