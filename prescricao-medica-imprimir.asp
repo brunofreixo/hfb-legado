@@ -57,9 +57,9 @@ pega_data()
 boletim = request.form("boletim")
 
 
-sqlstmt = "SELECT M.codigo, M.MEDICAMENTO as mediNome, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, MP.data_fim_med, MP.hora_fim_med, MP.obs, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, MP.data_ini_med, MP.hora_ini_med, U.nome as usuario"
+sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, MP.obs, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
 sqlstmt = sqlstmt & " FROM medicamentos M "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacao_prescricao MP ON M.codigo = MP.medicamento "
+sqlstmt = sqlstmt & " LEFT JOIN movimentacao_prescricao MP ON M.codigo = MP.cod_medicamento "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MP.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usu = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
@@ -108,6 +108,18 @@ set rsquery = conn.execute(sqlstmt)
 			</div>
 		</div>
 	</div>
+<hr>
+	<h4>Usuario solicitante</h4>
+	<div class="row">
+		<div class="col-md-6">
+			<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
+		</div>
+		<div class="col-md-3">
+			<%response.write rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+		</div>
+	</div>
+
+<hr>
 
     	<h4>Medicamentos solicitados</h4>
 				<div class="col-md-12">
@@ -121,9 +133,8 @@ set rsquery = conn.execute(sqlstmt)
 											<th>TIPO</th>
 											<th>VIA DE ADMINISTRAÇÃO</th>
 											<th>INTERVALO</th>
-                                            <th>DATA INICIO DE USO</th>
-											<th>DATA FIM DE USO</th>
-											<th>USUARIO</th>
+											<th></th>
+											<th>OBS</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -133,11 +144,8 @@ set rsquery = conn.execute(sqlstmt)
 												<td><%response.write rsquery("dose")%></td>
 												<td><%response.write rsquery("apresentacao")%></td>
 												<td><%response.write rsquery("via_adm")%></td>
-                                                <td>DE <%response.write rsquery("intervalo")%> EM <%response.write rsquery("intervalo")%> <%response.write rsquery("ini_imedi")%></td>
-                                                <td><%response.write rsquery("data_ini_med") & " " & rsquery("hora_ini_med")%></td>
-                                                <td><%response.write rsquery("data_fim_med") & " " & rsquery("hora_fim_med")%></td>
-												<td><%response.write rsquery("usuario")%></td>
-												<td><%response.write rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
+                                                <td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
+												<td><%response.write rsquery("obs")%></td>
 
                                             </tr>
 										<%

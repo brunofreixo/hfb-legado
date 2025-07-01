@@ -26,19 +26,17 @@
 		tipo_med_solict = request.form("tipo_med_solict")
 		via = request.form("via")
 		intervalo = request.form("intervalo")
-		ini_imedi = request.form("ini_imedi")
-		data_ini_med = request.form("data_ini_med")
-		hora_ini_med = request.form("hora_ini_med")
-		data_fim_med = request.form("data_fim_med")
-		hora_fim_med = request.form("hora_fim_med")
+		tempo = request.form("tempo")
+		medida = request.form("medida")
 		obs = request.form("obs")
+		ini_imedi = request.form("ini_imedi")
 
 		
-		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usu, cod_paciente, boletim, medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, data_ini_med, hora_ini_med,  data_fim_med, hora_fim_med, obs) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & data_ini_med & "','" & hora_ini_med & "','" & data_fim_med & "','" & hora_fim_med & "','" & obs & "')"
+		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usu, cod_paciente, boletim, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, obs) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & obs & "')"
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#unidade" 
+		response.redirect "movimentacao-prescricao.asp?pid=" & codigo & "#unidade" 
 
 	fecha_conexao()
 %>
