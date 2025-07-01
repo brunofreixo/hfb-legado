@@ -163,9 +163,11 @@
 				<div class="col-sm-6">
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
-						<li class="breadcrumb-item active">Movimentações</li>
-						<li class="breadcrumb-item active">Andamento</li>
-					</ol>
+						<li class="breadcrumb-item">Movimentações</li>
+						<li class="breadcrumb-item active">Andamento
+							<br><a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a> / <a href="movimentacao-ver.asp?pid=<%response.write codigo%>">Visualizar</a>
+						</li>
+					</ol><br>
 				</div>
 			</div>
 		</div><!-- /.container-fluid -->
@@ -952,32 +954,17 @@
 									</form>
 								</div>
 							</div>
-					
-					
-
+						</div>
 					</div>
-					<!-- /.12 -->
 				</div>
-				<!-- /.card-body -->
-	
-			<!-- /.card -->
-	
-		</div>
-		<!-- /.container-fluid -->
+			</div>
 	</section>
-	<!-- /.content -->
 </div>
-<!-- /.content-wrapper -->
 
 <!--#INCLUDE file="footer.asp" -->
 
-	<!-- Control Sidebar -->
-	<aside class="control-sidebar control-sidebar-dark">
-		<!-- Control sidebar content goes here -->
-	</aside>
-	<!-- /.control-sidebar -->
+	<aside class="control-sidebar control-sidebar-dark"></aside>
 </div>
-<!-- ./wrapper -->
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
