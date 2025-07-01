@@ -119,7 +119,7 @@ function lancarBoletim()
 
 						<div class="row">
 							<div class="col-md-3">
-								<input type="text" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
+								<input type="number" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
 							</div>
 							<div class="col-md-6">
 								<button type="submit" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
