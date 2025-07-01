@@ -114,7 +114,7 @@
 		' response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 
-		if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then
+		if rsquery("data_fim") <> "" and not isnull(rsquery("data_fim")) then 'CASO TENHA DATA FIM REDIRECIONA PRO VER
 			response.redirect "movimentacao-ver.asp?pid=" & codigo
 		end if
 

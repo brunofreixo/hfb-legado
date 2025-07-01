@@ -72,7 +72,9 @@ end if
 						<li class="breadcrumb-item">Home</li>
 						<li class="breadcrumb-item">Movimentações</li>
 						<li class="breadcrumb-item active">Visualizar
-							<br><a href="movimentacao-andamento.asp?pid=<%response.write codigo%>">Andamento</a> / <a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a>
+							<%if rsquery("data_fim") = "" or isnull(rsquery("data_fim")) then%>
+								<br><a href="movimentacao-andamento.asp?pid=<%response.write codigo%>">Andamento</a> / <a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a>
+							<%end if%>
 						</li>
 					</ol>
 				</div>
