@@ -71,7 +71,9 @@ end if
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
 						<li class="breadcrumb-item">Movimentações</li>
-						<li class="breadcrumb-item active">Visualizar</li>
+						<li class="breadcrumb-item active">Visualizar
+							<br><a href="movimentacao-andamento.asp?pid=<%response.write codigo%>">Andamento</a> / <a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a>
+						</li>
 					</ol>
 				</div>
 			</div>
@@ -358,6 +360,19 @@ end if
 				<div class="card-body">
 					<div class="col-md-12">
 					
+						<div><h5><b>CID</b></h5></div>
+						<div class="callout callout-success">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-12">
+											<b><u><%response.write rsquery("cid") & " - " & rsquery("descricao")%></u></b>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						
 						<div><h5><b>Evolução</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row">
@@ -563,13 +578,7 @@ end if
 							</div>
 						</div>
 						<!-- /.row -->
-						
-						<div class="row">
-							<div class="col-md-12">
-								<label>CID:</label>
-								<%response.write rsquery("cid") & " - " & rsquery("descricao")%>
-							 </div>
-						</div>
+
 				    </div>
 								  
 				</div>
@@ -675,94 +684,74 @@ end if
 								<label>Data Fim:</label>
 								<%response.write rsquery("data_fim")%>
 							</div>
-								<div class="col-md-2">
-									<label>Hora Fim:</label>
-									<%response.write rsquery("hora_fim")%>
-								</div>
-								<div class="col-md-3">
-									<label>Movimentação:</label>
-									<%response.write rsquery("saidamovimentacao")%>
-								</div>
-								<% 
-								if rsquery("saida") = "INTERNAÇÃO" then
-								%>
+							<div class="col-md-2">
+								<label>Hora Fim:</label>
+								<%response.write rsquery("hora_fim")%>
+							</div>
+							<div class="col-md-3">
+								<label>Movimentação:</label>
+								<%response.write rsquery("saidamovimentacao")%>
+							</div>
+							<% 
+							if rsquery("saida") = "INTERNAÇÃO" then
+							%>
 								<div class="col-md-3">
 									<label>Leito Movimentação:</label>
 									<%response.write rsquery("leito_saida")%>
 								</div>
+							<%
+							End if
+							%>
+							<div class="col-md-4">
+								<label>Observação:</label>
 								<%
-								End if
+								observacao = rsquery("obs_movimentacao")
+								if not isnull(observacao) then
+									response.write replace(observacao,chr(13),"<br>")
+								end if
 								%>
-								<div class="col-md-4">
-									<label>Observação:</label>
-									<%
-									observacao = rsquery("obs_movimentacao")
-									if not isnull(observacao) then
-										response.write replace(observacao,chr(13),"<br>")
-									end if
-									%>
+							</div>
+							<%
+							sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
+									"FROM movimentacoes M " & _
+									"LEFT JOIN usuarios U ON M.cod_usuario_fim_log = U.codigo " & _
+									"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+									"WHERE M.codigo = " & codigo
+
+							Set rsqueryL = conn.Execute(sqlstmtL)
+
+							If Not rsqueryL.EOF Then
+
+								%>
+									<div class="col-md-12">
+									  <div class="row">
+										<div class="col-md-12">
+										  <label>Usuário:</label>
+										  <span>
+										   <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+										  </span>
+										</div>
+									  </div>
 									</div>
-									<%
-  
-									sqlstmtL = "SELECT U.nome, EP.sigla, U.registro_conselho " & _
-											"FROM movimentacoes M " & _
-											"LEFT JOIN usuarios U ON M.cod_usuario_fim_log = U.codigo " & _
-											"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
-											"WHERE M.codigo = " & codigo
+								 <%
 
-									Set rsqueryL = conn.Execute(sqlstmtL)
-
-									If Not rsqueryL.EOF Then
-
-										%>
-						                	<div class="col-md-12">
-    						                  <div class="row">
-       						                    <div class="col-md-12">
-           					                      <label>Usuário:</label>
-            						              <span>
-                					               <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
-            						              </span>
-        						                </div>
-    						                  </div>
-						                    </div>
-						                 <%
-
-									End If
-									%>
-									<br><br><br><br><br>
-								</div>
-							</div>
-							<div class="row" >
-								<div class="col-md-6" align="center">
-									<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
-									<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
-								</div>
-								<div class="col-md-6"  align="center">
-									<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
-									<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
-								</div>
-							</div>
+							End If
+							%>
+							<br><br><br><br><br>
+						</div>
+					</div>
+					<div class="row" >
+						<div class="col-md-6" align="center">
+							<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+							<label for="assinatura_medico" style="font-weight: bold;">MÉDICO(A)</label>
+						</div>
+						<div class="col-md-6"  align="center">
+							<hr style="width: 500%; max-width: 500px; border: 1px solid black; margin: 0;">
+							<label for="assinatura_enfermeira" style="font-weight: bold;">ENFERMEIRO(A)</label>
 						</div>
 					</div>
 				</div>
-
-				<div class="card card-success" id="navega">
-					<div class="card-header">
-						<h3 class="card-title">Navegação entre Paginas</h3>
-					</div>
-					<div class="card-body">
-						<div class="col-md-12">
-							<div class="row">
-								<div align="center"  class="col-md-12">
-									<form action="movimentacao-desfecho.asp?pid=<%response.write codigo%>#navega" method="post">
-										<button type="submit" class="btn btn-info">VOLTAR PARA TELA DE DESFECHO</button>
-									</form>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
+			</div>
 		</div>
 	</section>
 </div>

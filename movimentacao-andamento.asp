@@ -163,9 +163,11 @@
 				<div class="col-sm-6">
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
-						<li class="breadcrumb-item active">Movimentações</li>
-						<li class="breadcrumb-item active">Andamento</li>
-					</ol>
+						<li class="breadcrumb-item">Movimentações</li>
+						<li class="breadcrumb-item active">Andamento
+							<br><a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a> / <a href="movimentacao-ver.asp?pid=<%response.write codigo%>">Visualizar</a>
+						</li>
+					</ol><br>
 				</div>
 			</div>
 		</div><!-- /.container-fluid -->
@@ -956,29 +958,6 @@
 						</div>
 					</div>
 				</div>
-	
-				<div class="card card-success"  id="navega">
-					<div class="card-header">
-						<h3 class="card-title">Navegação entre Paginas</h3>
-					</div>
-					<div class="card-body">
-						<div class="col-md-12">
-							<div class="row">
-								<div align="center"  class="col-md-6">
-									<form action="movimentacao.asp" method="post">
-										<button type="submit" class="btn btn-info">VOLTAR PARA TELA DE MOVIMENTAÇÕES</button>
-									</form>
-								</div>
-								<div align="center"  class="col-md-6">
-									<form action="movimentacao-desfecho.asp?pid=<%response.write codigo%>#navega" method="post">
-										<button type="submit" class="btn btn-info">SEGUIR PARA TELA DE DESFECHO</button>
-									</form>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-
 			</div>
 	</section>
 </div>
