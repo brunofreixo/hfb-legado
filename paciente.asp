@@ -140,6 +140,7 @@ if classific = "" then
 	 classific = "cc, sc"
 end if
 
+paciente = request.form("paciente")
 tipo = request.form("tipo")
 if tipo = "" then
 	 tipo = "adulto, pediatria"
@@ -207,6 +208,12 @@ end if
 															<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
 														</div>
 													</div>
+													<div class="col-md-4">
+														<label>Nome do Paciente</label>
+														<input type="text" class="form-control" name="paciente" 
+															value="<%= Server.HTMLEncode(paciente) %>" 
+															oninput="this.value = this.value.toUpperCase();" />
+													</div>
 													<div class="col-md-2" align="right">
 														<button class="btn btn-info">Filtrar</button>
 													</div>
@@ -234,7 +241,7 @@ end if
 								<table id="example1" class="table table-bordered table-striped">
 									<thead>
 										<tr>
-											<th>cad. ultimo boletim</th>
+											<th>Último boletim</th>
 											<th>Hora</th>
 											<th>Nome</th>
 											<th>CPF</th>
@@ -246,11 +253,11 @@ end if
 									</thead>
 									<tbody>
 										<%
-										sqlstmt = "SELECT P.codigo,P.cpf,P.telefone,P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
+										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
 											"P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario, " &_
-											"mb.data as data_boletim, mb.hora as hora_boletim FROM pacientes P " &_
+											"MB.data as data_boletim, MB.hora as hora_boletim FROM pacientes P " &_
 											"LEFT JOIN movimentacoes M ON P.boletim = M.boletim " &_
-											"LEFT JOIN movimentacao_boletim mb ON p.boletim = mb.boletim"
+											"LEFT JOIN movimentacao_boletim MB ON p.boletim = MB.boletim"
 
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 							
@@ -266,6 +273,13 @@ end if
 										if tipo = "pediatria"  then
 											sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
 										end if
+										if paciente = "" Then
+											dataini = dateadd("d",-15,wDataAtual)
+											sqlstmt = sqlstmt & " and concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
+										Else
+											sqlstmt = sqlstmt & " AND P.nome like '%" & paciente & "%' "
+										end if
+										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
 										'response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
 											
