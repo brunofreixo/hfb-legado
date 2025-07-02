@@ -360,7 +360,7 @@
 													<option>Sonda Enteral</option>
 												</select>
 											</div>
-											<div class="col-md-1" >
+											<div class="col-md-2" >
 												<label>Intervalo</label>
 												<input type="number" class="form-control" name="intervalo" min="1" max="24" required/>
 											</div>

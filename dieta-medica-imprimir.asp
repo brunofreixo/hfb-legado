@@ -30,6 +30,7 @@
 		@media print {
 			body {
 				zoom: 80%;
+				margin: 1cm;
 			}
 			form {
 				width: 100%;
@@ -55,104 +56,94 @@ abre_conexao()
 pega_data()
 
 codigo = request.form("codigo")
+boletim = request.form("boletim")
 
 
-sqlstmt = "SELECT D.codigo, D.codigo, DT.dieta as dieta, D.data_solicitacao, D.descricao, D.hora_solicitacao, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario"
-sqlstmt = sqlstmt & " FROM movimentacao_dieta D "
-sqlstmt = sqlstmt & " LEFT JOIN pacientes P on D.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN dietas DT on D.cod_dieta = DT.codigo"
-sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON D.cod_usu = U.codigo "
+sqlstmt = "SELECT MD.codigo, MD.cod_usu, MD.cod_paciente, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
+sqlstmt = sqlstmt & " FROM movimentacao_dieta MD "
+sqlstmt = sqlstmt & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usu = U.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MD.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " WHERE D.codigo_movimentacao=" & codigo 
-'response.write sqlstmtL
+sqlstmt = sqlstmt & " WHERE MD.codigo_movimentacao=" & codigo 
+'response.write sqlstmt
 set rsquery = conn.execute(sqlstmt)
 
 %>
 
 <!--#INCLUDE file="logo.asp" -->
 
-<div style="position: relative; left: 50px;"  class="container">
-	<h4>Paciente</h4>
-	<div class="informacoes">
-		<div class="row">
-			<div class="col-md-6">
-				<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
-			</div>
-			<div class="col-md-3">
-				<label>Prontuário:</label>
-				<%response.write rsquery("prontuario")%>
-			</div>
-			<div class="col-md-3">
-				<label>Boletim:</label>
-				<%response.write boletim %>
-			</div>
-			<div class="col-md-6">
-				<label>CPF:</label>
-				<%
-				cpf = rsquery("cpf")
-				if cdbl(cpf) <> 0 then
-					if len(cpf) = 10 then
-						cpf = "0" & cpf
-					else
-						if len(cpf) = 9 then
-							cpf = "00" & cpf
+	<div style="position: relative;"  class="container">
+		<h4>Paciente</h4>
+		<div class="informacoes">
+			<div class="row">
+				<div class="col-md-6">
+					<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
+				</div>
+				<div class="col-md-3">
+					<label>Prontuário:</label>
+					<%response.write rsquery("prontuario")%>
+				</div>
+				<div class="col-md-3">
+					<label>Boletim:</label>
+					<%response.write boletim %>
+				</div>
+				<div class="col-md-6">
+					<label>CPF:</label>
+					<%
+					cpf = rsquery("cpf")
+					if cdbl(cpf) <> 0 then
+						if len(cpf) = 10 then
+							cpf = "0" & cpf
+						else
+							if len(cpf) = 9 then
+								cpf = "00" & cpf
+							end if
 						end if
+						response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
 					end if
-					response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-				end if
-				%>
+					%>
+				</div>
+				<div class="col-md-3">
+					<label>Data de Nascimento:</label>
+					<%response.write rsquery("data_nasc")%>
+				</div>
 			</div>
-			<div class="col-md-3">
-				<label>Data de Nascimento:</label>
-				<%response.write rsquery("data_nasc")%>
-			</div>
 		</div>
-	</div>
-<hr>
-	<h4>Usuario solicitante</h4>
-	<div class="row">
-		<div class="col-md-6">
-			<label><strong>Nome</strong></label> <%response.write rsquery("usuario")%>
-		</div>
-		<div class="col-md-3">
-			<label></label> <%response.write rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-		</div>
-	</div>
+	<hr>
 
-<hr>
-
-    	<h4>Medicamentos solicitados</h4>
-				<div class="col-md-12">
-					<div class="row">
-						<div class="col-md-12"> 
-								<table class="table table-sm">
-									<thead>
+	<h4>Dietas solicitados</h4>
+			<div class="col-md-12">
+				<div class="row">
+					<div class="col-md-12"> 
+							<table class="table table-sm">
+								<thead>
+									<tr>
+										<th>Usuario Solicitante</th>
+										<th>Dieta</th>
+										<th>Data</th>
+										<th>descricao</th>
+									</tr>
+								</thead>
+								<tbody>
+									<%while not rsquery.eof%>
 										<tr>
-											<th>Dieta</th>
-											<th>Data</th>
-											<th>descricao</th>
-											<th>OBS</th>
+											<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
+											<td><%response.write rsquery("dieta")%></td>
+											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
+											<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
 										</tr>
-									</thead>
-									<tbody>
-										<%while not rsquery.eof%>
-                                            <tr>
-                                                <td><%response.write rsquery("dieta")%></td>
-												<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
-												<td><%response.write rsquery("descricao")%></td>
-												<td><%response.write rsquery("usuario")%> <%response.write rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
-                                            </tr>
-										<%
-										rsquery.movenext
-										wend
-										%>
-									</tbody>
-								</table>
-						</div>
+									<%
+									rsquery.movenext
+									wend
+									%>
+								</tbody>
+							</table>
 					</div>
 				</div>
-	        </div>
+			</div>
 		</div>
+	</div>
 </div>
 
 </div>

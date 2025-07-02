@@ -30,6 +30,7 @@
 		@media print {
 			body {
 				zoom: 80%;
+				margin: 1cm;
 			}
 			form {
 				width: 100%;
@@ -71,55 +72,45 @@ set rsquery = conn.execute(sqlstmt)
 
 <!--#INCLUDE file="logo.asp" -->
 
-<div style="position: relative; left: 50px;"  class="container">
-	<h4>Paciente</h4>
-	<div class="informacoes">
-		<div class="row">
-			<div class="col-md-6">
-				<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
-			</div>
-			<div class="col-md-3">
-				<label>Prontuário:</label>
-				<%response.write rsquery("prontuario")%>
-			</div>
-			<div class="col-md-3">
-				<label>Boletim:</label>
-				<%response.write boletim %>
-			</div>
-			<div class="col-md-6">
-				<label>CPF:</label>
-				<%
-				cpf = rsquery("cpf")
-				if cdbl(cpf) <> 0 then
-					if len(cpf) = 10 then
-						cpf = "0" & cpf
-					else
-						if len(cpf) = 9 then
-							cpf = "00" & cpf
+	<div style="position: relative;"  class="container">
+		<h4>Paciente</h4>
+		<div class="informacoes">
+			<div class="row">
+				<div class="col-md-6">
+					<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
+				</div>
+				<div class="col-md-3">
+					<label>Prontuário:</label>
+					<%response.write rsquery("prontuario")%>
+				</div>
+				<div class="col-md-3">
+					<label>Boletim:</label>
+					<%response.write boletim %>
+				</div>
+				<div class="col-md-6">
+					<label>CPF:</label>
+					<%
+					cpf = rsquery("cpf")
+					if cdbl(cpf) <> 0 then
+						if len(cpf) = 10 then
+							cpf = "0" & cpf
+						else
+							if len(cpf) = 9 then
+								cpf = "00" & cpf
+							end if
 						end if
+						response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
 					end if
-					response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-				end if
-				%>
+					%>
+				</div>
+				<div class="col-md-3">
+					<label>Data de Nascimento:</label>
+					<%response.write rsquery("data_nasc")%>
+				</div>
 			</div>
-			<div class="col-md-3">
-				<label>Data de Nascimento:</label>
-				<%response.write rsquery("data_nasc")%>
-			</div>
 		</div>
-	</div>
-<hr>
-	<h4>Usuario solicitante</h4>
-	<div class="row">
-		<div class="col-md-6">
-			<label><strong>Nome</strong></label> <%response.write rsquery("nomep")%>
-		</div>
-		<div class="col-md-3">
-			<%response.write rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-		</div>
-	</div>
-
-<hr>
+		
+		<hr>
 
     	<h4>Medicamentos solicitados</h4>
 				<div class="col-md-12">
@@ -128,24 +119,25 @@ set rsquery = conn.execute(sqlstmt)
 								<table class="table table-sm">
 									<thead>
 										<tr>
+											<th>Usuario Solicitante</th>
 											<th>MEDICAMENTO</th>
 											<th>DOSE</th>
 											<th>TIPO</th>
 											<th>VIA DE ADMINISTRAÇÃO</th>
 											<th>INTERVALO</th>
-											<th></th>
 											<th>OBS</th>
 										</tr>
 									</thead>
 									<tbody>
 										<%while not rsquery.eof%>
                                             <tr>
+												<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
                                                 <td><%response.write rsquery("mediNome")%></td>
 												<td><%response.write rsquery("dose")%></td>
 												<td><%response.write rsquery("apresentacao")%></td>
 												<td><%response.write rsquery("via_adm")%></td>
                                                 <td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
-												<td><%response.write rsquery("obs")%></td>
+												<td><%response.write replace(rsquery("obs"),chr(1),"<br>")%><td>
 
                                             </tr>
 										<%
