@@ -335,9 +335,8 @@ function lancarBoletim()
 
 					<div style="margin-top:35px;" class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT MB.boletim, MB.data as dt, MB.hora as hr, M.codigo, M.data_entrada as mdt, M.hora_entrada as mhr, M.data_saida, M.hora_saida FROM movimentacao_boletim MB "
-						sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON MB.cod_paciente = M.cod_paciente and MB.boletim = M.boletim WHERE MB.cod_paciente='" & rsquery("codigo") & "'"
-						sqlstmt = sqlstmt & " ORDER BY MB.codigo desc "
+						sqlstmt = "SELECT DA.cod_movimentacao, DA.boletim, DA.data_cadastro as dt, DA.hora_cadastro as hr, DA.data_movimentacao as mdt, DA.hora_movimentacao as mhr, DA.data_desfecho, DA.hora_desfecho, DA.data_fim, DA.hora_fim, DA.primeira_data_atendimento as dtev FROM vw_dados_atendimentos DA WHERE DA.cod_paciente='" & rsquery("codigo") & "'"
+						sqlstmt = sqlstmt & " ORDER BY DA.cod_movimentacao desc "
 						'response.write sqlstmt
 						set rsquery = conn.execute(sqlstmt)
 					  
@@ -347,14 +346,16 @@ function lancarBoletim()
 							<th>Boletim</th>
 							<th>Data e Hora de Entrada</th>
 							<th>Data e Hora de Classificação</th>
+							<th>Data e Hora de evolução</th>
 							<th>Data e Hora do Desfecho</th>
+							<th>Data e Hora Fim</th>
 						  </tr>
 						  <%
 						  while not rsquery.eof
 						  %>
 						  <tr>
-							<%if not isnull(rsquery("codigo")) then%>
-								<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("boletim")%></a></td>
+							<%if not isnull(rsquery("cod_movimentacao")) then%>
+								<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("cod_movimentacao")%>"><%response.write rsquery("boletim")%></a></td>
 							<%else%>
 								<td><b><%response.write rsquery("boletim")%></a></b></td>
 							<%end if%>
@@ -362,18 +363,25 @@ function lancarBoletim()
 							<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
 								<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
 							<%else%>
-								<td style="color:red;">Sem classificação</td>
+								<td style="color:red;">Sem Classificação</td>
 							<%end if%>
-							<%if not isnull(rsquery("data_saida")) or rsquery("data_saida") = "" then%>
-								<td><%response.write rsquery("data_saida") & " " & rsquery("hora_saida")%></td>
+							<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
+								<td><%response.write rsquery("dtev")%></td>
 							<%else%>
-								<td style="color:red;">Sem desfecho</td>
+								<td style="color:red;">Sem Evolução</td>
+							<%end if%>
+							<%if not isnull(rsquery("data_desfecho")) or rsquery("data_desfecho") = "" then%>
+								<td><%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%></td>
+							<%else%>
+								<td style="color:red;">Sem Desfecho</td>
+							<%end if%>	
+							<%if not isnull(rsquery("data_fim")) or rsquery("data_fim") = "" then%>
+								<td><%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%></td>
+							<%else%>
+								<td style="color:red;">Sem finalização</td>
 							<%end if%>	
 						  </tr>
 						  <%
-							  ultimaDataSaida = rsquery("data_saida")
-							  ultimaHoraSaida = rsquery("hora_saida")
-
 							rsquery.movenext
 						  wend
 						  %>
