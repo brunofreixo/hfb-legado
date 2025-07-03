@@ -35,12 +35,12 @@
   <script language="JavaScript">
 
   function lancarUsuario() 
-  {
-	  if(confirm('Deseja finalizar essa operação?'))
-	  	document.form.action = "usuario-incluir-grava.asp";
-	  else
-	  	return false;
-  }
+{
+    if(confirm('Deseja finalizar essa operação?')) {
+        document.form.action = "usuario-incluir-grava.asp";
+        document.form.submit(); // só envia se confirmar
+    }
+}
   </script>
 
 </head>
@@ -145,7 +145,7 @@
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="perfil">PERFIL</label><br>
-                      <select class="form-control" name="codigo_perfil">
+                      <select class="form-control" name="codigo_perfil" required>
                           <option></option>
                           <%
                           sqlstmt = "select codigo, nome from perfil order by nome"
@@ -176,7 +176,7 @@
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">
-                    <button onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+                    <button type="button" onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>
               </form>
