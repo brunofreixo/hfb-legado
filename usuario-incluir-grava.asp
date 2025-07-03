@@ -72,10 +72,10 @@
         End if
         'response.write sqlstmt
         ' Executar a query
-        'conn.Execute sqlstmt
+        conn.Execute sqlstmt
 
         ' Exibir mensagem de sucesso e redirecionar
-        'showAlertAndGoTo "Inserido com sucesso!", "usuario.asp"
+        showAlertAndGoTo "Inserido com sucesso!", "usuario.asp"
 	
 	else
 	
