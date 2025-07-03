@@ -149,7 +149,7 @@ end if
 							</div>
 								<!-- /.card-header -->
 							<div class="card-body">
-								<form name="form" method="post" action="paciente.asp">
+								<form name="form" method="post" action="boletim.asp">
 									<div class="row">
 										<div class="col-md-10">
 											<fieldset class="border p-2"><legend class="w-auto">Filtro</legend>
