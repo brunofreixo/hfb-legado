@@ -62,6 +62,12 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					</a>
 				</li>
 				<li class="nav-item">
+					<a href="boletim.asp" class="nav-link">
+						<i class="nav-icon fas fa-file-alt"></i>
+						<p>Boletins</p>
+					</a>
+				</li>
+				<li class="nav-item">
 					<a href="movimentacao.asp" class="nav-link">
 						<i class="nav-icon fas fa-medkit"></i>
 						<p>Movimentações</p>

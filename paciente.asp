@@ -210,9 +210,7 @@ end if
 													</div>
 													<div class="col-md-4">
 														<label>Nome do Paciente</label>
-														<input type="text" class="form-control" name="paciente" 
-															value="<%= Server.HTMLEncode(paciente) %>" 
-															oninput="this.value = this.value.toUpperCase();" />
+														<input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" placeholder="Consulte aqui caso possua boletim com mais de 15 dias" />
 													</div>
 													<div class="col-md-2" align="right">
 														<button class="btn btn-info">Filtrar</button>
@@ -225,10 +223,9 @@ end if
 											<fieldset class="border p-2"><legend class="w-auto">Legenda</legend>
 												<div class="row">
 													<div class="col-12">
-														<i class="fas fa-edit" style="color:#007bff;"></i> Alterar dados<br>
-														<i class="fas fa-procedures" style="color:#007bff;"></i> Classificação<br>
-														<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
-														<i class="fas fa-print" style="color:#007bff;"></i> Imprimir Pulseira
+														<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Alterar dados<br>
+														<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar<br>
+														<span class="btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></span> Imprimir Pulseira
 													</div>
 												</div>
 											</fieldset>
@@ -308,13 +305,11 @@ end if
 												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
-													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-													<%if rsquery("boletim")= "" or isnull(rsquery("boletim")) then%>
-														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-procedures"></i></a>
-													<%else%>
-														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>"><i class="fas fa-file-alt"></i></a>
+													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
+													<%if rsquery("boletim")<> "" and not isnull(rsquery("boletim")) then%>
+														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
 													<%end if%>
-													<a href="#" class="btn-print"><i class="fas fa-print"></i></a>
+													<a href="#" class="btn-print btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></a>
 												</td>
 											</tr>
 										<%

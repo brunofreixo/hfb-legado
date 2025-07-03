@@ -102,11 +102,6 @@ classificacao = request.form("classificacao")
 			  <li class="breadcrumb-item active">Consulta</li>
             </ol>
           </div>
-		  <div class="col-sm-12" align="right">
-			<form action="movimentacao-incluir.asp" method="post">
-				<button type="submit" class="btn btn-info">Incluir</button>
-			</form>
-		  </div>
         </div>
       </div><!-- /.container-fluid -->
     </section>
@@ -260,9 +255,9 @@ classificacao = request.form("classificacao")
 								</div>
 								<div class="row">
 									<div class="col-md-12">
-										<i class="fas fa-edit" style="color:#007bff;"></i> Andamento<br>
-										<i class="fas fa-tasks" style="color:#007bff;"></i> Desfecho<br>
-										<i class="fas fa-file-alt" style="color:#007bff;"></i> Visualizar<br>
+										<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
+										<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
+										<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
 									</div>
 								</div>
 							</fieldset>
@@ -426,10 +421,10 @@ classificacao = request.form("classificacao")
 									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")%></span>
 								</div>
 								<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
-									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-edit"></i></a>
-									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-tasks"></i></a>
+									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
+									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
 								<%end if%>
-								<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a>
+								<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
 							</div>
 						  </td>
 					</tr>
