@@ -32,21 +32,37 @@
     cpf = Replace(Replace(cpf, ".", ""), "-", "")
 
 
-    sqlstmt = "select cpf from usuarios where codigo= "& session("codigo")
-    set rsquery = conn.execute(sqlstmt) 
+    sqlstmt = "select codigo from usuarios where usuario= '" & usuario & "'"
+	'response.write sqlstmt
+    set rsquery = conn.execute(sqlstmt)
+	
+	sqlstmt2 = "select codigo from usuarios where cpf= '" & cpf & "'"
+	'response.write sqlstmt
+    set rsquery2 = conn.execute(sqlstmt2)
 
-        ' Definir se é administrador
-        If isAdmFormValue = "" Then
-            adm = "N"
-        Else
-            adm = "S"
-        End If 
+	' Definir se é administrador
+	If isAdmFormValue = "" Then
+		adm = "N"
+	Else
+		adm = "S"
+	End If 
 
 
     primeiroacesso = 0
     avatar = 5
 
     statu = "ATIVO"
+	
+	ususim = "não"
+	cpfsim = "não"
+	if not rsquery.eof then
+		ususim = "sim"
+	end If
+	if not rsquery2.eof then
+		cpfsim = "sim"
+	end if
+	
+	if ususim = "não" and cpfsim = "não" then
 
         ' Criar a instrução SQL corrigida
         if codigo_especializacao = "" or registro_conselho = "" Then
@@ -56,12 +72,28 @@
         End if
         'response.write sqlstmt
         ' Executar a query
-        conn.Execute sqlstmt
+        'conn.Execute sqlstmt
 
         ' Exibir mensagem de sucesso e redirecionar
-        showAlertAndGoTo "Inserido com sucesso!", "usuario.asp"
+        'showAlertAndGoTo "Inserido com sucesso!", "usuario.asp"
+	
+	else
+	
+		if ususim = "sim" then
+			response.write "<script>"
+			response.write "window.alert('Usuário já cadastrado!');"
+			response.write "window.history.go(-1);"
+			response.write "</script>"
+		Else
+			response.write "<script>"
+			response.write "window.alert('CPF já cadastrado!');"
+			response.write "window.history.go(-1);"
+			response.write "</script>"
+		end if
+	
+	end if
 
-        ' Fechar conexão com o banco de dados
+	' Fechar conexão com o banco de dados
     fecha_conexao()
 %>
 </body>
