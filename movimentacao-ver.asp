@@ -370,19 +370,6 @@ end if
 				<div class="card-body">
 					<div class="col-md-12">
 					
-						<div><h5><b>CID</b></h5></div>
-						<div class="callout callout-success">
-							<div class="row">
-								<div class="col-md-12">
-									<div class="row">
-										<div class="col-md-12">
-											<b><u><%response.write rsquery("cid") & " - " & rsquery("descricao")%></u></b>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						
 						<div><h5><b>Evolução</b></h5></div>
 						<div class="callout callout-success">
 							<div class="row">
@@ -433,6 +420,19 @@ end if
 							</div>
 						</div>
 						<!-- /.row -->
+						
+						<div><h5><b>CID</b></h5></div>
+						<div class="callout callout-success">
+							<div class="row">
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-12">
+											<b><u><%response.write rsquery("cid") & " - " & rsquery("descricao")%></u></b>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
 						
 						<div><h5><b>Parecer</b></h5></div>
 						<div class="callout callout-success">
