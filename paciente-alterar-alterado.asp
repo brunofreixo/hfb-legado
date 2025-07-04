@@ -18,6 +18,7 @@ pega_data()
 responsavel_telefone = request.form("responsavel_telefone")    
 codigo = request.form("codigo")
 sexo = request.form("sexo")
+etnia = request.form("etnia")
 nome = request.form("nome")
 nomesocial = request.form("nomesocial")
 cpf = request.form("cpf")
@@ -37,7 +38,6 @@ prontuario = request.form("prontuario")
 boletim = request.form("boletim")
 caracteristica = request.form("caracteristica")
 novoboletim = request.form("novoboletim")
-
 
 cpf = Replace(cpf, ".", "")
 cpf = Replace(cpf, "-", "")
@@ -78,7 +78,9 @@ else
         sqlstmt = sqlstmt & " caracteristica='" & caracteristica & "', "
         set rsquery = conn.execute(sqlstmt)
     end if
-    sqlstmt = sqlstmt & " nome='" & nome & "',sexo='" & sexo & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "' WHERE codigo=" & codigo
+
+    sqlstmt = sqlstmt & " nome='" & nome & "', ,sexo='" & sexo & "', etnia='" & etnia & "', nome_social='" & nomesocial & "', prontuario='" & prontuario & "', cpf='" & cpf & "', cns=" & cns_sql & ", data_nasc='" & data_nasc & "', responsavel='" & responsavel & "', nome_mae='" & nome_mae & "', telefone='" & telefone & "', endereco='" & endereco & "', numero=" & numero & ", complemento='" & complemento & "', bairro='" & bairro & "', cidade='" & cidade & "', uf='" & uf & "', cep='" & cep & "', responsavel_telefone='" & responsavel_telefone & "' WHERE codigo=" & codigo
+
     set rsquery = conn.execute(sqlstmt)
 
 	msg = "Dados alterado com sucesso!"

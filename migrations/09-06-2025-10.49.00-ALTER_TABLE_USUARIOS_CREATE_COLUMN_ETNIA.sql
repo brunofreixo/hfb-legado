@@ -1,0 +1,2 @@
+ALTER TABLE `usuarios` 
+ADD COLUMN `entnia` VARCHAR(20) NULL AFTER `sex`;

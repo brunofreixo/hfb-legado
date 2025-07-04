@@ -22,6 +22,8 @@
 	nome = trim(request.form("nome"))
 	nomesocial = request.form("nomesocial")
 	nomesocial = trim(request.form("nomesocial"))
+	sexo = request.form("sexo")
+	etnia = request.form("etnia")
 	cpf = request.form("cpf")
 	cns = request.form("cns")
 	telefone = request.form("telefone")
@@ -37,7 +39,7 @@
 	cep = request.form("cep")
 	prontuario = request.form("prontuario")
 	boletim = request.form("boletim")
-	sexo = request.form("sexo")
+	
 	if boletim = "" Then
 		erro = "sim"
 		response.write "<script>"
@@ -71,14 +73,14 @@
 
 			sqlstmt = "INSERT INTO pacientes (" & _
 			  "responsavel_telefone, sexo, nome, nome_social, cpf, cns, " & _
-			  "telefone, responsavel, nome_mae, data_nasc, endereco, " & _
+			  "telefone, etnia, responsavel, nome_mae, data_nasc, endereco, " & _
 			  "numero, complemento, bairro, cidade, uf, cep, " & _
 			  "prontuario, boletim, data_cadastro, hora_cadastro, " & _
 			  "cod_usuario_cadastro" & _
 			  ") VALUES (" & _
 			  "'" & responsavel_telefone & "','" & sexo & "','" & nome & "', " & _
 			  "'" & nomesocial & "','" & cpf & "', " & cns & ", " & _
-			  "'" & telefone & "', '" & responsavel & "', " & _
+			  "'" & telefone & "', '" & etnia & "','" & responsavel & "', " & _
 			  "'" & nome_mae & "', '" & data_nasc & "', " & _
 			  "'" & endereco & "', '" & numero & "', " & _
 			  "'" & complemento & "', '" & bairro & "', " & _
