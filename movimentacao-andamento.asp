@@ -857,7 +857,7 @@
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required/>
 												</div>
 											</div>
-											<div class="col-md-8">
+											<div class="col-md-12">
 												<label>Procedimento</label>
 												<select multiple="multiple" size="5" name="procedimento" id="procedimento_list" class="form-control" required>
 													<%
@@ -873,8 +873,15 @@
 													set rsqueryL = conn.execute(sqlstmtL)
 													
 													while not rsqueryL.eof
+
+														nomeprocedimento = rsqueryL("nome")
+														if Len(nomeprocedimento) > 48 then
+															nomeExibicao = left(nomeprocedimento, 45) & "..."
+														else
+															nomeExibicao = nomeprocedimento
+														end if
 													%>
-														<option value="<%response.write rsqueryL("codigo")%>"><%response.write rsqueryL("nome")%></option>
+														<option value="<%response.write rsqueryL("codigo")%>" title="<%=nomeprocedimento%>"><%=nomeExibicao%></option>
 													<%
 													rsqueryL.movenext
 													wend
@@ -882,14 +889,14 @@
 												</select>
 											</div> 
 											<%if local = "" or local = "NULL" then%>
-												<div class="col-md-2">
+												<div class="col-md-12" align="center">
 													<br>
-													<button type="button" class="btn btn-info toastsDefaultWarning" style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="button" class="btn btn-info toastsDefaultWarning" ><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											<%Else%>
-												<div class="col-md-2">
+												<div class="col-md-12" align="center">
 													<br>
-													<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"style="margin:10px; position:relative; top:60%;"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											<%End if%>
 										</div>
