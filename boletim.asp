@@ -202,12 +202,13 @@ end if
 									<tbody>
 										<%
 										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
-											"P.data_cadastro, P.hora_cadastro, MB.boletim, P.boletim as boletimcad, P.prontuario, " &_
-											"MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov FROM movimentacao_boletim MB " &_
+											"P.data_cadastro, P.hora_cadastro, P.prontuario, " &_
+											"MB.codigo as cod_boletim, MB.boletim, MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov " &_
+											"FROM movimentacao_boletim MB " &_
 											"LEFT JOIN pacientes P ON MB.cod_paciente = P.codigo " &_
 											"LEFT JOIN movimentacoes M ON MB.boletim = M.boletim "
 
-										sqlstmt = sqlstmt & " WHERE M.codigo is null "
+										sqlstmt = sqlstmt & " WHERE M.codigo is null and MB.ativo is null "
 							
 										if classific = "cc" then 
 											sqlstmt = sqlstmt & " AND (MB.boletim <> '' or not isnull(MB.boletim)) "
@@ -246,12 +247,12 @@ end if
 													End if
 												%></td>
 												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
-												<td data-column="prontuario"><%response.write rsquery("prontuario") & " / " & rsquery("boletimcad")%></td>
+												<td data-column="prontuario"><%response.write rsquery("prontuario") & " / " & rsquery("boletim")%></td>
 												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
-													<a href="movimentacao-cancelar.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-danger btn-sm"><i class="fas fa-times fa-fw"></i></a>
+													<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
 												</td>
 											</tr>
 										<%

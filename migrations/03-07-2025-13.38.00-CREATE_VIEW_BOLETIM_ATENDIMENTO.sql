@@ -4,6 +4,7 @@ SELECT
     p.NOME,
     p.PRONTUARIO,
     b.BOLETIM,
+    b.ATIVO,
     b.DATA AS DATA_CADASTRO,
     b.HORA AS HORA_CADASTRO,
 
