@@ -134,10 +134,7 @@ classificacao = request.form("classificacao")
 					<%end if%>
 				</div>
 				<div class="col-sm-6" align="right">
-					<form action="paciente-incluir.asp" method="post"> <!-- TODO: Substituir pelo botão de adicionar paciente dentro do <select> igual a tela de atendimento -->
-						<button type="submit" class="btn btn-info">Incluir Paciente</button>
-						<button class="btn btn-info" onclick="window.print();  return false;">Imprimir</button>
-                    </form>
+					<button class="btn btn-info" onclick="window.print();  return false;">Imprimir</button>
 				</div>
 			</div>
 		</div><!-- /.container-fluid -->
@@ -160,29 +157,18 @@ classificacao = request.form("classificacao")
 					<div class="card-body">
 						<div class="col-md-12">
 							<div class="row">
-								<div class="col-md-12">
-									<label>Paciente</label>
-									<select name="paciente" class="select2" style="width: 100%;" onchange="selectPaciente();" required>
-										<option></option>
-										<%
-										sqlstmt = "select codigo, nome, prontuario from pacientes order by nome"
-										set rsquery = conn.execute(sqlstmt)
-										
-										while not rsquery.eof
-										%>
-											<option value="<%response.write rsquery("codigo")%>" <%if cint(paciente) = cint(rsquery("codigo")) then response.write "selected" end if%>><%response.write rsquery("nome") & " - " & rsquery("prontuario")%></option>
-										<%
-										rsquery.movenext
-										wend
-										%>
-									</select>
-								</div>
 								<%
 								if cint(paciente) > 0 then
 									sqlstmt = "select * from pacientes where codigo=" & paciente
 									set rsquery = conn.execute(sqlstmt)
 								%>
 									<div class="col-md-6">
+										<label>Paciente</label>
+											<%response.write rsquery("nome")%>
+											<input type="hidden" name="paciente" value="<%response.write rsquery("codigo")%>">
+										</select>
+									</div>
+									<div class="col-md-3">
 										<%
 										if instr(rsquery("nome"),"Sem Identificação") > 0 then
 										%>
@@ -199,11 +185,11 @@ classificacao = request.form("classificacao")
 										<label>Prontuário:</label>
 										<%response.write rsquery("prontuario")%>
 									</div>
-									<div class="col-md-6">
+									<div class="col-md-3">
 										<label>Boletim:</label>
 										<%response.write rsquery("boletim")%>
 									</div>
-									<div class="col-md-4">
+									<div class="col-md-3">
 										<label>CPF:</label>
 										<%
 										cpf = rsquery("cpf")
@@ -219,13 +205,52 @@ classificacao = request.form("classificacao")
 										end if
 										%>
 									</div>
-									<div class="col-md-4">
+									<div class="col-md-3">
 										<label>CNS:</label>
 										<%response.write rsquery("cns")%>
 									</div>
-									<div id="datanasc" class="col-md-4">
+									<div id="datanasc" class="col-md-3">
 										<label>Data de Nascimento:</label>
 										<%response.write rsquery("data_nasc")%>
+									</div>
+									<%
+									
+									Function IdadeAnosMeses(dataNasc,datacad)
+										Dim hoje, anos, meses
+										hoje = datacad
+
+										If Not IsDate(dataNasc) or Not IsDate(datacad) Then
+											IdadeAnosMeses = "-"
+											Exit Function
+										End If
+
+										anos = DateDiff("yyyy", dataNasc, hoje)
+										If Month(hoje) < Month(dataNasc) Or (Month(hoje) = Month(dataNasc) And Day(hoje) < Day(dataNasc)) Then
+											anos = anos - 1
+										End If
+
+										meses = Month(hoje) - Month(dataNasc)
+										If Day(hoje) < Day(dataNasc) Then
+											meses = meses - 1
+										End If
+										If meses < 0 Then
+											meses = meses + 12
+										End If
+										
+										anoNome = " ano"
+										mesNome = " mes"
+										if anos > 1 Then
+											anoNome = anoNome & "s"
+										end if
+										if meses > 1 Then
+											mesNome = mesNome & "es"
+										end if
+										IdadeAnosMeses = anos & anoNome & " e " & meses & mesNome
+									End Function
+									%>
+									<div id="idade" class="col-md-3">
+										<label>Idade:</label>
+										<% response.write IdadeAnosMeses(rsquery("data_nasc"),wDataAtual) %> 
 									</div>
 								<%
 								end if
