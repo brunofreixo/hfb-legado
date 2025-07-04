@@ -378,7 +378,7 @@ function lancarBoletim()
 							<%if not isnull(rsquery("data_fim")) or rsquery("data_fim") = "" then%>
 								<td><%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%></td>
 							<%else%>
-								<td style="color:red;">Sem finalização</td>
+								<td style="color:red;">Sem Finalização</td>
 							<%end if%>	
 						  </tr>
 						  <%
