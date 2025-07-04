@@ -1,2 +1,2 @@
-ALTER TABLE `usuarios` 
-ADD COLUMN `entnia` VARCHAR(20) NULL AFTER `sex`;
+ALTER TABLE `pacientes` 
+ADD COLUMN `etnia` VARCHAR(20) NULL AFTER `sexo`;
