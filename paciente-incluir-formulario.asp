@@ -110,9 +110,17 @@
             <label>Paciente</label>
             <input type="text" class="rcbfocus form-control" required oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome" name="nome">
         </div>
-        <div class="col-12 col-md-6 form-group">
+        <div class="col-12 col-md-4 form-group">
             <label>Nome Social</label>
             <input type="text" class="rcbfocus form-control" oninput="this.value = this.value.toUpperCase()" placeholder="Digite o nome social" name="nomesocial">
+        </div>
+        <div class="col-12 col-md-2 form-group">
+            <label>Sexo</label>
+            <select type="text" class="rcbfocus form-control" id="sexo"  name="sexo required > 
+                <option value="">-- Selecione --</option>
+                <option>Feminino</option>
+                <option>Masculino</option>
+            </select>        
         </div>
     </div>
 
