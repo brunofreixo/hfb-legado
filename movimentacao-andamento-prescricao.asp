@@ -28,11 +28,11 @@
 		intervalo = request.form("intervalo")
 		tempo = request.form("tempo")
 		medida = request.form("medida")
-		obs = request.form("obs")
+		descricao = request.form("descricao")
 		ini_imedi = request.form("ini_imedi")
 
 		
-		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usu, cod_paciente, boletim, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, obs) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & obs & "')"
+		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_paciente, boletim, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & descricao & "','" & wDataAtual & "', '" & wHoraAtual & "')"
 		response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

@@ -59,10 +59,10 @@ codigo = request.form("codigo")
 boletim = request.form("boletim")
 
 
-sqlstmt = "SELECT MD.codigo, MD.cod_usu, MD.cod_paciente, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
+sqlstmt = "SELECT MD.codigo, MD.cod_usuario, MD.cod_paciente, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
 sqlstmt = sqlstmt & " FROM movimentacao_dieta MD "
 sqlstmt = sqlstmt & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usu = U.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usuario = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MD.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 sqlstmt = sqlstmt & " WHERE MD.codigo_movimentacao=" & codigo 
@@ -113,6 +113,7 @@ set rsquery = conn.execute(sqlstmt)
 	<hr>
 
 	<h4>Dietas solicitados</h4>
+	<label>ESTA TELA NÃO DEVE SER IMPRESSA : SOMENTE PARA FINS DE VIZUALIZAÇÃO</label>
 			<div class="col-md-12">
 				<div class="row">
 					<div class="col-md-12"> 

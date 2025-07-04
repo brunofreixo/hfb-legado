@@ -1,6 +1,6 @@
 CREATE TABLE `movimentacao_dieta` (
   `codigo` int NOT NULL AUTO_INCREMENT,
-  `cod_usu` int DEFAULT NULL,
+  `cod_usuario` int DEFAULT NULL,
   `cod_paciente` int DEFAULT NULL,
   `codigo_movimentacao` int DEFAULT NULL,
   `cod_dieta` int DEFAULT NULL,

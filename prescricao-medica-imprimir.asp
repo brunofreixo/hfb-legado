@@ -57,14 +57,22 @@ pega_data()
 
 boletim = request.form("boletim")
 
+codigo_medicamento = Request.form("pid")
+codigo_medicamento = Replace(codigo_medicamento, " ", "")
+Arraycodmed = Split(codigo_medicamento, ",")
 
-sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, MP.obs, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
+
+sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
 sqlstmt = sqlstmt & " FROM medicamentos M "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_prescricao MP ON M.codigo = MP.cod_medicamento "
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MP.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usu = U.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " WHERE MP.boletim=" & boletim 
+sqlstmt = sqlstmt & " WHERE MP.codigo=" & Arraycodmed(x)
+
+For x = 1 To UBound(Arraycodmed)
+	sqlstmt = sqlstmt & " OR MP.codigo = " & Arraycodmed(x)
+next
 'response.write sqlstmtL
 set rsquery = conn.execute(sqlstmt)
 
@@ -137,7 +145,7 @@ set rsquery = conn.execute(sqlstmt)
 												<td><%response.write rsquery("apresentacao")%></td>
 												<td><%response.write rsquery("via_adm")%></td>
                                                 <td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
-												<td><%response.write replace(rsquery("obs"),chr(1),"<br>")%><td>
+												<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
 
                                             </tr>
 										<%

@@ -954,10 +954,10 @@
 									</form>
 								</div>
 							</div>
-					
-					
+						</div>
 
-					</div>
+
+						
 					<!-- /.12 -->
 				</div>
 				<!-- /.card-body -->
@@ -1085,7 +1085,13 @@ $( "#datapro" ).datepicker();
 function validarCheckbox() {
     const checkboxes = document.querySelectorAll('input[name="pid"]:checked');
     if (checkboxes.length === 0) {
-        alert("Por favor, selecione pelo menos um procedimento para imprimir.");
+        $(document).Toasts('create', {
+        class: 'bg-warning',
+        title: 'Procedimento',
+		autohide: true,
+        delay: 8000,
+        body: 'Por favor, selecione pelo menos um procedimento para imprimir.'
+      })
         return false; // cancela o envio do formulário antes de ser enviado
     }
     return true; // permite o envio caso o medico tenha preenchido algum checkedbox
@@ -1105,7 +1111,7 @@ function toggleLinhaSelecionada(checkbox) {
         class: 'bg-warning',
         title: 'Destino',
 		autohide: true,
-        delay: 10000,
+        delay: 8000,
         body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
       })
     });
