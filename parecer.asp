@@ -199,6 +199,7 @@ end if
 						<th>Especialidade</th>
 						<th>Prioridade</th>
 						<th>Espera</th>
+						<th>Unidade</th>
 						<th>Data parecer</th>
 						<th>Hora parecer</th>
 						<th>Detalhes</th>
@@ -206,11 +207,14 @@ end if
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT P.nome, E.especialidade, MP.data, MP.hora, MP.data_medico, MP.hora_medico, MP.prioridade, M.codigo, M.classificacao "
+				  sqlstmt = "SELECT P.nome, E.especialidade, MP.data, MP.hora, MP.data_medico, MP.hora_medico, MP.prioridade, M.codigo, M.classificacao, U.unidade, L.leito "
 				  sqlstmt = sqlstmt & " FROM movimentacao_parecer MP"
 				  sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on MP.cod_movimentacao = M.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN especialidades E on MP.cod_especialidade = E.codigo "
+				  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao "
+				  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
+				  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 				
 				  sqlstmt = sqlstmt & " WHERE MP.codigo is not null "
 				  if especialidade <> "" and especialidade > 0 then sqlstmt = sqlstmt & " and MP.cod_especialidade = " & especialidade end if
@@ -299,6 +303,10 @@ end if
                               <%response.write int(hespera) & "h" & mespera & "m "%>
                           </small>
                         </td>
+						<td><%response.write rsquery("unidade") 
+							if not isnull(rsquery("leito")) and rsquery("leito") <> "" then
+								response.write " " & rsquery("leito")
+							end if%></td>
 						<td><%response.write rsquery("data_medico")%></td>
 						<td><%response.write rsquery("hora_medico")%></td>
 						<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a></td>
