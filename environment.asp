@@ -92,6 +92,8 @@
             configFile = "environment_homologation.xml"
         ElseIf environment = "production" Then
             configFile = "environment_production.xml"
+        ElseIf environment = "local" Then
+            configFile = "environment_local.xml"
         Else
             ' Caso o ambiente não seja válido, retornamos erro
             LoadNodeJSPath = ""  ' Retorna uma string vazia

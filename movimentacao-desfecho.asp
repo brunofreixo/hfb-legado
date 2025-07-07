@@ -27,6 +27,14 @@
 	function finalizaDesfecho() {
 		// Exibe caixa de confirmação
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
+			debugger;
+			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+			document.getElementById("codigo_paciente").value = codigo_paciente;
+
+			var urlParams = new URLSearchParams(window.location.search);
+    		var movimentacao =  urlParams.get("pid");
+
 			document.desfecho.action = "movimentacao-desfecho-grava.asp";
 		} else {
 			return false; // Cancela a operação
@@ -36,14 +44,6 @@
 		// Exibe caixa de confirmação
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) 
 		{
-			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
-			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
-			document.getElementById("codigo_paciente").value = codigo_paciente;
-
-			var urlParams = new URLSearchParams(window.location.search);
-    		var movimentacao =  urlParams.get("pid");
-
-			// Referencia o formulário pelo nome "desfecho" e define a ação
 			document.movimentacao.action = "movimentacao-desfecho-grava.asp";
 		} else {
 			return false; // Cancela a operação
@@ -650,6 +650,10 @@
 							<div class="col-md-12">
 								<%if rsquery("data_saida") = "" or isnull(rsquery("data_saida")) then%>
 									<form name="desfecho" method="post">
+										<input type="hidden" id="fromAtendimento" name="fromAtendimento">
+										<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
+										<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
+										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<div class="row">
 											<div class="col-md-2">
@@ -823,10 +827,6 @@
 									<!-- /.card-header -->
 								<div class="card-body">
 									<form name="movimentacao" method="post">
-										<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-										<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
-										<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
-										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<input type="hidden" name="flag" value="sim">
 										
