@@ -857,6 +857,18 @@
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required/>
 												</div>
 											</div>
+											<div><h5><b>Tipo De Solicitação</b></h5></div>
+											<div class="col-md-12 row">
+												<div class="col-md-3 d-flex justify-content-end align-items-center">
+													<input type="radio" name="tipoexame" id="rotina" value="rotina" required>
+													<label for="rotina" class="ms-2">Rotina</label>
+												</div>
+												<div class="col-md-3 d-flex justify-content-end align-items-center">
+													<input type="radio" name="tipoexame" id="emergencia" value="emergencia" required>
+													<label for="emergencia" class="ms-2">Emergência</label>
+												</div>
+											</div>
+
 											<div class="col-md-12">
 												<label>Procedimento</label>
 												<select multiple="multiple" size="5" name="procedimento" id="procedimento_list" class="form-control" required>
