@@ -354,8 +354,8 @@ function lancarBoletim()
 
 					<div style="margin-top:35px;" class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT DA.cod_movimentacao, DA.boletim, DA.data_cadastro as dt, DA.hora_cadastro as hr, DA.data_movimentacao as mdt, DA.hora_movimentacao as mhr, DA.data_desfecho, DA.hora_desfecho, DA.data_fim, DA.hora_fim, DA.primeira_data_atendimento as dtev FROM vw_dados_atendimentos DA WHERE DA.cod_paciente='" & rsquery("codigo") & "'"
-						sqlstmt = sqlstmt & " ORDER BY DA.cod_movimentacao desc "
+						sqlstmt = "SELECT cod_movimentacao, boletim, data_cadastro as dt, hora_cadastro as hr, data_movimentacao as mdt, hora_movimentacao as mhr, data_desfecho, hora_desfecho, data_fim, hora_fim, primeira_data_atendimento as dtev, ativo FROM vw_dados_atendimentos WHERE cod_paciente=" & rsquery("codigo")
+						sqlstmt = sqlstmt & " ORDER BY cod_movimentacao desc "
 						'response.write sqlstmt
 						set rsquery = conn.execute(sqlstmt)
 					  
@@ -373,32 +373,38 @@ function lancarBoletim()
 						  while not rsquery.eof
 						  %>
 						  <tr>
-							<%if not isnull(rsquery("cod_movimentacao")) then%>
-								<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("cod_movimentacao")%>"><%response.write rsquery("boletim")%></a></td>
+							<%if not isnull(rsquery("ativo")) then%>
+								<%if not isnull(rsquery("cod_movimentacao")) then%>
+									<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("cod_movimentacao")%>"><%response.write rsquery("boletim")%></a></td>
+								<%else%>
+									<td><b><%response.write rsquery("boletim")%></a></b></td>
+								<%end if%>
+									<td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
+								<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
+									<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
+								<%else%>
+									<td style="color:red;">Sem Classificação</td>
+								<%end if%>
+								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
+									<td><%response.write rsquery("dtev")%></td>
+								<%else%>
+									<td style="color:red;">Sem Evolução</td>
+								<%end if%>
+								<%if not isnull(rsquery("data_desfecho")) or rsquery("data_desfecho") = "" then%>
+									<td><%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%></td>
+								<%else%>
+									<td style="color:red;">Sem Desfecho</td>
+								<%end if%>	
+								<%if not isnull(rsquery("data_fim")) or rsquery("data_fim") = "" then%>
+									<td><%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%></td>
+								<%else%>
+									<td style="color:red;">Sem Finalização</td>
+								<%end if%>
 							<%else%>
 								<td><b><%response.write rsquery("boletim")%></a></b></td>
-							<%end if%>
 								<td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
-							<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
-								<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
-							<%else%>
-								<td style="color:red;">Sem Classificação</td>
+								<td colspan="4" style="color:red;">Cancelado</td>
 							<%end if%>
-							<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
-								<td><%response.write rsquery("dtev")%></td>
-							<%else%>
-								<td style="color:red;">Sem Evolução</td>
-							<%end if%>
-							<%if not isnull(rsquery("data_desfecho")) or rsquery("data_desfecho") = "" then%>
-								<td><%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%></td>
-							<%else%>
-								<td style="color:red;">Sem Desfecho</td>
-							<%end if%>	
-							<%if not isnull(rsquery("data_fim")) or rsquery("data_fim") = "" then%>
-								<td><%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%></td>
-							<%else%>
-								<td style="color:red;">Sem Finalização</td>
-							<%end if%>	
 						  </tr>
 						  <%
 							rsquery.movenext
