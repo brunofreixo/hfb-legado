@@ -373,7 +373,7 @@ function lancarBoletim()
 						  while not rsquery.eof
 						  %>
 						  <tr>
-							<%if not isnull(rsquery("ativo")) then%>
+							<%if isnull(rsquery("ativo")) then%>
 								<%if not isnull(rsquery("cod_movimentacao")) then%>
 									<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("cod_movimentacao")%>"><%response.write rsquery("boletim")%></a></td>
 								<%else%>
