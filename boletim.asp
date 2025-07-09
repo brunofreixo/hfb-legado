@@ -251,7 +251,7 @@ end if
 												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
-													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
+													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
 													<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
 												</td>
 											</tr>

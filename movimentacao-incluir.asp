@@ -60,10 +60,18 @@ if paciente = "" then
 	paciente = request("pid")
 	if paciente = "" then
 		paciente = 0
+	else
+		sqlstmtB = "SELECT cod_paciente, boletim FROM movimentacao_boletim WHERE codigo=" & paciente
+		'response.write sqlstmtB
+		set rsqueryB = conn.execute(sqlstmtB)
+		
+		paciente = rsqueryB("cod_paciente")
+		boletim = rsqueryB("boletim")
 	end if
 end if
 
 sqlstmt = "SELECT codigo, boletim FROM movimentacoes WHERE cod_paciente = " & paciente & " AND (data_fim = '' OR data_fim IS NULL)"
+'response.write sqlstmt
 set rsquery = conn.execute(sqlstmt)
 
 if not rsquery.eof then
@@ -187,7 +195,7 @@ classificacao = request.form("classificacao")
 									</div>
 									<div class="col-md-3">
 										<label>Boletim:</label>
-										<%response.write rsquery("boletim")%>
+										<%response.write rsqueryB("boletim")%>
 									</div>
 									<div class="col-md-3">
 										<label>CPF:</label>
@@ -267,7 +275,7 @@ classificacao = request.form("classificacao")
 				<%
 				if cint(paciente) > 0 then
 				%>
-				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
+				<input type="hidden" name="boletim" value="<%response.write rsqueryB("boletim")%>">
 				<input type="hidden" id="fromAtendimento" name="fromAtendimento">
 				<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 				<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
