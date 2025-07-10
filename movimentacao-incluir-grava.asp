@@ -61,7 +61,7 @@
 		flag = request.form("flag")
 		hgt = Replace(hgt, " mg/dL", "")
 		
-		sqlstmt = "select codigo from movimentacoes where cod_paciente=" & paciente & " and data_entrada='" & data_entrada & "' and hora_cadastro='" & hora_entrada & "'"
+		sqlstmt = "select codigo from movimentacoes where boletim='" & boletim & "'"
 		set rsquery = conn.execute(sqlstmt)
 		
 		if rsquery.eof then
