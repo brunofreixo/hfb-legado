@@ -141,6 +141,7 @@ if classific = "" then
 end if
 
 paciente = request.form("paciente")
+prontbole = request.form("prontbole")
 tipo = request.form("tipo")
 if tipo = "" then
 	 tipo = "adulto, pediatria"
@@ -212,8 +213,12 @@ end if
 														<label>Nome do Paciente</label>
 														<input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" placeholder="Consulte aqui caso possua boletim com mais de 15 dias" />
 													</div>
-													<div class="col-md-2" align="right">
-														<button class="btn btn-info">Filtrar</button>
+													<div class="col-md-2">
+														<label>Prontuário/Boletim</label>
+														<input type="number" class="form-control" name="prontbole" value="<%response.write prontbole %>" placeholder="Número" />
+													</div>
+													<div class="col-md-2" align="center">
+														<br><button class="btn btn-info">Filtrar</button>
 													</div>
 												</div>
 												<br>
@@ -270,11 +275,16 @@ end if
 										if tipo = "pediatria"  then
 											sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
 										end if
-										if paciente = "" Then
+										if paciente = "" and prontbole = "" Then
 											dataini = dateadd("d",-15,wDataAtual)
 											sqlstmt = sqlstmt & " and concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
 										Else
-											sqlstmt = sqlstmt & " AND P.nome like '%" & paciente & "%' "
+											if paciente <> "" then
+												sqlstmt = sqlstmt & " AND P.nome like '%" & paciente & "%' "
+											end if
+											if prontbole <> "" then
+												sqlstmt = sqlstmt & " AND (P.prontuario =" & prontbole & " OR MB.boletim=" & prontbole & ") "
+											end if
 										end if
 										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
 										'response.write sqlstmt & "<br>"
