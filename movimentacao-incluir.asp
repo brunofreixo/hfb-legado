@@ -129,7 +129,7 @@ classificacao = request.form("classificacao")
 					<%if existe = "sim" then%>
 						<div class="alert alert-warning alert-dismissible">
 							<button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-							<h6><i class="icon fas fa-exclamation-triangle"></i> Existe boletim aberto para esse paciente:
+							<h6><i class="icon fas fa-exclamation-triangle"></i> Existe boletim aberto e já classificado para esse paciente:
 							<%
 							while not rsquery.eof
 							%>

@@ -88,11 +88,12 @@ function showConfirmation(options) {
       icon = "question",
       title,
       text,
-      confirmText = "Sim",
-      cancelText = "Cancelar",
+      confirmText,
+      cancelText,
       confirmColor,
       cancelColor,
-      onConfirm
+      onConfirm,
+      onCancel
     } = options;
   
     // Monta o objeto base
@@ -111,7 +112,9 @@ function showConfirmation(options) {
     Swal.fire(swalOptions).then(result => {
       if (result.isConfirmed && typeof onConfirm === "function") {
         onConfirm();
-      }
+      } else if (result.dismiss === Swal.DismissReason.cancel && typeof onCancel === "function") {
+      onCancel();
+    }
     });
 }
 

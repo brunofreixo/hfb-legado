@@ -7,14 +7,18 @@ function verificarProntuario() {
         data: { prontuario: prontuario },
         success: function(response) {
             if (response.trim() !== "NAO_ENCONTRADO") {
-
-                var certeza = confirm("Um prontuario em aberto foi encontrado deseja alterar?");
-                if (certeza){
-                    window.location.href = "paciente-alterar.asp?pid=" + response.trim();
-                } else {
-                    window.location.href = "paciente-incluir.asp"
-                }
- 
+                var idPaciente = response.trim();
+                
+                showConfirmation({ 
+                    confirmText: "Visualizar", 
+                    cancelText: "Cancelar", 
+                    confirmColor: "#28a745",
+                    title: "Prontuário Encontrado", 
+                    text: "Esse prontuário já foi Cadastrado. Deseja Vizualizar?", 
+                    onConfirm: () => { window.location.href = "paciente-alterar.asp?pid=" + idPaciente; },
+                    onCancel: () => { window.location.href = "paciente-incluir.asp"; } 
+                });
+                
             }
         },
         error: function() {
@@ -34,11 +38,17 @@ function verificarboletim() {
         data: { boletim: boletim },
         success: function(response) {
             if (response.trim() !== "NAO_ENCONTRADO") {
+                var idPaciente = response.trim();
 
-                var achobouletim = confirm("Esse boletim já foi cadastrado");
-                if (achobouletim){
-                    window.location.href = "paciente-incluir.asp"
-                }
+                showConfirmation({ 
+                    confirmText: "OK", 
+                    cancelText: "Cancelar", 
+                    confirmColor: "#28a745",
+                    title: "Boletim Encontrado", 
+                    text: "Esse Boletim já foi Cadastrado para outro paciente, verifique se digitou corretamente.", 
+                    onConfirm: () => { window.location.href = "paciente-incluir.asp" },
+                    onCancel: () => { window.location.href = "paciente-incluir.asp"; } 
+                });
 
             }
         },
