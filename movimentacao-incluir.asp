@@ -61,12 +61,10 @@ if paciente = "" then
 	if paciente = "" then
 		paciente = 0
 	else
-		sqlstmtB = "SELECT cod_paciente, boletim FROM movimentacao_boletim WHERE codigo=" & paciente
-		'response.write sqlstmtB
-		set rsqueryB = conn.execute(sqlstmtB)
+		sqlstmt = "select boletim from pacientes where codigo=" & paciente
+		set rsquery = conn.execute(sqlstmt)
 		
-		paciente = rsqueryB("cod_paciente")
-		boletim = rsqueryB("boletim")
+		boletim = rsquery("boletim")
 	end if
 end if
 
@@ -195,7 +193,7 @@ classificacao = request.form("classificacao")
 									</div>
 									<div class="col-md-3">
 										<label>Boletim:</label>
-										<%response.write rsqueryB("boletim")%>
+										<%response.write rsquery("boletim")%>
 									</div>
 									<div class="col-md-3">
 										<label>CPF:</label>
@@ -275,7 +273,7 @@ classificacao = request.form("classificacao")
 				<%
 				if cint(paciente) > 0 then
 				%>
-				<input type="hidden" name="boletim" value="<%response.write rsqueryB("boletim")%>">
+				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
 				<input type="hidden" id="fromAtendimento" name="fromAtendimento">
 				<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 				<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
