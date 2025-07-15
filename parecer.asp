@@ -309,7 +309,7 @@ end if
 							end if%></td>
 						<td><%response.write rsquery("data_medico")%></td>
 						<td><%response.write rsquery("hora_medico")%></td>
-						<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a></td>
+						<td><a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a></td>
 					</tr>
 				  <%
 				  x=x+1
