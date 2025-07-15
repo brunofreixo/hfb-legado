@@ -73,7 +73,7 @@
 
 				' response.write "atd_selecionado: " & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
 				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
+				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 3)"
 				
 				set addAtendimento = conn.execute(sqlstmt)
 
