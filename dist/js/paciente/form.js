@@ -1,6 +1,8 @@
 function verificarProntuario() {
     const prontuario = document.getElementById("prontuario").value;
 
+    if(!prontuario || prontuario === "") return; 
+
     $.ajax({
         url: 'verifica-prontuario.asp', // <-- aqui o novo arquivo
         method: 'POST',
@@ -25,12 +27,16 @@ function verificarProntuario() {
             alert("Erro na verificação do prontuário.");
         }
     });
+
+
 }
 
 
 
 function verificarboletim() {
     const boletim = document.getElementById("boletim").value;
+
+    if(!boletim || boletim === "") return; 
 
     $.ajax({
         url: 'verifica-boletim.asp', // <-- aqui o novo arquivo
