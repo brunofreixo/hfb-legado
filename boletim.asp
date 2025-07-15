@@ -253,7 +253,7 @@ recursos = List_recursos("boletim.asp", Session("codigo_perfil")) 'INCLUIR PARA 
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 												<%If Exibe_recurso(recursos, "icone-cama-incluir-movimentacao") Then 'VERIFICAR RECURSO HABILITADO%>
-													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
+													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
 												<%end if%>
 												<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
 													<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
