@@ -67,18 +67,22 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 						<p>Boletins</p>
 					</a>
 				</li>
+				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
 				<li class="nav-item">
 					<a href="movimentacao.asp" class="nav-link">
 						<i class="nav-icon fas fa-medkit"></i>
 						<p>Movimentações</p>
 					</a>
 				</li>
+				<%end if%>
+				<%If Exibe_recurso(recursos, "exibir-pareceres") Then%>
 				<li class="nav-item">
 					<a href="parecer.asp" class="nav-link">
 						<i class="nav-icon fas fa-medkit"></i>
 						<p>Pareceres</p>
 					</a>
 				</li>
+				<%end if%>
 				<li class="nav-item">
 					<a href="logout.asp" class="nav-link">
 						<i class="nav-icon fas fa-times"></i>
