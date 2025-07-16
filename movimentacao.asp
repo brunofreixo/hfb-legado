@@ -60,7 +60,7 @@ tipo = request.form("tipo")
 	 tipo = "adulto, pediatria"
 end if
 dataini = request.form("dataini")
-if dataini = "" then
+if dataini = "" and paciente = "" then
 	dataini = dateadd("d",-15,wDataAtual)
 end if
 datafim = request.form("datafim")
