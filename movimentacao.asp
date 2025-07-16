@@ -55,6 +55,7 @@
 abre_conexao()
 pega_data()
 
+paciente = request.form("paciente")
 tipo = request.form("tipo")
  if tipo = "" then
 	 tipo = "adulto, pediatria"
@@ -72,7 +73,6 @@ unidade = request.form("unidade")
 if unidade = "" then
 	unidade = 0
 end if
-paciente = request.form("paciente")
 dados = request.form("dados")
 if dados = "" then
 	dados = "entrada"
