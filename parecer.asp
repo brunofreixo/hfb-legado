@@ -197,8 +197,10 @@ end if
 						<th>Paciente</th>
 						<th>Classificação</th>
 						<th>Especialidade</th>
-						<th>Prioridade</th>
-						<th>Espera</th>
+						<%If Exibe_recurso(recursos, "exibe-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
+							<th>Prioridade</th>
+							<th>Espera</th>
+						<%end if%>
 						<th>Unidade</th>
 						<th>Data parecer</th>
 						<th>Hora parecer</th>
@@ -293,16 +295,20 @@ end if
 						<td><%response.write rsquery("nome")%></td>
 						<td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
 						<td><%response.write rsquery("especialidade")%></td>
-						<td><%response.write rsquery("prioridade") & " hora(s)"%></td>
-						<td class="project_progress">
-                          <div class="progress progress-sm">
-                              <div class="progress-bar bg-<%response.write corporcent%>" role="progressbar" aria-valuenow="57" aria-valuemin="0" aria-valuemax="100" style="width: <%response.write int(porcent)%>%">
-                              </div>
-                          </div>
-                          <small>
-                              <%response.write int(hespera) & "h" & mespera & "m "%>
-                          </small>
-                        </td>
+						
+						<%If Exibe_recurso(recursos, "exibe-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
+							<td><%response.write rsquery("prioridade") & " hora(s)"%></td>
+							<td class="project_progress">
+							  <div class="progress progress-sm">
+								  <div class="progress-bar bg-<%response.write corporcent%>" role="progressbar" aria-valuenow="57" aria-valuemin="0" aria-valuemax="100" style="width: <%response.write int(porcent)%>%">
+								  </div>
+							  </div>
+							  <small>
+								  <%response.write int(hespera) & "h" & mespera & "m "%>
+							  </small>
+							</td>
+						<%end if%>
+						
 						<td><%response.write rsquery("unidade") 
 							if not isnull(rsquery("leito")) and rsquery("leito") <> "" then
 								response.write " " & rsquery("leito")

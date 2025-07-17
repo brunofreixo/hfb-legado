@@ -247,3 +247,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
     </div>
     <!-- /.sidebar -->
   </aside>
+
+<%
+recursos = List_recursos(Request.ServerVariables("SCRIPT_NAME"), Session("codigo_perfil")) 'INCLUIR PARA VERIFICAÇÂO DE RECURSOS
+%>

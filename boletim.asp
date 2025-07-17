@@ -117,10 +117,7 @@ end if
 %>
 
 <!--#INCLUDE file="nav.asp" -->
-<!--#INCLUDE file="aside.asp" -->
-<%
-recursos = List_recursos("boletim.asp", Session("codigo_perfil")) 'INCLUIR PARA VERIFICAÇÂO DE RECURSOS
-%>	
+<!--#INCLUDE file="aside.asp" -->	
 
 	<div class="content-wrapper">
 		<section class="content-header">

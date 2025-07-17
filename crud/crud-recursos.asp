@@ -36,6 +36,9 @@ Function List_recursos(pagina,cod_perfil)
     On Error Resume Next
     CarregarDB()
     Abre_conexao()
+	
+	nomePagina = Request.ServerVariables("SCRIPT_NAME")
+	pagina = Mid(pagina, InStrRev(pagina, "/") + 1)
 
     Dim sql, rs, lista
     sql = "SELECT R.recurso FROM " & recurso_table_name & " R LEFT JOIN " & recurso_table_name_join & " RP ON R.codigo=RP.codigo_recurso WHERE R.pagina='" & pagina & "' and RP.codigo_perfil=" & cod_perfil
