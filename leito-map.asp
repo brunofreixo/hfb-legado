@@ -16,6 +16,6 @@
         PACIENTE: <%=rsgenerico("nome")%><br>
         BOLETIM: <%=rsgenerico("boletim")%><br>
         PRONTUÁRIO: <%=rsgenerico("prontuario")%><br>
-        DATA: <%=rsgenerico("data_cadastro")%>
+        DATA DE ENTRADA NA EMERGÊNCIA: <%=rsgenerico("data_cadastro")%>
     </span></a>
 </div><br>
