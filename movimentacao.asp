@@ -55,13 +55,14 @@
 abre_conexao()
 pega_data()
 
+prontbole = request.form("prontbole")
 paciente = request.form("paciente")
 tipo = request.form("tipo")
  if tipo = "" then
 	 tipo = "adulto, pediatria"
 end if
 dataini = request.form("dataini")
-if dataini = "" and paciente = "" then
+if dataini = "" and paciente = "" and prontbole = "" then
 	dataini = dateadd("d",-15,wDataAtual)
 end if
 datafim = request.form("datafim")
@@ -108,345 +109,323 @@ classificacao = request.form("classificacao")
 
     <!-- Main content -->
     <section class="content">
-      <div class="container-fluid">
-        <div class="row">
-          <div class="col-12">
-
-				<div class="card card-success">
-
-              <div class="card-header">
-                <h3 class="card-title">Movimentações</h3>
-              </div>
-              <!-- /.card-header -->
-			  
-              <div class="card-body">
-			  
-				<form name="form" method="post">
-					<input type="hidden" name="flag" value="s">
-					<div class="row">
-						<div class="col-md-10">
-							<fieldset class="border p-3"><legend class="w-auto">Filtro</legend>
-								<div class="row">
-									<div class="col-md-2">
-										<label>Data Entrada Ini</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-											  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-											</div>
-											<input type="text" id="dataini" class="form-control" name="dataini" value="<%response.write dataini%>"/>
-										</div>
-									</div>
-									<div class="col-md-2">
-										<label>Data Entrada Fim</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-											  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-											</div>
-											<input type="text" id="datafim" class="form-control" name="datafim" value="<%response.write datafim%>"/>
-										</div>
-									</div>
-									<div class="col-md-4">
-										<label>Paciente</label>
-										<input type="text" class="form-control" name="paciente" 
-											value="<%= Server.HTMLEncode(paciente) %>" 
-											oninput="this.value = this.value.toUpperCase();" />
-									</div>
-									<div class="col-md-2">
-										<label>Origem</label>
-										<%
-										sqlstmt = "select codigo, origem from origens order by origem"
-										set rsquery = conn.execute(sqlstmt)
-										%>
-										<select class="form-control select2" style="width: 100%;" name="origem">
-											<option></option>
-											<%
-											while not rsquery.eof
-											%>
-												<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(origem) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
-											<%
-											rsquery.movenext
-											wend
-											%>
-										</select>
-									</div>
-									<div class="col-md-2">
-										<label>Unidade Ent.</label>
-										<%
-										sqlstmt = "select codigo, unidade from unidades where tipo='ENTRADA' order by unidade"
-										set rsquery = conn.execute(sqlstmt)
-										%>
-										<select class="form-control select2" style="width: 100%;" name="unidade">
-											<option></option>
-											<%
-											while not rsquery.eof
-											%>
-												<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(unidade) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
-											<%
-											rsquery.movenext
-											wend
-											%>
-										</select>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-md-2">
-										<div class="custom-control custom-radio">
-										  <input class="custom-control-input" type="radio" id="customRadio1" name="dados" value="entrada" <%if dados = "entrada" then response.write "checked" end if%>>
-										  <label for="customRadio1" class="custom-control-label">Dados entrada</label>
-										</div>
-										<div class="custom-control custom-radio">
-										  <input class="custom-control-input" type="radio" id="customRadio2" name="dados" value="saida" <%if dados = "saida" then response.write "checked" end if%>>
-										  <label for="customRadio2" class="custom-control-label">Dados destino</label>
-										</div>
-									</div>
-									<div class="col-md-2">
-										<div class="custom-control custom-checkbox">
-										  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
-										  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
-										</div>
-										<div class="custom-control custom-checkbox">
-										  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
-										  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
-										</div>
-									</div>
-									<div class="col-md-2">
-										<div class="custom-control custom-checkbox">
-											<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
-											<label for="customCheckbox3" class="custom-control-label">Adulto (>= 16 anos)</label>
-										</div>
-										<div class="custom-control custom-checkbox">
-											<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
-											<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
-										</div>
-									</div>
-									
-									<div class="col-md-2">
-										<label>Classificação de risco</label>
-										<select class="form-control" name="classificacao">
-											<option></option>
-											<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
-											<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
-											<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
-											<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
-											<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
-										</select>
-									</div>
-									<div class="col-md-6" align="right">
-										<br>
-										<button class="btn btn-info">Filtrar</button>
-									</div>
-
-								</div>
-							</fieldset>
+		<div class="container-fluid">
+			<div class="row">
+				<div class="col-12">
+					<div class="card card-success">
+						<div class="card-header">
+							<h3 class="card-title">Movimentações</h3>
 						</div>
-						<div class="col-md-2">
-							<fieldset class="border p-3"><legend class="w-auto">Legenda</legend>
+						<!-- /.card-header -->
+				  
+						<div class="card-body">
+							<form name="form" method="post">
+								<input type="hidden" name="flag" value="s">
 								<div class="row">
-									<div class="col-md-12">
-										<div class="custom-control custom-radio">
-										  <input class="custom-control-input custom-control-input-success" type="radio" checked>
-										  <label class="custom-control-label">- 24 h</label><br>
-										  <input class="custom-control-input custom-control-input-warning" type="radio" checked>
-										  <label class="custom-control-label">+ 24h - 48h</label><br>
-										  <input class="custom-control-input custom-control-input-danger" type="radio" checked>
-										  <label class="custom-control-label">+ 48 h</label>
-										</div>
-									</div>
-								</div>
-								<div class="row">
-									<div class="col-md-12">
-										<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
-										<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
-										<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
-									</div>
-								</div>
-							</fieldset>
-						</div
-					</div>
-				</form>
-			  </div>
-			  <div class="card-body">
-                <table id="example1" class="table table-bordered table-striped display">
-                  <thead>
-                    <tr>
-						<%if dados = "entrada" then%>
-						  <th>Data Ent.</th>
-						  <th>Hora Ent.</th>
-						<%else%>
-						  <th>Data Des.</th>
-						  <th>Hora Des.</th>
-						<%end if%>
-						  <th>Paciente</th>
-						  <th>Class. Risco</th>
-						  <th>Pront.</th>
-						  <th>Boletim</th>
-						<%if dados = "entrada" then%>
-						  <th>Origem</th>
-						  <th>Unidade Ent.</th>
-						<%else%>
-						  <th>Destino</th>
-						  <th>Unidade Des.</th>
-						<%end if%>
-						  <th>Detalhes</th>
-					</tr>
-                  </thead>
-                  <tbody>
-				  <%
-				  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, U.unidade as unidade_entrada, L.leito as leito_entrada "
-				  sqlstmt = sqlstmt & " , S.saida, U2.unidade as unidade_saida, M.leito_saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
-				  sqlstmt = sqlstmt & " FROM movimentacoes M"
-				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN unidades U on M.cod_unidade_entrada = U.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN leitos L on M.cod_leito_entrada = L.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN unidades U2 on M.cod_unidade_saida = U2.codigo "
-				
-				  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
-				  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
-				  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
-				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
-				  if classificacao <> "" then sqlstmt = sqlstmt & " and M.classificacao = '" & classificacao & "'" end if
+									<div class="col-md-10">
+										<fieldset class="border p-3"><legend class="w-auto">Filtro</legend>
+											<div class="row">
+												<div class="col-md-2">
+													<label>Data Entrada Ini</label>
+													<div class="input-group">
+														<div class="input-group-prepend">
+														  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+														</div>
+														<input type="text" id="dataini" class="form-control" name="dataini" value="<%response.write dataini%>"/>
+													</div>
+												</div>
+												<div class="col-md-2">
+													<label>Data Entrada Fim</label>
+													<div class="input-group">
+														<div class="input-group-prepend">
+														  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+														</div>
+														<input type="text" id="datafim" class="form-control" name="datafim" value="<%response.write datafim%>"/>
+													</div>
+												</div>
+												<div class="col-md-2">
+													<label>Prontuário/Boletim</label>
+													<input type="number" class="form-control" name="prontbole" value="<%response.write prontbole%>" />
+												</div>
+												<div class="col-md-4">
+													<label>Paciente</label>
+													<input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-2">
+													<label> </label>
+													<div class="custom-control custom-radio">
+													  <input class="custom-control-input" type="radio" id="customRadio1" name="dados" value="entrada" <%if dados = "entrada" then response.write "checked" end if%>>
+													  <label for="customRadio1" class="custom-control-label">Dados entrada</label>
+													</div>
+													<div class="custom-control custom-radio">
+													  <input class="custom-control-input" type="radio" id="customRadio2" name="dados" value="saida" <%if dados = "saida" then response.write "checked" end if%>>
+													  <label for="customRadio2" class="custom-control-label">Dados destino</label>
+													</div>
+												</div>
+												<div class="col-md-2">
+													<label> </label>
+													<div class="custom-control custom-checkbox">
+													  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
+													  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+													</div>
+													<div class="custom-control custom-checkbox">
+													  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
+													  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+													</div>
+												</div>
+												<div class="col-md-2">
+													<label> </label>
+													<div class="custom-control custom-checkbox">
+														<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto" <%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
+														<label for="customCheckbox3" class="custom-control-label"><%response.write "Adulto (>= 16 anos)"%></label>
+													</div>
+													<div class="custom-control custom-checkbox">
+														<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria" <%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
+														<label for="customCheckbox4" class="custom-control-label"><%response.write "Pediatria (< 16 anos)"%></label>
+													</div>
+												</div>
+												
+												<div class="col-md-2">
+													<label>Origem</label>
+													<%
+													sqlstmt = "select codigo, origem from origens order by origem"
+													set rsquery = conn.execute(sqlstmt)
+													%>
+													<select class="form-control select2" style="width: 100%;" name="origem">
+														<option></option>
+														<%
+														while not rsquery.eof
+														%>
+															<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(origem) then response.write "selected" end if%>><%response.write rsquery("origem")%></option>
+														<%
+														rsquery.movenext
+														wend
+														%>
+													</select>
+												</div>
+												<div class="col-md-2">
+													<label>Classificação de risco</label>
+													<select class="form-control" name="classificacao">
+														<option></option>
+														<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
+														<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
+														<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
+														<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
+														<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
+													</select>
+												</div>
+												<div class="col-md-6" align="right">
+													<br>
+													<button class="btn btn-info">Filtrar</button>
+												</div>
 
-					if tipo = "adulto" then 
-						sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) >= 16 "
-					end if
-					if tipo = "pediatria"  then
-						sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
-					end if
-				
-				  if desfecho = "s, n" or desfecho = "" then
-				  else
-					  if instr(desfecho,"s") > 0 then 
-						sqlstmt = sqlstmt & " and (M.data_fim <> '' or not isnull(M.data_fim)) "
-					  end if
-					  if instr(desfecho,"n") > 0  then
-						sqlstmt = sqlstmt & " and (M.data_fim = '' or isnull(M.data_fim)) "
-					  end if
-				  end if
-				  
-				  if dataini <> "" then 
-					sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
-				  end if
-				  if datafim <> "" then 
-					sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) <= " & mid(datafim,7,4)&mid(datafim,4,2)&mid(datafim,1,2)
-				  end if
-				  
-				  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) desc"
-				  
-				  'response.write sqlstmt & "<br>"
-				  set rsquery = conn.execute(sqlstmt)
-				  
-				  while not rsquery.eof
-					x=1
-					
-					if rsquery("data_fim") = "" or isnull(rsquery("data_fim")) then
-						diadif = DateDiff("d",rsquery("data_entrada"),wDataAtual)
-						aba = "add"
-						horachek = wDataHora
-					else
-						diadif = DateDiff("d",rsquery("data_entrada"),rsquery("data_fim"))
-						aba = "sai"
-						horacheck = rsquery("hora_saida")
-					end if
-					'cor = "#C2FFC2" 'VERDE
-					cor = "success"
-					if cint(diadif) = 1 then
-						if rsquery("hora_entrada") < horacheck then
-							'cor = "#FFFFC2" 'AMARELO
-							cor = "warning"
-						end if
-					else
-						if cint(diadif) = 2 then
-							if rsquery("hora_entrada") < horacheck then
-								'cor = "#FFC2C2" 'VERMELHO
-								cor = "danger"
-							else
-								cor = "warning"
-							end if
-						else
-							if cint(diadif) > 2 then
-								'cor = "#FFC2C2" 'VERMELHO
-								cor = "danger"
-							end if
-						end if
-					end if
-					
-					
-					classificacao = rsquery("classificacao")
-					if classificacao = "AZUL" then
-						corclass = "info"
-					else
-						if classificacao = "VERDE" then
-							corclass = "success"
-						else
-							if classificacao = "AMARELO" then
-								corclass = "warning"
-							else
-								if classificacao = "LARANJA" then
-									corclass = "orange"
+											</div>
+										</fieldset>
+									</div>
+									<div class="col-md-2">
+										<fieldset class="border p-3"><legend class="w-auto">Legenda</legend>
+											<div class="row">
+												<div class="col-md-12">
+													<div class="custom-control custom-radio">
+													  <input class="custom-control-input custom-control-input-success" type="radio" checked>
+													  <label class="custom-control-label">- 24 h</label><br>
+													  <input class="custom-control-input custom-control-input-warning" type="radio" checked>
+													  <label class="custom-control-label">+ 24h - 48h</label><br>
+													  <input class="custom-control-input custom-control-input-danger" type="radio" checked>
+													  <label class="custom-control-label">+ 48 h</label>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="col-md-12">
+													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
+													<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
+													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
+												</div>
+											</div>
+										</fieldset>
+									</div>
+								</div>
+							</form>
+						</div>
+						<div class="card-body">
+							<table id="example1" class="table table-bordered table-striped display">
+							  <thead>
+								<tr>
+									<%if dados = "entrada" then%>
+									  <th>Data Ent.</th>
+									  <th>Hora Ent.</th>
+									<%else%>
+									  <th>Data Des.</th>
+									  <th>Hora Des.</th>
+									<%end if%>
+									  <th>Paciente</th>
+									  <th>Class. Risco</th>
+									  <th>Pront.</th>
+									  <th>Boletim</th>
+									<%if dados = "entrada" then%>
+									  <th>Origem</th>
+									<%else%>
+									  <th>Destino</th>
+									<%end if%>
+									  <th>Detalhes</th>
+								</tr>
+							  </thead>
+							  <tbody>
+							  <%
+							  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
+							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
+							  sqlstmt = sqlstmt & " FROM movimentacoes M"
+							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
+							  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
+							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
+							
+							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
+							  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
+							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
+							  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
+							  if classificacao <> "" then sqlstmt = sqlstmt & " and M.classificacao = '" & classificacao & "'" end if
+							  if prontbole <> "" then sqlstmt = sqlstmt & " AND (P.prontuario =" & prontbole & " OR M.boletim=" & prontbole & ") " end if
+
+								if tipo = "adulto" then 
+									sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) >= 16 "
+								end if
+								if tipo = "pediatria"  then
+									sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
+								end if
+							
+							  if desfecho = "s, n" or desfecho = "" then
+							  else
+								  if instr(desfecho,"s") > 0 then 
+									sqlstmt = sqlstmt & " and (M.data_fim <> '' or not isnull(M.data_fim)) "
+								  end if
+								  if instr(desfecho,"n") > 0  then
+									sqlstmt = sqlstmt & " and (M.data_fim = '' or isnull(M.data_fim)) "
+								  end if
+							  end if
+							  
+							  if dataini <> "" then 
+								sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
+							  end if
+							  if datafim <> "" then 
+								sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) <= " & mid(datafim,7,4)&mid(datafim,4,2)&mid(datafim,1,2)
+							  end if
+							  
+							  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) desc"
+							  
+							  'response.write sqlstmt & "<br>"
+							  set rsquery = conn.execute(sqlstmt)
+							  
+							  while not rsquery.eof
+								x=1
+								
+								if rsquery("data_fim") = "" or isnull(rsquery("data_fim")) then
+									diadif = DateDiff("d",rsquery("data_entrada"),wDataAtual)
+									aba = "add"
+									horachek = wDataHora
 								else
-									if classificacao = "VERMELHO" then
-										corclass = "danger"
+									diadif = DateDiff("d",rsquery("data_entrada"),rsquery("data_fim"))
+									aba = "sai"
+									horacheck = rsquery("hora_saida")
+								end if
+								'cor = "#C2FFC2" 'VERDE
+								cor = "success"
+								if cint(diadif) = 1 then
+									if rsquery("hora_entrada") < horacheck then
+										'cor = "#FFFFC2" 'AMARELO
+										cor = "warning"
+									end if
+								else
+									if cint(diadif) = 2 then
+										if rsquery("hora_entrada") < horacheck then
+											'cor = "#FFC2C2" 'VERMELHO
+											cor = "danger"
+										else
+											cor = "warning"
+										end if
+									else
+										if cint(diadif) > 2 then
+											'cor = "#FFC2C2" 'VERMELHO
+											cor = "danger"
+										end if
 									end if
 								end if
-							end if
-						end if
-					end if
-				  %>
-					<tr>
-						<%if dados = "entrada" then%>
-						  <td><%response.write mid(rsquery("data_entrada"),7,4)&"-"&mid(rsquery("data_entrada"),4,2)&"-"&mid(rsquery("data_entrada"),1,2)%></td>
-						  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
-						<%else%>
-						  <td><%response.write mid(rsquery("data_fim"),7,4)&"-"&mid(rsquery("data_fim"),4,2)&"-"&mid(rsquery("data_fim"),1,2)%></td>
-						  <td><%response.write rsquery("hora_fim")%></td>
-						<%end if%>
-						  <td><%response.write rsquery("nome")%></td>
-						  <td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
-						  <td><%response.write rsquery("prontuario")%></td>
-						  <td><%response.write rsquery("boletim")%></td>
-						<%if dados = "entrada" then%>
-						  <td><%response.write rsquery("origem")%></td>
-						  <td><%response.write rsquery("unidade_entrada") & " - " & rsquery("leito_entrada")%></td>
-						<%else%>
-						  <td><%response.write rsquery("saida")%></td>
-						  <td><%response.write rsquery("unidade_saida") & " - " & rsquery("leito_saida")%></td>
-						<%end if%>
-						  <td>
-							<div class="custom-control custom-radio">
-								<div class="tooltip-container">
-									<input class="custom-control-input custom-control-input-<%response.write cor%>" type="radio" checked>
-									<label class="custom-control-label"></label>
-									<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")%></span>
-								</div>
-								<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
-									<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-									<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
-								<%end if%>
-								<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
-							</div>
-						  </td>
-					</tr>
-				  <%
-				  x=x+1
-				  rsquery.movenext
-				  Response.Flush
-				  Response.clear
-				  wend
-				  %>
-				 </tbody>
-                </table>
-              </div>
-              <!-- /.card-body -->
+								
+								
+								classificacao = rsquery("classificacao")
+								if classificacao = "AZUL" then
+									corclass = "info"
+								else
+									if classificacao = "VERDE" then
+										corclass = "success"
+									else
+										if classificacao = "AMARELO" then
+											corclass = "warning"
+										else
+											if classificacao = "LARANJA" then
+												corclass = "orange"
+											else
+												if classificacao = "VERMELHO" then
+													corclass = "danger"
+												end if
+											end if
+										end if
+									end if
+								end if
+							  %>
+								<tr>
+									<%if dados = "entrada" then%>
+									  <td><%response.write mid(rsquery("data_entrada"),7,4)&"-"&mid(rsquery("data_entrada"),4,2)&"-"&mid(rsquery("data_entrada"),1,2)%></td>
+									  <td><%response.write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"%></td>
+									<%else%>
+									  <td><%response.write mid(rsquery("data_fim"),7,4)&"-"&mid(rsquery("data_fim"),4,2)&"-"&mid(rsquery("data_fim"),1,2)%></td>
+									  <td><%response.write rsquery("hora_fim")%></td>
+									<%end if%>
+									  <td><%response.write rsquery("nome")%></td>
+									  <td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
+									  <td><%response.write rsquery("prontuario")%></td>
+									  <td><%response.write rsquery("boletim")%></td>
+									<%if dados = "entrada" then%>
+									  <td><%response.write rsquery("origem")%></td>
+									<%else%>
+									  <td><%response.write rsquery("saida")%></td>
+									<%end if%>
+									  <td>
+										<div class="custom-control custom-radio">
+											<div class="tooltip-container">
+												<input class="custom-control-input custom-control-input-<%response.write cor%>" type="radio" checked>
+												<label class="custom-control-label"></label>
+												<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")%></span>
+											</div>
+											<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
+												<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
+												<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
+											<%end if%>
+											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
+										</div>
+									  </td>
+								</tr>
+							  <%
+							  x=x+1
+							  rsquery.movenext
+							  Response.Flush
+							  Response.clear
+							  wend
+							  %>
+							 </tbody>
+							</table>
+						</div>
+						<!-- /.card-body -->
 
+					</div>
+				</div>
+				<!-- /.col -->
 			</div>
-          </div>
-          <!-- /.col -->
-        </div>
-        <!-- /.row -->
-      </div>
-      <!-- /.container-fluid -->
+			<!-- /.row -->
+		</div>
+		<!-- /.container-fluid -->
     </section>
     <!-- /.content -->
   </div>
