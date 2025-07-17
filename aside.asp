@@ -84,6 +84,12 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				</li>
 				<%end if%>
 				<li class="nav-item">
+					<a href="movimentacao-leito.asp" class="nav-link">
+						<i class="nav-icon fas fa-bed"></i>
+						<p>Leitos Ocupados</p>
+					</a>
+				</li>
+				<li class="nav-item">
 					<a href="logout.asp" class="nav-link">
 						<i class="nav-icon fas fa-times"></i>
 						<p>Sair</p>
