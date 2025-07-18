@@ -9,7 +9,11 @@
                                 <label>Paciente</label>
                                 <input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
                             </div>
-                            <div class="col-md-6" align="right">
+                            <div class="col-md-2">
+                                <label>Prontuário/Boletim</label>
+                                <input type="number" class="form-control" name="prontbole" value="<%response.write prontbole%>" />
+                            </div>
+                            <div class="col-md-2" align="center">
                                 <br>
                                 <button class="btn btn-info">Filtrar</button>
                             </div>

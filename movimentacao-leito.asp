@@ -22,6 +22,11 @@
   <link rel="stylesheet" href="dist/css/hfb.css">
 
 <style>
+.tooltip {
+    white-space: normal; /* Sobrescreve o nowrap (obrigatório!) */
+    word-wrap: break-word; /* Quebra palavras longas */
+    overflow-wrap: break-word; /* Alternativa moderna */
+}
 .tooltip-container {
     position: relative;
     display: inline-block;
@@ -32,15 +37,17 @@
     background-color: black;
     color: #fff;
     text-align: left;
-    padding: 5px;
+    padding: 10px;
     border-radius: 5px;
     position: absolute;
-    bottom: 125%; 
+    bottom: 125%;
     left: 50%;
     transform: translateX(-50%);
     opacity: 0;
     transition: opacity 0.3s;
-    white-space: nowrap;
+    width: 250px; 
+    white-space: normal; 
+    word-wrap: break-word; 
 }
 
 .tooltip-container:hover .tooltip {
@@ -56,7 +63,9 @@
 	abre_conexao()
 	pega_data()
 
+	prontbole = request.form("prontbole")
 	paciente = request.form("paciente")
+
 	%>
 	<!--#INCLUDE file="nav.asp" -->
 	<!--#INCLUDE file="aside.asp" -->
@@ -106,7 +115,9 @@
 								"ON ult.COD_PACIENTE = v.COD_PACIENTE " & _
 								"AND v.COD_MOVIMENTACAO = ult.ULTIMO_COD_MOVIMENTACAO " & _
 								"WHERE v.unidade IS NOT NULL AND v.hora_fim IS NULL AND v.data_fim IS NULL "
-								
+
+								if prontbole <> "" then sqlstmt = sqlstmt & " AND (v.prontuario =" & prontbole & " OR v.boletim=" & prontbole & ") " end if
+
 								if paciente <> "" then 
 									sqlstmt = sqlstmt & " AND v.nome LIKE '%" & Replace(paciente, "'", "''") & "%'"
 								end if
