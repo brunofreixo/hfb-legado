@@ -22,10 +22,11 @@
 		procedimento = request.form("procedimento")
 		ArrayProced = split(procedimento,", ")
 		data = request.form("data_procedimento")
+		indicacao = request.form("indicacao")
 		hora = request.form("hora_procedimento")
 		
 		for x=0 to ubound(ArrayProced)
-			sqlstmt = "INSERT INTO movimentacao_procedimentos (cod_movimentacao, cod_procedimento, data_solicitacao, hora_solicitacao, cod_usuario_solicitacao) VALUES (" & codigo & ", " & ArrayProced(x) & ", '" & data & "', '" & hora & "', " & session("codigo") & ")"
+			sqlstmt = "INSERT INTO movimentacao_procedimentos (cod_movimentacao, cod_procedimento, data_solicitacao, hora_solicitacao, cod_usuario_solicitacao, indicacao) VALUES (" & codigo & ", " & ArrayProced(x) & ", '" & data & "', '" & hora & "', " & session("codigo") & ", '" & indicacao & "')"
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
 		next

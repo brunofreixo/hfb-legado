@@ -889,6 +889,10 @@
 													%>
 												</select>
 											</div> 
+											<div class="col-md-12">
+												<label>Justificativa Do Solicitante</label>
+												<textarea class="form-control" name="indicacao" placeholder="De uma (CURTA) justificativa da Solicitação desses Procedimentos" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+											</div>
 											<%if local = "" or local = "NULL" then%>
 												<div class="col-md-12" align="center">
 													<br>
