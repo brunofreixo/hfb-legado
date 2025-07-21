@@ -82,6 +82,10 @@ desfecho = request.form("desfecho")
 if desfecho = "" then
 	desfecho = "n"
 end if
+local = request.form("local")
+if local = "" then
+	local = 0
+end if
 classificacao = request.form("classificacao")
 %>
 <!--#INCLUDE file="nav.asp" -->
@@ -216,6 +220,23 @@ classificacao = request.form("classificacao")
 														<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
 													</select>
 												</div>
+												<div class="col-md-2">
+													<label>Local</label>
+													<select class="form-control" name="local" >
+														<option value=""></option>
+														<%
+														sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
+														set rsqueryL = conn.execute(sqlstmtL)
+														
+														while not rsqueryL.eof
+														%>
+															<option value="<%response.write rsqueryL("codigo")%>" <%if cint(unidade) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
+														<%
+														rsqueryL.movenext
+														wend
+														%>
+													</select>
+												</div>
 												<div class="col-md-6" align="right">
 													<br>
 													<button class="btn btn-info">Filtrar</button>
@@ -286,6 +307,7 @@ classificacao = request.form("classificacao")
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
 							
 							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
+							  if local <> "" and local > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & local end if
 							  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
 							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
 							  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
