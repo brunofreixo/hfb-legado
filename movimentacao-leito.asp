@@ -126,11 +126,17 @@
 
 							rsquery.Open sqlstmt, conn
 
-							set rsAmarela = rsquery.Clone
-							rsAmarela.Filter = "unidade = 'AMARELA'"
-
+							Dim unidadeEncontrada
+							unidadeEncontrada = ""
+							If Not rsquery.EOF Then
+								unidadeEncontrada = rsquery("unidade")
+							End If
+							
 							Set rsVermelha = rsquery.Clone
 							rsVermelha.Filter = "unidade = 'VERMELHA'"
+
+							set rsAmarela = rsquery.Clone
+							rsAmarela.Filter = "unidade = 'AMARELA'"
 
 							set rsVerde = rsquery.Clone
 							rsVerde.Filter = "unidade = 'VERDE'"
@@ -198,8 +204,8 @@
 											</div>
 
 											<div class="tab-pane" id="VERDE">
+											<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
-													<!--#INCLUDE file="pesquisa-leito.asp" -->
 													<div class="row">
 														<% While Not rsVerde.EOF 
 														Set rsgenerico = rsVerde
@@ -300,7 +306,36 @@
 
 </div>
 
+<script>
+var unidadeEncontrada = "<%=Replace(unidadeEncontrada, """", "")%>";
 
+document.addEventListener("DOMContentLoaded", function() {
+    if (unidadeEncontrada) {
+        var mapaUnidade = {
+            "VERMELHA": "#VERMELHA",
+            "AMARELA": "#AMARELA",
+            "VERDE": "#VERDE",
+            "UDC": "#UDC",
+            "VERMELHA PEDIÁTRICA": "#VERMELHA-PEDRIATRICA",
+            "AMARELA PEDIÁTRICA": "#AMARELA-PEDRIATRICA",
+            "VERDE PEDIÁTRICA": "#VERDE-PEDRIATRICA"
+        };
+        var aba = mapaUnidade[unidadeEncontrada];
+        if (aba) {
+            document.querySelectorAll('.nav-link').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-pane').forEach(function(el) {
+                el.classList.remove('active');
+            });
+            var link = document.querySelector('a[href="' + aba + '"]');
+            var pane = document.querySelector(aba);
+            if (link) link.classList.add('active');
+            if (pane) pane.classList.add('active');
+        }
+    }
+});
+</script>
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
