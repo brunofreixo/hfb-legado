@@ -270,21 +270,19 @@ classificacao = request.form("classificacao")
 									<%else%>
 									  <th>Destino</th>
 									<%end if%>
-									  <th>Local</th>
 									  <th>Detalhes</th>
 								</tr>
 							  </thead>
 							  <tbody>
 							  <%
-							  sqlstmt = "SELECT M.codigo, MU.codigo as cod_unidade, U.unidade, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
+							  sqlstmt = "SELECT M.codigo, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida" 'ACERTAR AS COLUNAS DE SAÍDA
 							  sqlstmt = sqlstmt & " FROM movimentacoes M"
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao AND MU.codigo =(SELECT MAX(MU2.codigo) FROM movimentacao_unidades MU2 WHERE MU2.cod_movimentacao = M.codigo)"
 							  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
-							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = u.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
-
+							
+							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 							  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
 							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and M.cod_unidade_entrada = " & unidade end if
 							  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
@@ -317,7 +315,7 @@ classificacao = request.form("classificacao")
 							  
 							  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) desc"
 							  
-								'response.write sqlstmt & "<br>"
+							  'response.write sqlstmt & "<br>"
 							  set rsquery = conn.execute(sqlstmt)
 							  
 							  while not rsquery.eof
@@ -394,7 +392,6 @@ classificacao = request.form("classificacao")
 									<%else%>
 									  <td><%response.write rsquery("saida")%></td>
 									<%end if%>
-									 <td><%response.write rsquery("unidade")%></td>
 									  <td>
 										<div class="custom-control custom-radio">
 											<div class="tooltip-container">
