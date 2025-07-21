@@ -28,11 +28,7 @@
 
 
   <script language="JavaScript">
-	function exibeLeito(codigo)
-	{
-		document.unidades.action = "movimentacao-andamento.asp?pid="+codigo+"#evolucao";
-		document.unidades.submit();
-	}
+
     function salvaCID()
     {
 		preencherHiddenFields()
@@ -600,15 +596,15 @@
 										<div class="row">
 											<div class="col-md-4">
 												<label>Destino</label>
-												<select required class="form-control" name="unidade" onchange="exibeLeito(<%response.write codigo%>);" >
+												<select required class="form-control" name="unidade" id="selectUnidade" >
 													<option></option>
 													<%
-													sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA'AND status = 'ATIVO' order by unidade"
+													sqlstmtL = "select codigo, unidade from unidades where tipo='ENTRADA' AND status = 'ATIVO' order by unidade"
 													set rsqueryL = conn.execute(sqlstmtL)
 													
 													while not rsqueryL.eof
 													%>
-														<option value="<%response.write rsqueryL("codigo")%>" <%if cint(unidade) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
+														<option value="<%response.write rsqueryL("codigo")%>"> <%response.write rsqueryL("unidade")%></option>
 													<%
 													rsqueryL.movenext
 													wend
@@ -617,29 +613,8 @@
 											</div>
 											<div class="col-md-4">
 												<label>Leito</label>
-												<select class="form-control" name="leito" required>
-													<%
-													sqlstmtL = "select codigo, leito from leitos where status='LIVRE'"
-													if unidade <> 0 then
-														sqlstmtL = sqlstmtL & " and cod_unidade=" & unidade
-														msg = "Selecione o leito"
-													else
-														sqlstmtL = sqlstmtL & " and cod_unidade=0"
-														msg = "Selecione a unidade"
-													end if
-													sqlstmtL = sqlstmtL & " order by leito"
-													'response.write sqlstmtL 
-													set rsqueryL = conn.execute(sqlstmtL)
-													%>
-													<option value="0"><%response.write msg%></option>
-													<%
-													while not rsqueryL.eof
-													%>
-														<option value="<%response.write rsqueryL("codigo")%>" <%if cint(leito) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("leito")%></option>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
+												<select class="form-control" name="leito" id="selectLeito"  required>
+													<option value="0">Selecione a unidade</option>
 												</select>
 											</div>
 											<div class="col-md-4" align="center">
@@ -833,7 +808,7 @@
 										<div class="row">
 											<div class="col-md-4">
 												<label>EXAME</label>
-												<select required name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
+												<select required name="tipo" class="form-control" id="selectTipo">
 													<option></option>
 													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
@@ -889,10 +864,6 @@
 													%>
 												</select>
 											</div> 
-											<div class="col-md-12">
-												<label>Justificativa Do Solicitante</label>
-												<textarea class="form-control" name="indicacao" placeholder="De uma (CURTA) justificativa da Solicitação desses Procedimentos" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-											</div>
 											<%if local = "" or local = "NULL" then%>
 												<div class="col-md-12" align="center">
 													<br>
@@ -1125,7 +1096,7 @@ function toggleLinhaSelecionada(checkbox) {
     });
 </script>
 
-
+ <script src="dist/js/paciente/form.js"></script>
 <%
 fecha_conexao()
 %>
