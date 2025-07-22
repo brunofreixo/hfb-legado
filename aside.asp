@@ -68,35 +68,37 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					</a>
 				</li>
 				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
-				<li class="nav-item">
-					<a href="movimentacao.asp" class="nav-link">
-						<i class="nav-icon fas fa-medkit"></i>
-						<p>Movimentações</p>
-					</a>
-				</li>
+					<li class="nav-item">
+						<a href="movimentacao.asp" class="nav-link">
+							<i class="nav-icon fas fa-medkit"></i>
+							<p>Movimentações</p>
+						</a>
+					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-pareceres") Then%>
-				<li class="nav-item">
-					<a href="parecer.asp" class="nav-link">
-						<i class="nav-icon fas fa-medkit"></i>
-						<p>Pareceres</p>
-					</a>
-				</li>
+					<li class="nav-item">
+						<a href="parecer.asp" class="nav-link">
+							<i class="nav-icon fas fa-medkit"></i>
+							<p>Pareceres</p>
+						</a>
+					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-dashboard") Then%>
-				<li class="nav-item">
-					<a href="dashboard.asp" class="nav-link" target="_blank">
-						<i class="nav-icon fas fa-chart-pie"></i>
-						<p>Dashboard</p>
-					</a>
-				</li>
+					<li class="nav-item">
+						<a href="dashboard.asp" class="nav-link" target="_blank">
+							<i class="nav-icon fas fa-chart-pie"></i>
+							<p>Dashboard</p>
+						</a>
+					</li>
 				<%end if%>
-				<li class="nav-item">
-					<a href="movimentacao-leito.asp" class="nav-link">
-						<i class="nav-icon fas fa-bed"></i>
-						<p>Leitos Ocupados</p>
-					</a>
-				</li>
+				<%If Exibe_recurso(recursos, "exibir-mapa-leitos") Then%>
+					<li class="nav-item">
+						<a href="movimentacao-leito.asp" class="nav-link">
+							<i class="nav-icon fas fa-bed"></i>
+							<p>Mapa Leitos</p>
+						</a>
+					</li>
+				<%end if%>
 				<li class="nav-item">
 					<a href="logout.asp" class="nav-link">
 						<i class="nav-icon fas fa-times"></i>
