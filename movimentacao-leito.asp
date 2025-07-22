@@ -131,6 +131,8 @@
 							If Not rsquery.EOF Then
 								unidadeEncontrada = rsquery("unidade")
 							End If
+
+							Set rsTodos = rsquery.Clone
 							
 							Set rsVermelha = rsquery.Clone
 							rsVermelha.Filter = "unidade = 'VERMELHA'"
@@ -152,6 +154,12 @@
 
 							set rsVerdePED = rsquery.Clone
 							rsVerdePED.Filter = "unidade = 'VERDE PEDIÁTRICA'"
+
+							Set rsTriagem = rsquery.Clone
+							rsTriagem.Filter = "unidade = 'TRIAGEM'"
+
+							set rsMedicacao = rsquery.Clone
+							rsMedicacao.Filter = "unidade = 'SALA DE MEDICAÇÃO'"
 						
 
 							%>
@@ -159,19 +167,62 @@
 								<div class="card">
 									<div class="card-header p-2">
 										<ul class="nav nav-pills">
-										<li class="nav-item"><a class="nav-link active" href="#VERMELHA" data-toggle="tab">VERMELHA ADULTO</a></li>
+										<li class="nav-item"><a class="nav-link active" href="#TODOS" data-toggle="tab">TODOS OS LEITOS</a></li>
+										<li class="nav-item"><a class="nav-link" href="#VERMELHA" data-toggle="tab">VERMELHA ADULTO</a></li>
 										<li class="nav-item"><a class="nav-link" href="#AMARELA" data-toggle="tab">AMARELA ADULTO</a></li>
 										<li class="nav-item"><a class="nav-link" href="#VERDE" data-toggle="tab">VERDE ADULTO</a></li>
 										<li class="nav-item"><a class="nav-link" href="#UDC" data-toggle="tab">UDC</a></li>
 										<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDRIATRICA</a></li>
 										<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDRIATRICA</a></li>
 										<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDRIATRICA</a></li>
+										<li class="nav-item"><a class="nav-link" href="#TRIAGEM" data-toggle="tab">TRIAGEM</a></li>
+										<li class="nav-item"><a class="nav-link" href="#MEDICACAO" data-toggle="tab">SALA DE MEDICAÇÃO</a></li>
 										</ul>
 									</div>
 									<div class="card-body">
 										<div class="tab-content">
-											<div class="active tab-pane" id="VERMELHA">
+
+											<div class="active tab-pane" id="TODOS">
 												<!--#INCLUDE file="pesquisa-leito.asp" -->
+												<div class="card-body">
+													<div class="row">
+														<% While Not rsTodos.EOF 
+														Set rsgenerico = rsTodos
+														unidade = rsTodos("unidade")
+														if unidade = "UDC" then
+															corclass = "info"
+														else
+															if unidade = "VERDE" OR unidade = "VERDE PEDIÁTRICA" then
+																corclass = "success"
+															else
+																if unidade = "AMARELA" OR unidade = "AMARELA PEDIÁTRICA" then
+																	corclass = "warning"
+																else
+																	if unidade = "TRIAGEM" then
+																		corclass = "orange"
+																	else
+																		if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
+																			corclass = "danger"
+																		else
+																			if unidade = "SALA DE MEDICAÇÃO" then
+																				corclass = "primary"
+																			end if
+																		end if
+																	end if
+																end if
+															end if
+														end if
+														%>
+														<!--#INCLUDE file="leito-map.asp" -->
+														<% rsTodos.MoveNext
+															Wend
+														%>
+													</div>
+												</div>	
+											</div>
+
+
+											<div class="tab-pane" id="VERMELHA">
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsVERMELHA.EOF 
@@ -188,7 +239,6 @@
 											<!-- /.tab-pane -->
 											
 											<div class="tab-pane" id="AMARELA">
-												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsAmarela.EOF 
@@ -204,7 +254,6 @@
 											</div>
 
 											<div class="tab-pane" id="VERDE">
-											<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsVerde.EOF 
@@ -220,7 +269,6 @@
 											</div>
 
 											<div class="tab-pane" id="UDC">
-												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsUDC.EOF 
@@ -236,7 +284,6 @@
 											</div>
 
 											<div class="tab-pane" id="VERMELHA-PEDRIATRICA">
-												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsVermelhaPED.EOF 
@@ -253,7 +300,6 @@
 											<!-- /.tab-pane -->
 											
 											<div class="tab-pane" id="AMARELA-PEDRIATRICA">
-												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsAmarelaPED.EOF 
@@ -269,7 +315,6 @@
 											</div>
 
 											<div class="tab-pane" id="VERDE-PEDRIATRICA">
-												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsVerdePED.EOF 
@@ -283,6 +328,38 @@
 													</div>
 												</div>	
 											</div>
+
+											<div class="tab-pane" id="TRIAGEM">
+												<div class="card-body">
+													<div class="row">
+														<% While Not rsTriagem.EOF 
+														Set rsgenerico = rsTriagem
+														corclass = "orange"
+														%>
+														<!--#INCLUDE file="leito-map.asp" -->
+														<% rsTriagem.MoveNext
+															Wend
+														%>
+													</div>
+												</div>	
+											</div>
+
+											<div class="tab-pane" id="MEDICACAO">
+												<div class="card-body">
+													<div class="row">
+														<% While Not rsMedicacao.EOF 
+														Set rsgenerico = rsMedicacao
+														corclass = "primary"
+														%>
+														<!--#INCLUDE file="leito-map.asp" -->
+														<% rsMedicacao.MoveNext
+															Wend
+														%>
+													</div>
+												</div>	
+											</div>
+
+
 										</div>
 									</div>
 								</div>
@@ -306,36 +383,6 @@
 
 </div>
 
-<script>
-var unidadeEncontrada = "<%=Replace(unidadeEncontrada, """", "")%>";
-
-document.addEventListener("DOMContentLoaded", function() {
-    if (unidadeEncontrada) {
-        var mapaUnidade = {
-            "VERMELHA": "#VERMELHA",
-            "AMARELA": "#AMARELA",
-            "VERDE": "#VERDE",
-            "UDC": "#UDC",
-            "VERMELHA PEDIÁTRICA": "#VERMELHA-PEDRIATRICA",
-            "AMARELA PEDIÁTRICA": "#AMARELA-PEDRIATRICA",
-            "VERDE PEDIÁTRICA": "#VERDE-PEDRIATRICA"
-        };
-        var aba = mapaUnidade[unidadeEncontrada];
-        if (aba) {
-            document.querySelectorAll('.nav-link').forEach(function(el) {
-                el.classList.remove('active');
-            });
-            document.querySelectorAll('.tab-pane').forEach(function(el) {
-                el.classList.remove('active');
-            });
-            var link = document.querySelector('a[href="' + aba + '"]');
-            var pane = document.querySelector(aba);
-            if (link) link.classList.add('active');
-            if (pane) pane.classList.add('active');
-        }
-    }
-});
-</script>
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
