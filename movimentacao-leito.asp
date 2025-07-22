@@ -172,9 +172,9 @@
 										<li class="nav-item"><a class="nav-link" href="#AMARELA" data-toggle="tab">AMARELA ADULTO</a></li>
 										<li class="nav-item"><a class="nav-link" href="#VERDE" data-toggle="tab">VERDE ADULTO</a></li>
 										<li class="nav-item"><a class="nav-link" href="#UDC" data-toggle="tab">UDC</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDRIATRICA</a></li>
-										<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDRIATRICA</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDRIATRICA</a></li>
+										<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDIÁTRICA</a></li>
+										<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDIÁTRICA</a></li>
+										<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDIÁTRICA</a></li>
 										<li class="nav-item"><a class="nav-link" href="#TRIAGEM" data-toggle="tab">TRIAGEM</a></li>
 										<li class="nav-item"><a class="nav-link" href="#MEDICACAO" data-toggle="tab">SALA DE MEDICAÇÃO</a></li>
 										</ul>
