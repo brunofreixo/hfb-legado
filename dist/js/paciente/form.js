@@ -102,3 +102,26 @@ function verificarCPFUSU(callback = null) {
         }
     });
 }
+// ajax da movimentação destino
+document.getElementById("selectUnidade").addEventListener("change", function() {
+    const unidadeId = this.value;
+    const selectLeito = document.getElementById("selectLeito");
+
+    selectLeito.innerHTML = '<option value="0">Carregando...</option>';
+
+    if (unidadeId === "") {
+        selectLeito.innerHTML = '<option value="0">Selecione a unidade</option>';
+        return;
+    }
+
+    fetch("verifica-leito.asp?unidade=" + unidadeId)
+        .then(response => response.text())
+        .then(data => {
+            selectLeito.innerHTML = data;
+        })
+        .catch(error => {
+            selectLeito.innerHTML = '<option value="0">Erro ao carregar leitos</option>';
+            console.error("Erro AJAX:", error);
+        });
+});
+
