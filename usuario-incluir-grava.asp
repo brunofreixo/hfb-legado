@@ -64,12 +64,8 @@
 	
 	if ususim = "não" and cpfsim = "não" then
 
-        ' Criar a instrução SQL corrigida
-        if codigo_especializacao = "" or registro_conselho = "" Then
-            sqlstmt = "insert into usuarios (status, nome, usuario, email, senha, avatar, adm, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & adm & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & "," & session("codigo") & ")"
-        else
-            sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & " )"
-        End if
+
+        sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & " )"
         response.write sqlstmt
         ' Executar a query
         conn.Execute sqlstmt

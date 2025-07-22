@@ -38,7 +38,6 @@
 {
     if(confirm('Deseja finalizar essa operação?')) {
         document.form.action = "usuario-incluir-grava.asp";
-        document.form.submit(); // só envia se confirmar
     }
 }
   </script>
@@ -97,7 +96,7 @@
                   <div class="col-md-2">
                    <div class="form-group">
                      <label>CONSELHO</label>
-                        <select class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
+                        <select required class="form-control campoDefault select2" style="width: 100%;" name="codigo_especializacao">
                           <option value="">-- Selecione o Conselho--</option>
                           <%
                           sqlstmt = "select codigo, sigla from conselho order by sigla"
@@ -115,7 +114,7 @@
                   <div class="col-md-2">
                     <div class="form-group">
                      <label >NUMERO</label>
-                      <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero" name="registro_conselho">
+                      <input  type="text" class="rcbfocus form-control" placeholder="Digite o Numero" name="registro_conselho"required/>
                     </div>
                   </div>
                 </div>               
@@ -176,7 +175,7 @@
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">
-                    <button type="button" onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+                    <button type="submit" onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>
               </form>
