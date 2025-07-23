@@ -808,7 +808,7 @@
 										<div class="row">
 											<div class="col-md-4">
 												<label>EXAME</label>
-												<select required name="tipo" class="form-control" id="selectTipo">
+												<select required name="tipo" class="form-control" onchange="exibeProcedimento(<%response.write codigo%>);">
 													<option></option>
 													<option <%if tipo = "EXAME" then response.write "selected" end if%>>EXAME</option>
 													<option <%if tipo = "IMAGEM" then response.write "selected" end if%>>IMAGEM</option>
