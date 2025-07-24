@@ -245,8 +245,8 @@ end if
 													End if
 												%></td>
 												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
-												<td data-column="prontuario"><%response.write rsquery("prontuario") & " / " & rsquery("boletim")%></td>
-												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
+												<td data-column="prontuario"><%response.write rsquery("prontuario") & " | " & rsquery("boletim")%></td>
+												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " | " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 												<%If Exibe_recurso(recursos, "icone-cama-incluir-movimentacao") Then 'VERIFICAR RECURSO HABILITADO%>
