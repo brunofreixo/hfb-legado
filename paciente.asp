@@ -311,8 +311,8 @@ end if
 													End if
 												%></td>
 												<td><%response.write FormatCPF(cpf)%></td> <!-- Formata o CPF -->
-												<td data-column="prontuario"><%response.write rsquery("prontuario") & " / " & rsquery("boletimcad")%></td>
-												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " / " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
+												<td data-column="prontuario"><%response.write rsquery("prontuario") & " | " & rsquery("boletimcad")%></td>
+												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " | " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
