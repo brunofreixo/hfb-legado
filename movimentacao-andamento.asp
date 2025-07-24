@@ -522,7 +522,7 @@
 												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
 												sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
+												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo & " ORDER BY M.data DESC, M.hora DESC"
 												'response.write sqlstmtL & "<br>"
 												set rsqueryL = conn.execute(sqlstmtL)
 												
@@ -651,7 +651,7 @@
 													sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
-													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo & " ORDER BY MU.data DESC, MU.hora DESC"
 													'response.write sqlstmtL
 													set rsqueryLM = conn.execute(sqlstmtL)
 													
@@ -771,7 +771,7 @@
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
-													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo & " ORDER BY MP.data DESC, MP.hora DESC"
 													set rsqueryL = conn.execute(sqlstmtL)
 															
 															while not rsqueryL.eof
@@ -903,7 +903,7 @@
 																sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
 																sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
 																sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
-																sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+																sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo & " ORDER BY MP.data_solicitacao DESC, MP.hora_solicitacao DESC"
 																'response.write sqlstmtL
 																set rsqueryLM = conn.execute(sqlstmtL)
 																
