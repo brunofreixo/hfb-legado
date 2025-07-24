@@ -255,7 +255,7 @@
 										<label>Turno:</label>
 										<%response.write rsquery("turno_entrada")%>
 									</div>
-									<div class="col-md-2">
+									<div class="col-md-4">
 										<label>Queixa principal:</label>
 										<%response.write rsquery("queixa")%>
 									</div>
@@ -265,7 +265,7 @@
 										<%response.write rsquery("peso")%>
 									</div>
 
-									<div class="col-md-4">
+									<div class="col-md-2">
 										<label>Altura (m):</label>
 										<%response.write rsquery("altura")%>
 									</div>
@@ -300,7 +300,12 @@
 									</div>
 									<div class="col-md-12">
 										<label>Observações:</label>
-										<%response.write rsquery("observacao")%>
+										<%
+										observacao = rsquery("observacao")
+										if not isnull(observacao) then
+											response.write replace(observacao,chr(13),"<br>")
+										end if
+										%>
 									</div>
 									<div class="col-md-12">
 										<label>Alergias:</label>
@@ -331,7 +336,7 @@
 											<div class="col-md-12">
 												<label>Usuário:</label>
 												 <span>
-													 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+													 <%= rsqueryL("nome") %> | <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
 												 </span>										
 											</div>
 										</div>

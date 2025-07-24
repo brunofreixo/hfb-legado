@@ -292,7 +292,7 @@ end if
 									<div class="col-md-12">
 										<label>Usuário:</label>
 										 <span>
-											 <%= rsqueryL("nome") %> / <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
+											 <%= rsqueryL("nome") %> | <%= rsqueryL("sigla") %>: <%= rsqueryL("registro_conselho") %>
 										 </span>										
 									</div>
 								</div>
@@ -820,7 +820,7 @@ $(function() {
 $( "#dataini" ).datepicker();
 });
 </script>
-    <script>
+<script>
   function calcularIdade(dataNasc) {
     // Verifica se a data é válida
     if (!dataNasc || dataNasc === '00/00/0000' || dataNasc.trim() === '') {
