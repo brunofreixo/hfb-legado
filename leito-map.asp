@@ -6,8 +6,9 @@
         <figure class="icone_leito">
             <i class="nav-icon fas fa-bed"></i>
         </figure>
-        <div>
+        <div class="inform">
             <p><strong><%=rsgenerico("unidade")%></strong></p>
+            <p><strong><%=rsgenerico("nome")%></strong></p>
             <p><strong>LEITO: <%=rsgenerico("leito")%></strong></p>
         </div>
     </div>

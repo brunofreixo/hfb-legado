@@ -22,10 +22,15 @@
   <link rel="stylesheet" href="dist/css/hfb.css">
 
 <style>
+.inform {
+    white-space: normal; 
+    word-wrap: break-word; 
+    overflow-wrap: break-word; 
+}
 .tooltip {
-    white-space: normal; /* Sobrescreve o nowrap (obrigatório!) */
-    word-wrap: break-word; /* Quebra palavras longas */
-    overflow-wrap: break-word; /* Alternativa moderna */
+    white-space: normal; 
+    word-wrap: break-word; 
+    overflow-wrap: break-word; 
 }
 .tooltip-container {
     position: relative;
