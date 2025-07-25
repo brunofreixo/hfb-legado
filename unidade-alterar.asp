@@ -1,5 +1,4 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="helpers/PageAuthorization.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -64,7 +63,7 @@ function lancarUnidade()
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Unidades</li>
-			        <li class="breadcrumb-item active">Alterar</li>
+			  <li class="breadcrumb-item active">Alterar</li>
             </ol>
           </div>
         </div>

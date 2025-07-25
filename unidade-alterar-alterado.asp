@@ -23,12 +23,21 @@
 		
 		if statu <> "" then
 			sqlstmt = "UPDATE unidades SET status='" & statu & "' WHERE codigo=" & codigo
+			set rsquery = conn.execute(sqlstmt)
+			
+			if statu = "ATIVO" then
+				statusleito = "LIVRE"
+			else
+				statusleito = "INDISPONÍVEL"
+			end if
+			sqlstmt = "UPDATE leitos SET status='" & statusleito & "' WHERE cod_unidade=" & codigo
+			set rsquery = conn.execute(sqlstmt)
 		else
 			sqlstmt = "UPDATE unidades SET unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
+			set rsquery = conn.execute(sqlstmt)
 		end if
-		'response.write sqlstmt & "<br>"
+		response.write sqlstmt & "<br>"
 		
-		set rsquery = conn.execute(sqlstmt)
 		If Err.Number <> 0 Then
        		Response.Write "Erro: " & Err.Description
    		Else
