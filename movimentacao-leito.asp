@@ -114,19 +114,25 @@
 							rsquery.CursorType = 3      
 							rsquery.LockType = 1        
 
-							sqlstmt = "SELECT v.* FROM vw_dados_atendimentos v " & _
-								"INNER JOIN (SELECT COD_PACIENTE, MAX(COD_MOVIMENTACAO) AS ULTIMO_COD_MOVIMENTACAO " & _
-								"FROM vw_dados_atendimentos GROUP BY COD_PACIENTE) ult " & _
-								"ON ult.COD_PACIENTE = v.COD_PACIENTE " & _
-								"AND v.COD_MOVIMENTACAO = ult.ULTIMO_COD_MOVIMENTACAO " & _
-								"WHERE v.unidade IS NOT NULL AND v.hora_fim IS NULL AND v.data_fim IS NULL "
+							sqlstmt = "SELECT V.cod_movimentacao, V.unidade, V.leito, V.nome, V.prontuario, V.boletim, V.data_cadastro, V.hora_cadastro " & _
+								" FROM vw_dados_atendimentos V " & _
+								" INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
+								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao " & _
+								" WHERE V.unidade IS NOT NULL AND V.data_fim IS NULL " & _
+								" UNION ALL " & _
+								" SELECT NULL AS cod_movimentacao, U.unidade AS unidade, L.leito AS leito, NULL AS nome, NULL AS prontuario, NULL AS boletim, NULL AS data_cadastro, NULL AS hora_cadastro " & _
+								" FROM leitos L " & _
+								" JOIN unidades U ON U.codigo = L.cod_unidade " & _
+								" WHERE L.status <> 'INDISPONÍVEL' " & _
+								" AND NOT EXISTS (SELECT 1 FROM vw_dados_atendimentos V INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
+								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao WHERE V.data_fim IS NULL AND V.unidade = U.unidade AND V.leito = L.leito) "
 
-								if prontbole <> "" then sqlstmt = sqlstmt & " AND (v.prontuario =" & prontbole & " OR v.boletim=" & prontbole & ") " end if
+								if prontbole <> "" then sqlstmt = sqlstmt & " AND (V.prontuario =" & prontbole & " OR V.boletim=" & prontbole & ") " end if
 
 								if paciente <> "" then 
-									sqlstmt = sqlstmt & " AND v.nome LIKE '%" & Replace(paciente, "'", "''") & "%'"
+									sqlstmt = sqlstmt & " AND V.nome LIKE '%" & Replace(paciente, "'", "''") & "%'"
 								end if
-								sqlstmt = sqlstmt & "ORDER BY unidade,leito"
+								sqlstmt = sqlstmt & "ORDER BY unidade, LENGTH(leito), leito"
 								'response.write sqlstmt 'estou trazendo somente os pacientes que tem destino
 
 							rsquery.Open sqlstmt, conn
@@ -194,23 +200,27 @@
 														<% While Not rsTodos.EOF 
 														Set rsgenerico = rsTodos
 														unidade = rsTodos("unidade")
-														if unidade = "UDC" then
-															corclass = "info"
+														if isnull(rsTodos("cod_movimentacao"))then
+															corclass = "secondary"
 														else
-															if unidade = "VERDE" OR unidade = "VERDE PEDIÁTRICA" then
-																corclass = "success"
+															if unidade = "UDC" then
+																corclass = "info"
 															else
-																if unidade = "AMARELA" OR unidade = "AMARELA PEDIÁTRICA" then
-																	corclass = "warning"
+																if unidade = "VERDE" OR unidade = "VERDE PEDIÁTRICA" then
+																	corclass = "success"
 																else
-																	if unidade = "TRIAGEM" then
-																		corclass = "orange"
+																	if unidade = "AMARELA" OR unidade = "AMARELA PEDIÁTRICA" then
+																		corclass = "warning"
 																	else
-																		if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
-																			corclass = "danger"
+																		if unidade = "TRIAGEM" then
+																			corclass = "orange"
 																		else
-																			if unidade = "SALA DE MEDICAÇÃO" then
-																				corclass = "primary"
+																			if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
+																				corclass = "danger"
+																			else
+																				if unidade = "SALA DE MEDICAÇÃO" then
+																					corclass = "primary"
+																				end if
 																			end if
 																		end if
 																	end if
@@ -232,7 +242,11 @@
 													<div class="row">
 														<% While Not rsVERMELHA.EOF 
 														Set rsgenerico = rsVERMELHA
-														corclass = "danger"
+														if not isnull(rsVERMELHA("cod_movimentacao"))then
+															corclass = "danger"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsVERMELHA.MoveNext
@@ -248,7 +262,11 @@
 													<div class="row">
 														<% While Not rsAmarela.EOF 
 														Set rsgenerico = rsAmarela
-														corclass = "warning"
+														if not isnull(rsAmarela("cod_movimentacao"))then
+															corclass = "warning"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsAmarela.MoveNext
@@ -263,7 +281,11 @@
 													<div class="row">
 														<% While Not rsVerde.EOF 
 														Set rsgenerico = rsVerde
-														corclass = "success"
+														if not isnull(rsVerde("cod_movimentacao"))then
+															corclass = "success"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsVerde.MoveNext
@@ -278,7 +300,11 @@
 													<div class="row">
 														<% While Not rsUDC.EOF 
 														Set rsgenerico = rsUDC
-														corclass = "info"
+														if not isnull(rsUDC("cod_movimentacao"))then
+															corclass = "info"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsUDC.MoveNext
@@ -293,7 +319,11 @@
 													<div class="row">
 														<% While Not rsVermelhaPED.EOF 
 														Set rsgenerico = rsVermelhaPED
-														corclass = "danger"
+														if not isnull(rsVermelhaPED("cod_movimentacao"))then
+															corclass = "danger"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsVermelhaPED.MoveNext
@@ -309,7 +339,11 @@
 													<div class="row">
 														<% While Not rsAmarelaPED.EOF 
 														Set rsgenerico = rsAmarelaPED
-														corclass = "warning"
+														if not isnull(rsAmarelaPED("cod_movimentacao"))then
+															corclass = "warning"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsAmarelaPED.MoveNext
@@ -324,7 +358,11 @@
 													<div class="row">
 														<% While Not rsVerdePED.EOF 
 															Set rsgenerico = rsVerdePED
-															corclass = "success"
+															if not isnull(rsVerdePED("cod_movimentacao"))then
+																corclass = "success"
+															else
+																corclass = "secondary"
+															end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsVerdePED.MoveNext
@@ -339,7 +377,11 @@
 													<div class="row">
 														<% While Not rsTriagem.EOF 
 														Set rsgenerico = rsTriagem
-														corclass = "orange"
+														if not isnull(rsTriagem("cod_movimentacao"))then
+															corclass = "orange"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsTriagem.MoveNext
@@ -354,7 +396,11 @@
 													<div class="row">
 														<% While Not rsMedicacao.EOF 
 														Set rsgenerico = rsMedicacao
-														corclass = "primary"
+														if not isnull(rsMedicacao("cod_movimentacao"))then
+															corclass = "primary"
+														else
+															corclass = "secondary"
+														end if
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsMedicacao.MoveNext
@@ -363,7 +409,6 @@
 													</div>
 												</div>	
 											</div>
-
 
 										</div>
 									</div>
