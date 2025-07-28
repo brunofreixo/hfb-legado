@@ -877,8 +877,8 @@
 												if rsquery("saida") = "INTERNAÇÃO" then
 												%>
 												<div id="leitosaida" class="col-md-4">
-													<label>leito movimentação</label>
-													<textarea class="form-control" name="leitosaida" placeholder="Informe o leito de movimentação" rows="1" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+													<label>Leito movimentação</label>
+													<textarea class="form-control" name="leitosaida" placeholder="Informe o leito de movimentação" rows="1" style="margin-top:0px;margin-bottom:0px;"></textarea>
 												</div>
 												<%
 												End if

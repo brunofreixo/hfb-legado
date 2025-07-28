@@ -34,6 +34,9 @@
 		unidade = request.form("unidade")
 		impressao = request.form("impresso")
         leitosaida = request.form("leitosaida")
+		if leitosaida = "" then
+			leitosaida = 0
+		end if
 		
 		data_aih = wDataAtual
 		hora_aih = wHoraAtual
