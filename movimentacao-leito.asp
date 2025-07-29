@@ -100,10 +100,7 @@
 			<div class="container-fluid">
 				<div class="row">
 					<div class="col-12">
-						<div class="card card-DARK">
-							<div class="card-header">
-								<h3 class="card-title">OCUPAÇÃO DE LEITOS</h3>
-							</div>
+
 			
 							<%
 							Dim rsquery
@@ -118,7 +115,16 @@
 								" FROM vw_dados_atendimentos V " & _
 								" INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
 								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao " & _
-								" WHERE V.unidade IS NOT NULL AND V.data_fim IS NULL " & _
+								" WHERE V.unidade IS NOT NULL AND V.data_fim IS NULL " 
+								if prontbole <> "" then 
+									sqlstmt = sqlstmt & " AND (V.prontuario =" & prontbole & " OR V.boletim=" & prontbole & ") "
+								end if
+
+								if paciente <> "" then 
+									sqlstmt = sqlstmt & " AND V.nome LIKE '%" & Replace(paciente, "'", "''") & "%'"
+								end if
+
+								sqlstmt = sqlstmt & _
 								" UNION ALL " & _
 								" SELECT NULL AS cod_movimentacao, U.unidade AS unidade, L.leito AS leito, NULL AS nome, NULL AS prontuario, NULL AS boletim, NULL AS data_cadastro, NULL AS hora_cadastro " & _
 								" FROM leitos L " & _
@@ -127,11 +133,6 @@
 								" AND NOT EXISTS (SELECT 1 FROM vw_dados_atendimentos V INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
 								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao WHERE V.data_fim IS NULL AND V.unidade = U.unidade AND V.leito = L.leito) "
 
-								if prontbole <> "" then sqlstmt = sqlstmt & " AND (V.prontuario =" & prontbole & " OR V.boletim=" & prontbole & ") " end if
-
-								if paciente <> "" then 
-									sqlstmt = sqlstmt & " AND V.nome LIKE '%" & Replace(paciente, "'", "''") & "%'"
-								end if
 								sqlstmt = sqlstmt & "ORDER BY unidade, LENGTH(leito), leito"
 								'response.write sqlstmt 'estou trazendo somente os pacientes que tem destino
 
@@ -154,9 +155,6 @@
 							set rsVerde = rsquery.Clone
 							rsVerde.Filter = "unidade = 'VERDE'"
 
-							set rsUDC = rsquery.Clone
-							rsUDC.Filter = "unidade = 'UDC'"
-
 							set rsAmarelaPED = rsquery.Clone
 							rsAmarelaPED.Filter = "unidade = 'AMARELA PEDIÁTRICA'"
 
@@ -177,28 +175,27 @@
 							<div class="col-md-12">
 								<div class="card">
 									<div class="card-header p-2">
-										<ul class="nav nav-pills">
-										<li class="nav-item"><a class="nav-link active" href="#TODOS" data-toggle="tab">TODOS OS LEITOS</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERMELHA" data-toggle="tab">VERMELHA ADULTO</a></li>
-										<li class="nav-item"><a class="nav-link" href="#AMARELA" data-toggle="tab">AMARELA ADULTO</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERDE" data-toggle="tab">VERDE ADULTO</a></li>
-										<li class="nav-item"><a class="nav-link" href="#UDC" data-toggle="tab">UDC</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDIÁTRICA</a></li>
-										<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDIÁTRICA</a></li>
-										<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDIÁTRICA</a></li>
-										<li class="nav-item"><a class="nav-link" href="#TRIAGEM" data-toggle="tab">TRIAGEM</a></li>
-										<li class="nav-item"><a class="nav-link" href="#MEDICACAO" data-toggle="tab">SALA DE MEDICAÇÃO</a></li>
+										<ul class="nav nav-tabs">
+											<li class="nav-item"><a class="nav-link active" href="#TODOS" data-toggle="tab">TODOS OS LEITOS</a></li>
+											<li class="nav-item"><a class="nav-link" href="#VERMELHA" data-toggle="tab">VERMELHA ADULTO</a></li>
+											<li class="nav-item"><a class="nav-link" href="#AMARELA" data-toggle="tab">AMARELA ADULTO</a></li>
+											<li class="nav-item"><a class="nav-link" href="#VERDE" data-toggle="tab">VERDE ADULTO</a></li>
+											<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDIÁTRICA</a></li>
+											<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDIÁTRICA</a></li>
+											<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDIÁTRICA</a></li>
+											<li class="nav-item"><a class="nav-link" href="#TRIAGEM" data-toggle="tab">TRIAGEM</a></li>
+											<li class="nav-item"><a class="nav-link" href="#MEDICACAO" data-toggle="tab">SALA DE MEDICAÇÃO</a></li>
 										</ul>
 									</div>
 									<div class="card-body">
 										<div class="tab-content">
-
 											<div class="active tab-pane" id="TODOS">
 												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsTodos.EOF 
 														Set rsgenerico = rsTodos
+													
 														unidade = rsTodos("unidade")
 														if isnull(rsTodos("cod_movimentacao"))then
 															corclass = "secondary"
@@ -212,15 +209,11 @@
 																	if unidade = "AMARELA" OR unidade = "AMARELA PEDIÁTRICA" then
 																		corclass = "warning"
 																	else
-																		if unidade = "TRIAGEM" then
-																			corclass = "orange"
+																		if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
+																			corclass = "danger"
 																		else
-																			if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
-																				corclass = "danger"
-																			else
-																				if unidade = "SALA DE MEDICAÇÃO" then
-																					corclass = "primary"
-																				end if
+																			if unidade = "SALA DE MEDICAÇÃO" then
+																				corclass = "primary"
 																			end if
 																		end if
 																	end if
@@ -289,25 +282,6 @@
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsVerde.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="UDC">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsUDC.EOF 
-														Set rsgenerico = rsUDC
-														if not isnull(rsUDC("cod_movimentacao"))then
-															corclass = "info"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsUDC.MoveNext
 															Wend
 														%>
 													</div>
@@ -414,7 +388,7 @@
 									</div>
 								</div>
 							</div>
-						</div> 
+						
 					</div>
 				</div>
 			</div>
@@ -453,7 +427,9 @@
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<script src="https://www.gstatic.com/charts/loader.js"></script>
 <!-- Page specific script -->
+
 
 
 </body>
