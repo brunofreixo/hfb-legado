@@ -44,15 +44,27 @@
                             %>
 
                         </div>
-                        <div  class="col-md-6 ">
-                            <div class="col-md-6  badge badge-success" style="font-size: 1rem; margin-bottom: 16px;">
-                                <p><strong>Total de leitos Ocupados: <%=totalLeitosOcupados%> (<%=Int(porcentagemocupado)%>%)</strong></p>
+                        <div  class="col-md-6 row " style="display: inline-block; ">
+                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
+                                <figure class="icone_leito">
+                                    <i class="nav-icon fas fa-bed"></i>
+                                </figure>
+                                <p><strong>Total de leitos Ocupados: <%=totalLeitosOcupados%></strong></p>
+                                <p><strong>Porcentagem:(<%=Int(porcentagemocupado)%>%)</strong></p>
                             </div>
-                            <div class="col-md-6  badge badge-success" style="font-size: 1rem; margin-bottom: 16px;">
-                                <p><strong>Total de leitos CORRETOS: <%=totalLeitosCorreto%> (<%=Int(porcentagemcorreto)%>%)</strong></p>
+                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
+                                <figure class="icone_leito">
+                                    <i class="nav-icon fas fa-bed"></i>
+                                </figure>
+                                <p><strong>Total de leitos CORRETOS: <%=totalLeitosCorreto%></strong></p>
+                                <p><strong>Porcentagem:(<%=Int(porcentagemcorreto)%>%)</strong></p>
                             </div>
-                            <div class="col-md-6  badge badge-success" style="font-size: 1rem; margin-bottom: 16px;">
-                                <p><strong>Total de leitos vazios: <%=totalLeitosVazios%> (<%=Int(porcentagemvazia)%>%)</strong></p>
+                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
+                                <figure class="icone_leito">
+                                    <i class="nav-icon fas fa-bed"></i>
+                                </figure>
+                                <p><strong>Total de leitos vazios: <%=totalLeitosVazios%></strong></p>
+                                <p><strong>Porcentagem:(<%=Int(porcentagemvazia)%>%)</strong></p>
                             </div>
                         </div>
                 </div>
