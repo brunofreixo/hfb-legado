@@ -487,7 +487,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_evolucao" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="dataevo" class="form-control" name="data_evolucao" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required readonly/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -496,7 +496,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_evolucao" value="<%response.write wHoraAtual%>" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_evolucao" value="<%response.write wHoraAtual%>" required readonly/>
 												</div>
 											</div>
 											<div class="col-md-4" align="center">
@@ -721,7 +721,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" oninput="formataDATA(this)" id="datapar" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="datapar" class="form-control" name="data_parecer" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required readonly/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -730,7 +730,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_parecer" value="<%response.write wHoraAtual%>" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_parecer" value="<%response.write wHoraAtual%>" required readonly/>
 												</div>
 											</div>
 											<%if local = "" or local = "NULL" then%>
@@ -822,7 +822,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" oninput="formataDATA(this)" id="datapro" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required/>
+													<input type="text" oninput="formataDATA(this)" id="datapro" class="form-control" name="data_procedimento" placeholder="dd/mm/aaaa" value="<%response.write wDataAtual%>" required readonly/>
 												</div>
 											</div>
 											<div class="col-md-4">
@@ -831,7 +831,7 @@
 													<div class="input-group-prepend">
 													  <span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required readonly/>
 												</div>
 											</div>
 											<div class="col-md-12">
@@ -976,35 +976,9 @@
 	background-color: #d1e7dd; /* verde claro, você pode mudar para a cor que quiser */
 }
 </style>
-<!-- Page specific script -->
 
-<!-- CALENDÁRIO DATA -->
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
+
 $(function() {
 $( "#dataevo" ).datepicker();
 $( "#datapar" ).datepicker();
