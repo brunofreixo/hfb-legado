@@ -114,6 +114,7 @@ tipo = request.form("tipo")
 if tipo = "" then
 	 tipo = "adulto, pediatria"
 end if
+cancelado = request.form("cancelado")
 %>
 
 <!--#INCLUDE file="nav.asp" -->
@@ -162,6 +163,12 @@ end if
 															<label for="customCheckbox4" class="custom-control-label">Pediatria (< 16 anos)</label>
 														</div>
 													</div>
+													<div class="col-md-2">
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="customCheckbox5" name="cancelado" value="sim" <%if cancelado <> "" then response.write "checked" end if%>>
+															<label for="customCheckbox5" class="custom-control-label">Cancelado</label>
+														</div>
+													</div>
 													<div class="col-md-2" align="right">
 														<button class="btn btn-info">Filtrar</button>
 													</div>
@@ -193,7 +200,10 @@ end if
 											<th>CPF</th>
 											<th>Prontuário/Boletim</th>
 											<th>Nascimento</th>
-											<th>Responsável</th>										
+											<th>Responsável</th>
+											<%if cancelado <> "" then%>
+												<th>Cancelamento</th>
+											<%end if%>
 											<th>Detalhes</th>
 										</tr>
 									</thead>
@@ -201,12 +211,14 @@ end if
 										<%
 										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
 											"P.data_cadastro, P.hora_cadastro, P.prontuario, " &_
-											"MB.codigo as cod_boletim, MB.boletim, MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov " &_
+											"MB.codigo as cod_boletim, MB.boletim, MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov, " &_
+											"MB.data_ativo, MB.hora_ativo, U.nome as nomeusu " &_
 											"FROM movimentacao_boletim MB " &_
 											"LEFT JOIN pacientes P ON MB.cod_paciente = P.codigo " &_
-											"LEFT JOIN movimentacoes M ON MB.boletim = M.boletim "
+											"LEFT JOIN movimentacoes M ON MB.boletim = M.boletim " &_
+											"LEFT JOIN usuarios U ON U.codigo = MB.cod_usuario_ativo "
 
-										sqlstmt = sqlstmt & " WHERE M.codigo is null and MB.ativo is null "
+										sqlstmt = sqlstmt & " WHERE M.codigo is null "
 							
 										if classific = "cc" then 
 											sqlstmt = sqlstmt & " AND (MB.boletim <> '' or not isnull(MB.boletim)) "
@@ -219,6 +231,11 @@ end if
 										end if
 										if tipo = "pediatria"  then
 											sqlstmt = sqlstmt & " AND TIMESTAMPDIFF(YEAR, STR_TO_DATE(P.data_nasc, '%d/%m/%Y'), CURDATE()) < 16 "
+										end if
+										if cancelado <> "" Then
+											sqlstmt = sqlstmt & " AND MB.ativo is not null "
+										else
+											sqlstmt = sqlstmt & " AND MB.ativo is null "
 										end if
 										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
 										'response.write sqlstmt & "<br>"
@@ -248,6 +265,9 @@ end if
 												<td data-column="prontuario"><%response.write rsquery("prontuario") & " | " & rsquery("boletim")%></td>
 												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " | " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
+												<%if cancelado <> "" then%>
+													<td><%response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")%></td>
+												<%end if%>
 												<td>
 												<%If Exibe_recurso(recursos, "icone-cama-incluir-movimentacao") Then 'VERIFICAR RECURSO HABILITADO%>
 													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
