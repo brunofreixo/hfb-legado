@@ -38,13 +38,12 @@
                             rsTodos.MoveFirst 
                             %>
                             <%
-                            porcentagemcorreto = (totalLeitosCorreto / totalLeitos) * 100
-                            porcentagemvazia = (totalLeitosVazios / totalLeitos) * 100
-                            porcentagemocupado = (totalLeitosOcupados / totalLeitos) * 100
+                            porcentagemvazia = (totalLeitosVazios / totalLeitosCorreto) * 100
+                            porcentagemocupado = (totalLeitosOcupados / totalLeitosCorreto) * 100
                             %>
 
                         </div>
-                        <div  class="col-md-6 row " style="display: inline-block; ">
+                        <div  class="col-md-6 row " align="center" style="display: inline-block; ">
                             <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
                                 <figure class="icone_leito">
                                     <i class="nav-icon fas fa-bed"></i>
@@ -57,7 +56,7 @@
                                     <i class="nav-icon fas fa-bed"></i>
                                 </figure>
                                 <p><strong>Total de leitos CORRETOS: <%=totalLeitosCorreto%></strong></p>
-                                <p><strong>Porcentagem:(<%=Int(porcentagemcorreto)%>%)</strong></p>
+                                <p><strong>Porcentagem:(100%)</strong></p>
                             </div>
                             <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
                                 <figure class="icone_leito">
