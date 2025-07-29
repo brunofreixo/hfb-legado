@@ -297,7 +297,7 @@ classificacao = request.form("classificacao")
 										<div class="input-group-prepend">
 										<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 										</div>
-										<input type="text" id="dataini" class="form-control" name="data_entrada" placeholder="dd/mm/aaaa" value="<%response.write data_entrada%>" required/>
+										<input type="text" id="dataini" class="form-control" name="data_entrada" placeholder="dd/mm/aaaa" value="<%response.write data_entrada%>" required readonly/>
 									</div>
 								</div>
 								<div class="col-md-2">
@@ -306,7 +306,7 @@ classificacao = request.form("classificacao")
 										<div class="input-group-prepend">
 										<span class="input-group-text"><i class="far fa-clock"></i></span>
 										</div>
-										<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required/>
+										<input type="text" class="form-control" placeholder="hh:mm" name="hora_entrada" value="<%response.write hora_entrada%>" required readonly/>
 									</div>
 								</div>
 								<div class="col-md-3">
@@ -509,7 +509,6 @@ classificacao = request.form("classificacao")
 	
 </div>
 
-
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
@@ -523,35 +522,8 @@ classificacao = request.form("classificacao")
 <script src="dist/js/adminlte.min.js"></script>
 
 
-<!-- Page specific script -->
-
-<!-- CALENDÁRIO DATA -->
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
+
 $(function() {
 $( "#dataini" ).datepicker();
 $( "#datafim" ).datepicker();

@@ -90,7 +90,7 @@
                   <div class="col-md-2">
                     <div class="form-group">
                       <label for="cpf">CPF</label>
-                      <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" onblur="verificarCPFUSU()" name="cpf" required/>
+                      <input id="cpf" type="text" class="rcbfocus form-control" placeholder="XXX.XXX.XXX-XX" oninput="formatarCPF(this)" onblur="verificarCPFUSU()" name="cpf" required/>
                     </div>
                   </div>               
                   <div class="col-md-2">
@@ -274,6 +274,8 @@ function formatarNome(campo) {
     }
 }
 </script>
+    <script src="dist/js/paciente/form.js"></script>
+    <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
 
 <%
 fecha_conexao()

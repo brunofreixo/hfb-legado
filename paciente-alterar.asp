@@ -119,7 +119,7 @@ function lancarBoletim()
 
 						<div class="row">
 							<div class="col-md-3">
-								<input type="number" class="rcbfocus form-control" placeholder="Novo Boletim" required name="boletim">  
+      					      <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()" oninput="PatientForm.limite(this)">
 							</div>
 							<div class="col-md-6">
 								<button type="submit" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
@@ -526,7 +526,13 @@ function lancarBoletim()
 
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<script>
+  var contador = 1;        // ou o valor que desejar
+  var identificador = 1;   // ou o valor que desejar
+</script>
 
+<script src="dist/js/paciente/form.js"></script>
+<script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
 
 <!-- Page specific script -->
 <script>
@@ -542,7 +548,7 @@ function lancarBoletim()
   })
 
 </script>
-
+<script src="dist/js/common.js"></script>
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script>
