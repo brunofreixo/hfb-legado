@@ -44,7 +44,7 @@
 						</div>
 					</div>
 					<hr>
-					<label>Parecer médico:</label>
+					<label>Resposta Do Parecer:</label>
 					<%
 					if rsqueryL("data_medico") = "" or isnull(rsqueryL("data_medico")) then
 						datamedico = "-"

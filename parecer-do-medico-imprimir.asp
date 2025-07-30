@@ -147,7 +147,7 @@ Set rsquery = conn.Execute(sqlstmt)
 		<hr>
 
 		<div class="parecer-medico">
-			<label><strong>Parecer Médico:</strong></label>
+			<label><strong>Resposta Do Parecer:</strong></label>
 			<%
 			if rsquery("data_medico") = "" or isnull(rsquery("data_medico")) then
 				datamedico = "-"
