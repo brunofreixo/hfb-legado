@@ -21,46 +21,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
 
-<style>
-.inform {
-    white-space: normal; 
-    word-wrap: break-word; 
-    overflow-wrap: break-word; 
-}
-.tooltip {
-    white-space: normal; 
-    word-wrap: break-word; 
-    overflow-wrap: break-word; 
-}
-.tooltip-container {
-    position: relative;
-    display: inline-block;
-}
-
-.tooltip-container .tooltip {
-    visibility: hidden;
-    background-color: black;
-    color: #fff;
-    text-align: left;
-    padding: 10px;
-    border-radius: 5px;
-    position: absolute;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    width: 250px; 
-    white-space: normal; 
-    word-wrap: break-word; 
-}
-
-.tooltip-container:hover .tooltip {
-    visibility: visible;
-    opacity: 1;
-}
-</style>
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">

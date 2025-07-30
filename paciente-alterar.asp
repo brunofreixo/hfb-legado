@@ -354,7 +354,11 @@ function lancarBoletim()
 
 					<div style="margin-top:35px;" class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT cod_movimentacao, boletim, data_cadastro as dt, hora_cadastro as hr, data_movimentacao as mdt, hora_movimentacao as mhr, data_desfecho, hora_desfecho, data_fim, hora_fim, primeira_data_atendimento as dtev, ativo FROM vw_dados_atendimentos WHERE cod_paciente=" & rsquery("codigo")
+						sqlstmt = "SELECT VW.cod_movimentacao, VW.boletim, data_cadastro as dt, hora_cadastro as hr, data_movimentacao as mdt, hora_movimentacao as mhr, data_desfecho, hora_desfecho, data_fim, U.nome AS nomecad, hora_fim, primeira_data_atendimento as dtev, VW.ativo"
+						sqlstmt = sqlstmt & " FROM vw_dados_atendimentos VW "
+						sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON VW.boletim = MB.boletim"
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON  MB.cod_usuario = U.codigo"
+						sqlstmt = sqlstmt & " WHERE VW.cod_paciente=" & rsquery("codigo") &""
 						sqlstmt = sqlstmt & " ORDER BY cod_movimentacao desc "
 						'response.write sqlstmt
 						set rsquery = conn.execute(sqlstmt)
@@ -379,7 +383,12 @@ function lancarBoletim()
 								<%else%>
 									<td><b><%response.write rsquery("boletim")%></a></b></td>
 								<%end if%>
-									<td><%response.write rsquery("dt") & " " & rsquery("hr")%></td>
+									<td class="tooltip-container">
+										<%response.write rsquery("dt") & " " & rsquery("hr")%>
+										<span class="tooltip">
+											<%=rsquery("nomecad")%><br>
+										</span>
+									</td>
 								<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
 									<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
 								<%else%>
