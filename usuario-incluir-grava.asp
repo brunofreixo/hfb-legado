@@ -66,7 +66,7 @@
 
 
         sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & " )"
-        response.write sqlstmt
+        'response.write sqlstmt
         ' Executar a query
         conn.Execute sqlstmt
 
