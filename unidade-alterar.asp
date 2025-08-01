@@ -104,6 +104,10 @@ function lancarUnidade()
                     wend
                     %>
                     </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label>ESCOLHA A COR DA UNIDADE</label>
+                    <input type="color" id="cor" name="cor" value="<%response.write rsquery("cor")%>" />
                   </div>					
         
                   <div class="col-md-1" style="top: 20px;" align="right">

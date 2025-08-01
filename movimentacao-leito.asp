@@ -60,8 +60,6 @@
 			<div class="container-fluid">
 				<div class="row">
 					<div class="col-12">
-
-			
 							<%
 							Dim rsquery
 							' ISSO PERMITE USAR O RECORDSET QUE PELO ENTENDI ARMAZENA OS DADOS DA BUSCA E PERMITE FILTRAR E NAVEGAR PELOS DADOS
@@ -98,57 +96,53 @@
 
 							rsquery.Open sqlstmt, conn
 
-							Dim unidadeEncontrada
-							unidadeEncontrada = ""
-							If Not rsquery.EOF Then
-								unidadeEncontrada = rsquery("unidade")
-							End If
-
 							Set rsTodos = rsquery.Clone
 							
-							Set rsVermelha = rsquery.Clone
-							rsVermelha.Filter = "unidade = 'VERMELHA'"
+							sqlstmtU = "SELECT codigo, unidade FROM unidades WHERE tipo='ENTRADA' AND status = 'ATIVO' ORDER BY unidade"
+							set rsqueryU = conn.execute(sqlstmtU)
 
-							set rsAmarela = rsquery.Clone
-							rsAmarela.Filter = "unidade = 'AMARELA'"
+							Varray = ""
+							While Not rsqueryU.EOF
 
-							set rsVerde = rsquery.Clone
-							rsVerde.Filter = "unidade = 'VERDE'"
 
-							set rsAmarelaPED = rsquery.Clone
-							rsAmarelaPED.Filter = "unidade = 'AMARELA PEDIÁTRICA'"
+								if Varray = "" then
+									Varray = rsqueryU("unidade")
+								else
+									Varray = Varray & "," & rsqueryU("unidade")
+								end if
 
-							Set rsVermelhaPED = rsquery.Clone
-							rsVermelhaPED.Filter = "unidade = 'VERMELHA PEDIÁTRICA'"
+								rsqueryU.MoveNext
+							Wend
+							Varray = split(Varray,",")
 
-							set rsVerdePED = rsquery.Clone
-							rsVerdePED.Filter = "unidade = 'VERDE PEDIÁTRICA'"
+							
+							Set rsUnidades = Server.CreateObject("Scripting.Dictionary")
 
-							Set rsTriagem = rsquery.Clone
-							rsTriagem.Filter = "unidade = 'TRIAGEM'"
+							For x = 0 To UBound(Varray)
+								Set rsTemp = rsquery.Clone()  
+								rsTemp.Filter = "unidade = '" & Trim(Varray(x)) & "'"  
 
-							set rsMedicacao = rsquery.Clone
-							rsMedicacao.Filter = "unidade = 'SALA DE MEDICAÇÃO'"
-						
-
+								rsUnidades.Add Replace(Varray(x), " ", "-"), rsTemp  ' Armazena no Dictionary
+								'response.Write Varray(x)
+							Next
 							%>
 							<div class="col-md-12">
 								<div class="card">
 									<div class="card-header p-2">
 										<ul class="nav nav-tabs">
 											<li class="nav-item"><a class="nav-link active" href="#TODOS" data-toggle="tab">TODOS OS LEITOS</a></li>
-											<li class="nav-item"><a class="nav-link" href="#VERMELHA" data-toggle="tab">VERMELHA ADULTO</a></li>
-											<li class="nav-item"><a class="nav-link" href="#AMARELA" data-toggle="tab">AMARELA ADULTO</a></li>
-											<li class="nav-item"><a class="nav-link" href="#VERDE" data-toggle="tab">VERDE ADULTO</a></li>
-											<li class="nav-item"><a class="nav-link" href="#VERMELHA-PEDRIATRICA" data-toggle="tab">VERMELHA PEDIÁTRICA</a></li>
-											<li class="nav-item"><a class="nav-link" href="#AMARELA-PEDRIATRICA" data-toggle="tab">AMARELA PEDIÁTRICA</a></li>
-											<li class="nav-item"><a class="nav-link" href="#VERDE-PEDRIATRICA" data-toggle="tab">VERDE PEDIÁTRICA</a></li>
-											<li class="nav-item"><a class="nav-link" href="#TRIAGEM" data-toggle="tab">TRIAGEM</a></li>
-											<li class="nav-item"><a class="nav-link" href="#MEDICACAO" data-toggle="tab">SALA DE MEDICAÇÃO</a></li>
+											<%
+											for x=0 to ubound(Varray)
+											%>
+											<li class="nav-item"><a class="nav-link" href="#<%response.write Replace(Varray(x), " ", "-")%>" data-toggle="tab"> <%response.write Varray(x)%></a></li>
+											<%
+											next
+											%>
 										</ul>
 									</div>
 									<div class="card-body">
 										<div class="tab-content">
+
 											<div class="active tab-pane" id="TODOS">
 												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">
@@ -157,29 +151,9 @@
 														Set rsgenerico = rsTodos
 													
 														unidade = rsTodos("unidade")
-														if isnull(rsTodos("cod_movimentacao"))then
-															corclass = "secondary"
-														else
-															if unidade = "UDC" then
-																corclass = "info"
-															else
-																if unidade = "VERDE" OR unidade = "VERDE PEDIÁTRICA" then
-																	corclass = "success"
-																else
-																	if unidade = "AMARELA" OR unidade = "AMARELA PEDIÁTRICA" then
-																		corclass = "warning"
-																	else
-																		if unidade = "VERMELHA" OR unidade = "VERMELHA PEDIÁTRICA" then
-																			corclass = "danger"
-																		else
-																			if unidade = "SALA DE MEDICAÇÃO" then
-																				corclass = "primary"
-																			end if
-																		end if
-																	end if
-																end if
-															end if
-														end if
+
+														sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidade, "'", "''") & "'"
+														set rsqueryT = conn.execute(sqlstmt)
 														%>
 														<!--#INCLUDE file="leito-map.asp" -->
 														<% rsTodos.MoveNext
@@ -188,167 +162,43 @@
 													</div>
 												</div>	
 											</div>
-
-
-											<div class="tab-pane" id="VERMELHA">
+										<%
+										For Each unidade In rsUnidades.Keys
+											Set generico = rsUnidades(replace(unidade," ","-"))  ' Recupera o RecordSet da unidade
+										%>
+											<div class="tab-pane" id="<%= replace(unidade," ","-") %>">
 												<div class="card-body">
 													<div class="row">
-														<% While Not rsVERMELHA.EOF 
-														Set rsgenerico = rsVERMELHA
-														if not isnull(rsVERMELHA("cod_movimentacao"))then
-															corclass = "danger"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsVERMELHA.MoveNext
+														<% 
+														If Not generico.EOF Then
+															generico.MoveFirst()  
+															While Not generico.EOF 
+																Set rsgenerico = generico
+
+																unidadegenerica = generico("unidade")
+
+																sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidadegenerica, "'", "''") & "'"
+                 												set rsqueryT = conn.execute(sqlstmt)
+																
+																%>
+																<!--#INCLUDE file="leito-map.asp" -->
+																<% 
+																generico.MoveNext()
 															Wend
+														Else
+															Response.Write "<div class='col-12'>Nenhum leito encontrado nesta unidade.</div>"
+														End If
 														%>
 													</div>
 												</div>
 											</div>
-											<!-- /.tab-pane -->
-											
-											<div class="tab-pane" id="AMARELA">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsAmarela.EOF 
-														Set rsgenerico = rsAmarela
-														if not isnull(rsAmarela("cod_movimentacao"))then
-															corclass = "warning"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsAmarela.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="VERDE">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsVerde.EOF 
-														Set rsgenerico = rsVerde
-														if not isnull(rsVerde("cod_movimentacao"))then
-															corclass = "success"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsVerde.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="VERMELHA-PEDRIATRICA">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsVermelhaPED.EOF 
-														Set rsgenerico = rsVermelhaPED
-														if not isnull(rsVermelhaPED("cod_movimentacao"))then
-															corclass = "danger"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsVermelhaPED.MoveNext
-															Wend
-														%>
-													</div>
-												</div>
-											</div>
-											<!-- /.tab-pane -->
-											
-											<div class="tab-pane" id="AMARELA-PEDRIATRICA">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsAmarelaPED.EOF 
-														Set rsgenerico = rsAmarelaPED
-														if not isnull(rsAmarelaPED("cod_movimentacao"))then
-															corclass = "warning"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsAmarelaPED.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="VERDE-PEDRIATRICA">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsVerdePED.EOF 
-															Set rsgenerico = rsVerdePED
-															if not isnull(rsVerdePED("cod_movimentacao"))then
-																corclass = "success"
-															else
-																corclass = "secondary"
-															end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsVerdePED.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="TRIAGEM">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsTriagem.EOF 
-														Set rsgenerico = rsTriagem
-														if not isnull(rsTriagem("cod_movimentacao"))then
-															corclass = "orange"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsTriagem.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-											<div class="tab-pane" id="MEDICACAO">
-												<div class="card-body">
-													<div class="row">
-														<% While Not rsMedicacao.EOF 
-														Set rsgenerico = rsMedicacao
-														if not isnull(rsMedicacao("cod_movimentacao"))then
-															corclass = "primary"
-														else
-															corclass = "secondary"
-														end if
-														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsMedicacao.MoveNext
-															Wend
-														%>
-													</div>
-												</div>	
-											</div>
-
-										</div>
+										<%
+										Next
+										%>
 									</div>
 								</div>
 							</div>
-						
+						</div>
 					</div>
 				</div>
 			</div>
@@ -390,7 +240,32 @@
 <script src="https://www.gstatic.com/charts/loader.js"></script>
 <!-- Page specific script -->
 
+<script>
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawChart);
 
+function drawChart() {
+
+// Set Data
+const data = google.visualization.arrayToDataTable([
+  ['Categoria', 'Porcentagem'],
+    ['Corretos', <%=Replace(porcentagemcorreto, ",", ".")%>],
+    ['Vazios', <%=Replace(porcentagemvazia, ",", ".")%>],
+    ['Ocupados', <%=Replace(porcentagemocupado, ",", ".")%>]
+]);
+
+// Set Options
+const options = {
+  title:'Distribuição dos Leitos',
+  is3D:true
+};
+
+// Draw
+const chart = new google.visualization.PieChart(document.getElementById('myChart'));
+chart.draw(data, options);
+
+}
+</script>
 
 </body>
 </html>

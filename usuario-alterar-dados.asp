@@ -102,7 +102,7 @@ end if
                         <div class="form-group">
                             <label>Nome</label>
                             <div class="col-md-3">
-                                <input type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>" />
+                                <input type="text" class="rcbfocus form-control" placeholder="Digite seu nome" name="nome" value="<%response.write rsquery("nome")%>"readonly />
                             </div>
                             <label>Usuário</label>
                             <div class="col-md-3">

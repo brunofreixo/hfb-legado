@@ -90,6 +90,10 @@
 									<option>FILA</option>
 								</select>
 							</div>
+              <div class="col-md-3">
+                <label>ESCOLHA A COR DA UNIDADE</label>
+                <input type="color" id="cor" name="cor" />
+              </div>
 							<div class="col-md-1" style="top: 30px;"  align="right">
 								<button onclick="lancarUnidade();" class="btn btn-info">Incluir</button>
 							</div>

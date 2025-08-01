@@ -20,6 +20,7 @@
 		unidade = request.form("unidade")
 		tipo = request.form("tipo")
 		statu = request("status")
+		cor = request("cor")
 		
 		if statu <> "" then
 			sqlstmt = "UPDATE unidades SET status='" & statu & "' WHERE codigo=" & codigo
@@ -33,7 +34,7 @@
 			sqlstmt = "UPDATE leitos SET status='" & statusleito & "' WHERE cod_unidade=" & codigo
 			set rsquery = conn.execute(sqlstmt)
 		else
-			sqlstmt = "UPDATE unidades SET unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
+			sqlstmt = "UPDATE unidades SET cor='" & cor & "', unidade='" & unidade & "', tipo='" & tipo & "' WHERE codigo=" & codigo
 			set rsquery = conn.execute(sqlstmt)
 		end if
 		response.write sqlstmt & "<br>"

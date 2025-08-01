@@ -20,7 +20,7 @@
 
 		unidade= request.form("unidade")
 		tipo = request.form("tipo")
-
+		cor = request.form("cor")
 		sqlstmt = "select codigo  from unidades where unidade ='"  & unidade & "'"
 		set rsquery = conn.execute(sqlstmt)
 
@@ -49,7 +49,7 @@
 	End if
 		
 		if rsquery.eof then
-		sqlstmt = "insert into unidades (unidade, tipo, status) values ('" & unidade & "', '" & tipo & "', 'ATIVO')"
+		sqlstmt = "insert into unidades (cor, unidade, tipo, status) values ('" & cor & "','" & unidade & "', '" & tipo & "', 'ATIVO')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		

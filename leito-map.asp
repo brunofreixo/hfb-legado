@@ -1,5 +1,12 @@
-
-<div class="col-md-1 tooltip-container badge badge-<%response.write corclass%>" style="margin-left:10px; margin-top:5px; border-radius:16px;">
+<%
+    if NOT isnull(rsgenerico("nome")) then
+    corclass = rsqueryT("cor")
+    'response.write corclass
+    Else
+    corclass = "#808080"
+    end if
+%>
+<div class="col-md-1 tooltip-container badge badge-<%response.write corclass%>" style="margin-left:10px; margin-top:5px; border-radius:16px; background-color: <%response.write corclass%>;">
     <div class="display-leito" tabindex="0">
         <div class="cod_enf_leito mt-1">
             <!--<span class="cod_leito"><%=x%></span>-->
