@@ -77,8 +77,8 @@
                         sqlstmt = "SELECT s1.status, s1.codigo, s1.saida, s2.saida AS referencia " & _
                                   "FROM saidas s1 " & _
                                   "LEFT JOIN saidas s2 ON s1.cod_saida = s2.codigo " & _
-                                  "ORDER BY s1.saida"
-
+                                  "ORDER BY (s1.cod_saida IS NOT NULL), s2.saida, s1.saida"
+						'response.write sqlstmt
                         set rsquery = conn.execute(sqlstmt)
 
                         while not rsquery.eof
@@ -169,14 +169,9 @@
   $(function () {
     var table = $("#example1")
     .DataTable({
-      "columnDefs":[
-        {
-        targets: 1,
-       
-        },
-    ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "buttons": ["copy", "csv", "excel", "pdf", "print", "colvis"],
+	  "order": [[2, "asc"]],
     })
     .buttons()
     .container()

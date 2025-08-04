@@ -22,7 +22,8 @@
 	saida = request.form("saida")
 	cod_saida = request.form("cod_saida")
 
-	sqlstmt = "select codigo from saidas where saida ='"  & saida & "'"
+	sqlstmt = "select codigo from saidas where saida ='"  & saida & "' and cod_saida=" & cod_saida
+	'response.write sqlstmt & "<br>"
 	set rsquery = conn.execute(sqlstmt)
 
 
