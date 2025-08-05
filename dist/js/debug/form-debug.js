@@ -18,6 +18,16 @@ function gerarCPF() {
     return `${nomes[rand(nomes.length - 1)]} ${sobrenomes[rand(sobrenomes.length - 1)]}`;
   }
 
+  function gerasexo(){
+    const sexos = ["Masculino", "Feminino"];
+    return `${sexos[rand(sexos.length - 1)]}`;
+  }
+
+  function geraretnia(){
+    const etnias = ["BRANCA", "PRETA", "AMARELA", "INDIGENA"];
+    return `${etnias[rand(etnias.length - 1)]}`;
+  }
+
   function gerarDataNascimento() {
     const ano = rand(85) + 1940; // entre 1940 e 2020
     const mes = rand(11) + 1;
@@ -34,6 +44,8 @@ function gerarCPF() {
     document.querySelector('[name="boletim"]').value = rand(9999999);
     document.querySelector('[name="nome"]').value = gerarNomeAleatorio();
     document.querySelector('[name="nomesocial"]').value = gerarNomeAleatorio();
+    document.querySelector('[name="sexo"]').value = gerasexo();
+    document.querySelector('[name="etnia"]').value = geraretnia();
     document.querySelector('[name="data_nasc"]').value = gerarDataNascimento();
     document.querySelector('[name="cpf"]').value = gerarCPF();
     document.querySelector('[name="telefone"]').value = gerarTelefone();
