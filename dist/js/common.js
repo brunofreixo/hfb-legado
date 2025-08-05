@@ -77,6 +77,7 @@ function showPopup(options) {
  * @param {"question"|"warning"|"info"|"error"|"success"} [options.icon="question"] – Ícone do SweetAlert.
  * @param {string} options.title – Título do popup.
  * @param {string} options.text – Texto de corpo.
+ * @param {string} options.html – Texto de corpo.
  * @param {string} [options.confirmText="Sim"] – Texto do botão de confirmação.
  * @param {string} [options.cancelText="Cancelar"] – Texto do botão de cancelamento.
  * @param {string} [options.confirmColor] – (Opcional) Cor do botão de confirmação (hex).
@@ -88,6 +89,8 @@ function showConfirmation(options) {
       icon = "question",
       title,
       text,
+      html,
+      width,
       confirmText,
       cancelText,
       confirmColor,
@@ -101,6 +104,8 @@ function showConfirmation(options) {
       icon,
       title,
       text,
+      html,
+      width,
       showCancelButton: true,
       confirmButtonText: confirmText,
       cancelButtonText: cancelText
@@ -109,13 +114,13 @@ function showConfirmation(options) {
     if (confirmColor) swalOptions.confirmButtonColor = confirmColor;
     if (cancelColor)  swalOptions.cancelButtonColor  = cancelColor;
   
-    Swal.fire(swalOptions).then(result => {
-      if (result.isConfirmed && typeof onConfirm === "function") {
-        onConfirm();
-      } else if (result.dismiss === Swal.DismissReason.cancel && typeof onCancel === "function") {
-      onCancel();
-    }
-    });
+Swal.fire(swalOptions).then(result => {
+  if (result.isConfirmed && typeof onConfirm === "function") {
+    onConfirm();
+  } else if (result.dismiss === Swal.DismissReason.cancel && typeof onCancel === "function") {
+    onCancel();
+  }
+});
 }
 
 function showAlert(message) {

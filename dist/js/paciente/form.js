@@ -28,10 +28,7 @@ function verificarProntuario() {
         }
     });
 
-
 }
-
-
 
 function verificarboletim() {
     const boletim = document.getElementById("boletim").value;
