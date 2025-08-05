@@ -49,10 +49,10 @@
       width: '600',
       confirmColor: "#28a745",
       title: "Aviso Importante (04 a 08 de Agosto)", 
-      html: "Este aviso está sendo exibido para todos os funcionários procurarem o treinamento correto do sistema (HFBWEB) e assinarem a lista de confirmação.<br>\n\n" +
-            "<strong>PARA OS PROFISSIONAIS QUE AINDA NÃO RECEBERAM O TREINAMENTO:</strong> por favor, solicite na Secretaria da Emergência o treinamento.<br>\n\n" +
-            "<strong>PARA OS PROFISSIONAIS QUE JÁ RECEBERAM O TREINAMENTO, MAS AINDA NÃO ASSINARAM A LISTA:</strong> por favor, dirijam-se à Secretaria da Emergência para assinar.<br>\n\n" +
-            "<strong>PARA OS PROFISSIONAIS QUE JÁ RECEBERAM O TREINAMENTO E ASSINARAM A LISTA:</strong> não é necessário tomar nenhuma ação adicional.<br>\n\n" +
+      html: "Este aviso está sendo exibido para todos os funcionários procurarem o treinamento do sistema (HFBWEB) e assinarem a lista de confirmação.<br>\n\n" +
+            "<strong>PROFISSIONAIS SEM TREINAMENTO:</strong> solicitar o treinamento na Secretaria da Emergência;<br>\n\n" +
+            "<strong>PROFISSIONAIS COM TREINAMENTO, SEM ASSINATURA:</strong> dirijam-se à Secretaria da Emergência para efetuarem a assinatura;<br>\n\n" +
+            "Caso já tenha assinado a lista de treinamento, não será necessário tomar nenhuma ação adicional.<br>\n\n" +
             "Agradecemos pela colaboração de todos.<br>\n\n" +
             "<strong>(TREINAMENTO SOMENTE DAS 08:00 ÀS 15:30 HORAS)</strong>",
     });
