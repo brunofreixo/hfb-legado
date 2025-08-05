@@ -3,69 +3,75 @@
             <input type="hidden" name="flag" value="s">
             <fieldset class="border p-3"><legend class="w-auto">Filtro</legend>
                 <div class="row">
-                        <div class="row col-md-6">
-                            <div class="col-md-6">
-                                <label>Paciente</label>
-                                <input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
-                            </div>
-                            <div class="col-md-4">
-                                <label>Prontuário/Boletim </label>
-                                <input type="number" class="form-control" name="prontbole" value="<%response.write prontbole%>" />
-                            </div>
-                            <div class="col-md-2" align="center">
-                                <br>
-                                <button class="btn btn-info">Filtrar</button>
-                            </div>
-                            <%
-                            Do While Not rsTodos.EOF
-
-                                If IsNull(rsTodos("nome")) Then
-                                    totalLeitosVazios = totalLeitosVazios + 1
-                                End If
-                                
-                                If  NOT IsNull(rsTodos("leito")) Then
-                                    totalLeitosCorreto = totalLeitosCorreto + 1
-                                End If
-
-                                If  Not IsNull(rsTodos("nome")) Then
-                                    totalLeitosOcupados = totalLeitosOcupados + 1
-                                End If
-
-                                totalLeitos = totalLeitos + 1
-
-                                rsTodos.MoveNext
-                            Loop
-                            rsTodos.MoveFirst 
-                            %>
-                            <%
-                            porcentagemvazia = (totalLeitosVazios / totalLeitosCorreto) * 100
-                            porcentagemocupado = (totalLeitosOcupados / totalLeitosCorreto) * 100
-                            %>
-
+                    <div class="row col-md-6">
+                        <div class="col-md-6">
+                            <label>Paciente</label>
+                            <input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
                         </div>
-                        <div  class="col-md-6 row " align="center" style="display: inline-block; ">
-                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
-                                <figure class="icone_leito">
-                                    <i class="nav-icon fas fa-bed"></i>
-                                </figure>
-                                <p><strong>Total de leitos Cadastrados: <%=totalLeitosCorreto%></strong></p>
-                                <p><strong>Porcentagem:(100%)</strong></p>
-                            </div>
-                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
-                                <figure class="icone_leito">
-                                    <i class="nav-icon fas fa-bed"></i>
-                                </figure>
-                                <p><strong>Total de leitos Ocupados: <%=totalLeitosOcupados%></strong></p>
-                                <p><strong>Porcentagem:(<%=Int(porcentagemocupado)%>%)</strong></p>
-                            </div>
-                            <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
-                                <figure class="icone_leito">
-                                    <i class="nav-icon fas fa-bed"></i>
-                                </figure>
-                                <p><strong>Total de leitos livres: <%=totalLeitosVazios%></strong></p>
-                                <p><strong>Porcentagem:(<%=Int(porcentagemvazia)%>%)</strong></p>
+                        <div class="col-md-4">
+                            <label>Prontuário/Boletim </label>
+                            <input type="number" class="form-control" name="prontbole" value="<%response.write prontbole%>" />
+                        </div>
+                        <div class="col-md-2" align="center">
+                            <br>
+                            <button class="btn btn-info">Filtrar</button>
+                        </div>
+                        <%
+                        Do While Not rsTodos.EOF
+
+                            If IsNull(rsTodos("nome")) Then
+                                totalLeitosVazios = totalLeitosVazios + 1
+                            End If
+                            
+                            If  NOT IsNull(rsTodos("leito")) Then
+                                totalLeitosCorreto = totalLeitosCorreto + 1
+                            End If
+
+                            If  Not IsNull(rsTodos("nome")) Then
+                                totalLeitosOcupados = totalLeitosOcupados + 1
+                            End If
+
+                            totalLeitos = totalLeitos + 1
+
+                            rsTodos.MoveNext
+                        Loop
+                        rsTodos.MoveFirst 
+                        %>
+                        <%
+                        porcentagemvazia = (totalLeitosVazios / totalLeitosCorreto) * 100
+                        porcentagemocupado = (totalLeitosOcupados / totalLeitosCorreto) * 100
+                        %>
+
+                    </div>
+                    <div  class="col-md-6 row " align="center" style="display: inline-block; ">
+                        <div class="col-md-3  badge badge-success" style="font-size: 14px;">
+                            <figure class="icone_leito">
+                                <i class="nav-icon fas fa-bed"></i>
+                            </figure>
+                            <div class="inform">
+                                <p><strong>Cadastrados: <%=totalLeitosCorreto%></strong></p>
+                                <p><strong>(100%)</strong></p>
                             </div>
                         </div>
+                        <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
+                            <figure class="icone_leito">
+                                <i class="nav-icon fas fa-bed"></i>
+                            </figure>
+                            <div class="inform">
+                                <p><strong>Ocupados: <%=totalLeitosOcupados%></strong></p>
+                                <p><strong>(<%=Int(porcentagemocupado)%>%)</strong></p>
+                            </div>
+                        </div>
+                        <div class="col-md-3  badge badge-success" style="font-size: 14px; ">
+                            <figure class="icone_leito">
+                                <i class="nav-icon fas fa-bed"></i>
+                            </figure>
+                            <div class="inform">
+                                <p><strong>Livres: <%=totalLeitosVazios%></strong></p>
+                                <p><strong>(<%=Int(porcentagemvazia)%>%)</strong></p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </fieldset>
         </form>
