@@ -258,7 +258,7 @@
             </div>
         </div>
         <div class="col-12 col-md-6" id="pacienteIncluir" align="right">
-            <button onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
+            <button type="button" onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
         </div>
     </div>
 </form>

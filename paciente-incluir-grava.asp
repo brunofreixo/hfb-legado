@@ -110,7 +110,7 @@
 
 
 			If requestFromAtendimento = False then
-				showAlertAndGoTo "Inserido com sucesso!", "paciente.asp"
+				AndGoTo "paciente.asp"
 			else
 				showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
 			end if

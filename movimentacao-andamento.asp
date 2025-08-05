@@ -31,32 +31,94 @@
 
     function salvaCID()
     {
-		preencherHiddenFields()
-		document.cid.action = "movimentacao-andamento-cid.asp";
-		document.cid.submit();
+	const form = document.forms['cid'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção desse CID? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							preencherHiddenFields();
+							form.action = "movimentacao-andamento-cid.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
     }
     function salvaUnidade()
     {
-		preencherHiddenFields()
-		if(confirm('Deseja inserir o Destino? Essa operação é irreversível.')){
-			document.unidades.action = "movimentacao-andamento-unidade.asp";
+		const form = document.forms['unidades'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
 		}
-		else
-			return false;
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção desse Destino? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							preencherHiddenFields();
+							form.action = "movimentacao-andamento-unidade.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
     }
 	function adicionaEvolucao()
 	{
-	  if(confirm('Deseja inserir evolução? Essa operação é irreversível.'))
-		document.evolucao.action = "movimentacao-andamento-evolucao.asp";
-	  else
-		return false;
+	const form = document.forms['evolucao'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção dessa evolução? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							form.action = "movimentacao-andamento-evolucao.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
+
 	}
     function adicionaParecer()
     {
-      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
-        document.parecer.action = "movimentacao-andamento-parecer.asp";
-      else
-        return false;
+	const form = document.forms['parecer'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a Solicitação desse parecer? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							form.action = "movimentacao-andamento-parecer.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
     }
 	function exibeProcedimento(codigo)
 	{
@@ -65,10 +127,25 @@
 	}
     function adicionaProcedimento()
     {
-      if(confirm('Deseja inserir parecer? Essa operação é irreversível.'))
-        document.procedimento.action = "movimentacao-andamento-procedimento.asp";
-      else
-        return false;
+	const form = document.forms['procedimento'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção desses exames? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							form.action = "movimentacao-andamento-procedimento.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
     }
 
 	function preencherHiddenFields(){
@@ -501,7 +578,7 @@
 											</div>
 											<div class="col-md-4" align="center">
 												<br>
-												<button type="submit" class="btn btn-info" onclick="adicionaEvolucao();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
+												<button type="button" class="btn btn-info" onclick="adicionaEvolucao();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
 											</div>
 										</div>
 									</div>
@@ -621,7 +698,7 @@
 											<div class="col-md-4" align="center">
 												<br>
 												<div style ="margin:10px; top:5px;" align="center">
-													<button type="submit" class="btn btn-info " onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="button" class="btn btn-info " onclick="salvaUnidade();"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											</div>
 										</div>
@@ -741,7 +818,7 @@
 											<%Else%>
 												<div class="col-md-4" align="center">
 													<br>
-													<button type="submit" class="btn btn-info" onclick="adicionaParecer();"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="button" class="btn btn-info" onclick="adicionaParecer();"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											<%End if%>
 										</div>
@@ -873,7 +950,7 @@
 											<%Else%>
 												<div class="col-md-12" align="center">
 													<br>
-													<button type="submit" class="btn btn-info" onclick="adicionaProcedimento();"><i class="fa fa-plus"></i> Incluir</button>
+													<button type="button" class="btn btn-info" onclick="adicionaProcedimento();"><i class="fa fa-plus"></i> Incluir</button>
 												</div>
 											<%End if%>
 										</div>
@@ -961,6 +1038,8 @@
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="dist/js/common.js"></script>
 <!-- Bootstrap 4 -->
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- Select2 -->

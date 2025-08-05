@@ -44,13 +44,6 @@
     <script language="JavaScript">
       const contador = <%= contador %>;
       const identificador = <%= identificador %>;
-
-      function lancarpaciente() {
-        if (confirm('Deseja finalizar essa operação?'))
-          document.form.action = "paciente-incluir-grava.asp";
-        else
-          return false;
-      }
     </script>
     
   </head>

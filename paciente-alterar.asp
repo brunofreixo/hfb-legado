@@ -59,18 +59,48 @@
 
 function alteraPaciente() 
 {
-	if(confirm('Deseja finalizar essa operação?'))
-		document.paciente.action = "paciente-alterar-alterado.asp";
-	else
-		return false;
+	const form = document.forms['paciente'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Deseja Alterar esses dados? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							form.action = "paciente-alterar-alterado.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
 }
 
 function lancarBoletim() 
 {
-	if(confirm('Deseja finalizar essa operação?'))
-		document.boletim.action = "paciente-alterar-alterado.asp";
-	else
-		return false;
+	const form = document.forms['boletim'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Deseja incluir um novo boletim? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							form.action = "paciente-alterar-alterado.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
 }
 </script>
 
@@ -122,7 +152,7 @@ function lancarBoletim()
       					      <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()" oninput="PatientForm.limite(this)">
 							</div>
 							<div class="col-md-6">
-								<button type="submit" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
+								<button type="button" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
 							</div>
 						</div>
 					</form>
@@ -338,7 +368,7 @@ function lancarBoletim()
 							<div class="row">
 								<div class="col-md-12" style="margin-top:35px;">
 									<div class="modal-footer">
-										<button onclick="alteraPaciente();" class="btn btn-info">Alterar</button>
+										<button type="button" onclick="alteraPaciente();" class="btn btn-info">Alterar</button>
 									</div>
 								</div>
 							</div>
@@ -558,6 +588,7 @@ function lancarBoletim()
 
 </script>
 <script src="dist/js/common.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 <script>

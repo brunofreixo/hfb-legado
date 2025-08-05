@@ -122,7 +122,7 @@
 				set rsquery2 = conn.execute(sqlstmt)
 				codigo_movimentacao = rsquery2("codigo")
 
-				showAlertAndGoTo "Inserido com sucesso!", "paciente.asp?classific=sc&flag=sim&codigo_movimentacao=" & codigo_movimentacao
+				AndGoTo "boletim.asp?flag=sim&codigo_movimentacao=" & codigo_movimentacao
 			End If
 		Else
 		

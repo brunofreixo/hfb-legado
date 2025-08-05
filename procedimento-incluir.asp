@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="dist/css/hfb.css">
 
   <script language="JavaScript">
-    function lancarpaciente() 
+    function lancarprocedimento() 
     {
       if(confirm('Deseja finalizar essa operação?'))
         document.form.action = "procedimento-incluir-grava.asp";
@@ -96,7 +96,7 @@
                     <input id="inputQuantidade" type="number" class="rcbfocus form-control" placeholder="Digite o prazo em horas" name="prazo" required>							
                   </div>        
                   <div class="col-md-3" style="top: 30px;" align="right">
-                    <button  onclick="lancarpaciente();" class="btn btn-info">Incluir</button>
+                    <button  onclick="lancarprocedimento();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>
               </div>

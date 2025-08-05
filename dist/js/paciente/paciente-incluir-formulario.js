@@ -380,11 +380,25 @@ function validarCpf(idade) {
   // Submissão do formulário
   function lancarpaciente() 
   {
-    if (confirm('Deseja finalizar essa operação?')) {
-        elements.form.action = "paciente-incluir-grava.asp";
-      return true;
-    }
-    return false;
+    const form = document.forms['form'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "CONFIRMAÇÃO", 
+			width: '800',
+			html: "Deseja incluir este paciente? Essa operação é irreversível.", 
+			onConfirm: () => { 
+								form.action = "paciente-incluir-grava.asp"; 
+								form.submit(); 
+							},
+			onCancel: () => {} 
+		});
   }
 
   // Expor métodos públicos

@@ -36,9 +36,25 @@
 
   function lancarUsuario() 
 {
-    if(confirm('Deseja finalizar essa operação?')) {
-        document.form.action = "usuario-incluir-grava.asp";
-    }
+    const form = document.forms['form'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "Confirmação", 
+			width: '500',
+			html: "Deseja incluir este usuario? Esta operação é irreversível.", 
+			onConfirm: () => { 
+								form.action = "usuario-incluir-grava.asp"; 
+								form.submit(); 
+							},
+			onCancel: () => {} 
+		});
 }
   </script>
 
@@ -175,7 +191,7 @@
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">
-                    <button type="submit" onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
+                    <button type="button" onclick="lancarUsuario();" class="btn btn-info">Incluir</button>
                   </div>
                 </div>
               </form>
@@ -202,6 +218,8 @@
 <script src="plugins/moment/moment.min.js"></script>
 <script src="plugins/inputmask/jquery.inputmask.min.js"></script>
 <script src="dist/js/paciente/form.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
+<script src="dist/js/common.js"></script>
 
 <!-- date-range-picker -->
 <script src="plugins/daterangepicker/daterangepicker.js"></script>

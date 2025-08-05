@@ -26,18 +26,29 @@
 
     function incluiMovimenta()
     {
-      	if(confirm('Deseja finalizar essa operação? Esta operação é irreversível.'))
-		{
-			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
-			
-			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
-			document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
-
-			document.form.action = "movimentacao-incluir-grava.asp";
-
+		const form = document.forms['form'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
 		}
-      else
-        return false;
+
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Deseja Incluir esta classificação? Essa operação é irreversível.", 
+		onConfirm: () => { 
+						document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+		
+						document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+						document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
+						form.action = "movimentacao-incluir-grava.asp"; 
+						form.submit(); 
+						},
+		onCancel: () => {} 
+	});
     }
 	function selectPaciente()
 	{
@@ -487,7 +498,7 @@ classificacao = request.form("classificacao")
 						<div class="col-md-12">
 							<div class="row">
 								<div class="col-md-12"  align="center">
-									<button onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
+									<button type="button" onclick="incluiMovimenta();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
 								</div>						
 							</div>
 						</div>
@@ -511,6 +522,8 @@ classificacao = request.form("classificacao")
 
 <!-- jQuery -->
 <script src="plugins/jquery/jquery.min.js"></script>
+<script src="dist/js/common.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <!-- Select2 -->

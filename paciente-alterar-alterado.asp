@@ -65,7 +65,6 @@ if novoboletim = "sim" then
 		sqlstmts = "INSERT INTO movimentacao_boletim (cod_paciente, boletim, data, hora, cod_usuario) VALUES (" & codigo & ", " & boletim & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & Session("codigo") & ")"
 		conn.Execute(sqlstmts)
 	
-		msg = "Boletim inserido com sucesso!"
 		link = "paciente-alterar.asp?pid=" & codigo
 	Else
 		msg = "Número do boletim já está cadastrado no sistema!"
@@ -83,7 +82,6 @@ else
 
     set rsquery = conn.execute(sqlstmt)
 
-	msg = "Dados alterado com sucesso!"
 	link = "paciente-alterar.asp?pid=" & codigo
 
 End if
@@ -92,7 +90,7 @@ End if
 If Err.Number <> 0 Then
     Response.Write "Erro: " & Err.Description
 Else
-    showAlertAndGoTo msg, link
+    AndGoTo link
 End If
 
 fecha_conexao()
