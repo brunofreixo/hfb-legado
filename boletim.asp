@@ -110,6 +110,18 @@
 abre_conexao()
 pega_data()
 
+flag = request("flag")
+
+if flag = "sim" then 
+	codigo_movimentacao =  request("codigo_movimentacao")
+%>
+	<script>
+			window.open('classificacao-risco-imprimir.asp?pid=<%response.write codigo_movimentacao%>', '_blank');
+	</script>
+
+<%
+end if
+
 tipo = request.form("tipo")
 if tipo = "" then
 	 tipo = "adulto, pediatria"
