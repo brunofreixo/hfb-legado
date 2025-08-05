@@ -1,2 +1,2 @@
-ALTER TABLE `hfbmovimentacao`.`unidades` 
+ALTER TABLE `unidades` 
 ADD COLUMN `cor` VARCHAR(45) NULL AFTER `status`;
