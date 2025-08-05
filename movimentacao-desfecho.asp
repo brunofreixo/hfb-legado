@@ -22,35 +22,6 @@
 	<link rel="stylesheet" href="dist/css/adminlte.min.css">
 	<link rel="stylesheet" href="dist/css/hfb.css">
 
-	<script language="JavaScript">
-
-	function finalizaDesfecho() {
-		// Exibe caixa de confirmação
-		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
-			debugger;
-			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
-			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
-			document.getElementById("codigo_paciente").value = codigo_paciente;
-
-			var urlParams = new URLSearchParams(window.location.search);
-    		var movimentacao =  urlParams.get("pid");
-
-			document.desfecho.action = "movimentacao-desfecho-grava.asp";
-		} else {
-			return false; // Cancela a operação
-		}
-	}
-	function finalizaMovimentacao() {
-		// Exibe caixa de confirmação
-		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) 
-		{
-			document.movimentacao.action = "movimentacao-desfecho-grava.asp";
-		} else {
-			return false; // Cancela a operação
-		}
-	}
-	</script>
-
 	<%
 	abre_conexao()
 	pega_data()
@@ -95,8 +66,64 @@
 		turno = "NOTURNO"
 	end if
 	%>
-	<script>
+	<script language="JavaScript">
 		const codigo_paciente = <%= rsquery("codigo") %>
+
+	function finalizaMovimentacao() {
+
+		const form = document.forms['movimentacao'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "IMPORTANTE", 
+			width: '800',
+			html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
+			onConfirm: () => { 
+								form.action = "movimentacao-desfecho-grava.asp"; 
+								form.submit(); 
+							},
+			onCancel: () => {} 
+		});
+	}
+
+	function finalizaDesfecho() {
+
+		const form = document.forms['desfecho'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "IMPORTANTE", 
+			width: '800',
+			html: `<!--#INCLUDE file="mensagem.asp" -->`, 
+			onConfirm: () => { 
+			debugger;
+				document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+				document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+				document.getElementById("codigo_paciente").value = codigo_paciente;
+
+				var urlParams = new URLSearchParams(window.location.search);
+				var movimentacao =  urlParams.get("pid");
+				form.action = "movimentacao-desfecho-grava.asp"; 
+				form.submit(); 
+			},
+			onCancel: () => {} 
+		});
+		
+
+	}
+
 	</script>
 
 </head>
@@ -755,7 +782,7 @@
 												<textarea class="form-control" name="desfecho" required placeholder="Informações adicionais sobre desfecho" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 											</div>
 											<div class="col-md-12" id="btnFinalizar" align="center">
-												<button type="submit" class="btn btn-info"  onclick="finalizaDesfecho();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
+												<button type="button" class="btn btn-info"  onclick="finalizaDesfecho();" style="margin:10px;"><i class="fa fa-check"></i> Salvar</button>
 											</div>
 										</div>
 									</form>
@@ -888,7 +915,7 @@
 													<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 												</div>
 												<div class="col-md-12" id="btnFinalizar" align="center">
-													<button type="submit" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+													<button type="button" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
 												</div>
 											</div>
 										</div>
@@ -909,6 +936,8 @@
 	<script src="plugins/jquery/jquery.min.js"></script>
 	<!-- Bootstrap 4 -->
 	<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
+	<script src="dist/js/common.js"></script>
 	<!-- Select2 -->
 	<script src="plugins/select2/js/select2.full.min.js"></script>
 	<!-- InputMask -->
