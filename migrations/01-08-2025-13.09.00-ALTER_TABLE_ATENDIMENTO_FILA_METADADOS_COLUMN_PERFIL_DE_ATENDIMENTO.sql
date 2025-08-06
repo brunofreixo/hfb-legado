@@ -1,0 +1,1 @@
+ALTER TABLE atendimento_fila_metadados ADD perfis_atendimento varchar(255) NOT NULL;

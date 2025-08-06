@@ -2,8 +2,9 @@
 (function(window) {
     var socketClient = {};
     var ws = null;
-    var config = { url: null, retryInterval: 5000, handlers: {} };
-  
+    var config = { url: null, retryInterval: 1000, maxInterval: 30000, maxRetries: 5, handlers: {} };
+
+    let retryCount = 0;
     // Inicializa cliente com URL e callbacks
     socketClient.init = function(options) {
       config.url = options.url;
@@ -12,7 +13,8 @@
       connect();
     };
   
-    function connect() {
+    function connect() 
+    {
       if (!config.url) {
         console.error('WebSocket URL não configurada');
         return;
@@ -20,7 +22,9 @@
       ws = new WebSocket(config.url);
   
       ws.onopen = function() {
-        // console.log('WebSocket conectado');
+        config.retryInterval = 1000;
+        config.retryCount = 0;
+        console.log('WebSocket conectado');
         if (config.handlers.open) config.handlers.open();
       };
   
@@ -46,8 +50,19 @@
   
       ws.onclose = function() {
         console.warn('WebSocket fechado, reconectando em ' + config.retryInterval + 'ms');
-        if (config.handlers.close) config.handlers.close();
-        setTimeout(connect, config.retryInterval);
+        if (retryCount < config.maxRetries) 
+        {
+          retryCount++;
+          if (config.handlers.close)
+            config.handlers.close();
+
+          setTimeout(connect, config.retryInterval);
+          config.retryInterval = Math.min(config.maxInterval, config.retryInterval * 2);
+        }
+        else
+        {
+          showPopup({ title: "Conexão com o Servidor falhou", icon: "error", text: "Múltiplas tentativas de conexão falharam. Por favor, recarregue a página ou procure o setor de TI." });
+        }
       };
     }
   

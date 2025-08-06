@@ -27,7 +27,6 @@
 	function finalizaDesfecho() {
 		// Exibe caixa de confirmação
 		if(confirm('Deseja finalizar essa movimentação? Essa operação é irreversível.')) {
-			debugger;
 			document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 			document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 			document.getElementById("codigo_paciente").value = codigo_paciente;

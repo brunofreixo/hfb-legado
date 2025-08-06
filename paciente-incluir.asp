@@ -41,17 +41,18 @@
     %>
 
 
-    <script language="JavaScript">
-      const contador = <%= contador %>;
-      const identificador = <%= identificador %>;
+  <script language="JavaScript">
+    const contador = <%= contador %>;
+    const identificador = <%= identificador %>;
 
-      function lancarpaciente() {
-        if (confirm('Deseja finalizar essa operação?'))
-          document.form.action = "paciente-incluir-grava.asp";
-        else
-          return false;
-      }
-    </script>
+    function lancarpaciente() 
+    {
+      if (confirm('Deseja finalizar essa operação?'))
+        document.form.action = "paciente-incluir-grava.asp";
+      else
+        return false;
+    }
+  </script>
     
   </head>
   <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">

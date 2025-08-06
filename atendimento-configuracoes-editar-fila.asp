@@ -30,16 +30,17 @@
     <div class="wrapper">
         <% 
                 abre_conexao()
-                Dim codigo_fila_selecionada, nome_fila, peso_fila, cod_fila_pai, cod_perfil_de_atendimento
+                Dim codigo_fila_selecionada, nome_fila, peso_fila, cod_fila_pai, perfis_atendimento
 
                 codigo_fila_selecionada = Request.QueryString("id")
 
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
-                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.perfil_de_atendimento, f.prefixo, " & _ 
-                "f.painel_de_acolhimento, fp.nome AS nome_fila_pai, p.nome AS nome_perfil_de_atendimento, f.filas_destino " & _
+                rsquery.Open "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, f.prefixo, " & _ 
+                "f.painel_de_acolhimento, fp.nome AS nome_fila_pai, f.filas_destino, f.perfis_atendimento, " & _
+                "GROUP_CONCAT(DISTINCT p.nome SEPARATOR ', ') AS nomes_perfis_atendimento " & _
                 "FROM atendimento_fila_metadados f " & _ 
                 "LEFT JOIN atendimento_fila_metadados fp ON f.codigo_fila_pai = fp.codigo " & _
-                "LEFT JOIN Perfil p ON f.perfil_de_atendimento = p.codigo " & _ 
+                "LEFT JOIN perfil p ON FIND_IN_SET(p.codigo, f.perfis_atendimento) > 0 " & _
                 "WHERE f.codigo = " & codigo_fila_selecionada , Conn
 
                 cod_fila = rsquery("codigo")
@@ -48,7 +49,7 @@
                 prefixo = rsquery("prefixo")
                 cod_fila_pai = rsquery("codigo_fila_pai")
                 filas_Destino = rsquery("filas_destino")
-                cod_perfil_de_atendimento = rsquery("perfil_de_atendimento")
+                perfis_atendimento = rsquery("perfis_atendimento")
                 painel_de_acolhimento = rsquery("painel_de_acolhimento")
         %>
         <div class="content-wrapper">
@@ -115,29 +116,46 @@
                                                 </select>
                                             </div>
                                             <div class="form-group">
-                                                <label for="perfil_de_atendimento">Perfil de Atendimento</label>
-                                                <select class="form-control" id="perfil_de_atendimento" name="perfil_de_atendimento" required>
-                                                    <option></option>
-                                                    <%
-                                                        Dim perfis
-                                                        perfis = Perfil_List_All()
+                                                <label for="perfis_atendimento">Perfis de Atendimento</label>
+                                                <div class="select2-green">
+                                                    <select class="form-control select2" id="perfis_atendimento" name="perfis_atendimento" multiple="multiple" data-placeholder="Selecione os perfis que podem atender esta fila" data-dropdown-css-class="select2-green" style="width: 100%;">
+                                                        <option></option>
+                                                        <%
 
-                                                        Sub ExibirPerfis(resultSet, index)
-                                                            response.write "Debug data: " & cint(resultSet(0, index))
-                                                            If cint(resultSet(0, index)) = cint(cod_perfil_de_atendimento) Then
-                                                                Response.Write "<option value='" & resultSet(0, index) & "' selected>" & resultSet(1, index) & "</option>"
+                                                            Dim perfis_atendimento_str, perfis_atendimento_array, perfis_metadados
+                                                            perfis_atendimento_str = perfis_atendimento
+                                                            perfis_metadados = Perfil_List_All()
+
+                                                            ' Cria array de destinos, se houver valor
+                                                            If Not IsNull(perfis_atendimento_str) And Trim(perfis_atendimento_str) <> "" Then
+                                                                perfis_atendimento_array = Split(Replace(perfis_atendimento_str, " ", ""), ",")
                                                             Else
-                                                                Response.Write "<option value='" & resultSet(0, index) & "'>" & resultSet(1, index) & "</option>"
+                                                                perfis_atendimento_array = Array()
                                                             End If
-                                                        End Sub
 
-                                                        response.write "Debug: " & not IsArrayEmpty(perfis)
+                                                            Sub Exibir_Opcoes_Perfis(resultSet, index)
+                                                                Dim perfil_id, selecionado, i
+                                                                perfil_id = CStr(resultSet(0, index))
+                                                                selecionado = False
 
-                                                        If not IsArrayEmpty(perfis) Then
-                                                            ForEachRow perfis, GetRef("ExibirPerfis")
-                                                        End If
-                                                    %>
-                                                </select>
+                                                                For i = 0 To UBound(perfis_atendimento_array)
+                                                                    If perfil_id = perfis_atendimento_array(i) Then
+                                                                        selecionado = True
+                                                                        Exit For
+                                                                    End If
+                                                                Next
+
+                                                                If selecionado Then
+                                                                    Response.Write "<option value='" & perfil_id & "' selected>" & resultSet(1, index) & "</option>"
+                                                                Else
+                                                                    Response.Write "<option value='" & perfil_id & "'>" & resultSet(1, index) & "</option>"
+                                                                End If
+                                                            End Sub
+
+                                                            ForEachRow perfis_metadados, GetRef("Exibir_Opcoes_Perfis")
+                                                        %>
+                                                    </select>
+                                                </div>
                                             </div>
                                             <div class="form-group">
                                                 <label for="filas_destino">Filas de destino</label>
@@ -204,13 +222,12 @@
         If Request.ServerVariables("REQUEST_METHOD") = "POST" Then
             Dim dadosFila, filasDestino
             filasDestino = ""
+            perfis_atendimento = ""
             Set dadosFila = Server.CreateObject("Scripting.Dictionary")
             
             dadosFila.Add "nome", Request.Form("nome")
             dadosFila.Add "peso", Request.Form("peso")
             dadosFila.Add "prefixo", Request.Form("Prefixo")
-
-            dadosFila.Add "perfil_de_atendimento", Request.Form("perfil_de_atendimento")
 
             ' Verifica se o checkbox foi marcado e armazena 1 ou 0
             If Request.Form("painel_de_acolhimento") = "on" Then
@@ -219,13 +236,27 @@
                 dadosFila.Add "painel_de_acolhimento", 0
             End If
             
-            If Request.Form("filas_destino") <> "" Then
+            If Request.Form("perfis_atendimento") <> "" Then
                 Dim value
-                For Each value In Request.Form("filas_destino")
+                For Each value In Request.Form("perfis_atendimento")
+                    If perfis_atendimento <> "" Then
+                        perfis_atendimento = perfis_atendimento & ","
+                    End If
+                    perfis_atendimento = perfis_atendimento & value
+                Next
+            Else
+                perfis_atendimento = Null
+            End If
+
+            dadosFila.Add "perfis_atendimento", perfis_atendimento
+
+            If Request.Form("filas_destino") <> "" Then
+                Dim fvalue
+                For Each fvalue In Request.Form("filas_destino")
                     If filasDestino <> "" Then
                         filasDestino = filasDestino & ","
                     End If
-                    filasDestino = filasDestino & value
+                    filasDestino = filasDestino & fvalue
                 Next
             Else
                 filasDestino = Null

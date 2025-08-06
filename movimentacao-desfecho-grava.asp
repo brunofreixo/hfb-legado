@@ -75,7 +75,7 @@
 				' ENCERRANDO O ATENDIMENTO NA FILA DE ATENDIMENTO
 
 				' response.write "atd_selecionado: " & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtualTraco & "', '" & wHoraAtualTraco & "', 3, 3)"
-				sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+				sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
 				"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 3)"
 				
 				set addAtendimento = conn.execute(sqlstmt)
