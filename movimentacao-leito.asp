@@ -42,12 +42,12 @@
 		<div class="container-fluid">
 			<div class="row mb-2">
 			<div class="col-sm-9">
-				<h1>OCUPAÇÃO DE LEITOS</h1>
+				<h1>Ocupação de leitos</h1>
 			</div>
 			<div class="col-sm-3">
 				<ol class="breadcrumb float-sm-right">
 				<li class="breadcrumb-item">Home</li>
-				<li class="breadcrumb-item">OCUPAÇÃO DE LEITOS</li>
+				<li class="breadcrumb-item">Ocupação de leitos</li>
 				<li class="breadcrumb-item active">Consulta</li>
 				</ol>
 			</div>
@@ -91,7 +91,7 @@
 								" AND NOT EXISTS (SELECT 1 FROM vw_dados_atendimentos V INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
 								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao WHERE V.data_fim IS NULL AND V.unidade = U.unidade AND V.leito = L.leito) "
 
-								sqlstmt = sqlstmt & "ORDER BY unidade, LENGTH(leito), leito"
+								sqlstmt = sqlstmt & "ORDER BY unidade, mid(leito,1,1), LENGTH(leito), leito"
 								'response.write sqlstmt 'estou trazendo somente os pacientes que tem destino
 
 							rsquery.Open sqlstmt, conn
@@ -148,16 +148,20 @@
 												<div class="card-body">
 													<div class="row">
 														<% While Not rsTodos.EOF 
-														Set rsgenerico = rsTodos
+															Set rsgenerico = rsTodos
 													
-														unidade = rsTodos("unidade")
-
-														sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidade, "'", "''") & "'"
-														set rsqueryT = conn.execute(sqlstmt)
+															unidade = rsTodos("unidade")
+															
+															if ultunidade <> unidade then
+																sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidade, "'", "''") & "'"
+																set rsqueryT = conn.execute(sqlstmt)
+															end if
 														%>
-														<!--#INCLUDE file="leito-map.asp" -->
-														<% rsTodos.MoveNext
-															Wend
+															<!--#INCLUDE file="leito-map.asp" -->
+														<% 	
+															rsTodos.MoveNext
+															ultunidade = unidade
+														Wend
 														%>
 													</div>
 												</div>	
@@ -176,14 +180,17 @@
 																Set rsgenerico = generico
 
 																unidadegenerica = generico("unidade")
-
-																sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidadegenerica, "'", "''") & "'"
-                 												set rsqueryT = conn.execute(sqlstmt)
 																
-																%>
+																if ultunidade <> unidade then
+																	sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidadegenerica, "'", "''") & "'"
+																	'response.write sqlstmt
+																	set rsqueryT = conn.execute(sqlstmt)
+																end if																
+														%>
 																<!--#INCLUDE file="leito-map.asp" -->
-																<% 
+														<% 
 																generico.MoveNext()
+																ultunidade = unidade
 															Wend
 														Else
 															Response.Write "<div class='col-12'>Nenhum leito encontrado nesta unidade.</div>"

@@ -1,9 +1,11 @@
 <%
     if NOT isnull(rsgenerico("nome")) then
-    corclass = rsqueryT("cor")
-    'response.write corclass
+		corclass = rsqueryT("cor")
+		nome = rsgenerico("nome")
+		'response.write corclass
     Else
-    corclass = "#808080"
+		nome = "<br><br>"
+		corclass = "#CCCCCC"
     end if
 %>
 <div class="col-md-1 tooltip-container badge badge-<%response.write corclass%>" style="margin-left:10px; margin-top:5px; border-radius:16px; background-color: <%response.write corclass%>;">
@@ -16,7 +18,7 @@
         </figure>
         <div class="inform">
             <p><strong><%=rsgenerico("unidade")%></strong></p>
-            <p><strong><%=rsgenerico("nome")%></strong></p>
+            <p><strong><%=nome%></strong></p>
             <p><strong>LEITO: <%=rsgenerico("leito")%></strong></p>
         </div>
     </div>
