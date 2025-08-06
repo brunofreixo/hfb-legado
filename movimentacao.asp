@@ -57,6 +57,9 @@ pega_data()
 
 prontbole = request.form("prontbole")
 paciente = request.form("paciente")
+
+paciente = Replace(paciente, "'", " ")
+		
 tipo = request.form("tipo")
  if tipo = "" then
 	 tipo = "adulto, pediatria"

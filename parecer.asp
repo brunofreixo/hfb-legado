@@ -57,6 +57,8 @@ pega_data()
 
 paciente = request.form("paciente")
 
+paciente = Replace(paciente, "'", " ")
+
 dataini = request.form("dataini")
 if dataini = "" then
 	dataini = dateadd("m",-1,wDataAtual)

@@ -129,6 +129,7 @@ if classific = "" then
 end if
 
 paciente = request.form("paciente")
+paciente = Replace(paciente, "'", " ")
 prontbole = request.form("prontbole")
 tipo = request.form("tipo")
 if tipo = "" then

@@ -22,6 +22,11 @@
 		codparecer = request.form("codparecer")
 		observacao = request.form("observacao")
 		parecer_medico = request.form("parecer_medico")
+
+		observacao = Replace(observacao, "'", " ")
+
+		parecer_medico = Replace(parecer_medico, "'", " ")
+
 		
 		if observacao <> "" then
 			sqlstmt = "UPDATE movimentacao_parecer SET observacao='" & observacao & "', data_parecer='" & wDataAtual & "', hora_parecer='" & wHoraAtual & "', cod_usuario_parecer=" & session("codigo") & " WHERE codigo=" & codparecer

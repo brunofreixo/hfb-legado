@@ -34,6 +34,9 @@
 			prioridade = 6
 		End Select
 
+		justificativa = Replace(justificativa, "'", " ")
+
+
 		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, cod_especialidade, justificativa, data, hora, prioridade, cod_usuario) VALUES (" & codigo & ", " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', '" & prioridade & "', " & session("codigo") & ")"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
