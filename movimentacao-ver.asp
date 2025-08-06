@@ -713,7 +713,7 @@ end if
 							<%
 							End if
 							%>
-							<div class="col-md-4">
+							<div class="col-md-12">
 								<label>Observação:</label>
 								<%
 								observacao = rsquery("obs_movimentacao")
