@@ -1,5 +1,12 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<%
+Response.Expires = 0
+Response.ExpiresAbsolute = Now() - 1
+Response.AddHeader "pragma", "no-cache"
+Response.AddHeader "cache-control", "no-cache"
+Response.CacheControl = "no-cache"
+%>
 <!DOCTYPE HTML>
 <html>
 <head>
