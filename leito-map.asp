@@ -26,10 +26,10 @@
 	<%if not isnull(rsgenerico("cod_movimentacao")) then%>
 		<!-- Tooltip FORA do link, mas dentro do container -->
 		<span class="tooltip">
-			PACIENTE: <%=rsgenerico("nome")%><br>
-			BOLETIM: <%=rsgenerico("boletim")%><br>
-			PRONTUÁRIO: <%=rsgenerico("prontuario")%><br>
-			DATA DE ENTRADA: <%=rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")%>
+			<b><%=rsgenerico("nome")%></b><br>
+			<b>BOLETIM:</b> <%=rsgenerico("boletim")%><br>
+			<b>PRONTUÁRIO:</b> <%=rsgenerico("prontuario")%><br>
+			<b>ENTRADA:</b> <%=rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")%>
 		</span>
 		
 		<!-- Link stretched-link por último -->
