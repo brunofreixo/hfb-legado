@@ -143,7 +143,7 @@ Function Fila_Metadados_Get_By_Codigo_Perfil(codigo)
     abre_conexao()
     
     Dim sql, rs
-    sql =   "SELECT * FROM " & atendimento_fila_metadados_table_name & " WHERE perfiL_de_atendimento = " & codigo
+    sql =   "SELECT * FROM " & atendimento_fila_metadados_table_name & " WHERE FIND_IN_SET( '" & codigo & "', perfis_atendimento)"
     
     Set rs = conn.Execute(sql)
     
