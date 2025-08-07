@@ -136,9 +136,6 @@
                 </section>
                 <section class="content">
                     <div class="container-fluid" id="container-tabelas">
-                        <div class="spinner-border" role="status">
-                            <span class="sr-only">Loading...</span>
-                        </div>
                     </div>
                 </section>
             </div>
