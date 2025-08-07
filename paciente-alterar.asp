@@ -413,11 +413,14 @@ function lancarBoletim()
 								<%else%>
 									<td><b><%response.write rsquery("boletim")%></a></b></td>
 								<%end if%>
-									<td class="tooltip-container">
+									<td>
 										<%response.write rsquery("dt") & " " & rsquery("hr")%>
-										<span class="tooltip">
-											<%=rsquery("nomecad")%><br>
-										</span>
+										<div class="tooltip-container">
+											<i class="fas fa-circle-user"></i>
+											<span class="tooltip">
+												<%=rsquery("nomecad")%><br>
+											</span>
+										</div>
 									</td>
 								<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
 									<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>

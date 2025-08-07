@@ -55,6 +55,9 @@
 
 		flag = request.form("flag")
 
+		desfecho = Replace(desfecho, "'", " ")
+		movimentacao = Replace(movimentacao, "'", " ")
+
 
 		if flag <> "sim" then
 			sqlstmt = "UPDATE movimentacoes SET  data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", cod_saida=" & saida 
@@ -90,9 +93,9 @@
 		end if
 
 		if datafim = "" then
-			showAlertAndGoTo "Salvo com sucesso!", "movimentacao-desfecho.asp?pid=" & codigo
+			AndGoTo "movimentacao-desfecho.asp?pid=" & codigo
 		else
-			showAlertAndGoTo "Finalizado com sucesso!", "movimentacao-ver.asp?pid=" & codigo
+			AndGoTo "movimentacao-ver.asp?pid=" & codigo
 		end if
 
 	fecha_conexao()
