@@ -30,7 +30,6 @@
 	codigo_especializacao = request.form("codigo_especializacao")
 	registro_conselho = request.form("registro_conselho")
 	senhanova = request.form("senhanova")
-	isAdmFormValue = request.form("adm")
 	codigo_perfil = request.form("codigo_perfil")
 	avatar= request.form("avatar")
 
@@ -49,11 +48,6 @@
 	
 		end if
 	
-	if isAdmFormValue = "" then
-		adm = "N"
-	else
-		adm = "S"
-	end if 
 
 	if senha = "" then
 		senha = request("senhacerta")
@@ -86,10 +80,10 @@
 
 				if codigo_especializacao = "" or registro_conselho = "" Then
 
-					sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+					sqlstmt = "UPDATE usuarios SET cpf= '" & cpf & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
 				else
 
-					sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', adm='" & adm & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
+					sqlstmt = "UPDATE usuarios SET  codigo_especializacao= '" & codigo_especializacao & "', registro_conselho= '" & registro_conselho & "', cpf= '" & cpf & "', nome='" & nome & "', usuario='" & usuario & "', email='" & email & "', codigo_perfil='" & codigo_perfil & "'"
 				End if
 
 				if senha <> ""  then

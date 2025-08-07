@@ -177,17 +177,6 @@
                     </div>
                   </div>
                 </div>
-                  
-                <div class="row" >
-                  <!-- Campo ADMINISTRADOR -->
-                  <div style="top:30px;" class="col-md-2">
-                    <div class="form-group">
-                      <input type="checkbox" name="adm" id="adm" />
-                      <label for="adm">ADMINISTRADOR</label>                
-                    </div>
-                  </div>
-                </div>
-
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">

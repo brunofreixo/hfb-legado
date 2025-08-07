@@ -26,8 +26,6 @@
     cpf = request.form("cpf")
     codigo_especializacao = request.form("codigo_especializacao")
     registro_conselho = request.form("registro_conselho")
-    isAdmFormValue = request.form("adm")
-
     ' Remover caracteres especiais dos documentos
     cpf = Replace(Replace(cpf, ".", ""), "-", "")
 
@@ -39,13 +37,6 @@
 	sqlstmt2 = "select codigo from usuarios where cpf= '" & cpf & "'"
 	'response.write sqlstmt
     set rsquery2 = conn.execute(sqlstmt2)
-
-	' Definir se é administrador
-	If isAdmFormValue = "" Then
-		adm = "N"
-	Else
-		adm = "S"
-	End If 
 
 
     primeiroacesso = 0
@@ -65,13 +56,13 @@
 	if ususim = "não" and cpfsim = "não" then
 
 
-        sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, adm, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & adm & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & " )"
+        sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & " )"
         'response.write sqlstmt
         ' Executar a query
         conn.Execute sqlstmt
 
         ' Exibir mensagem de sucesso e redirecionar
-        showAlertAndGoTo "Inserido com sucesso!", "usuario.asp"
+        AndGoTo "usuario.asp"
 	
 	else
 	
