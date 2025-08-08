@@ -23,7 +23,19 @@ Response.CacheControl = "no-cache"
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
-
+<style>
+.aviso-importante {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 40%;
+  background-color: white; /* Fundo branco semi-transparente */
+  padding: 20px;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+</style>
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
@@ -33,11 +45,26 @@ Response.CacheControl = "no-cache"
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
 
-    <div class="home-content-wrapper">
-      <div class="background-farmacia-container">
-        <img class="background-farmacia-img" src="dist/img/emergencia.jpg">
-      </div>
-    </div>
+<div class="home-content-wrapper" style="position: relative;">
+  <div class="background-farmacia-container">
+    <img class="background-farmacia-img" src="dist/img/emergencia.jpg" >
+  </div>
+
+  <div class="aviso-importante">
+    <h3>Aviso Importante</h3>
+    <p>Informamos que todos os usuários devem solicitar o treinamento do sistema (HFBWEB) e assinar a lista de confirmação disponível na Secretaria da Emergência.</p>
+
+    <p><strong>PROFISSIONAIS SEM TREINAMENTO:</strong> solicitar o treinamento na Secretaria da Emergência;</p>
+
+    <p><strong>PROFISSIONAIS COM TREINAMENTO MAS SEM ASSINATURA:</strong> Dirijam-se à Secretaria da Emergência para efetuarem a assinatura;</p>
+
+    <p>Caso já tenha assinado a lista de treinamento, não será necessário tomar nenhuma ação adicional.</p>
+
+    <p><strong>(TREINAMENTO DE SEGUNDA À SEXTA DAS 08:00 ÀS 15:30 HORAS)</strong></p>
+
+    <p><em>Agradecemos pela colaboração de todos.</em></p>
+  </div>
+</div>
 
   <!--#INCLUDE file="footer.asp" -->
     <aside class="control-sidebar control-sidebar-dark"></aside>
@@ -48,23 +75,6 @@ Response.CacheControl = "no-cache"
 <script src="dist/js/common.js"></script>
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="dist/js/adminlte.min.js"></script>
-<script>
-  window.addEventListener("DOMContentLoaded", function() {
-    showConfirmation({ 
-      confirmText: "Ok", 
-      cancelText: "Cancelar", 
-      width: '600',
-      confirmColor: "#28a745",
-      title: "Aviso Importante (04 a 08 de Agosto)", 
-      html: "Este aviso está sendo exibido para todos os funcionários procurarem o treinamento do sistema (HFBWEB) e assinarem a lista de confirmação.<br><br>\n\n" +
-            "<strong>PROFISSIONAIS SEM TREINAMENTO:</strong> solicitar o treinamento na Secretaria da Emergência;<br><br>\n\n" +
-            "<strong>PROFISSIONAIS COM TREINAMENTO, SEM ASSINATURA:</strong> dirijam-se à Secretaria da Emergência para efetuarem a assinatura;<br><br>\n\n" +
-            "Caso já tenha assinado a lista de treinamento, não será necessário tomar nenhuma ação adicional.<br><br>\n\n" +
-            "Agradecemos pela colaboração de todos.<br><br>\n\n" +
-            "<strong>(TREINAMENTO SOMENTE DAS 08:00 ÀS 15:30 HORAS)</strong>",
-    });
-  });
-</script>
 
 <%
 fecha_conexao()
