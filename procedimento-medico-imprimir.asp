@@ -63,7 +63,7 @@ Arraycodpar = Split(codigo_parecer, ",")
 
 x=0
 
-sqlstmt = "SELECT MP.codigo, MP.data_solicitacao, MP.indicacao, MP.hora_solicitacao, MP.data_resultado, MP.hora_resultado, EP.sigla,  EP2.sigla as siglaf, PC.tipo as tipo, PC.nome as nompreced, U2.nome as nomeresult, U.registro_conselho, U2.registro_conselho as registro, U.nome "
+sqlstmt = "SELECT MP.codigo, MP.data_solicitacao, MP.indicacao, MP.tipo_exame, MP.hora_solicitacao, MP.data_resultado, MP.hora_resultado, EP.sigla,  EP2.sigla as siglaf, PC.tipo as tipo, PC.nome as nompreced, U2.nome as nomeresult, U.registro_conselho, U2.registro_conselho as registro, U.nome "
 sqlstmt = sqlstmt & " , P.nome as nomep, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_procedimentos MP "
 sqlstmt = sqlstmt & " LEFT JOIN procedimentos PC ON MP.cod_procedimento = PC.codigo "
@@ -147,7 +147,7 @@ Set rsquery = conn.Execute(sqlstmt)
 											<th>EXAME</th>
 											<th>Procedimento</th>
 											<th>Data solicitação</th>
-											<th>Usuario Solicitante</th>
+											<th>tipo</th>
 											<th>Local</th>
 											<th>Indicação</th>
 										</tr>
@@ -158,7 +158,7 @@ Set rsquery = conn.Execute(sqlstmt)
 											<td><%response.write rsquery("tipo")%></td>
 											<td><%response.write rsquery("nompreced")%></td>
 											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
-											<td><%response.write rsquery("nome")%></td>
+											<td><%response.write rsquery("tipo_exame")%></td>
 											<td><%response.write local%></td>
 											<td><%response.write rsquery("indicacao")%></td>
 										</tr>
