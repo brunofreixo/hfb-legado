@@ -127,9 +127,10 @@
             <select type="text" class="rcbfocus form-control" id="etnia"  name="etnia" required > 
                 <option value="">-- Selecione --</option>
                 <option>PRETA</option>
-                <option>BRANCA</option>
+                <option>PARDA</option>
                 <option>INDIGENA</option>
                 <option>AMARELA</option>
+                <option>BRANCA</option>
             </select>        
         </div>
     </div>
