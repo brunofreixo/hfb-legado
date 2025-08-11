@@ -947,11 +947,11 @@
 											<div class="col-md-3">
 												<label>Tipo</label>
 												<div class="custom-control custom-radio">
-													<input class="custom-control-input" type="radio" id="radio1" name="tipoexame" value="rotina" required>
+													<input class="custom-control-input" type="radio" id="radio1" name="tipoexame" value="Rotina" required>
 													<label for="radio1" class="custom-control-label">Rotina</label>
 												</div>
 												<div class="custom-control custom-radio">
-													<input class="custom-control-input" type="radio" id="radio2" name="tipoexame" value="emergencia" required>
+													<input class="custom-control-input" type="radio" id="radio2" name="tipoexame" value="Emergência" required>
 													<label for="radio2" class="custom-control-label">Emergência</label>
 												</div>
 											</div>
