@@ -22,7 +22,7 @@ $(document).ready(function ()
                 // console.log('handler genérico', data); 
             },
             'chamarPaciente': function(data) {
-                if (filas_de_Atendimento.includes(data.codigo_fila_chamada)) {
+                if (filas_de_Atendimento.includes(data.codFila)) {
                     processarNovaSenha(data);
                 }
             },
@@ -51,27 +51,61 @@ $(document).ready(function ()
             hora: new Date().toLocaleTimeString()
         });
 
+        senhaData.titulo_chamada = processarSenhaParaExibicao(senhaData.titulo_chamada);
+
         // Atualizar exibição
         atualizarSenhaAtual(senhaData);
 
-        tocarAudio("chamada.wav");
+        // tocarAudio("chamada.wav");
+
+        let texto_de_chamada = `${senhaData.nomePaciente ? senhaData.nomePaciente.toLowerCase() : pontuarSenha(senhaData.titulo_chamada)} dirija-se ${senhaData.nomeFila == 'Consultório Adulto' ? 'ao' : 'à'} ${senhaData.nomeFila}`
+
+        chamar_atendimento_TTS(texto_de_chamada);
     }
 
-    function atualizarSenhaAtual(senhaData) {
-        let nomeExibicao = "---"; // Valor padrão
-        
-        try {
-            if (typeof senhaData?.titulo_chamada === 'string') {
-                const partes = senhaData.titulo_chamada.split('-');
+    function pontuarSenha(code) {
+        // Separa prefixo e sufixo
+        const idx = code.indexOf('-');
+        if (idx === -1) return code; // nada a fazer se não tiver "-"
+
+        const prefix = code.slice(0, idx);
+        const suffix = code.slice(idx + 1);
+
+        // Insere um ponto entre cada caractere do sufixo
+        const dotted = suffix
+            .split('')      // ['D','D','0','0','1']
+            .join('.');     // "D.D.0.0.1"
+
+        const dotted_prefix = prefix
+            .split('')      // ['R','E','A']
+            .join(' , ');     // "R.E.A"
+
+        return `${dotted_prefix}, ${dotted}`;
+    }
+
+    function processarSenhaParaExibicao(senha) {
+
+        let result = "---";
+
+        try 
+        {
+            if (typeof senha === 'string') {
+                const partes = senha.split('-');
                 
-                nomeExibicao = partes.length >= 3 
+                result = partes.length >= 3 
                     ? `${partes[1]}-${partes[2]}`  // Formato com hífens
                     : partes[0];                    // Nome simples
             }
         } catch (e) {
             console.error("Erro ao processar nome da senha:", e);
-            nomeExibicao = senhaData.titulo_chamada || "---"; // Fallback
+            result = senha || "---"; // Fallback
         }
+        
+        return result;
+    };
+
+    function atualizarSenhaAtual(senhaData) {
+        let nomeExibicao = senhaData?.titulo_chamada;
         
         // Atualiza DOM
         senhaAtualElement.textContent = nomeExibicao;

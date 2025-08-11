@@ -93,7 +93,7 @@
 
 					' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
 					' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-					sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
+					sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
 					"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3, " & cod_usuario_atendente & ")"
 
 					' response.write "<br> sql:" & sqlstmt 
@@ -101,7 +101,7 @@
 
 					' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
 					' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-					sqlstmt = "insert into Atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+					sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
 					"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1 )"
 
 					' response.write "<br> sql:" & sqlstmt 

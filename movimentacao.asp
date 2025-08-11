@@ -303,7 +303,7 @@ classificacao = request.form("classificacao")
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao AND MU.codigo =(SELECT MAX(MU2.codigo) FROM movimentacao_unidades MU2 WHERE MU2.cod_movimentacao = M.codigo)"
 							  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
-							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = u.codigo "
+							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
 							
