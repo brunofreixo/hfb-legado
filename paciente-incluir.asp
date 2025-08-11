@@ -1,5 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001" %>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="anti-cache.asp" -->
 <!DOCTYPE HTML>
 <html>
 
