@@ -733,7 +733,7 @@
 													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo & " ORDER BY concat(mid(MU.data,7,4),mid(MU.data,4,2),mid(MU.data,1,2)) DESC, MU.hora DESC"
 													'response.write sqlstmtL
 													set rsqueryLM = conn.execute(sqlstmtL)
-													
+													local = rsqueryLM("unidade")
 													while not rsqueryLM.eof
 													%>
 														<tr>
@@ -743,7 +743,7 @@
 															<td><%response.write rsqueryLM("nome")%></td>
 														</tr>
 													<%
-													local = rsqueryLM("unidade")
+													
 													rsqueryLM.movenext
 													wend
 													%>
@@ -959,17 +959,17 @@
 												<label>Justificativa Do Solicitante</label>
 												<textarea class="form-control" name="indicacao" placeholder="De uma (CURTA) justificativa da Solicitação desses Procedimentos" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
-											<%if local = "" or local = "NULL" then%>
-												<div class="col-md-12" align="center">
-													<br>
-													<button type="button" class="btn btn-info toastsDefaultWarning" ><i class="fa fa-plus"></i> Incluir</button>
-												</div>
-											<%Else%>
-												<div class="col-md-12" align="center">
-													<br>
-													<button type="button" class="btn btn-info" onclick="adicionaProcedimento();"><i class="fa fa-plus"></i> Incluir</button>
-												</div>
-											<%End if%>
+										<%if local = "" or local = "NULL" then%>
+											<div class="col-md-12" align="center">
+												<br>
+												<button type="button" class="btn btn-info toastsDefaultWarning" ><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										<%Else%>
+											<div class="col-md-12" align="center">
+												<br>
+												<button type="button" class="btn btn-info" onclick="adicionaProcedimento();"><i class="fa fa-plus"></i> Incluir</button>
+											</div>
+										<%End if%>
 										</div>
 									</form> <!-- FIM FORM CADASTRO PROCEDIMENTO -->
 								</div>
@@ -978,7 +978,7 @@
 										<input type="hidden" name="local" value="<%=local%>">
 											<div class="row">
 												<div class="col-md-12"> 
-													<div style="max-height: 300px; overflow-y: auto; ">
+													<div style="max-height: 470px; overflow-y: auto; ">
 														<table class="table table-sm">
 															<thead>
 																<tr>
