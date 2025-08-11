@@ -790,7 +790,7 @@
 												</select>
 											</div>
 											<div class="col-md-12">
-												<label>Justificativa Do Solicitante</label>
+												<label>Justificativa do Solicitante</label>
 												<textarea class="form-control" name="justificativa" placeholder="Informe a justificativa do parecer" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
 											<div class="col-md-4">
@@ -912,17 +912,6 @@
 													<input type="text" class="form-control" placeholder="hh:mm" name="hora_procedimento" value="<%response.write wHoraAtual%>" required readonly/>
 												</div>
 											</div>
-											<div><h5><b>Tipo De Solicitação</b></h5></div>
-											<div class="col-md-12 row">
-												<div class="col-md-3 d-flex justify-content-end align-items-center">
-													<input type="radio" name="tipoexame" id="rotina" value="rotina" required>
-													<label for="rotina" class="ms-2">Rotina</label>
-												</div>
-												<div class="col-md-3 d-flex justify-content-end align-items-center">
-													<input type="radio" name="tipoexame" id="emergencia" value="emergencia" required>
-													<label for="emergencia" class="ms-2">Emergência</label>
-												</div>
-											</div>
 
 											<div class="col-md-12">
 												<label>Procedimento</label>
@@ -954,9 +943,20 @@
 													wend
 													%>
 												</select>
-											</div> 
-											<div class="col-md-12">
-												<label>Justificativa Do Solicitante</label>
+											</div>
+											<div class="col-md-3">
+												<label>Tipo</label>
+												<div class="custom-control custom-radio">
+													<input class="custom-control-input" type="radio" id="radio1" name="tipoexame" value="rotina" required>
+													<label for="radio1" class="custom-control-label">Rotina</label>
+												</div>
+												<div class="custom-control custom-radio">
+													<input class="custom-control-input" type="radio" id="radio2" name="tipoexame" value="emergencia" required>
+													<label for="radio2" class="custom-control-label">Emergência</label>
+												</div>
+											</div>
+											<div class="col-md-9">
+												<label>Justificativa do Solicitante</label>
 												<textarea class="form-control" name="indicacao" placeholder="De uma (CURTA) justificativa da Solicitação desses Procedimentos" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
 											</div>
 											<%if local = "" or local = "NULL" then%>
