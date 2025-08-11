@@ -180,6 +180,8 @@ const Utils = {
 // Módulo de Gerenciamento de Tabelas
 const TabelasManager = {
     tabelas: {},
+
+    filas: [],
     
     intervalId: null,
     
@@ -248,11 +250,12 @@ const TabelasManager = {
         {
             await Utils.carregarClassificacoes();
 
-            const filas = await TabelasManager.buscarFilas();
+            const filasFromServer = await TabelasManager.buscarFilas();
 
-            if(filas.length > 0)
+            if(filasFromServer.length > 0)
             {
-                filas.forEach(({ codigo, nome }) => {
+                filas = filasFromServer;
+                filasFromServer.forEach(({ codigo, nome }) => {
                     if (codigo && nome) TabelasManager.criarTabelaFila(codigo, nome);
                 });
             }
@@ -391,7 +394,7 @@ const TabelasManager = {
                 // [6, 'desc'], // Ordena pela coluna de Tempo de Espera (índice 6)
 
             ],
-            columns: TabelasManager.definirColunas(),
+            columns: TabelasManager.definirColunas(codigoFila),
             responsive: true,
             language: {
                 url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json'
@@ -427,14 +430,14 @@ const TabelasManager = {
         return json.data.map(item => ({
             ...item,
             // cod_atendimento: `${item.cod_atendimento.split("-")[1]}-${item.cod_atendimento.split("-")[2]}`,
-            nome_paciente: (item.nome_social_paciente ? item.nome_social_paciente + "("+ item.nome_paciente +")" : item.nome_paciente) || '',
+            nome_paciente: (item.nome_social_paciente ? item.nome_social_paciente : item.nome_paciente) || '',
             data_nascimento: item.data_nascimento || null,
             prontuario:item.prontuario || '', 
             classificacao: item.classificacao || ""
         }));
     },
     
-    definirColunas: () => [
+    definirColunas: (codigoFila) => [
         { name: "Código", data: 'cod_atendimento', className: 'text-center', orderable: false },
         { 
             name: "Paciente",
@@ -489,6 +492,9 @@ const TabelasManager = {
             data: 'nome_atendente',
             orderable: false,
             className: 'text-center',
+            render: data => data 
+                ? `<strong>${data}</strong>` 
+                : '<span class="text-muted">Não aplicável</span>'
         },
         {
             data: 'cod_usuario_atendente', // fake, só pra ordenação
@@ -502,7 +508,10 @@ const TabelasManager = {
             className: 'text-center text-nowrap',
             
             orderable: false,
-            render: function(data, type, row, meta) {
+            render: function(data, type, row, meta) 
+            {
+                fila_metadados = filas.find (x => x.codigo == codigoFila);
+
                 if (type === 'display' || type === undefined) 
                 {
                     const codAtendimento   = row.cod_atendimento || '';
@@ -577,12 +586,10 @@ const TabelasManager = {
                             <i class="fas fa-print"></i>
                         </button>`;
 
-                    const isRecepcao = parseInt(perfil_atendimento) === AppConfig.perfis.recepcao;
-
                     return `<div class="btn-group" role="group">` +
                             chamarButton +
                             iniciarButton +
-                            (isRecepcao ? imprimirPulseiraButton : '') +
+                            (fila_metadados.painel_de_acolhimento == 1 ? imprimirPulseiraButton : '') +
                             encerrarButton +
                         `</div>`;
                 }
