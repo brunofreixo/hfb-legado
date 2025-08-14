@@ -2,6 +2,7 @@
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
 
 <!DOCTYPE HTML>
 <html>
@@ -39,9 +40,9 @@
 		queixa = request.form("queixa")
 		classificacao = request.form("classificacao")
 
-		observacao = request.form("observacao")
-		alergia = request.form("alergia")
-		medicacao = request.form("medicacao")
+		observacao = tiraPlica(request.form("observacao"))
+		alergia = tiraPlica(request.form("alergia"))
+		medicacao = tiraPlica(request.form("medicacao"))
 		
 		pa = request.form("pa")
 		fc = request.form("fc")
