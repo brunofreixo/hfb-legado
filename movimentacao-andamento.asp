@@ -733,7 +733,10 @@
 													sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo & " ORDER BY concat(mid(MU.data,7,4),mid(MU.data,4,2),mid(MU.data,1,2)) DESC, MU.hora DESC"
 													'response.write sqlstmtL
 													set rsqueryLM = conn.execute(sqlstmtL)
-													local = rsqueryLM("unidade")
+													
+													if not rsqueryLM.eof
+														local = rsqueryLM("unidade")
+													end if
 													while not rsqueryLM.eof
 													%>
 														<tr>
