@@ -16,5 +16,5 @@
             <label>Data:</label>
             <%response.write wDataAtual & " - " & wHoraAtual %>
         </div>
-        <label>AO CONTINUAR ESTA AÇÃO IRÁ FECHAR ESTE BOLETIM, QUE REPRESENTA O ATENDIMENTO DO PACIENTE NA UNIDADE EMERGENCIA. <br> DESEJA CONTINUAR?:</label>
+        <label>AO CONTINUAR ESTA AÇÃO IRÁ FECHAR ESTE BOLETIM, QUE REPRESENTA O ATENDIMENTO DO PACIENTE NA UNIDADE EMERGENCIA. <br> DESEJA CONTINUAR?</label>
     </div>

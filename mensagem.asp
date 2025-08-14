@@ -16,5 +16,5 @@
             <label>Data:</label>
             <%response.write wDataAtual & " - " & wHoraAtual %>
         </div>
-        <label>ESTA AÇÃO NÃO REPRESENTA O FECHAMENTO DO BOLETIM. É IRREVERSÍVEL E IRÁ RETIRAR O PACIENTE DA FILA DE CHAMAMENTO DA RECEPÇÃO. <br> DESEJA CONTINUAR?:</label>
+        <label>ESTA AÇÃO NÃO REPRESENTA O FECHAMENTO DO BOLETIM. É IRREVERSÍVEL E IRÁ RETIRAR O PACIENTE DA FILA DE CHAMAMENTO DA RECEPÇÃO. <br> DESEJA CONTINUAR?</label>
     </div>
