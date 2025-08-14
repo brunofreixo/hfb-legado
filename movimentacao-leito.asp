@@ -157,6 +157,11 @@
 															if ultunidade <> unidade then
 																sqlstmt = "SELECT cor FROM unidades WHERE unidade = '" & Replace(unidade, "'", "''") & "'"
 																set rsqueryT = conn.execute(sqlstmt)
+																%>
+																<div class="col-md-12">
+																	<hr>
+																</div>
+																<%
 															end if
 														%>
 															<!--#INCLUDE file="leito-map.asp" -->

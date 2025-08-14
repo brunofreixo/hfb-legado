@@ -43,7 +43,7 @@
                         %>
 
                     </div>
-                    <div  class="col-md-6 row " align="center" style="display: inline-block; ">
+                    <div  class="col-md-6 row " align="right" style="display: inline-block; ">
                         <div class="col-md-3  badge badge-success" style="font-size: 14px;">
                             <figure class="icone_leito">
                                 <i class="nav-icon fas fa-bed"></i>
