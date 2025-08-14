@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -26,7 +28,7 @@
 		' response.write "atd: " & requestFromAtendimento & " atdSelec:" &  requestAtendimentoSelecionado
 
 		codigo = request.form("codigo")
-		desfecho = request.form("desfecho")
+		desfecho = tiraPlica(request.form("desfecho"))
 		turno = request.form("turno")
 		cid = request.form("cid")
 		data = request.form("data_saida")
@@ -50,14 +52,10 @@
 		saida = request.form("saida")
 		datafim = request.form("data_fim")
 		horafim = request.form("hora_fim")
-		movimentacao = request.form("dados")
+		movimentacao = tiraPlica(request.form("dados"))
 		codmovimentacao = request.form("codmovimentacao")
 
 		flag = request.form("flag")
-
-		desfecho = Replace(desfecho, "'", " ")
-		movimentacao = Replace(movimentacao, "'", " ")
-
 
 		if flag <> "sim" then
 			sqlstmt = "UPDATE movimentacoes SET  data_saida='" & data & "', hora_saida='" & hora & "', cod_cid_saida=" & cid & ", turno_saida='" & turno & "', desfecho='" & desfecho & "', cod_unidade_saida=" & unidade & ", cod_saida=" & saida 
