@@ -385,10 +385,16 @@ function lancarBoletim()
 
 					<div style="margin-top:35px;" class="col-md-12 colum">
 						<%
-						sqlstmt = "SELECT VW.cod_movimentacao, VW.boletim, data_cadastro as dt, hora_cadastro as hr, data_movimentacao as mdt, hora_movimentacao as mhr, data_desfecho, hora_desfecho, data_fim, U.nome AS nomecad, hora_fim, primeira_data_atendimento as dtev, VW.ativo"
+						sqlstmt = "SELECT VW.cod_movimentacao, VW.boletim, VW.data_cadastro as dt, VW.hora_cadastro as hr, VW.data_movimentacao as mdt, VW.hora_movimentacao as mhr, VW.data_desfecho, VW.hora_desfecho, VW.data_fim, VW.hora_fim, VW.primeira_data_atendimento as dtev, VW.ativo, U.nome AS nomecad, U2.nome AS nomeclass, U3.nome as nomedesf, U4.nome as nomemov, U5.nome as nomepri "
 						sqlstmt = sqlstmt & " FROM vw_dados_atendimentos VW "
+						sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M ON VW.boletim = M.boletim "
 						sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON VW.boletim = MB.boletim"
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON  MB.cod_usuario = U.codigo"
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON M.cod_usuario_cadastro = U2.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U3 ON M.cod_usuario_aih = U3.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U4 ON M.cod_usuario_fim_log= U4.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN movimentacao_procedimentos MP ON VW.cod_primeiro_atendimento = MP.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U5 ON MP.cod_usuario_solicitacao = U5.codigo "
 						sqlstmt = sqlstmt & " WHERE VW.cod_paciente=" & rsquery("codigo") &""
 						sqlstmt = sqlstmt & " ORDER BY cod_movimentacao desc "
 						'response.write sqlstmt
@@ -419,27 +425,59 @@ function lancarBoletim()
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
-												<%=rsquery("nomecad")%><br>
+												<div align="center"><%=rsquery("nomecad")%></div>
 											</span>
 										</div>
 									</td>
 								<%if not isnull(rsquery("mdt")) or rsquery("mdt") = "" then%>
-									<td><%response.write rsquery("mdt") & " " & rsquery("mhr")%></td>
+									<td>
+										<%response.write rsquery("mdt") & " " & rsquery("mhr")%>
+										<div class="tooltip-container">
+											<i class="fas fa-circle-user"></i>
+											<span class="tooltip">
+												<div align="center"><%=rsquery("nomeclass")%></div>
+											</span>
+										</div>
+									</td>
 								<%else%>
 									<td style="color:red;">Sem Classificação</td>
 								<%end if%>
 								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
-									<td><%response.write rsquery("dtev")%></td>
+									<td>
+										<%response.write rsquery("dtev")%>
+										<div class="tooltip-container">
+											<i class="fas fa-circle-user"></i>
+											<span class="tooltip">
+												<div align="center"><%=rsquery("nomepri")%></div>
+											</span>
+										</div>
+									</td>
 								<%else%>
 									<td style="color:red;">Sem Evolução</td>
 								<%end if%>
 								<%if not isnull(rsquery("data_desfecho")) or rsquery("data_desfecho") = "" then%>
-									<td><%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%></td>
+									<td>
+										<%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%>
+										<div class="tooltip-container">
+											<i class="fas fa-circle-user"></i>
+											<span class="tooltip">
+												<div align="center"><%=rsquery("nomedesf")%></div>
+											</span>
+										</div>
+									</td>
 								<%else%>
 									<td style="color:red;">Sem Desfecho</td>
 								<%end if%>	
 								<%if not isnull(rsquery("data_fim")) or rsquery("data_fim") = "" then%>
-									<td><%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%></td>
+									<td>
+										<%response.write rsquery("data_fim") & " " & rsquery("hora_fim")%>
+										<div class="tooltip-container">
+											<i class="fas fa-circle-user"></i>
+											<span class="tooltip">
+												<div align="center"><%=rsquery("nomemov")%></div>
+											</span>
+										</div>
+									</td>
 								<%else%>
 									<td style="color:red;">Sem Finalização</td>
 								<%end if%>
