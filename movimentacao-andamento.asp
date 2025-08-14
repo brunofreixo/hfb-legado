@@ -1077,14 +1077,6 @@
 </style>
 
 <script>
-
-$(function() {
-$( "#dataevo" ).datepicker();
-$( "#datapar" ).datepicker();
-$( "#datapro" ).datepicker();
-});
-</script>
-<script>
     $(function () {
       $('.select2').select2()
     });
