@@ -444,7 +444,7 @@ function lancarBoletim()
 								<%end if%>
 								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
 									<td>
-										<%response.write rsquery("dtev")%>
+										<%response.write Left(rsquery("dtev"), 16)%>
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
