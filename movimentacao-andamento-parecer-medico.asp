@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -20,12 +22,8 @@
 
 		codmovimentacao = request.form("codmovimentacao")
 		codparecer = request.form("codparecer")
-		observacao = request.form("observacao")
-		parecer_medico = request.form("parecer_medico")
-
-		observacao = Replace(observacao, "'", " ")
-
-		parecer_medico = Replace(parecer_medico, "'", " ")
+		observacao = tiraPlica(request.form("observacao"))
+		parecer_medico = tiraPlica(request.form("parecer_medico"))
 
 		
 		if observacao <> "" then

@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -20,7 +22,7 @@
 
 		codigo = request.form("codigo")
 		especialidade = request.form("especialidade")
-		justificativa = request.form("justificativa")
+		justificativa = tiraPlica(request.form("justificativa"))
 		data = request.form("data_parecer")
 		hora = request.form("hora_parecer")
 		prioridade = request.form("prioridade")
@@ -33,8 +35,6 @@
 			Case "P6 (6 horas)"
 			prioridade = 6
 		End Select
-
-		justificativa = Replace(justificativa, "'", " ")
 
 
 		sqlstmt = "INSERT INTO movimentacao_parecer (cod_movimentacao, cod_especialidade, justificativa, data, hora, prioridade, cod_usuario) VALUES (" & codigo & ", " & especialidade & ", '" & justificativa & "', '" & data & "', '" & hora & "', '" & prioridade & "', " & session("codigo") & ")"

@@ -537,13 +537,6 @@ classificacao = request.form("classificacao")
 
 
 <script>
-
-$(function() {
-$( "#dataini" ).datepicker();
-$( "#datafim" ).datepicker();
-});
-</script>
-<script>
     $(function () {
       $('.select2').select2()
     });
@@ -704,8 +697,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
-
-
 <%
 fecha_conexao()
 %>
