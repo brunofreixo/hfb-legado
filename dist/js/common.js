@@ -96,8 +96,7 @@ function showConfirmation(options) {
       confirmColor,
       cancelColor,
       onConfirm,
-      onCancel,
-      reverseButtons = false
+      onCancel
     } = options;
   
     // Monta o objeto base
@@ -109,8 +108,7 @@ function showConfirmation(options) {
       width,
       showCancelButton: true,
       confirmButtonText: confirmText,
-      cancelButtonText: cancelText,
-      reverseButtons: reverseButtons
+      cancelButtonText: cancelText
     };
   
     if (confirmColor) swalOptions.confirmButtonColor = confirmColor;

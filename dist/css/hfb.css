@@ -122,24 +122,3 @@ textarea {
     visibility: visible;
     opacity: 1;
 }
-
-/* Admin LTE 3 / Boostrap Buttons */
-/* aplica o mesmo estilo cinza e cursor not-allowed no hover */
-.btn-outline-danger.disabled,
-.btn-outline-warning.disabled,
-.btn-outline-success.disabled,
-.btn-outline-danger.disabled:hover,
-.btn-outline-warning.disabled:hover,
-.btn-outline-success.disabled:hover {
-  color: #000 !important;
-  border-color: #000 !important;
-  background-color: transparent !important;
-  cursor: not-allowed;
-}
-
-/* Opcional: impede mesmo o hover “brilhar” via box-shadow */
-.btn-outline-danger.disabled:hover,
-.btn-outline-warning.disabled:hover,
-.btn-outline-success.disabled:hover {
-  box-shadow: none !important;
-}

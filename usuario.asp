@@ -78,7 +78,7 @@
 										</thead>
 										<tbody>
 											<% 
-											sqlstmt= "SELECT u.*, p.nome as perfil, E.sigla as sigla FROM usuarios u LEFT JOIN perfil p ON u.codigo_perfil = p.codigo LEFT JOIN conselho E ON u.codigo_especializacao = E.codigo "
+											sqlstmt= "SELECT u.*, p.nome as perfil, E.sigla as sigla FROM usuarios u LEFT JOIN perfil p ON u.codigo_perfil = p.codigo LEFT JOIN conselho E ON U.codigo_especializacao = E.codigo "
 											set rsquery=conn.execute(sqlstmt)
 											
 											while not rsquery.eof 

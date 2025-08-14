@@ -100,7 +100,7 @@ function verificarCPFUSU(callback = null) {
     });
 }
 // ajax da movimentação destino
-document.getElementById("selectUnidade")?.addEventListener("change", function() {
+document.getElementById("selectUnidade").addEventListener("change", function() {
     const unidadeId = this.value;
     const selectLeito = document.getElementById("selectLeito");
 

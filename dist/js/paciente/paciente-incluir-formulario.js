@@ -35,9 +35,9 @@ const PatientForm = (function() {
   // Configuração de event listeners
   function setupEventListeners() {
     // Age calculation events
-    document?.addEventListener('DOMContentLoaded', atualizarIdade);
-    elements.data?.addEventListener('blur', atualizarIdade);
-    document?.addEventListener('click', handleDocumentClick);
+    document.addEventListener('DOMContentLoaded', atualizarIdade);
+    elements.data.addEventListener('blur', atualizarIdade);
+    document.addEventListener('click', handleDocumentClick);
 
     // Form validation
     if (elements.form) {
@@ -153,23 +153,19 @@ const PatientForm = (function() {
     };
   }
 
-  function atualizarIdade() 
-  {
-    if(elements.data)
-    {
-      const dataInput = elements.data.value;
-      const resultado = calcularIdade(dataInput);
+  function atualizarIdade() {
+  const dataInput = elements.data.value;
+  const resultado = calcularIdade(dataInput);
 
-      if (resultado) {
-        elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
-        validarResponsavel(resultado.anos);
-        validarCpf(resultado.anos);  // Verifica a idade e aplica a regra do CPF
-      } else {
-        elements.idade.value = "";
-        validarResponsavel(null);
-        validarCpf(null);  // Se a idade for inválida, não exige CPF
-      }
-    }
+  if (resultado) {
+    elements.idade.value = `${resultado.anos} anos, ${resultado.meses} meses, ${resultado.dias} dias`;
+    validarResponsavel(resultado.anos);
+    validarCpf(resultado.anos);  // Verifica a idade e aplica a regra do CPF
+  } else {
+    elements.idade.value = "";
+    validarResponsavel(null);
+    validarCpf(null);  // Se a idade for inválida, não exige CPF
+  }
 }
 
 function validarResponsavel(idade) {

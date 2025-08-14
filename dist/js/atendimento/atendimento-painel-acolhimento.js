@@ -54,7 +54,7 @@ function processarFilaRecepcao()
 
         $('#senhaDisplay').text(senhaParaImpressao);
         $('.instrucao').text('SENHA EMITIDA:');
-        $('.subInstrucao').hide();
+        $('.btn-emitir').hide();
 
         iniciarContagemRegressiva();
     })
@@ -65,6 +65,7 @@ function processarFilaRecepcao()
 
 let ultimoTimestamp = '';
 let contadorSequencial = 1;
+const MAX_SEQUENCIAL = 99; // Máximo de 99 senhas no mesmo segundo
 
 function iniciarContagemRegressiva() {
     let segundosRestantes = 8;

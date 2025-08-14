@@ -1,1 +1,0 @@
-ALTER TABLE hfbmovimentacao.atendimento DROP KEY atendimento_cod_at_cod_pa_fila_status;

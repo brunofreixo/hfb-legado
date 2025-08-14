@@ -26,13 +26,11 @@
                 Set rsquery = Server.CreateObject("ADODB.Recordset")
                 Dim sql
                 sql = "SELECT tfm.codigo, tfm.nome, tfm.peso, tfm.codigo_fila_pai, tfm.codigo_unidade_destino, " & _
-                            "tfm.perfis_atendimento, fp.nome as nome_fila_pai, " & _
-                            "GROUP_CONCAT(DISTINCT p.nome SEPARATOR ', ') AS nomes_perfis_atendimento " & _
+                            "tfm.perfil_de_atendimento, fp.nome as nome_fila_pai, p.nome as nome_perfil_atendimento " & _
                             "FROM atendimento_fila_metadados tfm " & _ 
                             "LEFT JOIN atendimento_fila_metadados fp ON tfm.codigo_fila_pai = fp.codigo " & _
-                            "LEFT JOIN perfil p ON FIND_IN_SET(p.codigo, tfm.perfis_atendimento) > 0 " & _
-                            "WHERE tfm.painel_de_acolhimento = 1 " & _
-                            "GROUP BY tfm.codigo, tfm.nome, tfm.peso, tfm.codigo_fila_pai, tfm.codigo_unidade_destino, tfm.perfis_atendimento, fp.nome"
+                            "LEFT JOIN Perfil p ON tfm.perfil_de_atendimento = p.codigo " & _
+                            "WHERE tfm.painel_de_acolhimento = 1"
 
                 rsquery.Open sql, Conn
             %>
@@ -77,7 +75,7 @@
                                                     <th> Nome </th>
                                                     <th> Peso </th>
                                                     <th> Fila Pai </th>
-                                                    <th> Perfis de Atendimento</th>
+                                                    <th> Perfil de Atendimento</th>
                                                     <th> URL</th>
                                                 </tr>
                                             </thead>
@@ -88,7 +86,7 @@
                                                         response.write("<td>" & rsquery("nome") & "</td>")
                                                         response.write("<td>" & rsquery("peso") & "</td>")
                                                         response.write("<td>" & rsquery("nome_fila_pai") & "</td>")
-                                                        response.write("<td>" & rsquery("nomes_perfis_atendimento") & "</td>")
+                                                        response.write("<td>" & rsquery("nome_perfil_atendimento") & "</td>")
                                                         Response.Write "<td>"
                                                         Response.Write "    <a href=""atendimento-painel-acolhimento.asp?fila=" & rsquery("codigo") & """>"
                                                         Response.Write "        <i class=""fas fa-edit""></i>"

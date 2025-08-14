@@ -1,1 +1,0 @@
-ALTER TABLE atendimento_fila_metadados ADD workflow_config json NULL;

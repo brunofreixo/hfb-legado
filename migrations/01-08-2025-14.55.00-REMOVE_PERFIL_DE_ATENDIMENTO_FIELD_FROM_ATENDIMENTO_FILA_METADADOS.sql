@@ -1,2 +1,0 @@
-ALTER TABLE atendimento_fila_metadados DROP FOREIGN KEY atendimento_fila_metadados_ibfk_3;
-ALTER TABLE atendimento_fila_metadados DROP COLUMN perfil_de_atendimento;

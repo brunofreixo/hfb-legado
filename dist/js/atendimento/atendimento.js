@@ -708,7 +708,7 @@
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-    function chamarAtendimento(event, serverUrl, perfil_do_atendente) {
+    function chamarAtendimento(event, serverUrl, perfil_de_atendimento) {
         const data = findSelectedRowData();
 
         if (!data) {
