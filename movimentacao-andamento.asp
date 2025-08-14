@@ -734,7 +734,7 @@
 													'response.write sqlstmtL
 													set rsqueryLM = conn.execute(sqlstmtL)
 													
-													if not rsqueryLM.eof
+													if not rsqueryLM.eof then
 														local = rsqueryLM("unidade")
 													end if
 													while not rsqueryLM.eof
