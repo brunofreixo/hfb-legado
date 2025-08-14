@@ -234,7 +234,7 @@ classificacao = request.form("classificacao")
 											</div>
 											<div class="row">
 												<div class="col-md-12">
-												 	<a><i class="fas fa-notes-medical"></i>Paciente com evolução</a><br>
+												 	<a><i class="fas fa-notes-medical"></i>Possui evolução</a><br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
