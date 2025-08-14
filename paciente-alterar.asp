@@ -404,11 +404,11 @@ function lancarBoletim()
 						<table class="table table-sm">
 						  <tr>
 							<th>Boletim</th>
-							<th>Data e Hora de Entrada</th>
-							<th>Data e Hora de Classificação</th>
-							<th>Data e Hora de evolução</th>
-							<th>Data e Hora do Desfecho</th>
-							<th>Data e Hora Fim</th>
+							<th>Entrada</th>
+							<th>Classificação</th>
+							<th>Evolução</th>
+							<th>Desfecho</th>
+							<th>Finalização</th>
 						  </tr>
 						  <%
 						  while not rsquery.eof
@@ -421,7 +421,9 @@ function lancarBoletim()
 									<td><b><%response.write rsquery("boletim")%></a></b></td>
 								<%end if%>
 									<td>
-										<%response.write rsquery("dt") & " " & rsquery("hr")%>
+										<%
+										datacad = rsquery("dt") & " " & rsquery("hr")
+										response.write rsquery("dt") & " " & rsquery("hr")%>
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
@@ -444,7 +446,7 @@ function lancarBoletim()
 								<%end if%>
 								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
 									<td>
-										<%response.write rsquery("dtev")%>
+										<%response.write Left(rsquery("dtev"), 16)%>
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
