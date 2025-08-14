@@ -27,33 +27,6 @@
   <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
   
-<style>
-.tooltip-container {
-    position: relative;
-    display: inline-block;
-}
-
-.tooltip-container .tooltip {
-    visibility: hidden;
-    background-color: black;
-    color: #fff;
-    text-align: right;
-    padding: 5px;
-    border-radius: 5px;
-    position: absolute;
-    bottom: 125%; 
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    white-space: nowrap;
-}
-
-.tooltip-container:hover .tooltip {
-    visibility: visible;
-    opacity: 1;
-}
-</style>
 
 
 <script language="JavaScript">
