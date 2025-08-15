@@ -210,7 +210,7 @@ set rsquery = conn.execute(sqlstmt)
 								%></span>
 							</div>
 							<div class="col-md-12">
-								<label>Observações:</label>
+								<label>Queixa do paciente:</label>
 								<%
 								observacao = rsquery("observacao")
 								if not isnull(observacao) then
