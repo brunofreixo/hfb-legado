@@ -437,7 +437,7 @@ function lancarBoletim()
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
-												<div align="center"><%='rsquery("nomedesf")%></div>
+												<div align="center"><%'=rsquery("nomedesf")%></div>
 											</span>
 										</div>
 										-->
