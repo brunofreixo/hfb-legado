@@ -12,9 +12,6 @@
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-  <!-- Select2 -->
-  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
-  <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
   <!-- BS Stepper -->
   <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
   <!-- Theme style -->
@@ -56,29 +53,52 @@
 </style>
 
 
-<script language="JavaScript">
+<script>
+function apagarDesfecho() {
+    const form = document.forms['boletim'];
+    const tipos = form.elements['tipo'];
 
-function apagarDesfecho() 
-{
-	const form = document.forms['boletim'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
+    // Validação "pelo menos um marcado"
+    let algumMarcado = false;
+    for (let chk of tipos) {
+        if (chk.checked) {
+            algumMarcado = true;
+            break;
+        }
+    }
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Deseja apagar realmente essas informações? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							form.action = "retirar-desfecho-movimentacao.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
+    // Define ou limpa a mensagem de erro no primeiro checkbox
+    if (!algumMarcado) {
+        tipos[0].setCustomValidity("Selecione pelo menos um tipo");
+    } else {
+        tipos[0].setCustomValidity("");
+    }
+
+    // Agora roda a validação HTML5 normal
+    if (!form.checkValidity()) {
+        form.reportValidity(); 
+        return; 
+    }
+
+    // Valores para mensagem
+    const boletimValor = form.elements['boletim'].value;
+    const tiposSelecionados = [...tipos].filter(chk => chk.checked).map(chk => chk.value);
+    const tipoTexto = tiposSelecionados.join(" e ").toUpperCase();
+
+    // Confirmação
+    showConfirmation({ 
+        confirmText: "OK", 
+        cancelText: "Cancelar", 
+        confirmColor: "#28a745",
+        title: "CONFIRMAÇÃO", 
+        width: '500',
+        html: `Deseja realmente apagar <b>${tipoTexto}</b> do<br>Boletim <b>${boletimValor}</b>?<br><br>Essa operação é <b>irreversível</b>.`, 
+        onConfirm: () => { 
+            form.action = "retirar-desfecho-movimentacao.asp"; 
+            form.submit(); 
+        },
+        onCancel: () => {} 
+    });
 }
 </script>
 
@@ -87,6 +107,15 @@ function apagarDesfecho()
 <div class="wrapper">
   <%
   abre_conexao()
+  
+  if request.form("boletim") <> "" then
+	if instr(request.form("tipo"),"desfecho") > 0 then
+		'response.write "<div align=right>desfecho</div>"
+	end if
+	if instr(request.form("tipo"),"saida") > 0 then
+		'response.write "<div align=right>saida</div>"
+	end if
+  end if
   %>
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
@@ -119,10 +148,20 @@ function apagarDesfecho()
 					<form name="boletim" method="post">
 						<div class="row">
 							<div class="col-md-3">
-      					      <input type="number" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="apagarDesfecho()">
+      					      <input type="number" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required>
+							</div>
+							<div class="col-md-3">
+								<div class="custom-control custom-checkbox">
+								  <input class="custom-control-input" type="checkbox" id="customRadio1" name="tipo" value="desfecho">
+								  <label for="customRadio1" class="custom-control-label">Desfecho</label>
+								</div>
+								<div class="custom-control custom-checkbox">
+								  <input class="custom-control-input" type="checkbox" id="customRadio2" name="tipo" value="saida">
+								  <label for="customRadio2" class="custom-control-label">Saída (movimentação)</label>
+								</div>
 							</div>
 							<div class="col-md-6">
-								<button type="button" onclick="lancarBoletim();" class="btn btn-info">Apagar</button>
+								<button type="button" onclick="apagarDesfecho();" class="btn btn-info">Apagar</button>
 							</div>
 						</div>
 					</form>
@@ -145,13 +184,7 @@ function apagarDesfecho()
 
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-<script>
-  var contador = 1;        // ou o valor que desejar
-  var identificador = 1;   // ou o valor que desejar
-</script>
 
-<script src="dist/js/paciente/form.js"></script>
-<script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
 
 <script src="dist/js/common.js"></script>
 <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>

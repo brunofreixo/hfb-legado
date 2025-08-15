@@ -199,7 +199,7 @@ end if
 						<th>Paciente</th>
 						<th>Classificação</th>
 						<th>Especialidade</th>
-						<%If Exibe_recurso(recursos, "exibe-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
+						<%If Exibe_recurso(recursos, "exibir-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
 							<th>Prioridade</th>
 							<th>Espera</th>
 						<%end if%>
