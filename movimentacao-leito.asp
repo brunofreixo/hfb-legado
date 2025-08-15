@@ -251,35 +251,8 @@
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
-<script src="https://www.gstatic.com/charts/loader.js"></script>
-<!-- Page specific script -->
 
-<script>
-google.charts.load('current', {'packages':['corechart']});
-google.charts.setOnLoadCallback(drawChart);
 
-function drawChart() {
-
-// Set Data
-const data = google.visualization.arrayToDataTable([
-  ['Categoria', 'Porcentagem'],
-    ['Corretos', <%=Replace(porcentagemcorreto, ",", ".")%>],
-    ['Vazios', <%=Replace(porcentagemvazia, ",", ".")%>],
-    ['Ocupados', <%=Replace(porcentagemocupado, ",", ".")%>]
-]);
-
-// Set Options
-const options = {
-  title:'Distribuição dos Leitos',
-  is3D:true
-};
-
-// Draw
-const chart = new google.visualization.PieChart(document.getElementById('myChart'));
-chart.draw(data, options);
-
-}
-</script>
 
 </body>
 </html>
