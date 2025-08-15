@@ -366,7 +366,8 @@ function lancarBoletim()
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON M.cod_usuario_cadastro = U2.codigo "
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U3 ON M.cod_usuario_aih = U3.codigo "
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U4 ON M.cod_usuario_fim_log= U4.codigo "
-						sqlstmt = sqlstmt & " LEFT JOIN usuarios U5 ON VW.usuario_primeiro_atendimento = U5.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN movimentacao_procedimentos MP ON VW.cod_primeiro_atendimento = MP.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U5 ON MP.cod_usuario_solicitacao = U5.codigo "
 						sqlstmt = sqlstmt & " WHERE VW.cod_paciente=" & rsquery("codigo") &""
 						sqlstmt = sqlstmt & " ORDER BY cod_movimentacao desc "
 						'response.write sqlstmt
