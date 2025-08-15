@@ -298,7 +298,7 @@ end if
 						<td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
 						<td><%response.write rsquery("especialidade")%></td>
 						
-						<%If Exibe_recurso(recursos, "exibe-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
+						<%If Exibe_recurso(recursos, "exibir-parecer-espera") Then 'VERIFICAR RECURSO HABILITADO%>
 							<td><%response.write rsquery("prioridade") & " hora(s)"%></td>
 							<td class="project_progress">
 							  <div class="progress progress-sm">
