@@ -420,12 +420,14 @@ function lancarBoletim()
 								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
 									<td>
 										<%response.write Left(rsquery("dtev"), 16)%>
+										<!-- VERIFICAR O USUÁRIO DO PRIMEIRO ATENDIMENTO
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
-												<div align="center"><%=rsquery("nomepri")%></div>
+												<div align="center"><%'=rsquery("nomepri")%></div>
 											</span>
 										</div>
+										-->
 									</td>
 								<%else%>
 									<td style="color:red;">Sem Evolução</td>
@@ -433,14 +435,12 @@ function lancarBoletim()
 								<%if not isnull(rsquery("data_desfecho")) or rsquery("data_desfecho") = "" then%>
 									<td>
 										<%response.write rsquery("data_desfecho") & " " & rsquery("hora_desfecho")%>
-										<!-- VERIFICAR O USUÁRIO DO PRIMEIRO ATENDIMENTO
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
-												<div align="center"><%'=rsquery("nomedesf")%></div>
+												<div align="center"><%=rsquery("nomedesf")%></div>
 											</span>
 										</div>
-										-->
 									</td>
 								<%else%>
 									<td style="color:red;">Sem Desfecho</td>
