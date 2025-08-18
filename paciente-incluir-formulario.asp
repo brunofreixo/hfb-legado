@@ -151,7 +151,7 @@
         </div>
         <div class="col-12 col-md-3 form-group">
             <label for="cpf">CPF</label>
-            <input type="text" class="rcbfocus form-control" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX" oninput="PatientForm.formatarCPF(this); PatientForm.validarCpf(this)">
+            <input type="text" class="rcbfocus form-control" id="cpf" name="cpf" placeholder="XXX.XXX.XXX-XX" onblur="verificarCPFPACI()" oninput="PatientForm.formatarCPF(this); PatientForm.validarCpf(this)">
         </div>
         <div class="col-12 col-md-3 form-group">
             <label>CNS</label>

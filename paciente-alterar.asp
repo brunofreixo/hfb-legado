@@ -366,8 +366,7 @@ function lancarBoletim()
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON M.cod_usuario_cadastro = U2.codigo "
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U3 ON M.cod_usuario_aih = U3.codigo "
 						sqlstmt = sqlstmt & " LEFT JOIN usuarios U4 ON M.cod_usuario_fim_log= U4.codigo "
-						sqlstmt = sqlstmt & " LEFT JOIN movimentacao_procedimentos MP ON VW.cod_primeiro_atendimento = MP.codigo "
-						sqlstmt = sqlstmt & " LEFT JOIN usuarios U5 ON MP.cod_usuario_solicitacao = U5.codigo "
+						sqlstmt = sqlstmt & " LEFT JOIN usuarios U5 ON VW.cod_usuario_primeiro_atendimento = U5.codigo "
 						sqlstmt = sqlstmt & " WHERE VW.cod_paciente=" & rsquery("codigo") &""
 						sqlstmt = sqlstmt & " ORDER BY cod_movimentacao desc "
 						'response.write sqlstmt
@@ -420,14 +419,12 @@ function lancarBoletim()
 								<%if not isnull(rsquery("dtev")) or rsquery("dtev") = "" then%>
 									<td>
 										<%response.write Left(rsquery("dtev"), 16)%>
-										<!-- VERIFICAR O USUÁRIO DO PRIMEIRO ATENDIMENTO
 										<div class="tooltip-container">
 											<i class="fas fa-circle-user"></i>
 											<span class="tooltip">
-												<div align="center"><%'=rsquery("nomepri")%></div>
+												<div align="center"><%=rsquery("nomepri")%></div>
 											</span>
 										</div>
-										-->
 									</td>
 								<%else%>
 									<td style="color:red;">Sem Evolução</td>
