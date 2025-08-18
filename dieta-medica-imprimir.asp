@@ -129,7 +129,7 @@ set rsquery = conn.execute(sqlstmt)
 								<tbody>
 									<%while not rsquery.eof%>
 										<tr>
-											<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
+											<td><%response.write rsquery("usuario") & " " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
 											<td><%response.write rsquery("dieta")%></td>
 											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
 											<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>

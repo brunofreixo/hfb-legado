@@ -31,7 +31,7 @@
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		response.redirect "movimentacao-prescricao.asp?pid=" & codigo & "#unidade" 
+		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#unidade" 
 
 	fecha_conexao()
 %>

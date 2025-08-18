@@ -57,7 +57,7 @@ pega_data()
 
 boletim = request.form("boletim")
 
-codigo_medicamento = Request.form("pid")
+codigo_medicamento = Request.form("med")
 codigo_medicamento = Replace(codigo_medicamento, " ", "")
 Arraycodmed = Split(codigo_medicamento, ",")
 
@@ -139,7 +139,7 @@ set rsquery = conn.execute(sqlstmt)
 									<tbody>
 										<%while not rsquery.eof%>
                                             <tr>
-												<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
+												<td><%response.write rsquery("usuario") & " " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
                                                 <td><%response.write rsquery("mediNome")%></td>
 												<td><%response.write rsquery("dose")%></td>
 												<td><%response.write rsquery("apresentacao")%></td>
