@@ -99,6 +99,47 @@ function verificarCPFUSU(callback = null) {
         }
     });
 }
+
+
+function verificarCPFPACI(callback = null) {
+    const cpf = document.getElementById("cpf").value.trim();
+
+    if (cpf === "") return;
+
+    $.ajax({
+        url: 'verifica-cpf-paciente.asp',
+        method: 'POST',
+        data: { cpf: cpf },
+        success: function(response) {
+            var data = response.trim();
+            cpfValido = (data === "NAO_ENCONTRADO");
+
+            if (!cpfValido) {
+                $(document).Toasts('create', {
+                    class: 'bg-warning',
+                    title: 'CPF Duplicado',
+                    body: 'Já existe um cadastro com este CPF! Paciente ja cadastrado',
+                    autohide: true,
+                    delay: 8000
+                });
+                setTimeout(function() {
+                    var cpfInput = document.getElementById("cpf");
+                    cpfInput.value = "";
+                    cpfInput.focus();
+                }, 800);
+            }
+
+            if (callback) callback(); // Chama callback se houver
+        },
+        error: function() {
+            alert("Erro ao verificar CPF.");
+            cpfValido = false;
+            if (callback) callback();
+        }
+    });
+}
+
+
 // ajax da movimentação destino
 document.getElementById("selectUnidade")?.addEventListener("change", function() {
     const unidadeId = this.value;
