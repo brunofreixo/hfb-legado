@@ -1,57 +1,29 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="anti-cache.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Retirar Desfecho</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>HFB WEB | Retirar Desfecho</title>
 
     <!-- Google Font: Source Sans Pro -->
-  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-  <!-- BS Stepper -->
-  <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
-  <!-- Theme style -->
-  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+	<!-- BS Stepper -->
+	<link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
 	<link rel="stylesheet" href="dist/css/hfb.css">
     <!-- DataTables -->
-  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-  <link rel="stylesheet" href="dist/css/hfb.css">
-  
-<style>
-.tooltip-container {
-    position: relative;
-    display: inline-block;
-}
-
-.tooltip-container .tooltip {
-    visibility: hidden;
-    background-color: black;
-    color: #fff;
-    text-align: right;
-    padding: 5px;
-    border-radius: 5px;
-    position: absolute;
-    bottom: 125%; 
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    white-space: nowrap;
-}
-
-.tooltip-container:hover .tooltip {
-    visibility: visible;
-    opacity: 1;
-}
-</style>
-
+	<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+	<link rel="stylesheet" href="dist/css/hfb.css">
 
 <script>
 function apagarDesfecho() {
@@ -106,16 +78,46 @@ function apagarDesfecho() {
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
   <%
-  abre_conexao()
-  
-  if request.form("boletim") <> "" then
-	if instr(request.form("tipo"),"desfecho") > 0 then
-		'response.write "<div align=right>desfecho</div>"
-	end if
-	if instr(request.form("tipo"),"saida") > 0 then
-		'response.write "<div align=right>saida</div>"
-	end if
+  if session("usuario") = "pericles.pilger" or session("usuario") = "bruno.barreto" then
+	response.redirect "home.asp"
   end if
+  abre_conexao()
+  pega_data()
+  
+	if request.form("boletim") <> "" then
+
+		sqlstmt = "select codigo from usuarios where usuario='" & session("usuario") & "' and senha='" & md5(request.form("senha")) & "'"
+		set rsquery = conn.execute(sqlstmt)
+		
+		if rsquery.eof then
+			erro = "sim"
+		else
+			if instr(request.form("tipo"),"desfecho") > 0 then
+			
+				desfecho = "sim"
+		
+				sqlstmt = "update movimentacoes set data_saida = null, hora_saida = null, cod_cid_saida=null, cod_usuario_aih=null , data_aih=null, hora_aih=null, aih=null, desfecho=null, cod_saida=null where boletim=" & request.form("boletim")
+				'response.write "SQL: " & sqlstmt
+				set rsquery = conn.execute(sqlstmt)
+				
+				sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'DESFECHO')"
+				set rsquery = conn.execute(sqlstmt)
+	
+			end if
+			if instr(request.form("tipo"),"saida") > 0 then
+			
+				saida = "sim"
+			
+				sqlstmt = "update movimentacoes set data_fim = null, hora_fim = null, cod_movimentacao=null, leito_saida=null,obs_movimentacao=null,cod_usuario_fim_log=null where boletim=" & request.form("boletim")
+				'response.write "SQL: " & sqlstmt
+				set rsquery = conn.execute(sqlstmt)
+				
+				sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'SAÍDA')"
+				set rsquery = conn.execute(sqlstmt)
+		
+			end if
+		end if
+	end if
   %>
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
@@ -125,7 +127,7 @@ function apagarDesfecho() {
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Apagar desfecho/movimentação</h1>
+            <h1>Apagar desfecho/saída (movimentação)</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
@@ -151,6 +153,9 @@ function apagarDesfecho() {
       					      <input type="number" class="rcbfocus form-control" name="boletim" placeholder="Digite o Boletim" required>
 							</div>
 							<div class="col-md-3">
+      					      <input type="password" class="rcbfocus form-control" name="senha" placeholder="Digite sua senha para confirmar" required>
+							</div>
+							<div class="col-md-3">
 								<div class="custom-control custom-checkbox">
 								  <input class="custom-control-input" type="checkbox" id="customRadio1" name="tipo" value="desfecho">
 								  <label for="customRadio1" class="custom-control-label">Desfecho</label>
@@ -160,11 +165,82 @@ function apagarDesfecho() {
 								  <label for="customRadio2" class="custom-control-label">Saída (movimentação)</label>
 								</div>
 							</div>
-							<div class="col-md-6">
+							<div class="col-md-3">
 								<button type="button" onclick="apagarDesfecho();" class="btn btn-info">Apagar</button>
 							</div>
 						</div>
 					</form>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-md-4">
+							<%
+							if erro = "sim" then
+							%>
+							<div class="alert alert-danger alert-dismissible">
+							  <h5><i class="icon fas fa-ban"></i> Senha incorreta!!!</h5>
+							</div>
+							<%
+							else
+								if desfecho = "sim" then
+								%>
+								<div class="alert alert-success alert-dismissible">
+								  <h5><i class="icon fas fa-check"></i>Desfecho apagado do boletim <b><%=request.form("boletim")%></b>!</h5>
+								</div>
+								<%response.write wDataAtual & " " & wHoraAtual%>
+								<%
+								end if
+								if saida = "sim" then
+								%>
+								<div class="alert alert-success alert-dismissible">
+								  <h5><i class="icon fas fa-check"></i>Saída apagada do boletim <b><%=request.form("boletim")%></b>!</h5>
+								  <%response.write wDataAtual & " " & wHoraAtual%>
+								</div>
+								<%
+								end if
+							end if
+							%>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="card card-success">
+				<div class="card-header">
+					<h3 class="card-title">Apagar informações</h3>
+				</div>
+				<div class="card-body">
+					<div class="row">
+						<div class="col-md-12">
+							<table id="example1" class="table table-bordered table-striped">
+								<thead>
+									<tr>
+										<th>Data</th>
+										<th>Hora</th>
+										<th>Boletim</th>
+										<th>Tipo</th>
+									</tr>
+								</thead>
+								<tbody>
+								<%
+								sqlstmt = "select * from zera_desfecho"
+								set rsquery = conn.execute(sqlstmt)
+								
+								while not rsquery.eof
+								%>
+									<tr>
+										<td><%response.write rsquery("data")%></td>
+										<td><%response.write rsquery("hora")%></td>
+										<td><%response.write rsquery("boletim")%></td>
+										<td><%response.write rsquery("tipo")%></td>
+									</tr>
+								<%
+								rsquery.movenext
+								wend
+								%>
+								</tbody>
+							</table>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -181,11 +257,65 @@ function apagarDesfecho() {
 <script src="plugins/jquery/jquery.min.js"></script>
 <!-- Bootstrap 4 -->
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-
+<!-- DataTables  & Plugins -->
+<script src="plugins/datatables/jquery.dataTables.min.js"></script>
+<script src="plugins/datatables-fixedcolumns/js/dataTables.fixedColumns.min.js"></script>
+<script src="plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+<script src="plugins/datatables-responsive/js/dataTables.responsive.min.js"></script>
+<script src="plugins/datatables-responsive/js/responsive.bootstrap4.min.js"></script>
+<script src="plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.bootstrap4.min.js"></script>
+<script src="plugins/jszip/jszip.min.js"></script>
+<script src="plugins/pdfmake/pdfmake.min.js"></script>
+<script src="plugins/pdfmake/vfs_fonts.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
+<script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 
+<script>
+  $(function () {
+    var table = $("#example1")
+    .DataTable({
+      "responsive": true, "lengthChange": false, "autoWidth": false,
+      "buttons": ["excel", "pdf", "print"],
+    })
+    .buttons()
+    .container()
+    .appendTo('#example1_wrapper .col-md-6:eq(0)');
+    
+    $('#example1 tfoot th')
+    .each(function (i) 
+    {
+        var el = $(this);
+        
+        var title = $('#example1 thead th')
+            .eq($(this).index())
+            .text();
+        
+        var filtrable = el.attr('filtrable') === "true";
+        
+        if(filtrable)
+        {
+          $(this).html(
+            '<input type="text" placeholder="aaa ' + title + '" data-index="' + i + '" />'
+          );
+        }
+    });
 
+    console.log($('#example1 tfoot input'));
+
+    $('#example1_wrapper').on('keyup', 'tfoot input', function () {
+
+      $("#example1").DataTable()
+        .column($(this).data('index'))
+        .search(this.value)
+        .draw();
+    });
+
+  });
+</script>
 <script src="dist/js/common.js"></script>
 <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">

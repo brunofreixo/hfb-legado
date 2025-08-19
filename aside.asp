@@ -191,68 +191,76 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 									<p>Procedimentos</p>
 								</a>
 							</li>
-								<li class="nav-item">
-									<a href="queixa.asp" class="nav-link">
-										<i class="nav-icon fas fa-heartbeat"></i>
-										<p>Queixas</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="evolucao.asp" class="nav-link">
-										<i class="nav-icon fas fa-notes-medical"></i>
-										<p>Evolução</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="saida.asp" class="nav-link">
-										<i class="nav-icon fas fa-arrow-right"></i>
-										<p>Saídas</p>
-									</a>
-								</li>
-							
-								<li class="nav-item">
-									<a href="unidade.asp" class="nav-link">
-										<i class="nav-icon fas fa-clinic-medical"></i>
-										<p>Unidades</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="usuario.asp" class="nav-link">
-										<i class="nav-icon fas fa-users"></i>
-										<p>Usuários</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="classificacao-de-risco-listar-criar.asp" class="nav-link">
-										<i class="nav-icon fas fa-user-md"></i>
-										<p>Classificações de Risco</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="perfis-listar-criar.asp" class="nav-link">
-										<i class="nav-icon fas fa-user-cog"></i>
-										<p>Perfis</p>
-									</a>
-								</li>
+							<li class="nav-item">
+								<a href="queixa.asp" class="nav-link">
+									<i class="nav-icon fas fa-heartbeat"></i>
+									<p>Queixas</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="evolucao.asp" class="nav-link">
+									<i class="nav-icon fas fa-notes-medical"></i>
+									<p>Evolução</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="saida.asp" class="nav-link">
+									<i class="nav-icon fas fa-arrow-right"></i>
+									<p>Saídas</p>
+								</a>
+							</li>
+						
+							<li class="nav-item">
+								<a href="unidade.asp" class="nav-link">
+									<i class="nav-icon fas fa-clinic-medical"></i>
+									<p>Unidades</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="usuario.asp" class="nav-link">
+									<i class="nav-icon fas fa-users"></i>
+									<p>Usuários</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="classificacao-de-risco-listar-criar.asp" class="nav-link">
+									<i class="nav-icon fas fa-user-md"></i>
+									<p>Classificações de Risco</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="perfis-listar-criar.asp" class="nav-link">
+									<i class="nav-icon fas fa-user-cog"></i>
+									<p>Perfis</p>
+								</a>
+							</li>
 
-								<li class="nav-item">
-									<a href="permissao-listar-criar.asp" class="nav-link">
-										<i class="nav-icon fas fa-user"></i>
-										<p>Permissões</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="recurso.asp" class="nav-link">
-										<i class="nav-icon fas fa-user"></i>
-										<p>Recursos</p>
-									</a>
-								</li>
-								<li class="nav-item">
-									<a href="migrations-page.asp" class="nav-link">
-										<i class="nav-icon fas fa-user"></i>
-										<p>Gerenciar Migrações</p>
-									</a>
-								</li>
+							<li class="nav-item">
+								<a href="permissao-listar-criar.asp" class="nav-link">
+									<i class="nav-icon fas fa-user"></i>
+									<p>Permissões</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="recurso.asp" class="nav-link">
+									<i class="nav-icon fas fa-user"></i>
+									<p>Recursos</p>
+								</a>
+							</li>
+							<li class="nav-item">
+								<a href="migrations-page.asp" class="nav-link">
+									<i class="nav-icon fas fa-user"></i>
+									<p>Gerenciar Migrações</p>
+								</a>
+							</li>
+							<%if session("usuario") = "pericles.pilger" or session("usuario") = "bruno.barreto" then%>
+							<li class="nav-item">
+								<a href="retirar-desfecho-movimentacao.asp" class="nav-link">
+									<i class="nav-icon fas fa-file"></i>
+									<p>Retirar desfecho</p>
+								</a>
+							</li>
+							<%end if%>
 						</ul>
 					</li>
 				</li>
