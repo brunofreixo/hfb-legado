@@ -13,11 +13,17 @@
 						<div class="row">
 							<div class="col-md-2">
 								<label>Data:</label>
-								<%response.write rsquery("data_entrada")%>
+								<%
+								data_entrada = rsquery("data_entrada")
+								response.write data_entrada
+								%>
 							</div>
 							<div class="col-md-2">
 								<label>Hora:</label>
-								<%response.write rsquery("hora_entrada")%>
+								<%
+								hora_entrada = rsquery("hora_entrada")
+								response.write hora_entrada
+								%>
 							</div>
 							<div class="col-md-4">
 								<label>Origem:</label>
