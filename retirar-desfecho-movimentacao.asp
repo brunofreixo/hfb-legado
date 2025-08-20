@@ -100,8 +100,19 @@ function apagarDesfecho() {
 				'response.write "SQL: " & sqlstmt
 				set rsquery = conn.execute(sqlstmt)
 				
-				sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'DESFECHO')"
+				sqlstmt = "select codigo from movimentacoes where boletim=" & request.form("boletim")
 				set rsquery = conn.execute(sqlstmt)
+				
+				if not rsquery.eof then
+				
+					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'DESFECHO')"
+					set rsquery = conn.execute(sqlstmt)
+				
+				else
+					
+					desfecho = "não"
+				
+				end if
 	
 			end if
 			if instr(request.form("tipo"),"saida") > 0 then
@@ -112,8 +123,19 @@ function apagarDesfecho() {
 				'response.write "SQL: " & sqlstmt
 				set rsquery = conn.execute(sqlstmt)
 				
-				sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'SAÍDA')"
+				sqlstmt = "select codigo from movimentacoes where boletim=" & request.form("boletim")
 				set rsquery = conn.execute(sqlstmt)
+				
+				if not rsquery.eof then
+				
+					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'SAÍDA')"
+					set rsquery = conn.execute(sqlstmt)
+					
+				else
+					
+					saida = "não"
+				
+				end if
 		
 			end if
 		end if
@@ -178,25 +200,46 @@ function apagarDesfecho() {
 							if erro = "sim" then
 							%>
 							<div class="alert alert-danger alert-dismissible">
-							  <h5><i class="icon fas fa-ban"></i> Senha incorreta!!!</h5>
+							  <h5><i class="icon fas fa-ban"></i> Senha digitada incorreta!!!</h5>
+							  <%response.write wDataAtual & " " & wHoraAtual%>
 							</div>
 							<%
 							else
 								if desfecho = "sim" then
 								%>
 								<div class="alert alert-success alert-dismissible">
-								  <h5><i class="icon fas fa-check"></i>Desfecho apagado do boletim <b><%=request.form("boletim")%></b>!</h5>
+									<h5><i class="icon fas fa-check"></i>Desfecho apagado do boletim <b><%=request.form("boletim")%></b>!</h5>
+									<%response.write wDataAtual & " " & wHoraAtual%>
 								</div>
-								<%response.write wDataAtual & " " & wHoraAtual%>
 								<%
+								else
+									if desfecho = "não" then
+									%>
+										<div class="alert alert-warning alert-dismissible">
+											<h5><i class="icon fas fa-exclamation-triangle"></i>Desfecho não efetuado.</h5>
+											Não existe o boletim <b><%=request.form("boletim")%></b>!<br>
+											<%response.write wDataAtual & " " & wHoraAtual%>
+										</div>
+									<%
+									end if
 								end if
 								if saida = "sim" then
 								%>
 								<div class="alert alert-success alert-dismissible">
-								  <h5><i class="icon fas fa-check"></i>Saída apagada do boletim <b><%=request.form("boletim")%></b>!</h5>
-								  <%response.write wDataAtual & " " & wHoraAtual%>
+									<h5><i class="icon fas fa-check"></i>Saída apagada do boletim <b><%=request.form("boletim")%></b>!</h5>
+									<%response.write wDataAtual & " " & wHoraAtual%>
 								</div>
 								<%
+								else
+									if saida = "não" then
+									%>
+										<div class="alert alert-warning alert-dismissible">
+											<h5><i class="icon fas fa-exclamation-triangle"></i>Saída não efetuada.</h5>
+											Não existe o boletim <b><%=request.form("boletim")%></b>!<br>
+											<%response.write wDataAtual & " " & wHoraAtual%>
+										</div>
+									<%
+									end if
 								end if
 							end if
 							%>
