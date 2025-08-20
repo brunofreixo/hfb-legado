@@ -148,7 +148,7 @@ function checkSaida() {
     let dtSaida   = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
 
     if (dtEntrada && dtSaida && dtSaida <= dtEntrada) {
-        alert("⚠️ A Data/Hora de Saída deve ser maior que a Data/Hora de Entrada!");
+        alert("⚠️ A Data/Hora de Saída deve ser maior que a Data/Hora de Entrada!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value);
 		let agora = getAgora();
         f["data_saida"].value = agora.data;
         f["hora_saida"].value = agora.hora;
@@ -161,7 +161,7 @@ function checkFim() {
     let dtFim   = parseDateTime(f["data_fim"].value, f["hora_fim"].value);
 
     if (dtSaida && dtFim && dtFim <= dtSaida) {
-        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!");
+        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value");
         f["dataFim"].value = agora.data;
         f["horaFim"].value = agora.hora;
     }
