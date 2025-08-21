@@ -1,0 +1,5 @@
+CREATE TABLE `dietas` (
+  `codigo` int NOT NULL AUTO_INCREMENT,
+  `dieta` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`codigo`)
+) ENGINE=InnoDB AUTO_INCREMENT=318 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

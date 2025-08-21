@@ -67,39 +67,39 @@
 		turno = "NOTURNO"
 	end if
 	%>
-	<script language="JavaScript">
-		const codigo_paciente = <%= rsquery("codigo") %>
+<script language="JavaScript">
+const codigo_paciente = <%= rsquery("codigo") %>
 
-	function finalizaMovimentacao() {
+function finalizaMovimentacao() {
 
-		const form = document.forms['movimentacao'];
-			if (!form.checkValidity()) {
-				form.reportValidity(); 
-				return; 
-			}
+	const form = document.forms['movimentacao'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
 
-		showConfirmation({ 
-			confirmText: "OK", 
-			cancelText: "Cancelar", 
-			confirmColor: "#28a745",
-			title: "IMPORTANTE", 
-			width: '800',
-			html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
-			onConfirm: () => { 
-								form.action = "movimentacao-desfecho-grava.asp"; 
-								form.submit(); 
-							},
-			onCancel: () => {} 
-		});
-	}
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "IMPORTANTE", 
+		width: '800',
+		html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
+		onConfirm: () => { 
+							form.action = "movimentacao-desfecho-grava.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
+}
 
-	function finalizaDesfecho() {
+function finalizaDesfecho() {
 
-		const form = document.forms['desfecho'];
-			if (!form.checkValidity()) {
-				form.reportValidity(); 
-				return; 
-			}
+	const form = document.forms['desfecho'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
 
 		showConfirmation({ 
 			confirmText: "OK", 
@@ -114,18 +114,60 @@
 				document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 				document.getElementById("codigo_paciente").value = codigo_paciente;
 
-				var urlParams = new URLSearchParams(window.location.search);
-				var movimentacao =  urlParams.get("pid");
-				form.action = "movimentacao-desfecho-grava.asp"; 
-				form.submit(); 
-			},
-			onCancel: () => {} 
-		});
-		
+			var urlParams = new URLSearchParams(window.location.search);
+			var movimentacao =  urlParams.get("pid");
+			form.action = "movimentacao-desfecho-grava.asp"; 
+			form.submit(); 
+		},
+		onCancel: () => {} 
+	});
+	
 
-	}
+}
 
-	</script>
+</script>
+	
+<script>
+function parseDateTime(d, h) {
+    if (!d || !h) return null;
+    return new Date(d.split("/").reverse().join("-") + " " + h);
+}
+
+function getAgora() {
+    let agora = new Date();
+    let dia   = String(agora.getDate()).padStart(2, '0');
+    let mes   = String(agora.getMonth() + 1).padStart(2, '0');
+    let ano   = agora.getFullYear();
+    let hora  = String(agora.getHours()).padStart(2, '0');
+    let min   = String(agora.getMinutes()).padStart(2, '0');
+    return {data: dia + "/" + mes + "/" + ano, hora: hora + ":" + min};
+}
+
+function checkSaida() {
+    let f = document.forms["desfecho"];
+    let dtEntrada = parseDateTime(f["data_entrada"].value, f["hora_entrada"].value);
+    let dtSaida   = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
+
+    if (dtEntrada && dtSaida && dtSaida <= dtEntrada) {
+        alert("⚠️ A Data/Hora de Saída deve ser maior que a Data/Hora de Entrada!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value);
+		let agora = getAgora();
+        f["data_saida"].value = agora.data;
+        f["hora_saida"].value = agora.hora;
+    }
+}
+
+function checkFim() {
+    let f = document.forms["formFim"];
+    let dtSaida = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
+    let dtFim   = parseDateTime(f["data_fim"].value, f["hora_fim"].value);
+
+    if (dtSaida && dtFim && dtFim <= dtSaida) {
+        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value);
+        f["dataFim"].value = agora.data;
+        f["horaFim"].value = agora.hora;
+    }
+}
+</script>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
@@ -421,6 +463,8 @@
 										<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
 										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
+										<input type="hidden" name="data_entrada" value="<%response.write data_entrada%>">
+										<input type="hidden" name="hora_entrada" value="<%response.write hora_entrada%>">
 										<div class="row">
 											<div class="col-md-2">
 												<label>Data</label>
@@ -428,7 +472,7 @@
 													<div class="input-group-prepend">
 														<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
+													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" onchange="checkSaida()" onblur="checkSaida()" required/>
 												</div>
 											</div>
 											<div class="col-md-2">
@@ -437,7 +481,7 @@
 													<div class="input-group-prepend">
 													<span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" onblur="checkSaida()" required/>
 												</div>		
 											</div>
 											<div class="col-md-6">
@@ -467,7 +511,7 @@
 											</div>
 											<div class="col-md-3">
 												<label>Desfecho</label>
-												<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia();">
+												<select class="form-control" required name="saida" id="saida">
 													<option></option>
 													<%
 													sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
@@ -476,23 +520,6 @@
 													while not rsqueryL.eof
 													%>
 														<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
-												</select>
-											</div>
-											<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
-												<label>Unidade (transferência interna)</label>
-												<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
-													<option ></option>
-													<%
-													sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
-													set rsqueryL = conn.execute(sqlstmtL)
-													
-													while not rsqueryL.eof
-													%>
-														<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_unidade_saida") then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
 													<%
 													rsqueryL.movenext
 													wend
@@ -595,6 +622,8 @@
 									<form name="movimentacao" method="post">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<input type="hidden" name="flag" value="sim">
+										<input type="hidden" name="data_entrada" value="<%response.write data_entrada%>">
+										<input type="hidden" name="hora_entrada" value="<%response.write hora_entrada%>">
 										
 										<div class="col-md-12">
 											<div class="row">
@@ -604,7 +633,7 @@
 														<div class="input-group-prepend">
 															<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 														</div>
-														<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
+														<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" onchange="checkFim()" onblur="checkFim()" required/>
 													</div>
 												</div>
 												<div class="col-md-2">
@@ -613,7 +642,7 @@
 														<div class="input-group-prepend">
 															<span class="input-group-text"><i class="far fa-clock"></i></span>
 														</div>
-															<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
+															<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>" onblur="checkFim()" required/>
 													</div>		
 												</div>
 												<div class="col-md-3">

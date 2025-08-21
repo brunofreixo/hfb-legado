@@ -72,7 +72,6 @@ sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " LEFT JOIN conselho EP2 ON U2.codigo_especializacao = EP2.codigo"
 sqlstmt = sqlstmt & " WHERE  MP.codigo = " & Arraycodpar(x)
 
 For x = 1 To UBound(Arraycodpar)
