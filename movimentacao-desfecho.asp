@@ -485,19 +485,7 @@ function checkFim() {
 											</div>
 											<div class="col-md-6">
 												<label>CID</label>
-												<select name="cid"  placeholder="dd/mm/aaaa" required class="form-control select2" style="width:100%;">
-													<option></option>
-													<%
-													sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-													set rsqueryL = conn.execute(sqlstmtL)
-													
-													while not rsqueryL.eof
-													%>
-														<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_cid_saida") then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-													<%
-													rsqueryL.movenext
-													wend
-													%>
+												<select id="cid" name="cid" style="width:100%;" required>
 												</select>
 											</div>
 											<div class="col-md-2">
@@ -708,6 +696,45 @@ function checkFim() {
 	<script src="dist/js/adminlte.min.js"></script>
 
 	<!-- Page specific script -->
+	
+<script>
+$('#cid').select2({
+    placeholder: "Digite o CID...",
+    minimumInputLength: 2,
+    language: {
+        inputTooShort: function (args) {
+            return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
+        },
+        noResults: function () {
+            return "Nenhum resultado encontrado";
+        },
+        searching: function () {
+            return "Buscando...";
+        }
+    },
+    ajax: {
+        url: 'buscar-cid.asp',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+            return {
+                q: params.term // passa o que o usuário digitou
+            };
+        },
+        processResults: function (data) {
+            // o seu ASP já retorna [{id:"...",text:"..."}]
+            return {
+                results: data
+            };
+        }
+    }
+}).on('select2:open', function () {
+    // Assim que abrir, já foca no campo de digitação
+    document.querySelector('.select2-search__field').focus();
+});
+
+
+</script>
 
 	<!-- CALENDÁRIO DATA -->
 	<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
@@ -740,9 +767,6 @@ function checkFim() {
 	$( "#dataini" ).datepicker();
 	});
 
-	$(function () {
-		$('.select2').select2()
-	});
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
 

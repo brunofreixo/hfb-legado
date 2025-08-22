@@ -166,8 +166,7 @@
 		});
 	}
     </script>
-
-
+	
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 
@@ -320,6 +319,23 @@
 											</div>
 										</div>
 									</div>
+									<%
+									sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
+									sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+									sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+									sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+									sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+									sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo & " ORDER BY concat(mid(M.data,7,4),mid(M.data,4,2),mid(M.data,1,2)) DESC, M.hora DESC"
+									'response.write sqlstmtL & "<br>"
+									set rsqueryL = conn.execute(sqlstmtL)
+									%>
+									<%if rsqueryL.eof then%>
+										<div class="col-md-6">
+											<div class="alert alert-warning alert-dismissible">
+												<i class="icon fas fa-exclamation-triangle"></i>Informar evolução do paciente
+											</div>
+										</div>
+									<%else%>
 									<div class="col-md-6">
 										<div style="max-height: 300px; overflow-y: auto; ">
 											<table class="table table-sm">
@@ -333,15 +349,6 @@
 												</thead>
 												<tbody>
 												<%
-												sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
-												sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo & " ORDER BY concat(mid(M.data,7,4),mid(M.data,4,2),mid(M.data,1,2)) DESC, M.hora DESC"
-												'response.write sqlstmtL & "<br>"
-												set rsqueryL = conn.execute(sqlstmtL)
-												
 												while not rsqueryL.eof
 												%>
 													<tr>
@@ -364,6 +371,7 @@
 											</table>
 										</div>
 									</div>
+									<%end if%>
 								</div>
 							</form>
 						</div>
@@ -375,22 +383,26 @@
 								<input type="hidden" name="codigo" value="<%response.write codigo%>">
 								<div class="row">
 									<div class="col-md-6">
-										<label>CID</label>
-										<select name="cid" class="select2" style="width:100%;" required>
-											<option option value="0"></option>
-											<%
-											sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-											set rsqueryL = conn.execute(sqlstmtL)
-											
-											while not rsqueryL.eof
-											%>
-												<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-											<%
-											rsqueryL.movenext
-											wend
+										<select id="cid" name="cid" style="width:100%;" required>
+											<% 
+											' Se estiver em modo edição, traz o valor salvo:
+											If cid <> "" Then
+												sqlstmtCID = "SELECT codigo, CONCAT(cid,' - ',descricao) AS texto FROM cid WHERE codigo = " & cid
+												Set rsqueryCID = conn.Execute(sqlstmtCID)
+												If Not rsqueryCID.EOF Then
+													Response.Write "<option value='" & rsqueryCID("codigo") & "' selected>" & rsqueryCID("texto") & "</option>"
+												End If
+											End If
 											%>
 										</select>
 									</div>
+									<%if cid = 0 then%>
+										<div class="col-md-6">
+											<div class="alert alert-warning alert-dismissible">
+												<i class="icon fas fa-exclamation-triangle"></i>Informar o CID do paciente
+											</div>
+										</div>
+									<%end if%>
 								</div>
 								<div class="row">
 									<div class="col-md-6" align="center">
@@ -814,10 +826,44 @@
 </style>
 
 <script>
-    $(function () {
-      $('.select2').select2()
-    });
+$('#cid').select2({
+    placeholder: "Digite o CID...",
+    minimumInputLength: 2,
+    language: {
+        inputTooShort: function (args) {
+            return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
+        },
+        noResults: function () {
+            return "Nenhum resultado encontrado";
+        },
+        searching: function () {
+            return "Buscando...";
+        }
+    },
+    ajax: {
+        url: 'buscar-cid.asp',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+            return {
+                q: params.term // passa o que o usuário digitou
+            };
+        },
+        processResults: function (data) {
+            // o seu ASP já retorna [{id:"...",text:"..."}]
+            return {
+                results: data
+            };
+        }
+    }
+}).on('select2:open', function () {
+    // Assim que abrir, já foca no campo de digitação
+    document.querySelector('.select2-search__field').focus();
+});
+
+
 </script>
+
 <script>
   function formataDATA(campo) {
     // Remove todos os caracteres não numéricos   
