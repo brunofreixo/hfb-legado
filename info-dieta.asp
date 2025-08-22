@@ -1,4 +1,7 @@
 <div class="col-md-12 row">
+    <div align="center"  class="col-md-12">
+        <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir toda a Prescrição</a>
+    </div>
 	<div class="col-md-11"><h5><b>Dieta</b></h5></div>
 		<%if desbloqueio <> "" then %>
 			<div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>

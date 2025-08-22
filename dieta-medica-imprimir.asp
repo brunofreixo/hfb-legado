@@ -112,7 +112,7 @@ set rsquery = conn.execute(sqlstmt)
 		</div>
 		<hr>
 
-		<h4>Dietas solicitados</h4>
+		<h4>Dietas Solicitadas</h4>
 		<label>ESTA TELA NÃO DEVE SER IMPRESSA : SOMENTE PARA FINS DE VIZUALIZAÇÃO</label>
 		<div class="col-md-12">
 			<div class="row">

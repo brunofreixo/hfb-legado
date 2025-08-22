@@ -55,10 +55,7 @@
 abre_conexao()
 pega_data()
 
-codigo_medicamento = Request.form("med")
-codigo_medicamento = Replace(codigo_medicamento, " ", "")
-Arraycodmed = Split(codigo_medicamento, ",")
-
+codigo = request.form("codigo")
 
 sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
 sqlstmt = sqlstmt & " , P.nome as nomep, MV.boletim, P.cpf, P.prontuario, P.data_nasc "
@@ -68,11 +65,8 @@ sqlstmt = sqlstmt & " LEFT JOIN movimentacoes MV ON MP.cod_movimentacao = MV.cod
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MV.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " WHERE MP.codigo=" & Arraycodmed(x)
+sqlstmt = sqlstmt & " WHERE MP.cod_movimentacao=" & codigo
 
-For x = 1 To UBound(Arraycodmed)
-	sqlstmt = sqlstmt & " OR MP.codigo = " & Arraycodmed(x)
-next
 'response.write sqlstmt
 set rsquery = conn.execute(sqlstmt)
 

@@ -21,7 +21,10 @@
                                 
                                 while not rsqueryP.eof
                                 %>
-                                    <option value="<%=rsqueryP("codigo")%>"data-tipo="<%=Server.HTMLEncode(rsqueryP("tipo"))%>"><%=rsqueryP("medicamento")%></option>
+                                    <option value="<%=rsqueryP("codigo")%>" 
+                                            data-tipo="<%=Server.HTMLEncode(rsqueryP("tipo"))%>">
+                                        <%=rsqueryP("medicamento")%>
+                                    </option>
                                 <%
                                 rsqueryP.movenext
                                 wend

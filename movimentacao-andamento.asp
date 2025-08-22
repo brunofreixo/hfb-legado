@@ -30,29 +30,29 @@
 
   <script language="JavaScript">
 
-function adicionaPrescricao() {
-    if (medicamentosPrescritos.length === 0) {
-        alert("Adicione pelo menos um medicamento antes de finalizar.");
-        return;
-    }
+  	function adicionaPrescricao()
+	{
+		const form = document.forms['prescricao'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
 
-    showConfirmation({ 
-        confirmText: "OK", 
-        cancelText: "Cancelar", 
-        confirmColor: "#28a745",
-        title: "CONFIRMAÇÃO", 
-        width: '500',
-        html: "Confirma a inserção dessa Medicação? Essa operação é irreversível.", 
-        onConfirm: () => { 
-            preencherHiddenFields();
-            const form = document.forms['prescricao'];
-            form.action = "movimentacao-andamento-prescricao.asp"; 
-            form.submit(); 
-        },
-        onCancel: () => {} 
-    });
-}
-
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção dessa Medicação? Essa operação é irreversível.", 
+		onConfirm: () => { 
+							preencherHiddenFields();
+							form.action = "movimentacao-andamento-prescricao.asp"; 
+							form.submit(); 
+						},
+		onCancel: () => {} 
+	});
+	}
 	function adicionaDieta()
 	{
 		const form = document.forms['dieta'];
@@ -562,7 +562,7 @@ $('#cid').select2({
   <!-- Inicialização -->
   <script>
     $(document).ready(function () {
-      $('#procedimento_list , #cuidados_list').bootstrapDualListbox({
+      $('#procedimento_list, #cuidados_list').bootstrapDualListbox({
 		infoText:"Quantidade {0}",
 		infoTextEmpty:"Lista vazia",
 		filterPlaceHolder:"Filtro",
@@ -579,20 +579,6 @@ function validarCheckbox() {
 		autohide: true,
         delay: 8000,
         body: 'Por favor, selecione pelo menos um procedimento para imprimir.'
-      })
-        return false; // cancela o envio do formulário antes de ser enviado
-    }
-    return true; // permite o envio caso o medico tenha preenchido algum checkedbox
-}
-function validarCheckbox2() {
-    const checkboxes = document.querySelectorAll('input[name="med"]:checked');
-    if (checkboxes.length === 0) {
-        $(document).Toasts('create', {
-        class: 'bg-warning',
-        title: 'Procedimento',
-		autohide: true,
-        delay: 8000,
-        body: 'Por favor, selecione pelo menos um medicamento para imprimir.'
       })
         return false; // cancela o envio do formulário antes de ser enviado
     }

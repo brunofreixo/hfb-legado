@@ -27,7 +27,7 @@
 		descricao = tiraPlica(request.form("descricao"))
 
 		
-		sqlstmt = "INSERT INTO movimentacao_dieta (cod_usuario, codigo_movimentacao, cod_dieta, data_solicitacao, hora_solicitacao, descricao) values (" & session("codigo") & ", " & codigo & "," & cod_dieta & ",'" & data_solicitacao & "','" & hora_solicitacao & "','" & descricao & "')"
+		sqlstmt = "INSERT INTO movimentacao_dieta (cod_usuario, cod_movimentacao, cod_dieta, data_solicitacao, hora_solicitacao, descricao) values (" & session("codigo") & ", " & codigo & "," & cod_dieta & ",'" & data_solicitacao & "','" & hora_solicitacao & "','" & descricao & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
