@@ -1,4 +1,13 @@
-<form name="form" method="post" class="form-responsive" >
+<script>
+function desativarBotao(form) {
+    var btn = document.getElementById("btnIncluir");
+    btn.disabled = true; // desativa botão
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
+    return true; // continua o submit
+}
+</script>
+
+<form name="form" method="post" class="form-responsive" onsubmit="return desativarBotao(this)">
     <style>
         /* Estilos responsivos para o formulário */
         .form-responsive {
@@ -259,7 +268,7 @@
             </div>
         </div>
         <div class="col-12 col-md-6" id="pacienteIncluir" align="right">
-            <button type="button" onclick="PatientForm.lancarpaciente();" class="btn btn-info">Incluir</button>
+            <button type="button" id="btnIncluir" onclick="PatientForm.lancarpaciente();" class="btn btn-info"><i class="fa fa-plus"></i> Incluir</button>
         </div>
     </div>
 </form>
