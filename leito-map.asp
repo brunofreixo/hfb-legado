@@ -26,7 +26,12 @@
 				data_atual = wDataAtual & " " & wHoraAtual
 				if len(data_cadastro) > 10 then
 					dialeito = datediff("d",data_cadastro,data_atual)
-					response.write "<br>" & dialeito & " dias"
+					if dialeito > 1 then
+						ndia = "dias"
+					Else
+						ndia = "dia"
+					end if
+					response.write "<br>" & dialeito & " " & ndia
 				end if
 				%>
 			</p>
