@@ -1,0 +1,21 @@
+<div class="card-body">
+    <div class="card card-success callout callout-success modal-content p-3">
+        <div class="row align-items-center">
+            <div class="col-md-10">
+                <button onclick="location.href='#sinais-vitais'" class="btn btn-success">EVOLUÇÃO</button>
+                <button onclick="location.href='#evolucao'" class="btn btn-success">CID</button>
+                <button onclick="location.href='#cid'" class="btn btn-success">DESTINO</button>
+                <button onclick="location.href='#destino'" class="btn btn-success">PARECER</button>
+                <button onclick="location.href='#parecer'" class="btn btn-success">PROCEDIMENTO</button>
+                <button onclick="location.href='#procedimento'" class="btn btn-success">PRESCRIÇÃO</button>
+                <button onclick="location.href='#prescricao'" class="btn btn-success">CUIDADOS</button>
+                <button onclick="location.href='#cuidados'" class="btn btn-success">DIETA</button>
+            </div>
+            <div class="col-md-2 text-start">
+                <a href="movimentacao-andamento.asp?pid=<%response.write codigo%>">Andamento</a> 
+                <a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a>
+                <a href="movimentacao-ver.asp?pid=<%response.write codigo%>">Visualizar</a>
+            </div>
+        </div>
+    </div>
+</div>

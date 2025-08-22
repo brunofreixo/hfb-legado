@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -23,7 +25,7 @@
 		ArrayProced = split(procedimento,", ")
 		tipoexame = request.form("tipoexame")
 		data = request.form("data_procedimento")
-		indicacao = request.form("indicacao")
+		indicacao = tiraPlica(request.form("indicacao"))
 		hora = request.form("hora_procedimento")
 		
 		for x=0 to ubound(ArrayProced)
@@ -32,7 +34,7 @@
 			set rsquery = conn.execute(sqlstmt)
 		next
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#procedimento"
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#solicitacoes-gerais"
 
 	fecha_conexao()
 %>

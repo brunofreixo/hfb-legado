@@ -55,17 +55,17 @@
 abre_conexao()
 pega_data()
 
-boletim = request.form("boletim")
-
 codigo_medicamento = Request.form("med")
 codigo_medicamento = Replace(codigo_medicamento, " ", "")
 Arraycodmed = Split(codigo_medicamento, ",")
 
 
-sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
-sqlstmt = sqlstmt & " FROM medicamentos M "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacao_prescricao MP ON M.codigo = MP.cod_medicamento "
-sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MP.cod_paciente = P.codigo "
+sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
+sqlstmt = sqlstmt & " , P.nome as nomep, MV.boletim, P.cpf, P.prontuario, P.data_nasc "
+sqlstmt = sqlstmt & " FROM movimentacao_prescricao MP "
+sqlstmt = sqlstmt & " LEFT JOIN medicamentos M ON MP.cod_medicamento = M.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN movimentacoes MV ON MP.cod_movimentacao = MV.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MV.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 sqlstmt = sqlstmt & " WHERE MP.codigo=" & Arraycodmed(x)
@@ -73,7 +73,7 @@ sqlstmt = sqlstmt & " WHERE MP.codigo=" & Arraycodmed(x)
 For x = 1 To UBound(Arraycodmed)
 	sqlstmt = sqlstmt & " OR MP.codigo = " & Arraycodmed(x)
 next
-'response.write sqlstmtL
+'response.write sqlstmt
 set rsquery = conn.execute(sqlstmt)
 
 %>
@@ -93,24 +93,9 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 				<div class="col-md-3">
 					<label>Boletim:</label>
-					<%response.write boletim %>
+					<%response.write rsquery("boletim") %>
 				</div>
-				<div class="col-md-6">
-					<label>CPF:</label>
-					<%
-					cpf = rsquery("cpf")
-					if cdbl(cpf) <> 0 then
-						if len(cpf) = 10 then
-							cpf = "0" & cpf
-						else
-							if len(cpf) = 9 then
-								cpf = "00" & cpf
-							end if
-						end if
-						response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-					end if
-					%>
-				</div>
+
 				<div class="col-md-3">
 					<label>Data de Nascimento:</label>
 					<%response.write rsquery("data_nasc")%>
@@ -120,49 +105,60 @@ set rsquery = conn.execute(sqlstmt)
 		
 		<hr>
 
-    	<h4>Medicamentos solicitados</h4>
-				<div class="col-md-12">
-					<div class="row">
-						<div class="col-md-12"> 
-								<table class="table table-sm">
-									<thead>
-										<tr>
-											<th>Usuario Solicitante</th>
-											<th>MEDICAMENTO</th>
-											<th>DOSE</th>
-											<th>TIPO</th>
-											<th>VIA DE ADMINISTRAÇÃO</th>
-											<th>INTERVALO</th>
-											<th>OBS</th>
-										</tr>
-									</thead>
-									<tbody>
-										<%while not rsquery.eof%>
-                                            <tr>
-												<td><%response.write rsquery("usuario") & " " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
-                                                <td><%response.write rsquery("mediNome")%></td>
-												<td><%response.write rsquery("dose")%></td>
-												<td><%response.write rsquery("apresentacao")%></td>
-												<td><%response.write rsquery("via_adm")%></td>
-                                                <td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
-												<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
-
-                                            </tr>
-										<%
-										rsquery.movenext
-										wend
-										%>
-									</tbody>
-								</table>
-						</div>
-					</div>
-				</div>
-	        </div>
+		<h4>Usuario Solicitante</h4>
+		<div class="col-md-6">
+			<label><strong>Nome</strong></label> <%response.write rsquery("usuario") & " " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
 		</div>
+
+		<hr>
+
+    	<h4>Medicamentos solicitados</h4>
+		<div class="col-md-12">
+			<div class="row">
+				<div class="col-md-12"> 
+					<table class="table table-sm">
+						<thead>
+							<tr>
+								<th>MEDICAMENTO</th>
+								<th>DOSE</th>
+								<th>TIPO</th>
+								<th>VIA DE ADMINISTRAÇÃO</th>
+								<th>INTERVALO</th>
+								<th>OBS</th>
+								<th>APRAZAMENTO</th>
+							</tr>
+						</thead>
+						<tbody>
+							<%while not rsquery.eof%>
+								<tr>
+									<td><%response.write rsquery("mediNome")%></td>
+									<td><%response.write rsquery("dose")%></td>
+									<td><%response.write rsquery("apresentacao")%></td>
+									<td><%response.write rsquery("via_adm")%></td>
+									<td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
+									<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
+								</tr>
+							<%
+							rsquery.movenext
+							wend
+							%>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
 </div>
 
+<div class="col-md-12">
+	<br><br><br><br><br>
+	<div class="row" >
+		<div class="col-md-12" align="center">
+			<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
+			<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO</label>
+		</div>
+	</div>
 </div>
-
 	<style>
 		.formulario-impressao {
 			font-family: Arial, sans-serif;

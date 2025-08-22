@@ -56,15 +56,14 @@ abre_conexao()
 pega_data()
 
 codigo = request.form("codigo")
-boletim = request.form("boletim")
 
-
-sqlstmtL = "select MC.codigo as codmc, MC.cod_usuario, MC.descricao, MC.cod_movimentacao, MC.cod_cuidado, MC.data_solicitacao, MC.hora_solicitacao, MC.descricao, C.cuidados, U.nome as usuario, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho"
+sqlstmtL = "select MC.codigo as codmc, M.boletim, MC.cod_usuario, MC.descricao, MC.cod_movimentacao, MC.cod_cuidado, MC.data_solicitacao, MC.hora_solicitacao, MC.descricao, C.cuidado, U.nome as usuario, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho"
 sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
+sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M on MC.cod_movimentacao = M.codigo "
 sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on MC.cod_cuidado = C.codigo "
 sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo "
 sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmtL = sqlstmtL & " LEFT JOIN pacientes P on MC.cod_paciente = P.codigo "
+sqlstmtL = sqlstmtL & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmtL = sqlstmtL & " where MC.cod_movimentacao= " & codigo
 'response.write sqlstmt
 set rsquery = conn.execute(sqlstmtL)
@@ -86,7 +85,7 @@ set rsquery = conn.execute(sqlstmtL)
 				</div>
 				<div class="col-md-3">
 					<label>Boletim:</label>
-					<%response.write boletim %>
+					<%response.write rsquery("boletim") %>
 				</div>
 				<div class="col-md-6">
 					<label>CPF:</label>
@@ -110,42 +109,39 @@ set rsquery = conn.execute(sqlstmtL)
 				</div>
 			</div>
 		</div>
+
 		
 	<hr>
 
 	<h4>Cuidados solicitados</h4>
 	<label>ESTA TELA NÃO DEVE SER IMPRESSA : SOMENTE PARA FINS DE VIZUALIZAÇÃO</label>
-			<div class="col-md-12">
-				<div class="row">
-					<div class="col-md-12"> 
-							<table class="table table-sm">
-								<thead>
-									<tr>
-										<th>Usuario Solicitante</th>
-										<th>Cuidado</th>
-										<th>Data</th>
-									</tr>
-								</thead>
-								<tbody>
-									<%while not rsquery.eof%>
-										<tr>
-											<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
-											<td><%response.write rsquery("cuidados")%></td>
-											<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
-										</tr>
-									<%
-									rsquery.movenext
-									wend
-									%>
-								</tbody>
-							</table>
-					</div>
-				</div>
+	<div class="col-md-12">
+		<div class="row">
+			<div class="col-md-12"> 
+				<table class="table table-sm">
+					<thead>
+						<tr>
+							<th>Usuario Solicitante</th>
+							<th>Cuidado</th>
+							<th>Data</th>
+						</tr>
+					</thead>
+					<tbody>
+						<%while not rsquery.eof%>
+							<tr>
+								<td><%response.write rsquery("usuario") & " <br> " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
+								<td><%response.write rsquery("cuidado")%></td>
+								<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
+							</tr>
+						<%
+						rsquery.movenext
+						wend
+						%>
+					</tbody>
+				</table>
 			</div>
 		</div>
 	</div>
-</div>
-
 </div>
 
 	<style>

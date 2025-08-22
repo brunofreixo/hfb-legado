@@ -143,3 +143,9 @@ textarea {
 .btn-outline-success.disabled:hover {
   box-shadow: none !important;
 }
+html {
+  scroll-behavior: smooth;
+}
+.card a:hover {
+  text-decoration: underline;
+}

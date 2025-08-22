@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -19,24 +21,23 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		codpaciente = request.form("codpaciente")
-		boletim = request.form("boletim")
 		medicamento = request.form("medi_camento")
 		dose = request.form("dose")
 		tipo_med_solict = request.form("tipo_med_solict")
 		via = request.form("via")
+		tipo_prescricao = request.form("tipo_prescricao")
 		intervalo = request.form("intervalo")
 		tempo = request.form("tempo")
 		medida = request.form("medida")
-		descricao = request.form("descricao")
+		descricao = tiraPlica(request.form("descricao"))
 		ini_imedi = request.form("ini_imedi")
 
 		
-		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_paciente, boletim, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & descricao & "','" & wDataAtual & "', '" & wHoraAtual & "')"
-		response.write sqlstmt & "<br>"
+		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao, tipo_prescricao) values (" & session("codigo") & ",'" & codigo & "','" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & descricao & "','" & wDataAtual & "', '" & wHoraAtual & "', '" & tipo_exame & "')"
+		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#unidade" 
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
 
 	fecha_conexao()
 %>

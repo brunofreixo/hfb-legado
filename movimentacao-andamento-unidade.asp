@@ -48,7 +48,7 @@
 		end if
 	end if
 	' If requestFromAtendimento = False then
-	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#sn"
+	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#movimentacao-geral"
 	' Else
 	' 	response.redirect "atendimento.asp"
 	' End If

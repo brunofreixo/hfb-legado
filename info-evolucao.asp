@@ -1,0 +1,55 @@
+<div class="col-md-12 row">
+	<div class="col-md-11"><h5><b>Evolução</b></h5></div>
+		<%if desbloqueio <> "" then %>
+			<div class="col-md-1"data-toggle="modal" data-target="#evolucao-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
+		<% end if%>
+</div>
+<div class="callout callout-success" id="evolucao">
+	<div class="row">
+		<div class="col-md-12">
+			<div style="max-height: 270px; overflow-y: auto;">
+				<table class="table table-sm">
+					<thead>
+						<tr>
+							<th>Tipo</th>
+							<th>Evolução</th>
+							<th>Data</th>
+							<th>Usuário</th>
+						</tr>
+					</thead>
+					<tbody>
+						<%
+						sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, EP.sigla, E.tipo, M.codigo, U.registro_conselho " 
+						sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
+						sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
+						sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+						sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+						sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo & " ORDER BY M.data DESC"
+						'response.write sqlstmtL & "<br>"
+						set rsqueryL = conn.execute(sqlstmtL)
+						
+						while not rsqueryL.eof
+						%>
+							<tr>
+								<td><%response.write rsqueryL("tipo")%></td>  
+								<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
+								<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
+								<td>
+									<% 
+										response.write rsqueryL("nome") & "<br>"
+										response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+									%>
+								</td>
+
+								<!--#INCLUDE file="justificativa-evolucao.asp" -->
+							</tr>
+						<%
+						rsqueryL.movenext
+						wend
+						%>
+						</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

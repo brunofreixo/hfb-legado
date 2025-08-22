@@ -234,7 +234,8 @@ classificacao = request.form("classificacao")
 											</div>
 											<div class="row">
 												<div class="col-md-12">
-												 	<a><i class="fas fa-notes-medical"></i>Possui evolução</a><br>
+												 	<a><i class="fas fa-notes-medical"></i>Evolução Médica</a><br>
+													<a><i class="fas fa-user-nurse"></i>Evolução Enfermagem</a><br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
@@ -273,7 +274,8 @@ classificacao = request.form("classificacao")
 							  <%
 							  sqlstmt = "SELECT M.codigo, MU.codigo as cod_unidade, L.leito, U.unidade, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida, " 
-							  sqlstmt = sqlstmt & " CASE WHEN EXISTS (SELECT 1 FROM movimentacao_evolucao ME  WHERE ME.cod_movimentacao = M.codigo) THEN 'COM EVOLUÇÃO' ELSE 'SEM EVOLUÇÃO' END AS situacao_paciente " 
+							  sqlstmt = sqlstmt & " CASE WHEN EXISTS (SELECT 1 FROM movimentacao_evolucao ME LEFT JOIN usuarios U on ME.cod_usuario = U.codigo WHERE ME.cod_movimentacao = M.codigo AND U.codigo_especializacao = '2') THEN 'evolucao medica' ELSE ' sem evolucao medica' END AS evolucao_medica, " 
+							  sqlstmt = sqlstmt & " CASE WHEN EXISTS (SELECT 1 FROM movimentacao_evolucao ME LEFT JOIN usuarios U on ME.cod_usuario = U.codigo WHERE ME.cod_movimentacao = M.codigo AND U.codigo_especializacao = '1') THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem " 
 							  sqlstmt = sqlstmt & " FROM movimentacoes M"
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao AND MU.codigo =(SELECT MAX(MU2.codigo) FROM movimentacao_unidades MU2 WHERE MU2.cod_movimentacao = M.codigo)"
@@ -405,8 +407,11 @@ classificacao = request.form("classificacao")
 												<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
-											<%if rsquery("situacao_paciente") = "COM EVOLUÇÃO" then%>
+											<%if rsquery("evolucao_medica") = "evolucao medica" then%>
 												<a><i class="fas fa-notes-medical"></i></a>
+											<%end if%>
+											<%if rsquery("evolucao_enfermagem") = "evolucao enfermagem" then%>
+												<a><i class="fas fa-user-nurse"></i></a>
 											<%end if%>
 										</div>
 									  </td>
