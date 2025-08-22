@@ -265,6 +265,7 @@ function apagarDesfecho() {
 										<th>Boletim</th>
 										<th>Tipo</th>
 										<th>Usuário</th>
+										<th>Observação</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -280,6 +281,7 @@ function apagarDesfecho() {
 										<td><%response.write rsquery("boletim")%></td>
 										<td><%response.write rsquery("tipo")%></td>
 										<td><%response.write rsquery("nome")%></td>
+										<td><%response.write rsquery("observacao")%></td>
 									</tr>
 								<%
 								rsquery.movenext
