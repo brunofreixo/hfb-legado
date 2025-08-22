@@ -156,14 +156,15 @@ function checkSaida() {
 }
 
 function checkFim() {
-    let f = document.forms["formFim"];
+    let f = document.forms["movimentacao"];
     let dtSaida = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
     let dtFim   = parseDateTime(f["data_fim"].value, f["hora_fim"].value);
 
     if (dtSaida && dtFim && dtFim <= dtSaida) {
-        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value);
-        f["dataFim"].value = agora.data;
-        f["horaFim"].value = agora.hora;
+        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!\n\nSaída: "+f["data_saida"].value+" "+f["hora_saida"].value);
+		let agora = getAgora();
+        f["data_fim"].value = agora.data;
+        f["hora_fim"].value = agora.hora;
     }
 }
 </script>
@@ -541,13 +542,15 @@ function checkFim() {
 										<div class="col-md-2">
 											<label>Data</label>
 											<%
-											response.write rsquery("data_saida")
+											data_saida = rsquery("data_saida")
+											response.write data_saida
 											%>
 										</div>
 										<div class="col-md-2">
 											<label>Hora</label>
 											<%
-											response.write rsquery("hora_saida")
+											hora_saida = rsquery("hora_saida")
+											response.write hora_saida
 											%>
 										</div>
 										<div class="col-md-6">
@@ -609,8 +612,8 @@ function checkFim() {
 									<form name="movimentacao" method="post">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
 										<input type="hidden" name="flag" value="sim">
-										<input type="hidden" name="data_entrada" value="<%response.write data_entrada%>">
-										<input type="hidden" name="hora_entrada" value="<%response.write hora_entrada%>">
+										<input type="hidden" name="data_saida" value="<%response.write data_saida%>">
+										<input type="hidden" name="hora_saida" value="<%response.write hora_saida%>">
 										
 										<div class="col-md-12">
 											<div class="row">
@@ -620,7 +623,7 @@ function checkFim() {
 														<div class="input-group-prepend">
 															<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 														</div>
-														<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" onchange="checkFim()" onblur="checkFim()" required/>
+														<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" onchange="checkFim()" onblur="checkFim()" required />
 													</div>
 												</div>
 												<div class="col-md-2">
@@ -629,7 +632,7 @@ function checkFim() {
 														<div class="input-group-prepend">
 															<span class="input-group-text"><i class="far fa-clock"></i></span>
 														</div>
-															<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>" onblur="checkFim()" required/>
+															<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>" onblur="checkFim()" required />
 													</div>		
 												</div>
 												<div class="col-md-3">
