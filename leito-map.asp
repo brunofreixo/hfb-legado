@@ -19,7 +19,17 @@
         <div class="inform">
             <p><strong><%=rsgenerico("unidade")%></strong></p>
             <p><strong><%=nome%></strong></p>
-            <p><strong>LEITO: <%=rsgenerico("leito")%></strong></p>
+            <p>
+				<strong>LEITO: <%=rsgenerico("leito")%></strong>
+				<%
+				data_cadastro = rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")
+				data_atual = wDataAtual & " " & wHoraAtual
+				if len(data_cadastro) > 10 then
+					dialeito = datediff("d",data_cadastro,data_atual)
+					response.write "<br>" & dialeito & " dias"
+				end if
+				%>
+			</p>
         </div>
     </div>
 	
