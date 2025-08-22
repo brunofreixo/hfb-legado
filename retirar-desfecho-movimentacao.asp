@@ -187,8 +187,11 @@ function apagarDesfecho() {
 								  <label for="customRadio2" class="custom-control-label">Saída (movimentação)</label>
 								</div>
 							</div>
-							<div class="col-md-3">
+							<div class="col-md-3" align="right">
 								<button type="button" onclick="apagarDesfecho();" class="btn btn-info">Apagar</button>
+							</div>
+							<div class="col-md-12">
+								<textarea name="observacao" class="rcbfocus form-control" placeholder="Informe a observação para reabertura do boletim" required></textarea>
 							</div>
 						</div>
 					</form>
@@ -249,7 +252,7 @@ function apagarDesfecho() {
 			</div>
 			<div class="card card-success">
 				<div class="card-header">
-					<h3 class="card-title">Apagar informações</h3>
+					<h3 class="card-title">Histórico</h3>
 				</div>
 				<div class="card-body">
 					<div class="row">
@@ -261,11 +264,12 @@ function apagarDesfecho() {
 										<th>Hora</th>
 										<th>Boletim</th>
 										<th>Tipo</th>
+										<th>Usuário</th>
 									</tr>
 								</thead>
 								<tbody>
 								<%
-								sqlstmt = "select * from zera_desfecho"
+								sqlstmt = "select ZD.*, U.nome from zera_desfecho ZD LEFT JOIN usuarios U ON ZD.cod_usuario=U.codigo"
 								set rsquery = conn.execute(sqlstmt)
 								
 								while not rsquery.eof
@@ -275,6 +279,7 @@ function apagarDesfecho() {
 										<td><%response.write rsquery("hora")%></td>
 										<td><%response.write rsquery("boletim")%></td>
 										<td><%response.write rsquery("tipo")%></td>
+										<td><%response.write rsquery("nome")%></td>
 									</tr>
 								<%
 								rsquery.movenext
