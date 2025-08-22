@@ -343,27 +343,31 @@ function adicionaPrescricao() {
 						<!--#INCLUDE file="inclusao-evolucao.asp" -->
 
 					<div><h5><b>CID</b></h5></div>
-					<div class="callout callout-success" id="cid">
+					<div class="callout callout-success">
 						<form name="cid" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="row">
 								<div class="col-md-6">
-									<label>CID</label>
-									<select name="cid" class="select2" style="width:100%;" required>
-										<option option value="0"></option>
-										<%
-										sqlstmtL = "select codigo, cid, descricao from cid order by cid"
-										set rsqueryL = conn.execute(sqlstmtL)
-										
-										while not rsqueryL.eof
-										%>
-											<option value="<%response.write rsqueryL("codigo")%>" <%if cint(cid) = cint(rsqueryL("codigo")) then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
-										<%
-										rsqueryL.movenext
-										wend
+									<select id="cid" name="cid" style="width:100%;" required>
+										<% 
+										' Se estiver em modo edição, traz o valor salvo:
+										If cid <> "" Then
+											sqlstmtCID = "SELECT codigo, CONCAT(cid,' - ',descricao) AS texto FROM cid WHERE codigo = " & cid
+											Set rsqueryCID = conn.Execute(sqlstmtCID)
+											If Not rsqueryCID.EOF Then
+												Response.Write "<option value='" & rsqueryCID("codigo") & "' selected>" & rsqueryCID("texto") & "</option>"
+											End If
+										End If
 										%>
 									</select>
 								</div>
+								<%if cid = 0 then%>
+									<div class="col-md-6">
+										<div class="alert alert-warning alert-dismissible">
+											<i class="icon fas fa-exclamation-triangle"></i>Informar o CID do paciente
+										</div>
+									</div>
+								<%end if%>
 							</div>
 							<div class="row">
 								<div class="col-md-6" align="center">
@@ -486,9 +490,41 @@ function adicionaPrescricao() {
 
 <script>
 
-    $(function () {
-      $('.select2').select2()
-    });
+$('#cid').select2({
+    placeholder: "Digite o CID...",
+    minimumInputLength: 2,
+    language: {
+        inputTooShort: function (args) {
+            return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
+        },
+        noResults: function () {
+            return "Nenhum resultado encontrado";
+        },
+        searching: function () {
+            return "Buscando...";
+        }
+    },
+    ajax: {
+        url: 'buscar-cid.asp',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+            return {
+                q: params.term // passa o que o usuário digitou
+            };
+        },
+        processResults: function (data) {
+            // o seu ASP já retorna [{id:"...",text:"..."}]
+            return {
+                results: data
+            };
+        }
+    }
+}).on('select2:open', function () {
+    // Assim que abrir, já foca no campo de digitação
+    document.querySelector('.select2-search__field').focus();
+});
+
 
 
   function formataDATA(campo) {
@@ -584,8 +620,6 @@ function toggleLinhaSelecionada(checkbox) {
 
 
 	    $(document).ready(function () {
-        $('.select2').select2();
-
         // Quando o valor do select mudar
         $('#medi_camento').on('change', function () {
             var tipo = $('#medi_camento option:selected').data('tipo');

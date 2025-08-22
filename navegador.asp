@@ -1,7 +1,7 @@
 <div class="card-body">
     <div class="card card-success callout callout-success modal-content p-3">
         <div class="row align-items-center">
-            <div class="col-md-10">
+            <div class="col-md-9">
                 <button onclick="location.href='#sinais-vitais'" class="btn btn-success">EVOLUÇÃO</button>
                 <button onclick="location.href='#evolucao'" class="btn btn-success">CID</button>
                 <button onclick="location.href='#cid'" class="btn btn-success">DESTINO</button>
@@ -11,10 +11,10 @@
                 <button onclick="location.href='#prescricao'" class="btn btn-success">CUIDADOS</button>
                 <button onclick="location.href='#cuidados'" class="btn btn-success">DIETA</button>
             </div>
-            <div class="col-md-2 text-start">
-                <a href="movimentacao-andamento.asp?pid=<%response.write codigo%>">Andamento</a> 
-                <a href="movimentacao-desfecho.asp?pid=<%response.write codigo%>">Desfecho</a>
-                <a href="movimentacao-ver.asp?pid=<%response.write codigo%>">Visualizar</a>
+            <div class="col-md-3">
+            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
+            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
+            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
             </div>
         </div>
     </div>
