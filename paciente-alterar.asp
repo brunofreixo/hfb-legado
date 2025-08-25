@@ -111,27 +111,28 @@ function lancarBoletim()
     <!-- Main content -->
     <section class="content">
 		<div class="container-fluid">
-			<div class="card card-success">
-				<div class="card-header">
-					<h3 class="card-title">Cadastro de boletim</h3>
-				</div>
-				<div class="card-body">
+			<%If Exibe_recurso(recursos, "incluir-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
+				<div class="card card-success">
+					<div class="card-header">
+						<h3 class="card-title">Cadastro de boletim</h3>
+					</div>
+					<div class="card-body">
+						<form name="boletim" method="post">
+							<input type="hidden" name="novoboletim" value="sim">
+							<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
 
-					<form name="boletim" method="post">
-						<input type="hidden" name="novoboletim" value="sim">
-						<input type="hidden" name="codigo" value="<%response.write request("pid")%>">
-
-						<div class="row">
-							<div class="col-md-3">
-      					      <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()" oninput="PatientForm.limite(this)">
+							<div class="row">
+								<div class="col-md-3">
+								  <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()" oninput="PatientForm.limite(this)">
+								</div>
+								<div class="col-md-6">
+									<button type="button" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
+								</div>
 							</div>
-							<div class="col-md-6">
-								<button type="button" onclick="lancarBoletim();" class="btn btn-info">Inserir novo boletim</button>
-							</div>
-						</div>
-					</form>
+						</form>
+					</div>
 				</div>
-			</div>
+			<%end if%>
 			<div class="card card-success">
 				<div class="card-header">
 					<h3 class="card-title">Dados do paciente</h3>
@@ -339,13 +340,15 @@ function lancarBoletim()
 								end if
 								%>
 							</div>
-							<div class="row">
-								<div class="col-md-12" style="margin-top:35px;">
-									<div class="modal-footer">
-										<button type="button" onclick="alteraPaciente();" class="btn btn-info">Alterar</button>
+							<%If Exibe_recurso(recursos, "alterar-paciente") Then 'VERIFICAR RECURSO HABILITADO%>
+								<div class="row">
+									<div class="col-md-12" style="margin-top:35px;">
+										<div class="modal-footer">
+											<button type="button" onclick="alteraPaciente();" class="btn btn-info">Alterar</button>
+										</div>
 									</div>
 								</div>
-							</div>
+							<%end if%>
 						</div>
 					</form>
 				</div>
@@ -387,7 +390,7 @@ function lancarBoletim()
 						  %>
 						  <tr>
 							<%if isnull(rsquery("ativo")) then%>
-								<%if not isnull(rsquery("cod_movimentacao")) then%>
+								<%if Exibe_recurso(recursos, "ver-movimentacao") and not isnull(rsquery("cod_movimentacao")) then%>
 									<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("cod_movimentacao")%>"><%response.write rsquery("boletim")%></a></td>
 								<%else%>
 									<td><b><%response.write rsquery("boletim")%></a></b></td>
