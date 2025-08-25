@@ -22,7 +22,7 @@
       <!-- Right navbar links -->
     </ul>
     <ul class="navbar-nav ml-auto">
-		<%If session("usuario") = "bruno.barreto" or session("usuario") = "ramon.xavier" or session("usuario") = "andre.santos" or session("usuario") = "pericles.pilger" Then 'VERIFICAR RECURSO HABILITADO%>
+		<%If session("usuario") = "bruno.barreto" or session("usuario") = "ramon.xavier" or session("usuario") = "andre.santos" or session("usuario") = "pericles.pilger" or session("usuario") = "andre.barros" or session("usuario") = "veronica.costa" Then 'VERIFICAR RECURSO HABILITADO%>
 			<li class="nav-item">
 				<%
 				if request.form("perfil") <> "" then
