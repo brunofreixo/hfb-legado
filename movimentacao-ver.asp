@@ -119,12 +119,13 @@ end if
 											</thead>
 											<tbody>
 												<%
-												sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, EP.sigla, E.tipo, M.codigo, U.registro_conselho " 
-												sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
-												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
-												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
+												sqlstmtL = "SELECT ME.evolucao, ME.data, ME.hora, U.nome, EP.sigla, E.tipo, ME.codigo, U.registro_conselho " 
+												sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao ME "
+												sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on ME.cod_evolucao=E.codigo "
+												sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON ME.cod_usuario = U.codigo "
 												sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-												sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo
+												sqlstmtL = sqlstmtL & " WHERE ME.cod_movimentacao= " & codigo
+												sqlstmtL = sqlstmtL & " ORDER BY ME.codigo desc "
 												'response.write sqlstmtL & "<br>"
 												set rsqueryL = conn.execute(sqlstmtL)
 												
@@ -194,6 +195,7 @@ end if
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 													sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
 													sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+													sqlstmtL = sqlstmtL & " ORDER BY MP.codigo desc "
 													set rsqueryL = conn.execute(sqlstmtL)
 													
 													while not rsqueryL.eof
@@ -240,11 +242,12 @@ end if
 													<tbody>
 													<%
 														sqlstmtL = "SELECT P.tipo, P.nome, P.prazo, MP.data_resultado, MP.hora_resultado, MP.data_solicitacao, MP.hora_solicitacao, R.nome as usuarioresult, U.nome as usuario "
-														sqlstmtL = sqlstmtL & " FROM procedimentos P "
-														sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
+														sqlstmtL = sqlstmtL & " FROM movimentacao_procedimentos MP "
+														sqlstmtL = sqlstmtL & " LEFT JOIN procedimentos P ON P.codigo = MP.cod_procedimento "
 														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
 														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios R ON MP.cod_usuario_resultado = R.codigo "
 														sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo
+														sqlstmtL = sqlstmtL & " ORDER BY MP.codigo desc"
 														set rsqueryL = conn.execute(sqlstmtL)
 															
 													while not rsqueryL.eof
@@ -297,6 +300,7 @@ end if
 														sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
 														sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
 														sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo
+														sqlstmtL = sqlstmtL & " ORDER BY MU.codigo desc"
 														set rsqueryL = conn.execute(sqlstmtL)
 															
 													while not rsqueryL.eof

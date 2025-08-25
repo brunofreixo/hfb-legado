@@ -23,8 +23,8 @@
 		codigo = request.form("codigo")
 		especialidade = request.form("especialidade")
 		justificativa = tiraPlica(request.form("justificativa"))
-		data = request.form("data_parecer")
-		hora = request.form("hora_parecer")
+		data = wDataAtual
+		hora = wHoraAtual
 		prioridade = request.form("prioridade")
 
 		Select Case prioridade

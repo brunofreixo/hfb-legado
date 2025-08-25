@@ -22,8 +22,8 @@
 
 		codigo = request.form("codigo")
 		evolucao = tiraPlica(request.form("evolucao"))
-		data = request.form("data_evolucao")
-		hora = request.form("hora_evolucao")
+		data = wDataAtual
+		hora = wHoraAtual
 		tipo = request.form("tipo")
 
 		
