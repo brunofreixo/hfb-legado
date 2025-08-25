@@ -105,7 +105,7 @@ function apagarDesfecho() {
 				
 				if not rsquery.eof then
 				
-					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'DESFECHO')"
+					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo, observacao) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'DESFECHO', '" & request.form("observacao") & "')"
 					set rsquery = conn.execute(sqlstmt)
 				
 				else
@@ -128,7 +128,7 @@ function apagarDesfecho() {
 				
 				if not rsquery.eof then
 				
-					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'SAÍDA')"
+					sqlstmt = "INSERT INTO zera_desfecho (boletim, data, hora, cod_usuario, tipo, observacao) VALUES ('" & request.form("boletim") & "', '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", 'SAÍDA', '" & request.form("observacao") & "')"
 					set rsquery = conn.execute(sqlstmt)
 					
 				else
