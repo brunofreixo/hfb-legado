@@ -155,8 +155,12 @@ end if
 						</ol>
 					</div>
 					<div class="col-sm-12" align="right">
-						<button type="button" class="btn btn-info" onclick="acao2();">Check E-SUS</button>
-						<button type="button" class="btn btn-info" onclick="acao1();">Incluir</button>
+						<%If Exibe_recurso(recursos, "exibir-check-esus") Then 'VERIFICAR RECURSO HABILITADO%>
+							<button type="button" class="btn btn-info" onclick="acao2();">Check E-SUS</button>
+						<%end if%>
+						<%If Exibe_recurso(recursos, "incluir-paciente") Then 'VERIFICAR RECURSO HABILITADO%>
+							<button type="button" class="btn btn-info" onclick="acao1();">Incluir</button>
+						<%end if%>
 					</div>
 				</div>
 			</div>
