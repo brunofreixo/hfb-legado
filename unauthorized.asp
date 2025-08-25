@@ -1,4 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!--#INCLUDE file="db.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
