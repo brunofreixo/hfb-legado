@@ -20,6 +20,10 @@
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
 
+<style>
+.text-medico { color: #2E86C1; } /* Azul forte */
+.text-enfermeiro { color: #2ECC71; } /* Verde menta */
+</style>
 
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
@@ -234,8 +238,8 @@ classificacao = request.form("classificacao")
 											</div>
 											<div class="row">
 												<div class="col-md-12">
-												 	<a><i class="fas fa-notes-medical text-primary"></i>Evolução Médica</a><br>
-													<a><i class="fas fa-notes-medical text-success"></i>Evolução Enfermagem</a><br>
+												 	<a><i class="fas fa-notes-medical text-medico"></i>Evolução Médica</a><br>
+													<a><i class="fas fa-notes-medical text-enfermeiro"></i>Evolução Enfermagem</a><br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
@@ -408,10 +412,10 @@ classificacao = request.form("classificacao")
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
 											<%if rsquery("evolucao_medica") = "evolucao medica" then%>
-												<a><i class="fas fa-notes-medical text-primary"></i></a>
+												<a><i class="fas fa-notes-medical text-medico"></i></a>
 											<%end if%>
 											<%if rsquery("evolucao_enfermagem") = "evolucao enfermagem" then%>
-												<a><i class="fas fa-notes-medical text-success"></i></a>
+												<a><i class="fas fa-notes-medical text-enfermeiro"></i></a>
 											<%end if%>
 										</div>
 									  </td>
