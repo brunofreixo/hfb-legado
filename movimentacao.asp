@@ -278,15 +278,17 @@ classificacao = request.form("classificacao")
 							  <%
 							  sqlstmt = "SELECT M.codigo, MU.codigo as cod_unidade, L.leito, U.unidade, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida, " 
-							  sqlstmt = sqlstmt & " CASE WHEN EXISTS (SELECT 1 FROM movimentacao_evolucao ME LEFT JOIN usuarios U on ME.cod_usuario = U.codigo WHERE ME.cod_movimentacao = M.codigo AND U.codigo_especializacao = '2') THEN 'evolucao medica' ELSE ' sem evolucao medica' END AS evolucao_medica, " 
-							  sqlstmt = sqlstmt & " CASE WHEN EXISTS (SELECT 1 FROM movimentacao_evolucao ME LEFT JOIN usuarios U on ME.cod_usuario = U.codigo WHERE ME.cod_movimentacao = M.codigo AND U.codigo_especializacao = '1') THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem " 
+							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_medica = 1 THEN 'evolucao medica' ELSE 'sem evolucao medica' END AS evolucao_medica, " 
+							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem " 
 							  sqlstmt = sqlstmt & " FROM movimentacoes M"
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao AND MU.codigo =(SELECT MAX(MU2.codigo) FROM movimentacao_unidades MU2 WHERE MU2.cod_movimentacao = M.codigo)"
+							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_cod FROM movimentacao_unidades GROUP BY cod_movimentacao) MU2 ON M.codigo = MU2.cod_movimentacao"
+							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU ON MU.codigo = MU2.max_cod "
 							  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
+							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT ME.cod_movimentacao, MAX(CASE WHEN U.codigo_especializacao = '2' THEN 1 END) AS tem_medica, MAX(CASE WHEN U.codigo_especializacao = '1' THEN 1 END) AS tem_enfermagem FROM movimentacao_evolucao ME LEFT JOIN usuarios U ON ME.cod_usuario = U.codigo GROUP BY ME.cod_movimentacao) EVO ON EVO.cod_movimentacao = M.codigo "
 							
 							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade end if
@@ -305,23 +307,23 @@ classificacao = request.form("classificacao")
 							  if desfecho = "s, n" or desfecho = "" then
 							  else
 								  if instr(desfecho,"s") > 0 then 
-									sqlstmt = sqlstmt & " and (M.data_fim <> '' or not isnull(M.data_fim)) "
+									sqlstmt = sqlstmt & " and (M.data_fim <> '' AND M.data_fim IS NOT NULL) "
 								  end if
 								  if instr(desfecho,"n") > 0  then
-									sqlstmt = sqlstmt & " and (M.data_fim = '' or isnull(M.data_fim)) "
+									sqlstmt = sqlstmt & " and (M.data_fim = '' or M.data_fim is null) "
 								  end if
 							  end if
 							  
 							  if dataini <> "" then 
-								sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) >= " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
+								sqlstmt = sqlstmt & " and STR_TO_DATE(M.data_entrada, '%d/%m/%Y') >= '" & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2) & "' "
 							  end if
 							  if datafim <> "" then 
-								sqlstmt = sqlstmt & " and concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) <= " & mid(datafim,7,4)&mid(datafim,4,2)&mid(datafim,1,2)
+								sqlstmt = sqlstmt & " and STR_TO_DATE(M.data_entrada, '%d/%m/%Y') <= '" & mid(datafim,7,4)&mid(datafim,4,2)&mid(datafim,1,2) & "' "
 							  end if
 							  
-							  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_entrada,7,4),mid(M.data_entrada,4,2),mid(M.data_entrada,1,2)) desc"
+							  sqlstmt = sqlstmt & " ORDER BY STR_TO_DATE(M.data_entrada, '%d/%m/%Y') DESC"
 							  
-							  'response.write sqlstmt & "<br>"
+							  response.write sqlstmt & "<br>"
 							  set rsquery = conn.execute(sqlstmt)
 							  
 							  while not rsquery.eof
