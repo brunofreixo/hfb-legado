@@ -323,7 +323,7 @@ classificacao = request.form("classificacao")
 							  
 							  sqlstmt = sqlstmt & " ORDER BY STR_TO_DATE(M.data_entrada, '%d/%m/%Y') DESC"
 							  
-							  response.write sqlstmt & "<br>"
+							  'response.write sqlstmt & "<br>"
 							  set rsquery = conn.execute(sqlstmt)
 							  
 							  while not rsquery.eof
