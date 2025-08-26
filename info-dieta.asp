@@ -8,7 +8,7 @@
 		<% end if%>
 </div>
 <div class="callout callout-success" id="dieta">   						
-    <form method="post" action="dieta-medica-imprimir.asp" target="_blank" id="formProcedimento">
+    <form id="formProcedimento">
         <input type="hidden" name="codigo" value="<%response.write codigo%>">
         <div class="row">
             <div class="col-md-12">
@@ -38,10 +38,8 @@
                                     <td><%response.write rsqueryL("dieta")%></td>
                                     <td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
                                     <td><%response.write rsqueryL("nome")%></td>
-                                
                                 </tr>
                             <%
-                        saber = rsqueryL("dieta")
                         rsqueryL.movenext
                         wend
                             %>
@@ -49,16 +47,7 @@
                     </table>
                 </div>
             </div>
-            <%
-            if saber <> "" AND condicao <> "" then
-            %>
-            <div align="center"  class="col-md-12">
-                <br>
-                <button type="submit" class="btn btn-info">Imprimir</button>
-            </div>
-            <%
-            End if
-            %>
+
         </div>
     </form>
 </div>

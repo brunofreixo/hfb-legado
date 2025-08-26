@@ -5,7 +5,7 @@
 		<% end if%>
 </div>	
 <div class="callout callout-success" id="cuidados">
-    <form method="post" action="cuidado-medico-imprimir.asp" target="_blank" id="formProcedimento">
+    <form id="formProcedimento">
         <input type="hidden" name="codigo" value="<%response.write codigo%>">
         <div class="row">
             <div class="col-md-12"> 
@@ -37,7 +37,6 @@
                                     <td><%response.write rsqueryLM("nome")%></td>
                                 </tr>
                             <%
-                            ver = rsqueryLM("cuidado")
                             rsqueryLM.movenext
                             wend
                             %>
@@ -45,16 +44,6 @@
                     </table>
                 </div>
             </div>
-            <%
-            if ver <> "" AND condicao <> "" then
-            %>
-            <div align="center"  class="col-md-12">
-                <br>
-                <button type="submit" class="btn btn-info">Vizualizar</button>
-            </div>
-            <%
-            End if
-            %>
         </div>
     </form>
 </div>

@@ -30,29 +30,34 @@
 
   <script language="JavaScript">
 
-  	function adicionaPrescricao()
-	{
-		const form = document.forms['prescricao'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
+function adicionaPrescricao() {
+    const mediCamento = document.getElementById("hiddenFieldMedi_camento").value;
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção dessa Medicação? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							preencherHiddenFields();
-							form.action = "movimentacao-andamento-prescricao.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-	}
+    if (!mediCamento || mediCamento.trim() === "") {
+        showPopup({
+            title: "ATENÇÃO",
+            width: '500',
+            html: "Você precisa adicionar pelo menos um medicamento antes de salvar a prescrição.",
+            onConfirm: () => {},
+        });
+        return; 
+    }
+
+    showConfirmation({ 
+        confirmText: "OK", 
+        cancelText: "Cancelar", 
+        confirmColor: "#28a745",
+        title: "CONFIRMAÇÃO", 
+        width: '500',
+        html: "Confirma a inserção dessa Medicação? Essa operação é irreversível.", 
+        onConfirm: () => { 
+            atualizarCamposOcultos();
+            document.forms["prescricao"].action = "movimentacao-andamento-prescricao.asp"; 
+            document.forms["prescricao"].submit(); 
+        },
+        onCancel: () => {} 
+    });
+}
 	function adicionaDieta()
 	{
 		const form = document.forms['dieta'];
@@ -238,6 +243,7 @@
 			if (pacienteField && codigoPaciente !== null) pacienteField.value = codigoPaciente;
 		});
 	}
+	const includedMedicine = [];
     </script>
 
 
@@ -607,10 +613,10 @@ function toggleLinhaSelecionada(checkbox) {
 
 	    $(document).ready(function () {
         // Quando o valor do select mudar
-        $('#medi_camento').on('change', function () {
-            var tipo = $('#medi_camento option:selected').data('tipo');
+        $('#medi_camento1').on('change', function () {
+            var tipo = $('#medi_camento1 option:selected').data('tipo');
             
-            $('#tipo_med_solict').val(tipo);
+            $('#tipo_med_solict1').val(tipo);
         });
     });
 </script>

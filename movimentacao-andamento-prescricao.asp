@@ -21,23 +21,25 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		medicamento = request.form("medi_camento")
-		dose = request.form("dose")
-		tipo_med_solict = request.form("tipo_med_solict")
-		via = request.form("via")
-		tipo_prescricao = request.form("tipo_prescricao")
-		intervalo = request.form("intervalo")
-		tempo = request.form("tempo")
-		medida = request.form("medida")
-		descricao = tiraPlica(request.form("descricao"))
-		ini_imedi = request.form("ini_imedi")
+		medicamento = Split(request.form("medi_camento"), "||")
+		dose = Split(request.form("dose"), "||")
+		tipo_med_solict = Split(request.form("tipo_med_solict"), "||")
+		via = Split(request.form("via"), "||")
+		tipo_prescricao = Split(request.form("tipo_prescricao"), "||")
+		intervalo = Split(request.form("intervalo"), "||")
+		medida = Split(request.form("medida"), "||")
+		descricao = Split(tiraPlica(request.form("descricao")), "||")
+		ini_imedi = Split(request.form("ini_imedi"), "||")
 
-		
-		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao, tipo_prescricao) values (" & session("codigo") & ",'" & codigo & "','" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & descricao & "','" & wDataAtual & "', '" & wHoraAtual & "', '" & tipo_exame & "')"
-		'response.write sqlstmt & "<br>"
-		set rsquery = conn.execute(sqlstmt)
-		
-		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
+			for x=0 to ubound(medicamento)
+			
+			sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao, tipo_prescricao) VALUES (" & session("codigo") & ", " & codigo & ", " & medicamento(x) & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & wDataAtual & "', '" & wHoraAtual & "', '" & tipo_prescricao(x) & "')"
+			'response.write sqlstmt & "<br>"
+			set rsquery = conn.execute(sqlstmt)
+
+			next
+			AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
+
 
 	fecha_conexao()
 %>

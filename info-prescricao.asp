@@ -5,7 +5,7 @@
         <% end if%>
 </div>
 <div class="callout callout-success" id="prescricao">    
-    <form method="post" action="prescricao-medica-imprimir.asp" target="_blank" onsubmit="return validarCheckbox2();" id="formProcedimento">
+    <form id="formProcedimento">
         <input type="hidden" name="codigo" value="<%response.write codigo%>">
         <div class="row">
             <div class="col-md-12">
@@ -13,7 +13,6 @@
                     <table class="table table-sm">
                         <thead>
                             <tr>
-                                <th>Imprimir</th>
                                 <th>Medicamento</th>
                                 <th>Data</th>
                                 <th>Intervalo</th>
@@ -39,7 +38,6 @@
                                     <td><%response.write rsqueryLM("usuario")%></td>
                                 </tr>
                             <%
-                            mediNome = rsqueryLM("mediNome")
                             rsqueryLM.movenext
                             wend
                             %>
@@ -48,16 +46,5 @@
                     </div>
                 </div>
             </div>
-            <%
-            if mediNome <> "" AND condicao <> ""  then
-            %>
-            <div align="center"  class="col-md-12">
-                <br>
-                <button type="submit" class="btn btn-info">Imprimir</button>
-            </div>
-            <%
-            End if
-            %>
-
     </form>
 </div>

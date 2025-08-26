@@ -1,4 +1,4 @@
-<div class="modal fade" id="evolucao-pop">
+<div class="modal fade" id="evolucao-pop" style="z-index: 9999;">
     <div class="modal-dialog modal-xl">
         <div class=" card card-success callout callout-success modal-content">
             <div class="card-header">

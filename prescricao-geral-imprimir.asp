@@ -58,15 +58,11 @@ pega_data()
 codigo = request("codigo")
 
 
-sqlstmt = "SELECT MD.codigo, M.boletim, MD.cod_usuario, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
-sqlstmt = sqlstmt & " FROM movimentacao_dieta MD "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on MD.cod_movimentacao = M.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usuario = U.codigo "
+sqlstmt = "SELECT  M.boletim, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc"
+sqlstmt = sqlstmt & " FROM movimentacoes M"
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo 
-'response.write sqlstmt
+sqlstmt = sqlstmt & " WHERE M.codigo=" & codigo 
+
 set rsquery = conn.execute(sqlstmt)
 
 %>
@@ -112,6 +108,22 @@ set rsquery = conn.execute(sqlstmt)
 		</div>
 		<hr>
 
+
+
+		<%
+		sqlstmt = "SELECT MD.codigo, M.boletim, MD.cod_usuario, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
+		sqlstmt = sqlstmt & " FROM movimentacao_dieta MD "
+		sqlstmt = sqlstmt & " LEFT JOIN movimentacoes M on MD.cod_movimentacao = M.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usuario = U.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+		sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo 
+		'response.write sqlstmt
+		set rsquery = conn.execute(sqlstmt)
+		if not rsquery.EOF then
+		%>
+
 		<h4>Dietas Solicitadas</h4>
 		<hr>
 
@@ -146,24 +158,28 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 			</div>
 		</div>
+		<%
+		end if
+		%>
          <br>
-<%
+		<%
 
 
-sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
-sqlstmt = sqlstmt & " , P.nome as nomep, MV.boletim, P.cpf, P.prontuario, P.data_nasc "
-sqlstmt = sqlstmt & " FROM movimentacao_prescricao MP "
-sqlstmt = sqlstmt & " LEFT JOIN medicamentos M ON MP.cod_medicamento = M.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN movimentacoes MV ON MP.cod_movimentacao = MV.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MV.cod_paciente = P.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmt = sqlstmt & " WHERE MP.cod_movimentacao=" & codigo  
+		sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
+		sqlstmt = sqlstmt & " , P.nome as nomep, MV.boletim, P.cpf, P.prontuario, P.data_nasc "
+		sqlstmt = sqlstmt & " FROM movimentacao_prescricao MP "
+		sqlstmt = sqlstmt & " LEFT JOIN medicamentos M ON MP.cod_medicamento = M.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN movimentacoes MV ON MP.cod_movimentacao = MV.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MV.cod_paciente = P.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
+		sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+		sqlstmt = sqlstmt & " WHERE MP.cod_movimentacao=" & codigo  
 
-'response.write sqlstmt
-set rsquery = conn.execute(sqlstmt)
+		'response.write sqlstmt
+		set rsquery = conn.execute(sqlstmt)
+		if not rsquery.EOF then
 
-%>
+		%>
 
 
     	<h4>Medicamentos solicitados</h4>
@@ -207,7 +223,9 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 			</div>
 		</div>
-
+		<%
+		end if
+		%>
         <br>
 
 <%
@@ -222,6 +240,8 @@ sqlstmtL = sqlstmtL & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo 
 'response.write sqlstmt
 set rsquery = conn.execute(sqlstmtL)
+
+if not rsquery.EOF then
 
 %>
 
@@ -259,6 +279,10 @@ set rsquery = conn.execute(sqlstmtL)
 </div>
 </div>
 
+
+<%
+end if
+%>
 <div class="col-md-12">
 	<br><br><br><br><br>
 	<div class="row" >

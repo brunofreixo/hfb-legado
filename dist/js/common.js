@@ -45,6 +45,7 @@ function showPageNotification(message, type = "info", title = "", options = {}) 
  * @param {"info"|"success"|"warning"|"error"} [options.icon="info"] – Ícone do popup.
  * @param {string} options.title – Título do popup.
  * @param {string} options.text – Texto de corpo.
+ * @param {string} options.html – Texto de corpo.
  * @param {string} [options.okText="OK"] – Texto do botão de confirmação.
  * @param {Function} [options.onClose] – Callback executado após fechar o popup.
  */
@@ -53,6 +54,7 @@ function showPopup(options) {
     icon = "info",
     title,
     text,
+    html,
     okText = "OK",
     onClose
   } = options;
@@ -61,6 +63,7 @@ function showPopup(options) {
     icon,
     title,
     text,
+    html,
     confirmButtonText: okText,
     showCancelButton: false
   }).then(() => {

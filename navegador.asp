@@ -1,4 +1,15 @@
-<div class="card-body">
+
+<style>
+.fixed-nav {
+    position: fixed;
+    top: 0;
+    width: 85%;
+    z-index: 1; 
+}
+
+</style>
+
+<div id="nav-bar" class="card-body nav-bar">
     <div class="card card-success callout callout-success modal-content p-3">
         <div class="row align-items-center">
             <div class="col-md-9">
@@ -7,7 +18,7 @@
                 <button onclick="location.href='#cid'" class="btn btn-success">DESTINO</button>
                 <button onclick="location.href='#destino'" class="btn btn-success">PARECER</button>
                 <button onclick="location.href='#parecer'" class="btn btn-success">PROCEDIMENTO</button>
-                <button onclick="location.href='#procedimento'" class="btn btn-success">PRESCRIÇÃO</button>
+                <button onclick="location.href='#cuidados'" class="btn btn-success">PRESCRIÇÃO</button>
                 <button onclick="location.href='#prescricao'" class="btn btn-success">CUIDADOS</button>
                 <button onclick="location.href='#cuidados'" class="btn btn-success">DIETA</button>
             </div>
@@ -19,3 +30,21 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const nav = document.getElementById("nav-bar");
+    const navOffsetTop = nav.offsetTop;
+
+
+    window.addEventListener("scroll", function() {
+        if (window.scrollY > navOffsetTop) {
+            nav.classList.add("fixed-nav");
+            placeholder.style.display = "block"; // Garante que o conteúdo não suba
+        } else {
+            nav.classList.remove("fixed-nav");
+            placeholder.style.display = "none";
+        }
+    });
+});
+</script>
