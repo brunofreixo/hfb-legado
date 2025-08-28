@@ -71,7 +71,7 @@
 							rsquery.CursorType = 3      
 							rsquery.LockType = 1        
 
-							sqlstmt = "SELECT V.cod_movimentacao, V.unidade, V.leito, V.nome, V.prontuario, V.boletim, V.data_cadastro, V.hora_cadastro " & _
+							sqlstmt = "SELECT V.cod_movimentacao, V.unidade, V.leito, V.nome, V.prontuario, V.boletim, V.data_cadastro, V.hora_cadastro, V.data_unidade, V.hora_unidade " & _
 								" FROM vw_dados_atendimentos V " & _
 								" INNER JOIN (SELECT cod_paciente, MAX(cod_movimentacao) AS ultimo_cod_movimentacao FROM vw_dados_atendimentos " & _
 								" GROUP BY cod_paciente) ULT ON ULT.cod_paciente = V.cod_paciente AND V.cod_movimentacao = ULT.ultimo_cod_movimentacao " & _
@@ -86,7 +86,7 @@
 
 								sqlstmt = sqlstmt & _
 								" UNION ALL " & _
-								" SELECT NULL AS cod_movimentacao, U.unidade AS unidade, L.leito AS leito, NULL AS nome, NULL AS prontuario, NULL AS boletim, NULL AS data_cadastro, NULL AS hora_cadastro " & _
+								" SELECT NULL AS cod_movimentacao, U.unidade AS unidade, L.leito AS leito, NULL AS nome, NULL AS prontuario, NULL AS boletim, NULL AS data_cadastro, NULL AS hora_cadastro, NULL AS data_unidade, NULL AS hora_unidade " & _
 								" FROM leitos L " & _
 								" JOIN unidades U ON U.codigo = L.cod_unidade " & _
 								" WHERE L.status <> 'INDISPONÍVEL' " & _
