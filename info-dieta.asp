@@ -1,14 +1,15 @@
 <div class="col-md-12 row">
     <div align="center"  class="col-md-12">
-        <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir toda a Prescrição</a>
+        <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
+        <label>Ultimas 24HRS</label>
     </div>
+    
 	<div class="col-md-11"><h5><b>Dieta</b></h5></div>
 		<%if desbloqueio <> "" then %>
 			<div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
 		<% end if%>
 </div>
 <div class="callout callout-success" id="dieta">   						
-    <form id="formProcedimento">
         <input type="hidden" name="codigo" value="<%response.write codigo%>">
         <div class="row">
             <div class="col-md-12">
@@ -23,9 +24,9 @@
                         </thead>
                         <tbody>
                             <%
-                        sqlstmtL = "select MD.codigo, MD.cod_usuario,MD.descricao, MD.cod_movimentacao, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.dieta, U.nome"
+                        sqlstmtL = "select MD.codigo, MD.cod_usuario, MD.descricao, MD.cod_movimentacao, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, D.dieta, U.nome"
                         sqlstmtL = sqlstmtL & " FROM movimentacao_dieta MD "
-                        sqlstmtL = sqlstmtL & " LEFT JOIN dietas D on MD.cod_dieta=D.codigo "
+                        sqlstmtL = sqlstmtL & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
                         sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MD.cod_usuario=U.codigo "
                         sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
                         set rsqueryL = conn.execute(sqlstmtL)
@@ -47,7 +48,5 @@
                     </table>
                 </div>
             </div>
-
         </div>
-    </form>
 </div>

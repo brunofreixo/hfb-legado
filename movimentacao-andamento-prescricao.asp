@@ -31,11 +31,22 @@
 		descricao = Split(tiraPlica(request.form("descricao")), "||")
 		ini_imedi = Split(request.form("ini_imedi"), "||")
 
-			for x=0 to ubound(medicamento)
-			
-			sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao, tipo_prescricao) VALUES (" & session("codigo") & ", " & codigo & ", " & medicamento(x) & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & wDataAtual & "', '" & wHoraAtual & "', '" & tipo_prescricao(x) & "')"
+
+		sqlstmtL = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, data_solicitacao, hora_solicitacao) VALUES (" & session("codigo") & ", " & codigo & ",'" & wDataAtual & "', '" & wHoraAtual & "')"
+        conn.execute(sqlstmtL)
+
+        	sqlstmt = "select max(codigo) as codigo from movimentacao_prescricao where cod_movimentacao =" & codigo
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
+
+			cod_prescricao = rsquery("codigo")
+
+
+			for x=0 to ubound(medicamento)
+			
+			sqlstmt = "INSERT INTO movimentacao_prescricao_med (cod_medicamento, cod_prescricao, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, tipo_prescricao) VALUES (" & medicamento(x) & ", " & cod_prescricao & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & tipo_prescricao(x) & "')"
+			'response.write sqlstmt & "<br>"
+			conn.execute(sqlstmt)
 
 			next
 			AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"

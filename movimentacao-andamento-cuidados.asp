@@ -26,10 +26,20 @@
 		Arraycuidados = split(cuidados,", ")
 		data_solicitacao = request.form("data_solicitacao")
 		hora_solicitacao = request.form("hora_solicitacao")
-		descricao = tiraPlica(request.form("descricao"))
+
+
+		
+		sqlstmtL = "INSERT INTO movimentacao_cuidados (cod_usuario, cod_movimentacao, data_solicitacao, hora_solicitacao) VALUES (" & session("codigo") & ", " & codigo & ",'" & wDataAtual & "', '" & wHoraAtual & "')"
+        conn.execute(sqlstmtL)
+
+        	sqlstmt = "select max(codigo) as codigo from movimentacao_cuidados where cod_movimentacao =" & codigo
+			'response.write sqlstmt & "<br>"
+			set rsquery = conn.execute(sqlstmt)
+
+			cod_prescricao = rsquery("codigo")
 
 		for x=0 to ubound(Arraycuidados)
-			sqlstmt = "INSERT INTO movimentacao_cuidados (cod_usuario, cod_movimentacao, cod_cuidado, data_solicitacao, hora_solicitacao, descricao) values (" & session("codigo") & ", " & codigo & "," & Arraycuidados(x) & ",'" & data_solicitacao & "','" & hora_solicitacao & "','" & descricao & "')"
+			sqlstmt = "INSERT INTO movimentacao_prescricao_cuidados ( cod_cuidado, cod_prescricao) values (" & Arraycuidados(x) & ", " & cod_prescricao & ")"
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
 		next

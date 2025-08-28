@@ -1,4 +1,4 @@
-<div class="modal fade" id="dieta-pop" style="z-index: 9999;">
+<div class="modal fade" id="dieta-pop">
     <div class="modal-dialog modal-xl">
         <div class=" card card-success callout callout-success modal-content">
             <div class="card-header">

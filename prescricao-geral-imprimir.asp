@@ -125,18 +125,15 @@ set rsquery = conn.execute(sqlstmt)
 		%>
 
 		<h4>Dietas Solicitadas</h4>
-		<hr>
 
-
-		<div class="col-md-6">
-			<label><strong>Nome</strong></label> <%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-		</div>
+<br>
         <div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
 					<table class="table table-sm">
 						<thead>
 							<tr>
+							    <th>Usuario</th>
 								<th>Dieta</th>
 								<th>Data</th>
 								<th>descricao</th>
@@ -145,6 +142,7 @@ set rsquery = conn.execute(sqlstmt)
 						<tbody>
 							<%while not rsquery.eof%>
 								<tr>
+									<td><strong><%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
 									<td><%response.write rsquery("dieta")%></td>
 									<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
 									<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
@@ -162,173 +160,167 @@ set rsquery = conn.execute(sqlstmt)
 		end if
 		%>
          <br>
-		<%
 
-
-		sqlstmt = "SELECT M.codigo, M.medicamento as mediNome, EP.sigla, U.registro_conselho, MP.descricao, MP.via_adm, MP.apresentacao, MP.dose, MP.ini_imedi, MP.codigo as codmp, MP.intervalo, U.nome as usuario"
-		sqlstmt = sqlstmt & " , P.nome as nomep, MV.boletim, P.cpf, P.prontuario, P.data_nasc "
-		sqlstmt = sqlstmt & " FROM movimentacao_prescricao MP "
-		sqlstmt = sqlstmt & " LEFT JOIN medicamentos M ON MP.cod_medicamento = M.codigo "
-		sqlstmt = sqlstmt & " LEFT JOIN movimentacoes MV ON MP.cod_movimentacao = MV.codigo "
-		sqlstmt = sqlstmt & " LEFT JOIN pacientes P on MV.cod_paciente = P.codigo "
-		sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
-		sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmt = sqlstmt & " WHERE MP.cod_movimentacao=" & codigo  
-
-		'response.write sqlstmt
-		set rsquery = conn.execute(sqlstmt)
-		if not rsquery.EOF then
-
-		%>
-
-
-    	<h4>Medicamentos solicitados</h4>
-        <hr>
-
-
-		<div class="col-md-6">
-			<label><strong>Nome</strong></label> <%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-		</div>
+		<h4>Prescrição Solicitada</h4>
+		<br>
+			<%
+			sqlstmtL = "SELECT M. medicamento, MPM.*, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+			sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
+			sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao"
+			sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
+			sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
+			sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+			sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo
+			'response.write sqlstmtL
+			set rsqueryL = conn.execute(sqlstmtL)
+				
+			
+			%>
 		<div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
-					<table class="table table-sm">
-						<thead>
-							<tr>
-								<th>MEDICAMENTO</th>
-								<th>DOSE</th>
-								<th>TIPO</th>
-								<th>VIA DE ADMINISTRAÇÃO</th>
-								<th>INTERVALO</th>
-								<th>OBS</th>
-								<th>APRAZAMENTO</th>
-							</tr>
-						</thead>
-						<tbody>
-							<%while not rsquery.eof%>
-								<tr>
-									<td><%response.write rsquery("mediNome")%></td>
-									<td><%response.write rsquery("dose")%></td>
-									<td><%response.write rsquery("apresentacao")%></td>
-									<td><%response.write rsquery("via_adm")%></td>
-									<td>DE <%response.write rsquery("intervalo")%>/<%response.write rsquery("intervalo")%><%response.write rsquery("ini_imedi")%></td>
-									<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
-								</tr>
+		            <table class="table table-sm">
+
+                        <tbody>
 							<%
-							rsquery.movenext
-							wend
+							do while not rsqueryL.eof
 							%>
-						</tbody>
-					</table>
+                                <tr>
+                                    <td><strong><%response.write "DATA: " & rsqueryL("data_solicitacao")%> | <%response.write rsqueryL("hora_solicitacao")%></td>
+									<td><strong><%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%></td>
+								</tr>
+									<tr>
+										<th>Medicamento</th>
+										<th>dose</th>
+										<th>Tipo</th>
+										<th>Administração</th>
+										<th>Intervalo</th>
+										<th>Descrição</th>
+										<th>Aprazamento</th>
+									</tr>
+								<tr>
+									<td><%response.write rsqueryL("medicamento")%></td>  
+									<td><%response.write rsqueryL("dose")%></td>
+									<td><%response.write rsqueryL("apresentacao")%></td>
+									<td><%response.write rsqueryL("via_adm")%></td>
+									<td><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
+									<td><%response.write rsqueryL("descricao")%></td>
+									<td></td>
+								</tr>
+									<%
+									
+										codprescN = rsqueryL("cod_prescricao")
+										rsqueryL.movenext
+										if rsqueryL.eof then
+											exit do
+										end if
+										do while codprescN = rsqueryL("cod_prescricao")
+										%>
+										<tr>
+											<td><%response.write rsqueryL("medicamento")%></td>  
+											<td><%response.write rsqueryL("dose")%></td>
+											<td><%response.write rsqueryL("apresentacao")%></td>
+											<td><%response.write rsqueryL("via_adm")%></td>
+											<td><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
+											<td><%response.write rsqueryL("descricao")%></td>
+											<td></td>
+
+											<%
+											rsqueryL.movenext
+											if rsqueryL.eof then
+												exit do
+											end if
+										loop
+										%>
+										</tr>
+                                	
+                            <%
+                            loop
+                            %>
+                        </tbody>
+                    </table>
 				</div>
 			</div>
 		</div>
+	
+	
+		<br>
+
+		<h4>Cuidados solicitados</h4><br>
 		<%
-		end if
+		sqlstmtL = "SELECT C.cuidado, MPC.*, MC.codigo as codigoprescc, U.nome, EP.sigla, U.registro_conselho, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
+		sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
+		sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_cuidados MPC on MC.codigo = MPC.cod_prescricao "
+		sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on  MPC.cod_cuidado = C.codigo"
+		sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo "
+		sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+		sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo 
+		'response.write sqlstmt
+		set rsquery = conn.execute(sqlstmtL)
+
 		%>
-        <br>
+		<div class="col-md-12">
+			<div class="row">
+				<div class="col-md-12"> 
+		            <table class="table table-sm">
 
-<%
+                        <tbody>
+							<%
+							do while not rsquery.eof
+							%>
+                                <tr>
+                                    <td><strong><%response.write "DATA: " & rsquery("data_solicitacao")%> | <%response.write rsquery("hora_solicitacao")%></td>
+									<td><strong><%response.write rsquery("NOME") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
 
-sqlstmtL = "select MC.codigo as codmc, M.boletim, MC.cod_usuario, MC.descricao, MC.cod_movimentacao, MC.cod_cuidado, MC.data_solicitacao, MC.hora_solicitacao, MC.descricao, C.cuidado, U.nome as usuario, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho"
-sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
-sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M on MC.cod_movimentacao = M.codigo "
-sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on MC.cod_cuidado = C.codigo "
-sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo "
-sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-sqlstmtL = sqlstmtL & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo 
-'response.write sqlstmt
-set rsquery = conn.execute(sqlstmtL)
-
-if not rsquery.EOF then
-
-%>
-
-	<h4>Cuidados solicitados</h4>
-    <hr>
-
-    <div class="col-md-6">
-        <label><strong>Nome</strong></label> <%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-    </div>
-	<div class="col-md-12">
-		<div class="row">
-			<div class="col-md-12"> 
-				<table class="table table-sm">
-					<thead>
-						<tr>
-							<th>Cuidado</th>
-							<th>Data</th>
-						</tr>
-					</thead>
-					<tbody>
-						<%while not rsquery.eof%>
-							<tr>
-								<td><%response.write rsquery("cuidado")%></td>
-								<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
-							</tr>
-						<%
-						rsquery.movenext
-						wend
-						%>
-					</tbody>
-				</table>
+								</tr>
+									<tr>
+										<th>cuidados</th>
+									</tr>
+								<tr>
+									<td><%response.write rsquery("cuidado")%></td>  
+								</tr>
+									<%
+									
+									codprescuidados = rsquery("cod_prescricao")
+									rsquery.movenext
+									if rsquery.eof then
+										exit do
+									end if
+									do while codprescuidados = rsquery("cod_prescricao")
+									%>
+									<tr>
+										<td><%response.write rsquery("cuidado")%></td>  
+										<%
+										rsquery.movenext
+										if rsquery.eof then
+											exit do
+										end if
+									loop
+									%>
+									</tr>
+                            <%
+                            loop
+                            %>
+                        </tbody>
+                    </table>
+				</div>
 			</div>
 		</div>
-	</div>
-</div>
-</div>
 
 
-<%
-end if
-%>
-<div class="col-md-12">
-	<br><br><br><br><br>
-	<div class="row" >
-		<div class="col-md-12" align="center">
-			<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
-			<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO</label>
+
+		<div class="col-md-12">
+			<br><br><br><br><br>
+			<div class="row" >
+				<div class="col-md-12" align="center">
+					<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
+					<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO</label>
+				</div>
+			</div>
 		</div>
-	</div>
-</div>
 
 
-	<style>
-		.formulario-impressao {
-			font-family: Arial, sans-serif;
-			padding: 20px;
-			border: 1px solid #ccc;
-			max-width: 800px;
-			margin: 0 auto;
-		}
-		.formulario-impressao h4 {
-			text-align: center;
-			margin-bottom: 20px;
-		}
-		.formulario-impressao label {
-			font-weight: bold;
-		}
-		.formulario-impressao textarea {
-			width: 100%;
-			padding: 10px;
-			border: 1px solid #ccc;
-			background-color: #f9f9f9;
-		}
-		.formulario-impressao p {
-			padding: 10px;
-			border: 1px solid #ccc;
-			background-color: #f9f9f9;
-		}
-		.formulario-impressao .row {
-			margin-bottom: 15px;
-		}
-		.formulario-impressao hr {
-			margin: 20px 0;
-			border: 0;
-			border-top: 1px solid #ccc;
-		}
-	</style>
+
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 		
 <%

@@ -221,6 +221,9 @@ function IncluirMedicamento() {
                 radio.checked = false;
             });
             document.getElementById("medi_camento1").focus();
+
+            atualizarCamposOcultos();
+            
         }
         return true;
     }

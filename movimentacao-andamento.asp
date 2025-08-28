@@ -31,18 +31,22 @@
   <script language="JavaScript">
 
 function adicionaPrescricao() {
-    const mediCamento = document.getElementById("hiddenFieldMedi_camento").value;
+    // Pega o valor do campo oculto
+    const medicamento = document.getElementById("hiddenFieldMedi_camento").value.trim();
 
-    if (!mediCamento || mediCamento.trim() === "") {
-        showPopup({
-            title: "ATENÇÃO",
-            width: '500',
-            html: "Você precisa adicionar pelo menos um medicamento antes de salvar a prescrição.",
-            onConfirm: () => {},
-        });
-        return; 
+    // Verifica se o campo está vazio
+    if (medicamento === "") {
+     showPopup({ 
+        confirmColor: "#28a745",
+        title: "CONFIRMAÇÃO", 
+        width: '500',
+        html: "Por favor, selecione uma medicação antes de confirmar.", 
+        onConfirm: () => {return;}
+    });
+        return; // Interrompe a função
     }
 
+    // Se tiver valor, segue normalmente
     showConfirmation({ 
         confirmText: "OK", 
         cancelText: "Cancelar", 
@@ -405,7 +409,6 @@ function adicionaPrescricao() {
 				</div>
 				<!-- /.card-header -->
 				<div class="card-body">
-					<div class="col-md-12">
 					
 						<!-- Inicio do cadastro e busca do Parecer-->
 
@@ -422,7 +425,6 @@ function adicionaPrescricao() {
 						<!-- FIM DO PROCEDIMENTO -->
 
 
-					</div>
 				</div>
 			</div>
 
@@ -437,7 +439,6 @@ function adicionaPrescricao() {
 				</div>
 				<!-- /.card-header -->
 				<div class="card-body">
-					<div class="col-md-12">
 
 						<!-- Inicio do cadastro e busca da Dieta-->
 
@@ -452,7 +453,7 @@ function adicionaPrescricao() {
 						<!--#INCLUDE file="info-prescricao.asp" -->
 						<!--#INCLUDE file="inclusao-prescricao.asp" -->
 
-						<!-- FIM DA PRESCICAO -->
+						<!-- FIM DA PRESCRICAO -->
 
 						<!-- Inicio do cadastro e busca de Cuidados-->
 
@@ -461,10 +462,8 @@ function adicionaPrescricao() {
 
 						<!-- FIM DOS CUIDADOS -->
 				
-					</div>		
 				</div>
 			</div>
-		<!-- /.container-fluid -->
 
 	</section>
 </div>

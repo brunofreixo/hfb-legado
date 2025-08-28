@@ -40,10 +40,10 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("scroll", function() {
         if (window.scrollY > navOffsetTop) {
             nav.classList.add("fixed-nav");
-            placeholder.style.display = "block"; // Garante que o conteúdo não suba
+            display = "block"; // Garante que o conteúdo não suba
         } else {
             nav.classList.remove("fixed-nav");
-            placeholder.style.display = "none";
+            display = "none";
         }
     });
 });

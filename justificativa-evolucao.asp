@@ -4,7 +4,7 @@
             <div class="modal-header">
                 <h4 class="modal-title">Evolução</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
+                    <span aria-hidden="true">&times;</span>
                 </button>
             </div>
             <form name="parecer<%response.write rsqueryL("codigo")%>">
@@ -38,7 +38,5 @@
                 </div>
             </form>
         </div>
-        <!-- /.modal-content -->
      </div>
-    <!-- /.modal-dialog -->
 </div>
