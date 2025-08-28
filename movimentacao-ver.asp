@@ -277,7 +277,7 @@ end if
 				</div>
 			</div>
 		</div>
-	</div></div>
+	</div>
 	</section>
 	<!--#INCLUDE file="footer.asp" -->
 	<aside class="control-sidebar control-sidebar-dark"></aside>

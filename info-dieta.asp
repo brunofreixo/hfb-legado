@@ -1,13 +1,13 @@
 <div class="col-md-12 row">
-    <div align="center"  class="col-md-12">
-        <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
-        <label>Ultimas 24HRS</label>
-    </div>
-    
-	<div class="col-md-11"><h5><b>Dieta</b></h5></div>
-		<%if desbloqueio <> "" then %>
-			<div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
-		<% end if%>
+    <%if desbloqueio <> "" then %>
+        <div align="center"  class="col-md-12">
+            <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
+            <label>Ultimas 24HRS</label>
+        </div>
+        
+        <div class="col-md-11"><h5><b>Dieta</b></h5></div>
+        <div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
+	<% end if%>
 </div>
 <div class="callout callout-success" id="dieta">   						
         <input type="hidden" name="codigo" value="<%response.write codigo%>">

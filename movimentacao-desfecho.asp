@@ -440,9 +440,9 @@
 						</div>
 					<%End if%>
 					</div>
-				</div>
 			</section>
 		</div>
+		<!--#INCLUDE file="footer.asp" -->
 		<aside class="control-sidebar control-sidebar-dark"></aside>
 	</div>
 
