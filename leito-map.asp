@@ -22,7 +22,7 @@
             <p>
 				<strong>LEITO: <%=rsgenerico("leito")%></strong>
 				<%
-				data_cadastro = rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")
+				data_cadastro = rsgenerico("data_unidade") & " " & rsgenerico("hora_unidade")
 				data_atual = wDataAtual & " " & wHoraAtual
 				if len(data_cadastro) > 10 then
 					dialeito = datediff("d",data_cadastro,data_atual)
@@ -44,7 +44,8 @@
 			<b><%=rsgenerico("nome")%></b><br>
 			<b>BOLETIM:</b> <%=rsgenerico("boletim")%><br>
 			<b>PRONTUÁRIO:</b> <%=rsgenerico("prontuario")%><br>
-			<b>ENTRADA:</b> <%=rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")%>
+			<b>ENTRADA:</b> <%=rsgenerico("data_cadastro") & " " & rsgenerico("hora_cadastro")%><br>
+			<b>UNIDADE:</b> <%=rsgenerico("data_unidade") & " " & rsgenerico("hora_unidade")%>
 		</span>
 		
 		<!-- Link stretched-link por último -->
