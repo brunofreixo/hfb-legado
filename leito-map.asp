@@ -42,7 +42,7 @@
 	<%if not isnull(rsgenerico("cod_movimentacao")) then%>
 
 	<div class="display-leito">
-		<a href="impressao_local_paciente.asp?unidade=<%=rsgenerico("unidade")%>&pid=<%=rsgenerico("cod_movimentacao")%>&leito=<%=rsgenerico("leito")%>" target="_blank" style="text-decoration: none; color: inherit;"><i class="nav-icon fas fa-print"></i></i></a>
+		<a href="impressao_local_paciente.asp?pid=<%=rsgenerico("cod_movimentacao")%>" target="_blank" style="text-decoration: none; color: inherit;"><i class="nav-icon fas fa-print"></i></i></a>
     </div>
 		<!-- Tooltip FORA do link, mas dentro do container -->
 		<span class="tooltip">

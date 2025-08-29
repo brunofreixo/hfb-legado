@@ -46,7 +46,7 @@
     sqlstmt = "SELECT L.leito, M.boletim, M.alergia, M.data_entrada, U.unidade, P.nome, P.prontuario, P.data_nasc "
     sqlstmt = sqlstmt & " FROM movimentacoes M "
     sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-    sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU on M.codigo = MU.cod_movimentacao "
+    sqlstmt = sqlstmt & " JOIN MOVIMENTACAO_UNIDADES mu ON mu.CODIGO = (SELECT MAX(mu2.CODIGO) FROM MOVIMENTACAO_UNIDADES mu2 WHERE mu2.COD_MOVIMENTACAO = m.CODIGO) "
     sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
     sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
     sqlstmt = sqlstmt & " WHERE M.codigo = " & codigo
@@ -60,7 +60,7 @@
     <div class="container" style="font-size: 35px;">
         <div style="position: relative;"  class="container">
         <div align="center">
-            <strong><% response.write unidade & "-LEITO: " & leito %></strong>
+            <strong><% response.write rsquery("unidade") & " - LEITO: " & rsquery("leito") %></strong>
         </div>
             <hr>
 
@@ -88,10 +88,10 @@
                     </div>
                     <div>
                         <label>ALERGIA:</label>
-                        <%IF alergia = "" THEN  %>
+                        <%IF alergia = "" or ucase(trim(alergia)) = "NEGA" THEN  %>
                             NÃO
                         <%ELSE%>
-                           SIM-<%response.write alergia%>
+							SIM - <%response.write alergia%>
                         <%END IF%>
                     </div>
 
