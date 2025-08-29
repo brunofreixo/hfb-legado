@@ -105,6 +105,14 @@ function verificarCPFPACI(callback = null) {
 
     if (cpf === "") return;
 
+    // Verifica se o CPF é todo zeros
+    const cpfZeros = /^0+$/.test(cpf.replace(/\D/g, ''));
+    if (cpfZeros) {
+        // Se for tudo 0, considera válido sem verificar no servidor
+        if (callback) callback();
+        return;
+    }
+
     $.ajax({
         url: 'verifica-cpf-paciente.asp',
         method: 'POST',
@@ -117,9 +125,9 @@ function verificarCPFPACI(callback = null) {
                 $(document).Toasts('create', {
                     class: 'bg-warning',
                     title: 'CPF Duplicado',
-                    body: 'Já existe um cadastro com este CPF! Paciente ja cadastrado Caso seja pediatria coloque o cpf da mãe ou responsável.',
+                    body: 'Já existe um cadastro com este CPF! Paciente já cadastrado',
                     autohide: true,
-                    delay: 9000
+                    delay: 8000
                 });
                 setTimeout(function() {
                     var cpfInput = document.getElementById("cpf");
@@ -128,7 +136,7 @@ function verificarCPFPACI(callback = null) {
                 }, 800);
             }
 
-            if (callback) callback(); // Chama callback se houver
+            if (callback) callback();
         },
         error: function() {
             alert("Erro ao verificar CPF.");
@@ -137,6 +145,7 @@ function verificarCPFPACI(callback = null) {
         }
     });
 }
+
 
 
 // ajax da movimentação destino

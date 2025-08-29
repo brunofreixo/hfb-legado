@@ -89,7 +89,7 @@
                     <div>
                         <label>ALERGIA:</label>
                         <%IF alergia = "" THEN  %>
-                            <label>NÃO</label>
+                            NÃO
                         <%ELSE%>
                            SIM-<%response.write alergia%>
                         <%END IF%>
