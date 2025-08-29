@@ -53,7 +53,9 @@
 	if cns = "" Then
 	   cns = 0
 	End if
-	
+	if cpf = "" Then
+	   cpf = 0
+	End if
 	
 	if erro <> "sim" then
 		' Limpeza de dados
