@@ -225,3 +225,23 @@ document.getElementById("selectUnidade")?.addEventListener("change", function() 
     let idadeCalculada = calcularIdade(dataNasc);
     document.getElementById("idadeCalculada").textContent = idadeCalculada;
   });
+
+
+
+
+
+
+    // temAlergia
+
+    const checkbox = document.getElementById('temAlergia');
+    const alergiaContainer = document.getElementById('alergiaContainer');
+
+    checkbox.addEventListener('change', function() {
+        if(this.checked) {
+            alergiaContainer.style.display = 'block';
+            alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
+        } else {
+            alergiaContainer.style.display = 'none';
+            alergiaContainer.querySelector('textarea').removeAttribute('required');
+        }
+    });
