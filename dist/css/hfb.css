@@ -146,58 +146,59 @@ textarea {
 
 
 /* Caixa para o marcador */
-input[type="checkbox"] {
+.radio-alergia {
+  -webkit-appearance: none;
+  -moz-appearance: none;
   appearance: none;
   position: relative;
-  /* Tamanho */
-  width: 1.125rem;
-  height: 1.125rem;
-  /* Cor do fundo e borda */
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #ccc;
+  border-radius: 50%;
   background-color: #fff;
-  border: 0.125rem solid #ccc;
-  border-radius: 0.25rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  vertical-align: middle;
 }
 
-/* Características do marcador */
-input[type="checkbox"]::before {
+/* Marcador interno */
+.radio-alergia::before {
   content: "";
-  /* Posicionar no meio */
   position: absolute;
   top: 50%;
   left: 50%;
-  /* Tamanho do marcador */
   width: 0.75rem;
   height: 0.75rem;
-  /* Formato do marcador */
-  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-  /* Posicionar no meio */
-  transform: translate(-50%, -50%) scale(0);
-  transform-origin: center;
-  transition: 0.125s transform ease-in-out;
-  /* Cor do marcador */
-  box-shadow: inset 1rem 1rem #fff;
-}
-
-/* Cor da caixa para o marcador */
-input[type="checkbox"]:checked {
+  border-radius: 50%;
   background-color: #28a745;
-  border-color: #28a745;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.125s ease-in-out;
 }
 
-/* Características do marcador quando selecionado */
-input[type="checkbox"]:checked::before {
+/* Estado marcado */
+.radio-alergia:checked::before {
   transform: translate(-50%, -50%) scale(1);
 }
 
-/* Características do marcador quando selecionado */
-input[type="checkbox"]:disabled {
-  opacity: 0.25;
-}
-
-input[type="checkbox"]:focus {
+/* Estado foco */
+.radio-alergia:focus {
   border-color: #28a745;
 }
 
-input[type="checkbox"]:focus + label {
+/* Estado desabilitado */
+.radio-alergia:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Label logo depois */
+.radio-alergia + label {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.radio-alergia:focus + label {
   color: #28a745;
 }
+

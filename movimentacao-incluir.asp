@@ -401,8 +401,12 @@ classificacao = request.form("classificacao")
 							<div class="row">
 								<div class="col-md-12" style="margin-top:10px;">
 									<label>Alergia(s) </label> 
-									 (Marque se houver alergia)
-									 <input type="checkbox" style="margin-top:10px;" id="temAlergia"> 		
+									 <label style="font-weight: normal;">Sim
+										<input type="radio" value="Sim" name="temalergia" id="alergiaSim" class="radio-alergia">
+									 </label>
+									 <label style="font-weight: normal;">Não
+										<input type="radio" value="Não" name="temalergia" id="alergiaNao" class="radio-alergia">
+									 </label>
 								</div>
 							</div>
 

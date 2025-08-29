@@ -233,15 +233,17 @@ document.getElementById("selectUnidade")?.addEventListener("change", function() 
 
     // temAlergia
 
-    const checkbox = document.getElementById('temAlergia');
-    const alergiaContainer = document.getElementById('alergiaContainer');
+	const radios = document.querySelectorAll('input[name="temalergia"]');
+	const alergiaContainer = document.getElementById('alergiaContainer');
 
-    checkbox.addEventListener('change', function() {
-        if(this.checked) {
-            alergiaContainer.style.display = 'block';
-            alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
-        } else {
-            alergiaContainer.style.display = 'none';
-            alergiaContainer.querySelector('textarea').removeAttribute('required');
-        }
-    });
+	radios.forEach(radio => {
+	  radio.addEventListener('change', function() {
+		if(this.value === 'Sim' && this.checked) {
+		  alergiaContainer.style.display = 'block';
+		  alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
+		} else if(this.value === 'Não' && this.checked) {
+		  alergiaContainer.style.display = 'none';
+		  alergiaContainer.querySelector('textarea').removeAttribute('required');
+		}
+	  });
+	});
