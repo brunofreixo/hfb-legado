@@ -39,6 +39,9 @@
     pega_data()
 
     codigo = request("pid")
+    unidade = request("unidade")
+    leito = request("leito")
+    
 
     sqlstmt = "SELECT L.leito, M.boletim, M.alergia, M.data_entrada, U.unidade, P.nome, P.prontuario, P.data_nasc "
     sqlstmt = sqlstmt & " FROM movimentacoes M "
@@ -57,7 +60,7 @@
     <div class="container" style="font-size: 35px;">
         <div style="position: relative;"  class="container">
         <div align="center">
-          <strong> <%response.write rsquery("unidade") & " - LEITO: " & rsquery("leito")%></strong>
+            <strong><% response.write unidade & "-LEITO: " & leito %></strong>
         </div>
             <hr>
 

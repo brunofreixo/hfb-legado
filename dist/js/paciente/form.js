@@ -117,9 +117,9 @@ function verificarCPFPACI(callback = null) {
                 $(document).Toasts('create', {
                     class: 'bg-warning',
                     title: 'CPF Duplicado',
-                    body: 'Já existe um cadastro com este CPF! Paciente ja cadastrado',
+                    body: 'Já existe um cadastro com este CPF! Paciente ja cadastrado Caso seja pediatria coloque o cpf da mãe ou responsável.',
                     autohide: true,
-                    delay: 8000
+                    delay: 9000
                 });
                 setTimeout(function() {
                     var cpfInput = document.getElementById("cpf");
