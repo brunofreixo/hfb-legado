@@ -589,7 +589,6 @@ function lancarBoletim()
   var identificador = 1;   // ou o valor que desejar
 </script>
 
-<script src="dist/js/paciente/form.js"></script>
 <script src="dist/js/paciente/paciente-incluir-formulario.js"></script>
 
 <!-- Page specific script -->
