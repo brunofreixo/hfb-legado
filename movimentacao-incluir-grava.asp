@@ -41,7 +41,12 @@
 		classificacao = request.form("classificacao")
 
 		observacao = tiraPlica(request.form("observacao"))
-		alergia = tiraPlica(request.form("alergia"))
+		temalergia = request.form("temalergia")
+		if temalergia = "Sim" then
+			alergia = tiraPlica(request.form("alergia"))
+		else
+			alergia = "Nega"
+		end if
 		medicacao = tiraPlica(request.form("medicacao"))
 		
 		pa = request.form("pa")

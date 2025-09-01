@@ -105,6 +105,14 @@ function verificarCPFPACI(callback = null) {
 
     if (cpf === "") return;
 
+    // Verifica se o CPF é todo zeros
+    const cpfZeros = /^0+$/.test(cpf.replace(/\D/g, ''));
+    if (cpfZeros) {
+        // Se for tudo 0, considera válido sem verificar no servidor
+        if (callback) callback();
+        return;
+    }
+
     $.ajax({
         url: 'verifica-cpf-paciente.asp',
         method: 'POST',
@@ -117,7 +125,7 @@ function verificarCPFPACI(callback = null) {
                 $(document).Toasts('create', {
                     class: 'bg-warning',
                     title: 'CPF Duplicado',
-                    body: 'Já existe um cadastro com este CPF! Paciente ja cadastrado',
+                    body: 'Já existe um cadastro com este CPF! Paciente já cadastrado',
                     autohide: true,
                     delay: 8000
                 });
@@ -128,7 +136,7 @@ function verificarCPFPACI(callback = null) {
                 }, 800);
             }
 
-            if (callback) callback(); // Chama callback se houver
+            if (callback) callback();
         },
         error: function() {
             alert("Erro ao verificar CPF.");
@@ -137,6 +145,7 @@ function verificarCPFPACI(callback = null) {
         }
     });
 }
+
 
 
 // ajax da movimentação destino
@@ -162,3 +171,79 @@ document.getElementById("selectUnidade").addEventListener("change", function() {
         });
 });
 
+  function calcularIdade(dataNasc) {
+    // Verifica se a data é válida
+    if (!dataNasc || dataNasc === '00/00/0000' || dataNasc.trim() === '') {
+      return 'Data inválida';
+    }
+
+    // Converte a data do formato dd/mm/aaaa para aaaa-mm-dd (que o Date do JS entende)
+    let partes = dataNasc.split('/');
+    if (partes.length !== 3) return 'Formato inválido';
+    
+    let dataFormatada = `${partes[2]}-${partes[1]}-${partes[0]}`;
+    let dataNascObj = new Date(dataFormatada);
+    
+    // Verifica se a data é inválida
+    if (isNaN(dataNascObj.getTime())) return 'Data inválida';
+
+    let hoje = new Date();
+    let idadeAnos = hoje.getFullYear() - dataNascObj.getFullYear();
+    let idadeMeses = hoje.getMonth() - dataNascObj.getMonth();
+    let idadeDias = hoje.getDate() - dataNascObj.getDate();
+
+    // Ajusta a idade se ainda não fez aniversário este ano
+    if (idadeMeses < 0 || (idadeMeses === 0 && idadeDias < 0)) {
+      idadeAnos--;
+      idadeMeses += 12;
+      if (idadeDias < 0) {
+        idadeMeses--;
+      }
+    }
+
+    // Ajusta os dias negativos
+    if (idadeDias < 0) {
+      let ultimoDiaMesAnterior = new Date(hoje.getFullYear(), hoje.getMonth(), 0).getDate();
+      idadeDias = ultimoDiaMesAnterior - dataNascObj.getDate() + hoje.getDate();
+    }
+
+    // Formata o resultado
+    let resultado = [];
+    if (idadeAnos > 0) resultado.push(idadeAnos + " ano" + (idadeAnos !== 1 ? "s" : ""));
+    if (idadeMeses > 0) resultado.push(idadeMeses + " mes" + (idadeMeses !== 1 ? "es" : ""));
+    if (idadeDias > 0 || resultado.length === 0) resultado.push(idadeDias + " dia" + (idadeDias !== 1 ? "s" : ""));
+    
+    return resultado.join(", ");
+  }
+
+  // Executa quando a página carrega
+  document.addEventListener('DOMContentLoaded', function() {
+    let dataNascElement = document.querySelector("#dataNascimento");
+    let dataNasc = dataNascElement.textContent.replace('Data de Nascimento:', '').trim();
+    
+    // Calcula e exibe a idade
+    let idadeCalculada = calcularIdade(dataNasc);
+    document.getElementById("idadeCalculada").textContent = idadeCalculada;
+  });
+
+
+
+
+
+
+    // temAlergia
+
+	const radios = document.querySelectorAll('input[name="temalergia"]');
+	const alergiaContainer = document.getElementById('alergiaContainer');
+
+	radios.forEach(radio => {
+	  radio.addEventListener('change', function() {
+		if(this.value === 'Sim' && this.checked) {
+		  alergiaContainer.style.display = 'block';
+		  alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
+		} else if(this.value === 'Não' && this.checked) {
+		  alergiaContainer.style.display = 'none';
+		  alergiaContainer.querySelector('textarea').removeAttribute('required');
+		}
+	  });
+	});

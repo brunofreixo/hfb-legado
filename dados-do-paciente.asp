@@ -13,7 +13,13 @@
 					<div class="col-md-12">
 						<div class="row">
 							<div class="col-md-6">
-								<label>Paciente: <a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("nome")%></a> </label>
+								<label>Paciente:
+									<%If Exibe_recurso(recursos, "acesso-dados-paciente") Then%>
+										<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>"><%response.write rsquery("nome")%></a>
+									<%else%>
+										<%response.write rsquery("nome")%>
+									<%end if%>
+								</label>
 							</div>
 							<div class="col-md-2">
 								<label>Sexo:</label>

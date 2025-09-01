@@ -55,18 +55,22 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 		<nav class="mt-2">
 			<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 				<li class="nav-header"> MENU</li>
-				<li class="nav-item">
-					<a href="paciente.asp" class="nav-link">
-						<i class="nav-icon fas fa-user-nurse"></i>
-						<p>Pacientes</p>
-					</a>
-				</li>
-				<li class="nav-item">
-					<a href="boletim.asp" class="nav-link">
-						<i class="nav-icon fas fa-file-alt"></i>
-						<p>Boletins</p>
-					</a>
-				</li>
+				<%If Exibe_recurso(recursos, "exibir-pacientes") Then%>
+					<li class="nav-item">
+						<a href="paciente.asp" class="nav-link">
+							<i class="nav-icon fas fa-user-nurse"></i>
+							<p>Pacientes</p>
+						</a>
+					</li>
+				<%end if%>
+				<%If Exibe_recurso(recursos, "exibir-boletins") Then%>
+					<li class="nav-item">
+						<a href="boletim.asp" class="nav-link">
+							<i class="nav-icon fas fa-file-alt"></i>
+							<p>Boletins</p>
+						</a>
+					</li>
+				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
 					<li class="nav-item">
 						<a href="movimentacao.asp" class="nav-link">

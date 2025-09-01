@@ -122,3 +122,82 @@ textarea {
     visibility: visible;
     opacity: 1;
 }
+
+/* Admin LTE 3 / Boostrap Buttons */
+/* aplica o mesmo estilo cinza e cursor not-allowed no hover */
+.btn-outline-danger.disabled,
+.btn-outline-warning.disabled,
+.btn-outline-success.disabled,
+.btn-outline-danger.disabled:hover,
+.btn-outline-warning.disabled:hover,
+.btn-outline-success.disabled:hover {
+  color: #000 !important;
+  border-color: #000 !important;
+  background-color: transparent !important;
+  cursor: not-allowed;
+}
+
+/* Opcional: impede mesmo o hover “brilhar” via box-shadow */
+.btn-outline-danger.disabled:hover,
+.btn-outline-warning.disabled:hover,
+.btn-outline-success.disabled:hover {
+  box-shadow: none !important;
+}
+
+
+/* Caixa para o marcador */
+.radio-alergia {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+  vertical-align: middle;
+}
+
+/* Marcador interno */
+.radio-alergia::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background-color: #28a745;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.125s ease-in-out;
+}
+
+/* Estado marcado */
+.radio-alergia:checked::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Estado foco */
+.radio-alergia:focus {
+  border-color: #28a745;
+}
+
+/* Estado desabilitado */
+.radio-alergia:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* Label logo depois */
+.radio-alergia + label {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.radio-alergia:focus + label {
+  color: #28a745;
+}

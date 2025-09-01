@@ -399,9 +399,20 @@ classificacao = request.form("classificacao")
 								</div>
 							</div>
 							<div class="row">
+								<div class="col-md-12" style="margin-top:10px;">
+									<label>Alergia(s) </label> 
+									 <label style="font-weight: normal;">Sim
+										<input type="radio" value="Sim" name="temalergia" id="alergiaSim" class="radio-alergia">
+									 </label>
+									 <label style="font-weight: normal;">Não
+										<input type="radio" value="Não" name="temalergia" id="alergiaNao" class="radio-alergia">
+									 </label>
+								</div>
+							</div>
+
+							<div class="row" id="alergiaContainer" style="display:none;">
 								<div class="col-md-12">
-									<label>Alergias</label>
-									<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+									<textarea class="form-control" name="alergia" placeholder="Alergias" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
 								</div>
 							</div>
 							<div class="row">
@@ -697,6 +708,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
+
+
+
+            <script src="dist/js/paciente/form.js"></script>
+
 <%
 fecha_conexao()
 %>
