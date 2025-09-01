@@ -55,6 +55,39 @@
 			cod_usuario_cadastro = session("codigo")
 		%>
 
+		<style>
+			/* Estilização para mostrar que os cabeçalhos são clicáveis */
+			table thead tr.sortable-header th {
+				cursor: pointer !important;
+				background-image: none !important;
+				position: relative;
+			}
+
+			table thead tr.sortable-header th.sorting_asc:after {
+				content: " ↑";
+				font-weight: bold;
+			}
+
+			table thead tr.sortable-header th.sorting_desc:after {
+				content: " ↓";
+				font-weight: bold;
+			}
+
+			/* Inputs de filtro com estilo distinto */
+			table thead tr.filters th input {
+				width: 100%;
+				box-sizing: border-box;
+				padding: 4px;
+				font-size: 0.875rem;
+				border: 1px solid #ddd;
+				border-radius: 3px;
+			}
+
+			table thead tr.filters th input:focus {
+				border-color: #007bff;
+				outline: none;
+			}
+		</style>
 		<script language="JavaScript">
 			const classificacao_tempo = <%= jsonArray %>
 			const WebSocketUri = "<%= configData("WebSocketUri") %>";

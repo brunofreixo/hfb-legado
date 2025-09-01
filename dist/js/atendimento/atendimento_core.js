@@ -88,7 +88,7 @@ const Utils = {
         AppConfig.temposMaximos[0] = 20;
 
         Utils.classificacaoMap = map;
-      },
+    },
 
     formatarData: () => {
         const now = new Date();
@@ -289,7 +289,13 @@ const TabelasManager = {
         const card = document.createElement('div');
         card.className = 'card card-success mb-4';
         
-        const columns_titles = TabelasManager.definirColunas().map(x => `<th>${x.name || 'Sem Nome'}</th>`).join('');
+        const columns_titles = TabelasManager.definirColunas().map(x => `<th >${x.name || 'Sem Nome'}</th>`).join('');
+         const filter_inputs = TabelasManager.definirColunas().map(col => {
+            if (col.searchable === true) {
+                return `<th><input type="text" placeholder="Filtrar por ${col.name || 'Coluna'}" class="form-control form-control-sm"></th>`;
+            }
+            return '<th></th>';
+        }).join('');
 
         // Conteúdo do card (header + legenda + body)
         card.innerHTML = `
@@ -347,9 +353,12 @@ const TabelasManager = {
             <div class="card-body">
                 <table id="tabela-fila-${codigo}" class="table table-bordered table-striped table-fila" style="width:100%">
                     <thead>
-                        <tr>
+                        <tr class="sortable-header">
                             ${columns_titles}
-                       </tr>
+                        </tr>
+                        <tr class="filters">
+                            ${filter_inputs}
+                        </tr>
                     </thead>
                     <tbody></tbody>
                 </table>
@@ -367,10 +376,13 @@ const TabelasManager = {
             serverSide: true,
             processing: true,
             searchDelay: 500,
+            // searching: false,
             search: {
                 smart: true, // Busca inteligente
                 regex: false // Não usar regex por padrão
             },
+            dom: 't' + // tabela
+            '<"row mt-3"<"col-sm-12 col-md-4"l><"col-sm-12 col-md-4"i><"col-sm-12 col-md-4"p>>',
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
                 dataSrc: TabelasManager.processarDados,
@@ -384,6 +396,7 @@ const TabelasManager = {
                         .append('<div class="alert alert-danger">Erro ao carregar dados</div>');
                 }
             },
+            ordering: false,
             order: [
                 [9, 'desc'], // Ordena pela coluna de código do usuário Responsável (índice 9)
                 [7, 'desc'], // Ordena pela coluna de status (índice 7)
@@ -397,7 +410,7 @@ const TabelasManager = {
             columns: TabelasManager.definirColunas(codigoFila),
             responsive: true,
             language: {
-                url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json'
+                url: 'dist/json/Portuguese-Brasil.json'
             },
             createdRow: (row, data) => {
                 const data_atual = Utils.formatarData();
@@ -417,6 +430,28 @@ const TabelasManager = {
             },
             drawCallback: () => {
                 TabelasManager.iniciarAtualizacaoTempos();
+            },
+            initComplete: function () 
+            {
+                
+                // Este código adiciona o filtro por coluna
+                const api = this.api();
+                const $filterRow = $(api.table().header()).closest('thead').find('tr.filters');
+
+                api.columns().every(function (colIdx) {
+                    const column = this;
+                    const $filterInput = $filterRow.find('th').eq(colIdx).find('input');
+
+                    if ($filterInput.length) 
+                    {
+                        $filterInput.on('keyup change clear', function () {
+                            const val = this.value;
+                            if (column.search() !== val) {
+                                column.search(val).draw();
+                            }
+                        });
+                    }
+                });
             }
         });
 
@@ -438,21 +473,23 @@ const TabelasManager = {
     },
     
     definirColunas: (codigoFila) => [
-        { name: "Código", data: 'cod_atendimento', className: 'text-center', orderable: false },
+        { name: "Código", data: 'cod_atendimento', className: 'text-center', orderable: false, searchable: true },
         { 
             name: "Paciente",
             data: 'nome_paciente',
             orderable: false,
+            searchable: true,
             render: data => data 
                 ? `<strong>${data}</strong>` 
                 : '<span class="text-muted">Não informado</span>'
         },
-        { name: "Data", data: 'data', className: 'text-center', orderable: false, render: data => data || '--' },
-        { name: "Hora", data: 'hora', className: 'text-center', orderable: false, render: data => data || '--' },
+        { name: "Data", data: 'data', className: 'text-center', orderable: false, searchable: true, render: data => data || '--' },
+        { name: "Hora", data: 'hora', className: 'text-center', orderable: false, searchable: true, render: data => data || '--' },
         { 
             name: "Classificação",
             data: 'classificacao',
             orderable: false,
+            searchable: true,
             render: function (data, type, row) {
                 const { peso, texto, classe } = Utils.obterClassificacao(data);
                 return texto != null && texto != ""
@@ -465,6 +502,7 @@ const TabelasManager = {
             name: "Idade",
             data: 'data_nascimento',
             orderable: false,
+            searchable: false,
             render: data => {
                 if(!data) return '--';
                 
@@ -477,6 +515,7 @@ const TabelasManager = {
             name: "Tempo de Espera",
             data: null,
             orderable: false,
+            searchable: false,
             render: TabelasManager.renderizarTempoEspera,
             orderable: false
         },
@@ -484,6 +523,7 @@ const TabelasManager = {
             name: "Status",
             data: 'status_na_fila_nome',
             orderable: false,
+            searchable: true,
             className: 'text-center',
             // render: data => data || '--'
         },
@@ -491,16 +531,17 @@ const TabelasManager = {
             name: "Responsável",
             data: 'nome_atendente',
             orderable: false,
+            searchable: true,
             className: 'text-center',
             render: data => data 
                 ? `<strong>${data}</strong>` 
                 : '<span class="text-muted">Não aplicável</span>'
         },
         {
-            data: 'cod_usuario_atendente', // fake, só pra ordenação
-            visible: false,            // não exibe
+            data: 'cod_usuario_atendente',
+            visible: false,
             searchable: false,
-            orderable: true            // permite ordenar por ela
+            orderable: true
         },
         {
             name: "Ações",

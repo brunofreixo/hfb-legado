@@ -98,6 +98,7 @@ const AtendimentoWorkflows = (() => {
       document.querySelector('#OnIniciarAtendimento').innerHTML = html;
 
       $('#OnIniciarAtendimento').modal('show'); 
+      
     } else if (type === 'redirect') {
       const target = codMovimentacao|| codPaciente;
       window.location.href = page + encodeURIComponent(target);

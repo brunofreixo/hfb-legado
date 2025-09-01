@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <label>Boletim *</label>
-                            <input id="pacienteBoletim" type="text" class="rcbfocus form-control" name="pacienteBoletim" placeholder="Digite o Boletim" required>
+                            <input id="pacienteBoletim" type="text" maxlength="8" class="rcbfocus form-control" name="pacienteBoletim" placeholder="Digite o Boletim" required >
                         </div>
                         <div class="col-md-8">
                             <label>Paciente *</label>

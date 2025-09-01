@@ -47,6 +47,14 @@ async function inicializar() {
     }
 }
 
+function mostrarErro(mensagem) {
+    // Você pode usar toastr, alert ou criar um elemento de erro
+    if (typeof toastr !== 'undefined') {
+        toastr.error(mensagem);
+    } else {
+        alert(mensagem);
+    }
+}
 
 async function buscarFilas() {
     const response = await fetch(API.filas);
@@ -58,6 +66,15 @@ async function buscarFilas() {
 function criarTabelaFila(codigo, nome) {
     const container = document.getElementById('container-tabelas');
     if (!container) return;
+
+    const columns = definirColunas();
+    const columns_titles = columns.map(x => `<th>${x.name || 'Sem Nome'}</th>`).join('');
+    const filter_inputs = columns.map(col => {
+        if (col.searchable !== false) {
+            return `<th><input type="text" placeholder="Filtrar por ${col.name || 'Coluna'}" class="form-control form-control-sm"></th>`;
+        }
+        return '<th></th>';
+    }).join('');
 
     const card = document.createElement('div');
     card.className = 'card card-success mb-4';
@@ -73,16 +90,11 @@ function criarTabelaFila(codigo, nome) {
         <div class="card-body">
             <table id="tabela-fila-${codigo}" class="table table-bordered table-striped" style="width:100%">
                 <thead>
-                    <tr>
-                        <th>Código</th>
-                        <th>Paciente</th>
-                        <th>Data</th>
-                        <th>Hora</th>
-                        <th>Classificação</th>
-                        <th>Idade</th>
-                        <th>Tempo de Espera</th>
-                        <th>Status</th>
-                        <th>Nome do Atendente</th>
+                    <tr class="sortable-header">
+                        ${columns_titles}
+                    </tr>
+                    <tr class="filters">
+                        ${filter_inputs}
                     </tr>
                 </thead>
                 <tbody></tbody>
@@ -100,11 +112,16 @@ function inicializarDataTable(codigoFila) {
     tabelasAtendimentos[codigoFila] = $(tabelaId).DataTable({
         serverSide: true,
         processing: true,
+        searching: true, // Mantém a busca ativa para os filtros por coluna
+        ordering: true,
+        dom: 't' + // tabela
+             '<"row mt-3"<"col-sm-12 col-md-4"l><"col-sm-12 col-md-4"i><"col-sm-12 col-md-4"p>>',
         ajax: {
             url: `${API.atendimentos}/${codigoFila}`,
             dataSrc: processarDados,
             data: function(dados) {
-                    dados.cod_usuario_atendente = cod_usuario_cadastro;
+                dados.cod_usuario_atendente = cod_usuario_cadastro;
+                return dados;
             },
             error: () => {
                 console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
@@ -117,7 +134,57 @@ function inicializarDataTable(codigoFila) {
         language: {
             url: '//cdn.datatables.net/plug-ins/1.10.25/i18n/Portuguese-Brasil.json'
         },
-        createdRow: atribuirAtributosNaLinha
+        createdRow: atribuirAtributosNaLinha,
+        initComplete: function () {
+            const api = this.api();
+            const tableNode = api.table().node();
+            const tableId = tableNode.id;
+            
+            // Esconde busca global
+            $(tableNode).closest('.dataTables_wrapper').find('.dataTables_filter').hide();
+            
+            // Aguarda o próximo tick para garantir que o DataTables terminou de renderizar
+            setTimeout(() => {
+                // ENCONTRA OS ELEMENTOS PELO ID ESPECÍFICO DA TABELA
+                const $table = $(`#${tableId}`);
+                const $thead = $table.find('thead');
+                
+                // Adiciona as classes manualmente após a renderização do DataTables
+                $thead.find('tr:first').addClass('sortable-header');
+                $thead.find('tr:eq(1)').addClass('filters');
+                
+                const $filterRow = $thead.find('tr.filters');
+                const $headerRow = $thead.find('tr.sortable-header');
+                
+                console.log('Tabela:', tableId);
+                console.log('Filter row:', $filterRow.length);
+                console.log('Header row:', $headerRow.length);
+                
+                if ($filterRow.length) {
+                    // Previne cliques nos inputs de dispararem ordenação
+                    $filterRow.find('input').on('click', function(e) {
+                        e.stopPropagation();
+                        e.stopImmediatePropagation();
+                        return false;
+                    });
+                    
+                    // Configura filtros por coluna
+                    api.columns().every(function (colIdx) {
+                        const column = this;
+                        const $filterInput = $filterRow.find('th').eq(colIdx).find('input');
+                        
+                        if ($filterInput.length) {
+                            $filterInput.on('keyup change clear', function () {
+                                const val = this.value;
+                                if (column.search() !== val) {
+                                    column.search(val).draw();
+                                }
+                            });
+                        }
+                    });
+                }
+            }, 100);
+        }
     });
 }
 
@@ -141,17 +208,38 @@ function processarDados(json) {
 
 function definirColunas() {
     return [
-        { data: 'cod_atendimento', className: 'text-center' },
         { 
+            name: "Código",
+            data: 'cod_atendimento', 
+            className: 'text-center',
+            searchable: true
+        },
+        { 
+            name: "Paciente",
             data: 'nome_paciente',
+            searchable: true,
             render: data => data 
                 ? `<strong>${data}</strong>` 
                 : '<span class="text-muted">Não informado</span>'
         },
-        { data: 'data', className: 'text-center', render: data => data || '--' },
-        { data: 'hora', className: 'text-center', render: data => data || '--' },
         { 
+            name: "Data",
+            data: 'data', 
+            className: 'text-center', 
+            searchable: true,
+            render: data => data || '--' 
+        },
+        { 
+            name: "Hora",
+            data: 'hora', 
+            className: 'text-center', 
+            searchable: true,
+            render: data => data || '--' 
+        },
+        { 
+            name: "Classificação",
             data: 'classificacao',
+            searchable: true,
             render: data => {
                 const { peso, texto, classe } = obterClassificacao(data);
                 return peso > 0 
@@ -161,7 +249,9 @@ function definirColunas() {
             className: 'text-center'
         },
         { 
+            name: "Idade",
             data: 'data_nascimento',
+            searchable: false,
             render: data => {
                 if(!data) return '--';
                 
@@ -171,18 +261,24 @@ function definirColunas() {
             className: 'text-center'
         },
         { 
+            name: "Tempo de Espera",
             data: null,
+            searchable: false,
             render: renderizarTempoEspera,
             orderable: false
         },
         { 
+            name: "Status",
             data: 'status_na_fila_nome',
             className: 'text-center',
+            searchable: true,
             render: data => data || '--'
         },
         { 
+            name: "Atendente",
             data: 'nome_atendente',
             className: 'text-center',
+            searchable: true,
             render: data => data || '--'
         },
     ];

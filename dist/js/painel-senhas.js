@@ -55,12 +55,16 @@ $(document).ready(function ()
 
         // Atualizar exibição
         atualizarSenhaAtual(senhaData);
-
-        // tocarAudio("chamada.wav");
-
-        let texto_de_chamada = `${senhaData.nomePaciente ? senhaData.nomePaciente.toLowerCase() : pontuarSenha(senhaData.titulo_chamada)} dirija-se ${senhaData.nomeFila == 'Consultório Adulto' ? 'ao' : 'à'} ${senhaData.nomeFila}`
-
-        chamar_atendimento_TTS(texto_de_chamada);
+        
+        if(ChamadaPorVoz == 'true')
+        {
+            let texto_de_chamada = `${senhaData.nomePaciente ? senhaData.nomePaciente.toLowerCase() : pontuarSenha(senhaData.titulo_chamada)} dirija-se ${senhaData.nomeFila == 'Consultório Adulto' ? 'ao' : 'à'} ${senhaData.nomeFila}`
+            chamar_atendimento_TTS(texto_de_chamada);
+        }
+        else
+        {
+            tocarAudio("chamada.wav");
+        }
     }
 
     function pontuarSenha(code) {

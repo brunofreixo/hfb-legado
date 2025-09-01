@@ -70,8 +70,6 @@ async function chamar_atendimento_TTS(texto) {
             throw new Error('Nome do arquivo de áudio inválido');
         }
 
-        const url = PyClientAgent + `/speak`;
-
         const response = await fetch(PyClientAgent + '/speak', {
             method: 'POST',
             headers: {

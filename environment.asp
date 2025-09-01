@@ -122,6 +122,9 @@
             Set node = xmlDoc.selectSingleNode("/environment/Python/PyClientAgent")
             If Not node Is Nothing Then configData("PyClientAgent") = node.Text
 
+            Set node = xmlDoc.selectSingleNode("/environment/Python/ChamadaPorVoz")
+            If Not node Is Nothing Then configData("ChamadaPorVoz") = node.Text
+
             LoadNodeJSPath = "Success"  ' Retorna um valor indicando sucesso
         End If
 
