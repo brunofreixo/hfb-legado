@@ -67,39 +67,39 @@
 		turno = "NOTURNO"
 	end if
 	%>
-<script language="JavaScript">
-const codigo_paciente = <%= rsquery("codigo") %>
+	<script language="JavaScript">
+		const codigo_paciente = <%= rsquery("codigo") %>
 
-function finalizaMovimentacao() {
+	function finalizaMovimentacao() {
 
-	const form = document.forms['movimentacao'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
+		const form = document.forms['movimentacao'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "IMPORTANTE", 
-		width: '800',
-		html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
-		onConfirm: () => { 
-							form.action = "movimentacao-desfecho-grava.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-}
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "IMPORTANTE", 
+			width: '800',
+			html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
+			onConfirm: () => { 
+								form.action = "movimentacao-desfecho-grava.asp"; 
+								form.submit(); 
+							},
+			onCancel: () => {} 
+		});
+	}
 
-function finalizaDesfecho() {
+	function finalizaDesfecho() {
 
-	const form = document.forms['desfecho'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
+		const form = document.forms['desfecho'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
 
 		showConfirmation({ 
 			confirmText: "OK", 
@@ -113,61 +113,18 @@ function finalizaDesfecho() {
 				document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 				document.getElementById("codigo_paciente").value = codigo_paciente;
 
-			var urlParams = new URLSearchParams(window.location.search);
-			var movimentacao =  urlParams.get("pid");
-			form.action = "movimentacao-desfecho-grava.asp"; 
-			form.submit(); 
-		},
-		onCancel: () => {} 
-	});
-	
+				var urlParams = new URLSearchParams(window.location.search);
+				var movimentacao =  urlParams.get("pid");
+				form.action = "movimentacao-desfecho-grava.asp"; 
+				form.submit(); 
+			},
+			onCancel: () => {} 
+		});
+		
 
-}
+	}
 
-</script>
-	
-<script>
-function parseDateTime(d, h) {
-    if (!d || !h) return null;
-    return new Date(d.split("/").reverse().join("-") + " " + h);
-}
-
-function getAgora() {
-    let agora = new Date();
-    let dia   = String(agora.getDate()).padStart(2, '0');
-    let mes   = String(agora.getMonth() + 1).padStart(2, '0');
-    let ano   = agora.getFullYear();
-    let hora  = String(agora.getHours()).padStart(2, '0');
-    let min   = String(agora.getMinutes()).padStart(2, '0');
-    return {data: dia + "/" + mes + "/" + ano, hora: hora + ":" + min};
-}
-
-function checkSaida() {
-    let f = document.forms["desfecho"];
-    let dtEntrada = parseDateTime(f["data_entrada"].value, f["hora_entrada"].value);
-    let dtSaida   = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
-
-    if (dtEntrada && dtSaida && dtSaida <= dtEntrada) {
-        alert("⚠️ A Data/Hora de Saída deve ser maior que a Data/Hora de Entrada!\n\nEntrada: "+f["data_entrada"].value+" "+f["hora_entrada"].value);
-		let agora = getAgora();
-        f["data_saida"].value = agora.data;
-        f["hora_saida"].value = agora.hora;
-    }
-}
-
-function checkFim() {
-    let f = document.forms["movimentacao"];
-    let dtSaida = parseDateTime(f["data_saida"].value, f["hora_saida"].value);
-    let dtFim   = parseDateTime(f["data_fim"].value, f["hora_fim"].value);
-
-    if (dtSaida && dtFim && dtFim <= dtSaida) {
-        alert("⚠️ A Data/Hora de Fim deve ser maior que a Data/Hora de Saída!\n\nSaída: "+f["data_saida"].value+" "+f["hora_saida"].value);
-		let agora = getAgora();
-        f["data_fim"].value = agora.data;
-        f["hora_fim"].value = agora.hora;
-    }
-}
-</script>
+	</script>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
@@ -249,8 +206,6 @@ function checkFim() {
 										<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
 										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
-										<input type="hidden" name="data_entrada" value="<%response.write data_entrada%>">
-										<input type="hidden" name="hora_entrada" value="<%response.write hora_entrada%>">
 										<div class="row">
 											<div class="col-md-2">
 												<label>Data</label>
@@ -258,7 +213,7 @@ function checkFim() {
 													<div class="input-group-prepend">
 														<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" onchange="checkSaida()" onblur="checkSaida()" required/>
+													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
 												</div>
 											</div>
 											<div class="col-md-2">
@@ -267,12 +222,24 @@ function checkFim() {
 													<div class="input-group-prepend">
 													<span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" onblur="checkSaida()" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
 												</div>		
 											</div>
 											<div class="col-md-6">
 												<label>CID</label>
-												<select id="cid" name="cid" style="width:100%;" required>
+												<select name="cid"  placeholder="dd/mm/aaaa" required class="form-control select2" style="width:100%;">
+													<option></option>
+													<%
+													sqlstmtL = "select codigo, cid, descricao from cid order by cid"
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_cid_saida") then response.write "selected" end if%>><%response.write rsqueryL("cid") & " - " & rsqueryL("descricao")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
 												</select>
 											</div>
 											<div class="col-md-2">
@@ -285,7 +252,7 @@ function checkFim() {
 											</div>
 											<div class="col-md-3">
 												<label>Desfecho</label>
-												<select class="form-control" required name="saida" id="saida">
+												<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia();">
 													<option></option>
 													<%
 													sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
@@ -294,6 +261,23 @@ function checkFim() {
 													while not rsqueryL.eof
 													%>
 														<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
+													<%
+													rsqueryL.movenext
+													wend
+													%>
+												</select>
+											</div>
+											<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
+												<label>Unidade (transferência interna)</label>
+												<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
+													<option ></option>
+													<%
+													sqlstmtL = "select codigo, unidade from unidades where tipo='SAÍDA' AND status = 'ATIVO' order by unidade" 
+													set rsqueryL = conn.execute(sqlstmtL)
+													
+													while not rsqueryL.eof
+													%>
+														<option value="<%response.write rsqueryL("codigo")%>" <%if rsqueryL("codigo") = rsquery("cod_unidade_saida") then response.write "selected" end if%>><%response.write rsqueryL("unidade")%></option>
 													<%
 													rsqueryL.movenext
 													wend
@@ -327,15 +311,13 @@ function checkFim() {
 										<div class="col-md-2">
 											<label>Data</label>
 											<%
-											data_saida = rsquery("data_saida")
-											response.write data_saida
+											response.write rsquery("data_saida")
 											%>
 										</div>
 										<div class="col-md-2">
 											<label>Hora</label>
 											<%
-											hora_saida = rsquery("hora_saida")
-											response.write hora_saida
+											response.write rsquery("hora_saida")
 											%>
 										</div>
 										<div class="col-md-6">
@@ -381,81 +363,14 @@ function checkFim() {
 							</div>
 						</div>
 
-						<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
-							<div class="card card-success">
-								<div class="card-header">
-									<h3 class="card-title">Dados de saída do paciente</h3>
-									<div class="card-tools">
-										<button type="button" class="btn btn-tool" data-card-widget="collapse">
-											<i class="fas fa-minus"></i>
-										</button>
-									</div>
-								</div>
-									<!-- /.card-header -->
-								<div class="card-body">
-									<form name="movimentacao" method="post">
-										<input type="hidden" name="codigo" value="<%response.write codigo%>">
-										<input type="hidden" name="flag" value="sim">
-										<input type="hidden" name="data_saida" value="<%response.write data_saida%>">
-										<input type="hidden" name="hora_saida" value="<%response.write hora_saida%>">
-										
-										<div class="col-md-12">
-											<div class="row">
-												<div class="col-md-2">
-													<label>Data Fim</label>
-													<div class="input-group">
-														<div class="input-group-prepend">
-															<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-														</div>
-														<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" onchange="checkFim()" onblur="checkFim()" required />
-													</div>
-												</div>
-												<div class="col-md-2">
-													<label>Hora Fim</label>
-													<div class="input-group">
-														<div class="input-group-prepend">
-															<span class="input-group-text"><i class="far fa-clock"></i></span>
-														</div>
-															<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>" onblur="checkFim()" required />
-													</div>		
-												</div>
-												<div class="col-md-3">
-													<label>Movimentação</label>
-													<select class="form-control" required name="codmovimentacao">
-														<option></option>
-														<%
-														sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
-														set rsqueryL = conn.execute(sqlstmtL)
-														
-														while not rsqueryL.eof
-														%>
-															<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
-														<%
-														rsqueryL.movenext
-														wend
-														%>
-													</select>
-												</div> 
-												<%
-												if rsquery("saida") = "INTERNAÇÃO" then
-												%>
-												<div id="leitosaida" class="col-md-4">
-													<label>Leito movimentação</label>
-													<textarea class="form-control" name="leitosaida" placeholder="Informe o leito de movimentação" rows="1" style="margin-top:0px;margin-bottom:0px;"></textarea>
-												</div>
-												<%
-												End if
-												%>
-												<div class="col-md-12">
-													<label>Observação</label>
-													<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-												</div>
-												<div class="col-md-12" id="btnFinalizar" align="center">
-													<button type="button" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
-												</div>
-											</div>
-										</div>
-									</form>
+					<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
+						<div class="card card-success">
+							<div class="card-header">
+								<h3 class="card-title">Dados de saída do paciente</h3>
+								<div class="card-tools">
+									<button type="button" class="btn btn-tool" data-card-widget="collapse">
+										<i class="fas fa-minus"></i>
+									</button>
 								</div>
 							</div>
 									<!-- /.card-header -->
@@ -546,45 +461,6 @@ function checkFim() {
 	<script src="dist/js/adminlte.min.js"></script>
 
 	<!-- Page specific script -->
-	
-<script>
-$('#cid').select2({
-    placeholder: "Digite o CID...",
-    minimumInputLength: 2,
-    language: {
-        inputTooShort: function (args) {
-            return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
-        },
-        noResults: function () {
-            return "Nenhum resultado encontrado";
-        },
-        searching: function () {
-            return "Buscando...";
-        }
-    },
-    ajax: {
-        url: 'buscar-cid.asp',
-        dataType: 'json',
-        delay: 250,
-        data: function (params) {
-            return {
-                q: params.term // passa o que o usuário digitou
-            };
-        },
-        processResults: function (data) {
-            // o seu ASP já retorna [{id:"...",text:"..."}]
-            return {
-                results: data
-            };
-        }
-    }
-}).on('select2:open', function () {
-    // Assim que abrir, já foca no campo de digitação
-    document.querySelector('.select2-search__field').focus();
-});
-
-
-</script>
 
 	<!-- CALENDÁRIO DATA -->
 	<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
@@ -617,6 +493,9 @@ $('#cid').select2({
 	$( "#dataini" ).datepicker();
 	});
 
+	$(function () {
+		$('.select2').select2()
+	});
 	$('#b').CardWidget('toggle');
 	$('#c').CardWidget('toggle');
 
@@ -645,7 +524,63 @@ $('#cid').select2({
 	}
 	}
 	</script>
-<script src="dist/js/paciente/form.js"></script>
+	
+<script>
+  function calcularIdade(dataNasc) {
+    // Verifica se a data é válida
+    if (!dataNasc || dataNasc === '00/00/0000' || dataNasc.trim() === '') {
+      return 'Data inválida';
+    }
+
+    // Converte a data do formato dd/mm/aaaa para aaaa-mm-dd (que o Date do JS entende)
+    let partes = dataNasc.split('/');
+    if (partes.length !== 3) return 'Formato inválido';
+    
+    let dataFormatada = `${partes[2]}-${partes[1]}-${partes[0]}`;
+    let dataNascObj = new Date(dataFormatada);
+    
+    // Verifica se a data é inválida
+    if (isNaN(dataNascObj.getTime())) return 'Data inválida';
+
+    let hoje = new Date();
+    let idadeAnos = hoje.getFullYear() - dataNascObj.getFullYear();
+    let idadeMeses = hoje.getMonth() - dataNascObj.getMonth();
+    let idadeDias = hoje.getDate() - dataNascObj.getDate();
+
+    // Ajusta a idade se ainda não fez aniversário este ano
+    if (idadeMeses < 0 || (idadeMeses === 0 && idadeDias < 0)) {
+      idadeAnos--;
+      idadeMeses += 12;
+      if (idadeDias < 0) {
+        idadeMeses--;
+      }
+    }
+
+    // Ajusta os dias negativos
+    if (idadeDias < 0) {
+      let ultimoDiaMesAnterior = new Date(hoje.getFullYear(), hoje.getMonth(), 0).getDate();
+      idadeDias = ultimoDiaMesAnterior - dataNascObj.getDate() + hoje.getDate();
+    }
+
+    // Formata o resultado
+    let resultado = [];
+    if (idadeAnos > 0) resultado.push(idadeAnos + " ano" + (idadeAnos !== 1 ? "s" : ""));
+    if (idadeMeses > 0) resultado.push(idadeMeses + " mes" + (idadeMeses !== 1 ? "es" : ""));
+    if (idadeDias > 0 || resultado.length === 0) resultado.push(idadeDias + " dia" + (idadeDias !== 1 ? "s" : ""));
+    
+    return resultado.join(", ");
+  }
+
+  // Executa quando a página carrega
+  document.addEventListener('DOMContentLoaded', function() {
+    let dataNascElement = document.querySelector("#dataNascimento");
+    let dataNasc = dataNascElement.textContent.replace('Data de Nascimento:', '').trim();
+    
+    // Calcula e exibe a idade
+    let idadeCalculada = calcularIdade(dataNasc);
+    document.getElementById("idadeCalculada").textContent = idadeCalculada;
+  });
+</script>
 
 <%
 fecha_conexao()
