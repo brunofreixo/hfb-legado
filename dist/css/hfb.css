@@ -206,3 +206,7 @@ html {
 .card a:hover {
   text-decoration: underline;
 }
+
+.tr-selecionada {
+	background-color: #d1e7dd; /* verde claro, você pode mudar para a cor que quiser */
+}
