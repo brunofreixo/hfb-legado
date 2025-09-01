@@ -408,9 +408,11 @@ classificacao = request.form("classificacao")
 												<label class="custom-control-label"></label>
 												<span class="tooltip"><%response.write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")%></span>
 											</div>
-											<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
-												<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-												<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
+											<%If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then%>
+												<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
+													<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
+													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
+												<%end if%>
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
 											<%if rsquery("evolucao_medica") = "evolucao medica" then%>
