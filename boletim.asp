@@ -215,8 +215,9 @@ cancelado = request.form("cancelado")
 											<th>Responsável</th>
 											<%if cancelado <> "" then%>
 												<th>Cancelamento</th>
+											<%else%>
+												<th>Detalhes</th>
 											<%end if%>
-											<th>Detalhes</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -250,7 +251,7 @@ cancelado = request.form("cancelado")
 											sqlstmt = sqlstmt & " AND MB.ativo is null "
 										end if
 										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
-										'response.write sqlstmt & "<br>"
+										response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
 											
 										while not rsquery.eof
@@ -280,14 +281,16 @@ cancelado = request.form("cancelado")
 												<%if cancelado <> "" then%>
 													<td><%response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")%></td>
 												<%end if%>
-												<td>
-												<%If Exibe_recurso(recursos, "icone-cama-incluir-movimentacao") Then 'VERIFICAR RECURSO HABILITADO%>
-													<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
-												<%end if%>
-												<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
-													<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
-												<%end if%>
+												<%if cancelado = "" then%>
+													<td>
+													<%If Exibe_recurso(recursos, "icone-cama-incluir-movimentacao") Then 'VERIFICAR RECURSO HABILITADO%>
+														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
+													<%end if%>
+													<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
+														<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
+													<%end if%>
 												</td>
+												<%end if%>
 											</tr>
 										<%
 										rsquery.movenext
