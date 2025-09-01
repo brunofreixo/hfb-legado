@@ -144,7 +144,6 @@ textarea {
   box-shadow: none !important;
 }
 
-
 /* Caixa para o marcador */
 .radio-alergia {
   -webkit-appearance: none;
@@ -200,4 +199,10 @@ textarea {
 
 .radio-alergia:focus + label {
   color: #28a745;
+}
+html {
+  scroll-behavior: smooth;
+}
+.card a:hover {
+  text-decoration: underline;
 }

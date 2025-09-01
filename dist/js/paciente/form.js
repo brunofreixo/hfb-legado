@@ -247,3 +247,29 @@ document.getElementById("selectUnidade")?.addEventListener("change", function() 
 		}
 	  });
 	});
+
+document.getElementById("selectTipo")?.addEventListener("change", function() {
+    const tipoId = this.value;
+    const procedimento_list = document.getElementById("procedimento_list");
+
+    procedimento_list.innerHTML = '<option value="0">Carregando...</option>';
+
+    if (tipoId === "") {
+        procedimento_list.innerHTML = '<option value="0">Selecione o Tipo</option>';
+        $('#procedimento_list').bootstrapDualListbox('refresh'); // <-- atualiza
+        return;
+    }
+
+    fetch("verifica-procedimento.asp?tipo=" + encodeURIComponent(tipoId))
+        .then(response => response.text())
+        .then(data => {
+            procedimento_list.innerHTML = data;
+            $('#procedimento_list').bootstrapDualListbox('refresh'); // <-- aqui tbm
+            
+        })
+        .catch(error => {
+            procedimento_list.innerHTML = '<option value="0">Erro ao carregar exames</option>';
+            $('#procedimento_list').bootstrapDualListbox('refresh'); // <-- garante atualização
+            console.error("Erro AJAX:", error);
+        });
+});

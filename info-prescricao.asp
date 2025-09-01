@@ -1,0 +1,45 @@
+<div class="col-md-12 row">
+    <div class="col-md-11"><h5><b>Prescrição</b></h5></div>
+        <%if desbloqueio <> "" then %>
+            <div class="col-md-1" data-toggle="modal" data-target="#prescricao-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></div>
+        <% end if%>
+</div>
+<div class="callout callout-success" id="prescricao">    
+    <div class="row">
+        <div class="col-md-12">
+            <div style="max-height: 300px; overflow-y: auto;">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Usuario</th>
+                                <th>Prescrição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <%
+                            sqlstmtL = "SELECT MP.codigo as codigopresc, U.usuario, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+                            sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
+                            sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
+                            sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo
+                            'response.write sqlstmtL
+                            set rsqueryL = conn.execute(sqlstmtL)
+                            
+                            while not rsqueryL.eof
+                            %>
+                                <tr>
+                                    <td><%response.write rsqueryL("data_solicitacao")%>/<%response.write rsqueryL("hora_solicitacao")%></td>
+                                    <td><%response.write rsqueryL("usuario")%></td>
+									<td><i class="fa fa-eye" data-toggle="modal" data-target="#modal-default2<%response.write rsqueryL("codigopresc")%>"></i></td>
+                                </tr>
+                                <!--#INCLUDE file="justificativa-prescricao.asp" -->
+                            <%
+                            rsqueryL.movenext
+                            wend
+                            %>
+                        </tbody>
+                    </table>
+             </div>
+        </div>
+    </div>
+</div>

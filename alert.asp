@@ -18,20 +18,11 @@
         response.Write("</script>")
     end sub
 
-    sub showAlertAndReturn(message, includeTag)
-        ' Verifica se includeTag foi passado, caso contrário, define como True
-        if IsMissing(includeTag) then
-            includeTag = True
-        end if
-
-        if includeTag = True then
-            response.Write("<script>")
-        end if
+    sub showAlertAndReturn(message)
+        response.Write("<script>")
         response.Write("window.alert ('" & message & "');")
-        response.Write("window.history.go(-1);")
-        if includeTag = True then
-            response.Write("</script>")
-        end if
+		response.Write("window.history.go(-1);")
+        response.Write("</script>")
     end sub
 
     sub showAlertWithoutScriptTagAndGoTo(message, locationHref, includeTag)

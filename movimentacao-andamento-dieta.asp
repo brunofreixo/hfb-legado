@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -19,19 +21,17 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		codpaciente = request.form("codpaciente")
-		codigo_movimentacao = request.form("codigo")
 		cod_dieta = request.form("dieta")
 		data_solicitacao = request.form("data_solicitacao")
 		hora_solicitacao = request.form("hora_solicitacao")
-		descricao = request.form("descricao")
-
+		descricao = tiraPlica(request.form("descricao"))
 		
-		sqlstmt = "INSERT INTO movimentacao_dieta (cod_usuario, cod_paciente, codigo_movimentacao, cod_dieta, data_solicitacao, hora_solicitacao, descricao) values (" & session("codigo") & ", " & codpaciente & ", " & codigo & "," & cod_dieta & ",'" & data_solicitacao & "','" & hora_solicitacao & "','" & descricao & "')"
+		sqlstmt = "INSERT INTO movimentacao_dieta (cod_usuario, cod_movimentacao, cod_dieta, descricao, data_solicitacao, hora_solicitacao ) values (" & session("codigo") & ", " & codigo & "," & cod_dieta & ",'" & descricao & "','" & data_solicitacao & "','" & hora_solicitacao & "')"
 		'response.write sqlstmt & "<br>"
 		set rsquery = conn.execute(sqlstmt)
+
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#unidade" 
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
 
 	fecha_conexao()
 %>

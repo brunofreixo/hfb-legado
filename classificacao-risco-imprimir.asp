@@ -322,7 +322,6 @@ set rsquery = conn.execute(sqlstmt)
 		
 			</div>
 			<div class="card card-success">
-
 				<!-- /.card-header -->
 				<div class="card-body">
 					<div class="col-md-12">
@@ -335,7 +334,7 @@ set rsquery = conn.execute(sqlstmt)
 							</div>
 					</div>
 				</div>
-		</div>
+			</div>
 		<!-- /.container-fluid -->
 	</section>
 	<!-- /.content -->

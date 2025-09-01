@@ -144,7 +144,6 @@
 									</div>
 									<div class="card-body">
 										<div class="tab-content">
-
 											<div class="active tab-pane" id="TODOS">
 												<!--#INCLUDE file="pesquisa-leito.asp" -->
 												<div class="card-body">

@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -19,24 +21,36 @@
 	pega_data()
 
 		codigo = request.form("codigo")
-		codpaciente = request.form("codpaciente")
-		boletim = request.form("boletim")
-		medicamento = request.form("medi_camento")
-		dose = request.form("dose")
-		tipo_med_solict = request.form("tipo_med_solict")
-		via = request.form("via")
-		intervalo = request.form("intervalo")
-		tempo = request.form("tempo")
-		medida = request.form("medida")
-		descricao = request.form("descricao")
-		ini_imedi = request.form("ini_imedi")
+		medicamento = Split(request.form("medi_camento"), "||")
+		dose = Split(request.form("dose"), "||")
+		tipo_med_solict = Split(request.form("tipo_med_solict"), "||")
+		via = Split(request.form("via"), "||")
+		tipo_prescricao = Split(request.form("tipo_prescricao"), "||")
+		intervalo = Split(request.form("intervalo"), "||")
+		medida = Split(request.form("medida"), "||")
+		descricao = Split(tiraPlica(request.form("descricao")), "||")
+		ini_imedi = Split(request.form("ini_imedi"), "||")
 
-		
-		sqlstmt = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_paciente, boletim, cod_medicamento, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, data_solicitacao, hora_solicitacao) values (" & session("codigo") & ", " & codpaciente & "," & boletim & ",'" & medicamento & "','" & dose & "','" & tipo_med_solict & "','" & via & "','" & intervalo & "','" & ini_imedi & "','" & descricao & "','" & wDataAtual & "', '" & wHoraAtual & "')"
-		response.write sqlstmt & "<br>"
-		set rsquery = conn.execute(sqlstmt)
-		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#unidade" 
+
+		sqlstmtL = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, data_solicitacao, hora_solicitacao) VALUES (" & session("codigo") & ", " & codigo & ",'" & wDataAtual & "', '" & wHoraAtual & "')"
+        conn.execute(sqlstmtL)
+
+        	sqlstmt = "select max(codigo) as codigo from movimentacao_prescricao where cod_movimentacao =" & codigo
+			'response.write sqlstmt & "<br>"
+			set rsquery = conn.execute(sqlstmt)
+
+			cod_prescricao = rsquery("codigo")
+
+
+			for x=0 to ubound(medicamento)
+			
+			sqlstmt = "INSERT INTO movimentacao_prescricao_med (cod_medicamento, cod_prescricao, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, tipo_prescricao) VALUES (" & medicamento(x) & ", " & cod_prescricao & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & tipo_prescricao(x) & "')"
+			'response.write sqlstmt & "<br>"
+			conn.execute(sqlstmt)
+
+			next
+			AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
+
 
 	fecha_conexao()
 %>

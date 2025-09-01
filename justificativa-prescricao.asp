@@ -1,0 +1,55 @@
+<div class="modal fade" id="modal-default2<%response.write rsqueryL("codigopresc")%>">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Prescrição</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                        <%
+                        sqlstmtL = "SELECT MP.*, M.medicamento"
+                        sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_med MP"
+                        sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M  on MP.cod_medicamento = M.codigo" 
+                        sqlstmtL = sqlstmtL & " WHERE MP.cod_prescricao = " & rsqueryL("codigopresc")
+                        set rsqueryLM = conn.execute(sqlstmtL)
+
+                        while not rsqueryLM.eof
+                        %>      
+                        <div class="row">
+                            <div class="col-md-3">
+                                <label>Medicamento:</label><br>
+                                <%response.write rsqueryLM("medicamento")%>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Dose:</label><br>
+                                <%response.write rsqueryLM("dose")%>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Tipo:</label><br>
+                                <%response.write rsqueryLM("apresentacao")%>
+                            </div>
+                            <div class="col-md-2">
+                                <label>Via:</label><br>
+                                <%response.write rsqueryLM("via_adm")%>
+                            </div>
+                            <div class="col-md-2">
+                            <label>Frequencia:</label><br>
+                                DE <%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%>
+                            </div>
+                             <div class="col-md-1">
+                                <label>Descrição:</label><br>
+                                <%response.write replace(rsqueryLM("descricao"),chr(1),"<br>")%>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <%
+                        rsqueryLM.movenext
+                        wend
+                        %>
+            </div>
+        </div>
+    </div>
+</div>

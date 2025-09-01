@@ -1,6 +1,8 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="crud/functions.asp" -->
+
 
 <!DOCTYPE HTML>
 <html>
@@ -22,9 +24,11 @@
 		procedimento = request.form("procedimento")
 		ArrayProced = split(procedimento,", ")
 		tipoexame = request.form("tipoexame")
+
 		data = wDataAtual
 		hora = wHoraAtual
 		indicacao = request.form("indicacao")
+
 		
 		for x=0 to ubound(ArrayProced)
 			sqlstmt = "INSERT INTO movimentacao_procedimentos (cod_movimentacao, cod_procedimento, data_solicitacao, hora_solicitacao, cod_usuario_solicitacao, indicacao, tipo_exame) VALUES (" & codigo & ", " & ArrayProced(x) & ", '" & data & "', '" & hora & "', " & session("codigo") & ", '" & indicacao & "', '" & tipoexame & "')"
@@ -32,7 +36,7 @@
 			set rsquery = conn.execute(sqlstmt)
 		next
 		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#procedimento"
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#solicitacoes-gerais"
 
 	fecha_conexao()
 %>
