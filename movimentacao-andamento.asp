@@ -250,6 +250,34 @@ function adicionaPrescricao() {
 	const includedMedicine = [];
     </script>
 
+<script>
+function toggleCheckbox(tr) {
+    // pega o checkbox dentro da TR
+    var checkbox = tr.querySelector("input[type='checkbox']");
+    if (checkbox) {
+        // alterna o estado
+        checkbox.checked = !checkbox.checked;
+        // chama a função existente para adicionar/remover a classe
+        toggleLinhaSelecionada(checkbox);
+    }
+}
+</script>
+	
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<style>
+/* Remove sublinhado do link */
+a.d-block.text-dark.fw-bold {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+/* Cor de fundo ao passar o mouse sobre a linha do grupo */
+a.d-block.text-dark.fw-bold:hover {
+    background-color: #e6e6e6;
+    cursor: pointer;
+}
+</style>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
@@ -576,7 +604,7 @@ $('#cid').select2({
 	
 
 function validarCheckbox() {
-    const checkboxes = document.querySelectorAll('input[name="exam"]:checked');
+    const checkboxes = document.querySelectorAll('input[name="pid"]:checked');
     if (checkboxes.length === 0) {
         $(document).Toasts('create', {
         class: 'bg-warning',

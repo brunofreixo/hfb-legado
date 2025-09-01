@@ -9,65 +9,100 @@
 			<input type="hidden" name="local" value="<%=local%>">
 			<div class="row">
 				<div class="col-md-12">
-					<div style="max-height: 270px; overflow-y: auto;">
+					<div style="max-height: 470px;">
 						<table class="table table-sm">
-							<thead>
-								<tr>
-									<th>Imprimir</th>
-									<th>EXAME</th>
-									<th>Procedimento</th>
-									<th>Data solicitação</th>
-									<th>Usuário solicitação</th>
-									<th>Data Resultado</th>
-									<th>Usuário Resultado</th>
-									<th>Local</th>
-								</tr>
-							</thead>
 							<tbody>
-							<%
-							sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult "
-							sqlstmtL = sqlstmtL & " FROM procedimentos P "
-							sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento "
-							sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo "
-							sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo "
-							sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao=" & codigo & " ORDER BY MP.data_solicitacao DESC, MP.hora_solicitacao DESC"
-							'response.write sqlstmtL
-							set rsqueryL = conn.execute(sqlstmtL)
-									
-							while not rsqueryL.eof
-							%>
-								<tr>
-									<% if session("codigo") = rsqueryL("codus") then 'verifica se o usuario logado é o mesmo que solicitou o exame para sumir com o checkbox%> 
-										<%
-											dataHoraSolicitacao = CDate(rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao"))'juntou a data e hora como um so para o datediff aceitar e fazer a comparação'
-											diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())'coloca n para diferenciar em minutos'
-										If diferencaHoras < 60 Then 'coloquei 60 para dar uma hora, passou uma hr o checkbox some'
+								<%
+								sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, " & _
+										   "MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, " & _
+										   "U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult " & _
+										   "FROM procedimentos P " & _
+										   "LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento " & _
+										   "LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo " & _
+										   "LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo " & _
+										   "WHERE MP.cod_movimentacao=" & codigo & " ORDER BY MP.data_solicitacao DESC, MP.hora_solicitacao DESC"
+
+								set rsqueryLM = conn.execute(sqlstmtL)
+
+								prevKey = ""
+								collapseIndex = 0
+
+								while not rsqueryLM.eof
+									groupKey = rsqueryLM("data_solicitacao") & "|" & rsqueryLM("usuario") & "|" & local
+									if groupKey <> prevKey then
+										collapseIndex = collapseIndex + 1
+										if prevKey <> "" then
+											Response.Write("</tbody></table></div></td></tr>")
+										end if
+
+										'linha de agrupamento (visível)
 										%>
-											<td><input type="checkbox" name="exam" value="<%=rsqueryL("codmp")%>"onclick="toggleLinhaSelecionada(this)"></td>
-										<%Else%>
-											<td></td>
-										<%End if%>
-									<%Else%>
-										<td></td>
-									<%end if%>
-									<td><%response.write rsqueryL("tipo")%></td>
-									<td><%response.write rsqueryL("procedNome")%></td>
-									<td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
-									<td><%response.write rsqueryL("usuario")%></td>
-									<td><%response.write rsqueryL("data_resultado") & " " & rsqueryL("hora_resultado")%></td>
-									<td><%response.write rsqueryL("usuarioresult")%></td>
-									<td><%response.write local%></td>
-								</tr>
-								
-							<%
-							rsqueryL.movenext
-							wend
-							%>
+										<tr>
+											<td colspan='3'>
+												<a class="d-block text-dark fw-bold" data-bs-toggle="collapse" href="#collapse<%=collapseIndex%>" role="button" aria-expanded="false" aria-controls="collapse<%=collapseIndex%>">
+													<div class="row">
+														<div class="col-4"><b>Data:</b> <%=rsqueryLM("data_solicitacao")%></div>
+														<div class="col-4"><b>Usuário:</b> <%=rsqueryLM("usuario")%></div>
+														<div class="col-3"><b>Local:</b> <%=local%></div>
+														<div class="col-1"><i class="fas fa-plus"></i></div>
+													</div>
+												</a>
+											</td>
+										</tr>
+
+										<!--subtabela oculta-->
+										<tr>
+											<td colspan="3" class="p-0">
+												<div class="collapse" id="collapse<%=collapseIndex%>">
+													<table class="table table-sm mb-0">
+														<thead>
+															<tr class="table-light">
+																<th><i class="fas fa-print"></i></th>
+																<th>Exame</th>
+																<th>Procedimento</th>
+																<th>Data solicitação</th>
+															</tr>
+														</thead>
+														<tbody>
+									<%
+										prevKey = groupKey
+									end if
+									%>
+									<!--linha de procedimento dentro do grupo-->
+															<tr onclick='toggleCheckbox(this)'>
+									<%
+																if session("codigo") = rsqueryLM("codus") then
+																	dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
+																	diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
+																	if diferencaHoras < 60 then
+																		%><td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
+																	else
+																		%><td></td><%
+																	end if
+																else
+																	%><td></td><%
+																end if
+									%>
+																<td><%=rsqueryLM("tipo")%></td>
+																<td><%=rsqueryLM("procedNome")%></td>
+																<td><%=rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
+															</tr>
+									<%
+									rsqueryLM.movenext
+								wend
+
+								if prevKey <> "" then
+									%>					</tbody>
+													</table>
+												</div>
+											</td>
+										</tr><%
+								end if
+								%>
 							</tbody>
 						</table>
 					</div>
 				</div>
-			</div>
             <%
             if condicao <> "" then
             %>
