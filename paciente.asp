@@ -252,7 +252,7 @@ end if
 											"P.data_cadastro, P.hora_cadastro, M.boletim, M.codigo as codmov, P.boletim as boletimcad, P.prontuario, " &_
 											"MB.data as data_boletim, MB.hora as hora_boletim FROM pacientes P " &_
 											"LEFT JOIN movimentacoes M ON P.boletim = M.boletim " &_
-											"LEFT JOIN movimentacao_boletim MB ON p.boletim = MB.boletim"
+											"LEFT JOIN movimentacao_boletim MB ON P.boletim = MB.boletim"
 
 										sqlstmt = sqlstmt & " WHERE P.codigo is not null "
 							

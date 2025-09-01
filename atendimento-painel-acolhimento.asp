@@ -22,18 +22,23 @@
         </div>
         
         <h1 class="instrucao">
-            PRESSIONE O BOTÃO PARA<br>EMITIR SUA SENHA
+            PRESSIONE O TECLADO ABAIXO
         </h1>
+        <br>
+        <h1 class="subInstrucao"> 
+            Para retirar uma senha
+        <h1>
+
         <h2 id="senhaDisplay">
         </h2>
         
+        <!--<button class="btn btn-emitir" onclick="OnButtonPress()">
+            <i class="fas fa-ticket-alt mr-2"></i> EMITIR SENHA
+        </button> -->
+
         <div class="icone-setas">
             <i class="fas fa-chevron-down"></i>
         </div>
-        
-        <button class="btn btn-emitir" onclick="OnButtonPress()">
-            <i class="fas fa-ticket-alt mr-2"></i> EMITIR SENHA
-        </button>
         
         <div class="rodape mt-5">
             <i class="fas fa-hospital mr-2"></i> Grupo Hospitalar Conceição

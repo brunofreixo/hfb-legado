@@ -285,7 +285,7 @@ classificacao = request.form("classificacao")
 							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_cod FROM movimentacao_unidades GROUP BY cod_movimentacao) MU2 ON M.codigo = MU2.cod_movimentacao"
 							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU ON MU.codigo = MU2.max_cod "
 							  sqlstmt = sqlstmt & " LEFT JOIN origens O on M.cod_origem = O.codigo "
-							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = u.codigo "
+							  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT ME.cod_movimentacao, MAX(CASE WHEN U.codigo_especializacao = '2' THEN 1 END) AS tem_medica, MAX(CASE WHEN U.codigo_especializacao = '1' THEN 1 END) AS tem_enfermagem FROM movimentacao_evolucao ME LEFT JOIN usuarios U ON ME.cod_usuario = U.codigo GROUP BY ME.cod_movimentacao) EVO ON EVO.cod_movimentacao = M.codigo "

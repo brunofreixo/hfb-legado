@@ -109,7 +109,6 @@ function finalizaDesfecho() {
 			width: '800',
 			html: `<!--#INCLUDE file="mensagem.asp" -->`, 
 			onConfirm: () => { 
-			debugger;
 				document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 				document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 				document.getElementById("codigo_paciente").value = codigo_paciente;

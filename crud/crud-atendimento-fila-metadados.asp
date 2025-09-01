@@ -37,7 +37,7 @@ Function Fila_Metadados_List_All()
     Abre_conexao()
     
     Dim sql, rs, result
-    sql = "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, f.perfil_de_atendimento " & _
+    sql = "SELECT f.codigo, f.nome, f.peso, f.codigo_fila_pai, fp.nome AS nome_fila_pai, f.perfis_atendimento " & _
           "FROM " & atendimento_fila_metadados_table_name & " f " & _
           "LEFT JOIN " & atendimento_fila_metadados_table_name & " fp ON f.codigo_fila_pai = fp.codigo"
     
@@ -143,7 +143,9 @@ Function Fila_Metadados_Get_By_Codigo_Perfil(codigo)
     abre_conexao()
     
     Dim sql, rs
-    sql =   "SELECT * FROM " & atendimento_fila_metadados_table_name & " WHERE perfiL_de_atendimento = " & codigo
+    sql =  "SELECT * " & _
+        "FROM " & atendimento_fila_metadados_table_name & " " & _
+        "WHERE FIND_IN_SET(" & codigo & ", perfis_atendimento) > 0"
     
     Set rs = conn.Execute(sql)
     
@@ -191,6 +193,7 @@ Function Fila_Metadados_Insert(dados)
     Next
     
     sql = "INSERT INTO " & atendimento_fila_metadados_table_name & " (" & fields & ") VALUES (" & values & ")"
+    Response.write sql & "<br>"
     conn.Execute sql
     
     If Err.Number <> 0 Then
@@ -224,12 +227,21 @@ Function Fila_Metadados_Update(codigo, dados)
         ' Verifica valor nulo ou vazio
         If IsNull(value) Or Trim(value) = "" Then
             updates = updates & key & " = NULL"
-        ElseIf IsNumeric(value) And LCase(key) <> "filas_destino" Then
+        ElseIf IsNumeric(value) And LCase(key) <> "filas_destino" And LCase(key) <> "perfis_atendimento" Then
             ' Trata números, exceto se for filas_destino
             updates = updates & key & " = " & value
         Else
             ' Se for filas_destino, limpar e envolver em aspas
             If LCase(key) = "filas_destino" Then
+                value = Replace(Trim(value), " ", "")
+                value = Replace(value, ",,", ",")
+                ' Remove vírgula final se houver
+                If Right(value, 1) = "," Then
+                    value = Left(value, Len(value) - 1)
+                End If
+            End If
+
+            If LCase(key) = "perfis_atendimento" Then
                 value = Replace(Trim(value), " ", "")
                 value = Replace(value, ",,", ",")
                 ' Remove vírgula final se houver
