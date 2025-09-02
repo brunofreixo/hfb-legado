@@ -70,9 +70,11 @@
 	<script language="JavaScript">
 		const codigo_paciente = <%= rsquery("codigo") %>
 
-
-
 	</script>
+	
+<script>
+
+</script>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
@@ -154,6 +156,8 @@
 										<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
 										<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 										<input type="hidden" name="codigo" value="<%response.write codigo%>">
+										<input type="hidden" name="data_entrada" value="<%response.write data_entrada%>">
+										<input type="hidden" name="hora_entrada" value="<%response.write hora_entrada%>">
 										<div class="row">
 											<div class="col-md-2">
 												<label>Data</label>
@@ -161,7 +165,7 @@
 													<div class="input-group-prepend">
 														<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
 													</div>
-													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" required/>
+													<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_saida" placeholder="dd/mm/aaaa" value="<%response.write data_saida%>" onchange="checkSaida()" onblur="checkSaida()" required/>
 												</div>
 											</div>
 											<div class="col-md-2">
@@ -170,22 +174,12 @@
 													<div class="input-group-prepend">
 													<span class="input-group-text"><i class="far fa-clock"></i></span>
 													</div>
-													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" required/>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_saida" value="<%response.write hora_saida%>" onblur="checkSaida()" required/>
 												</div>		
 											</div>
 											<div class="col-md-6">
 												<label>CID</label>
 												<select id="cid" name="cid" style="width:100%;" required>
-													<% 
-													' Se estiver em modo edição, traz o valor salvo:
-													If cid <> "" Then
-														sqlstmtCID = "SELECT codigo, CONCAT(cid,' - ',descricao) AS texto FROM cid WHERE codigo = " & cid
-														Set rsqueryCID = conn.Execute(sqlstmtCID)
-														If Not rsqueryCID.EOF Then
-															Response.Write "<option value='" & rsqueryCID("codigo") & "' selected>" & rsqueryCID("texto") & "</option>"
-														End If
-													End If
-													%>
 												</select>
 											</div>
 											<div class="col-md-2">
