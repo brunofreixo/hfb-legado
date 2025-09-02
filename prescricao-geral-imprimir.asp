@@ -133,10 +133,10 @@ set rsquery = conn.execute(sqlstmt)
 					<table class="table table-sm">
 						<thead>
 							<tr>
-							    <th>Usuario</th>
+							    <th>Usuário</th>
 								<th>Dieta</th>
 								<th>Data</th>
-								<th>descricao</th>
+								<th>Descrição</th>
 							</tr>
 						</thead>
 						<tbody>
@@ -171,7 +171,7 @@ set rsquery = conn.execute(sqlstmt)
 			sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
 			sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 			sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
-			response.write sqlstmtL
+			'response.write sqlstmtL
 			set rsqueryL = conn.execute(sqlstmtL)
 				
 			
@@ -188,11 +188,11 @@ set rsquery = conn.execute(sqlstmt)
 							%>
                                 <tr>
                                     <td><strong><%response.write "DATA: " & rsqueryL("data_solicitacao")%> | <%response.write rsqueryL("hora_solicitacao")%></td>
-									<td><strong><%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%></td>
+									<td colspan="6"><strong><%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%></td>
 								</tr>
 									<tr>
 										<th>Medicamento</th>
-										<th>dose</th>
+										<th>Dose</th>
 										<th>Tipo</th>
 										<th>Administração</th>
 										<th>Intervalo</th>
@@ -275,7 +275,7 @@ set rsquery = conn.execute(sqlstmt)
 
 								</tr>
 									<tr>
-										<th>cuidados</th>
+										<th>Cuidados</th>
 									</tr>
 								<tr>
 									<td><%response.write rsquery("cuidado")%></td>  

@@ -154,3 +154,46 @@ $( "#dataini" ).datepicker();
     document.querySelector('.select2-search__field').focus();
 });
 
+// Configuração do Select2 para o campo MEDICAMENTO com busca via AJAX
+
+
+    $('#medi_camento1').select2({
+    placeholder: "Digite o MEDICAMENTO...",
+    minimumInputLength: 2,
+    language: {
+        inputTooShort: function (args) {
+            return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
+        },
+        noResults: function () {
+            return "Nenhum resultado encontrado";
+        },
+        searching: function () {
+            return "Buscando...";
+        }
+    },
+    ajax: {
+        url: 'buscar-medicamento.asp',
+        dataType: 'json',
+        delay: 250,
+        data: function (params) {
+            return {
+                q: params.term // passa o que o usuário digitou
+            };
+        },
+        processResults: function (data) {
+            // o seu ASP já retorna [{id:"...",text:"..."}]
+            return {
+                results: data
+            };
+        }
+    }
+}).on('select2:open', function () {
+    // Assim que abrir, já foca no campo de digitação
+    document.querySelector('.select2-search__field').focus();
+});
+
+$('#medi_camento1').on('select2:select', function (e) {
+    var data = e.params.data; // pega o objeto selecionado
+    $('#tipo_med_solict1').val(data.tipo); // preenche o campo readonly
+});
+

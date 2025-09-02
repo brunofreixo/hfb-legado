@@ -13,23 +13,8 @@
                     <div class="row">
                         <div class="col-md-9">
                             <label>Medicamento</label>
-                            <select name="medi_camento1" id="medi_camento1" class="form-control select2" required>
-                                <option value=""></option>
-                                <%
-                                sqlstmtP = "SELECT codigo, medicamento, tipo FROM medicamentos ORDER BY medicamento"
-                                set rsqueryP = conn.execute(sqlstmtP)
-                                
-                                while not rsqueryP.eof
-                                %>
-                                    <option value="<%=rsqueryP("codigo")%>" 
-                                            data-tipo="<%=Server.HTMLEncode(rsqueryP("tipo"))%>">
-                                        <%=rsqueryP("medicamento")%>
-                                    </option>
-                                <%
-                                rsqueryP.movenext
-                                wend
-                                %>
-                            </select>
+							<select id="medi_camento1" name="medi_camento1" style="width:100%;" required>
+							</select>
                         </div>
                         <div class="col-md-3">
                             <label>Tipo</label>
@@ -121,10 +106,10 @@
 									<th>Medicamento</th>
                                     <th>Tipo</th>
 									<th>Dose</th>
-        							<th>medida</th>
+        							<th>Medida</th>
 									<th>Administração</th>
                                     <th>Intervalo</th>
-                                    <th></th>
+                                    <th>Unidade</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -209,7 +194,7 @@ function IncluirMedicamento() {
         const adicionado = adicionarMedicamento();
         if (adicionado) {
 
-            document.getElementById("medi_camento1").value = '';
+            $('#medi_camento1').val(null).trigger('change');;
             document.getElementById("tipo_med_solict1").value = '';
             document.getElementById("dose1").value = '';
             document.getElementById("medida1").value = '';
@@ -235,7 +220,7 @@ function adicionarMedicamento()
 {	
     const selectedOption = document.querySelector("#medi_camento1 option:checked");
     const medi_camentoCod = selectedOption.value;
-    const medi_camentotipo = selectedOption.getAttribute("data-tipo");
+    const medi_camentotipo = document.getElementById("tipo_med_solict1")?.value;
     const medi_camentoName = selectedOption.textContent.trim();
     const dose = document.getElementById("dose1")?.value;
     const medida = document.getElementById("medida1")?.value;
@@ -353,9 +338,7 @@ function atualizarCamposOcultos() {
     var intervalo = "";
     var descricao = "";
     var medida = "";
-    var descricao = "";
     var ini_imedi = "";
-    var tipo_prescricao = "";
 
     includedMedicine.forEach(function(item) {
         medi_camento = concatenarValor(medi_camento, item.cod);
