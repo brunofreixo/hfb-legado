@@ -3,7 +3,7 @@
 .fixed-nav {
     position: fixed;
     top: 0;
-    width: 85%;
+    width: 87%;
     z-index: 1; 
 }
 
