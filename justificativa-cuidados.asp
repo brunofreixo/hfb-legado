@@ -19,7 +19,7 @@
                         %>      
                         <div class="row">
                             <div class="col-md-12">
-                                <label>cuidado:</label><br>
+                                <label>Cuidado:</label><br>
                                 <%response.write rsqueryLM("cuidado")%>
                             </div>
                         </div>
