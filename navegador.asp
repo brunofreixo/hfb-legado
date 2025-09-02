@@ -36,14 +36,13 @@ document.addEventListener("DOMContentLoaded", function() {
     const nav = document.getElementById("nav-bar");
     const navOffsetTop = nav.offsetTop;
 
-
     window.addEventListener("scroll", function() {
         if (window.scrollY > navOffsetTop) {
             nav.classList.add("fixed-nav");
-            display = "block"; // Garante que o conteúdo não suba
+            document.body.style.paddingTop = nav.offsetHeight + "px"; // evita que o conteúdo suba
         } else {
             nav.classList.remove("fixed-nav");
-            display = "none";
+            document.body.style.paddingTop = "0";
         }
     });
 });
