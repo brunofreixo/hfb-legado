@@ -21,12 +21,13 @@
 							</thead>
 							<tbody>
 							<%
-								sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome "
+								sqlstmtL = "SELECT U.unidade, L.leito, MU.data, MU.hora, US.nome, EP.sigla, US.registro_conselho "
 								sqlstmtL = sqlstmtL & " FROM movimentacao_unidades MU "
 								sqlstmtL = sqlstmtL & " LEFT JOIN movimentacoes M ON MU.cod_movimentacao = MU.codigo "
 								sqlstmtL = sqlstmtL & " LEFT JOIN unidades U ON MU.cod_unidade = U.codigo "
 								sqlstmtL = sqlstmtL & " LEFT JOIN leitos L ON MU.cod_leito = L.codigo "
 								sqlstmtL = sqlstmtL & " LEFT JOIN usuarios US ON MU.cod_usuario = US.codigo "
+								sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON US.codigo_especializacao = EP.codigo"
 								sqlstmtL = sqlstmtL & " WHERE MU.cod_movimentacao=" & codigo & " ORDER BY concat(mid(MU.data,7,4),mid(MU.data,4,2),mid(MU.data,1,2)) DESC, MU.hora DESC"
 								set rsqueryL = conn.execute(sqlstmtL)
 
@@ -40,7 +41,12 @@
 									<td><%response.write rsqueryL("unidade")%></td>
 									<td><%response.write rsqueryL("leito")%></td>
 									<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-									<td><%response.write rsqueryL("nome")%></td>
+									<td>									
+										<% 
+											response.write rsqueryL("nome") & "<br>"
+											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+										%>
+									</td>
 								</tr>
 								
 							<%

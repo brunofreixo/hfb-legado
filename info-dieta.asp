@@ -20,17 +20,18 @@
                     <table class="table table-sm">
                         <thead>
                             <tr>
-                                <th>Pedidos</th>
                                 <th>Data</th>
                                 <th>Usuário</th>
+                                <th>Pedidos</th>
                             </tr>
                         </thead>
                         <tbody>
                             <%
-                        sqlstmtL = "select MD.codigo, MD.cod_usuario, MD.descricao, MD.cod_movimentacao, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, D.dieta, U.nome"
+                        sqlstmtL = "select MD.codigo, MD.cod_usuario, MD.descricao, MD.cod_movimentacao, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, D.dieta, U.nome, EP.sigla, U.registro_conselho"
                         sqlstmtL = sqlstmtL & " FROM movimentacao_dieta MD "
                         sqlstmtL = sqlstmtL & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
                         sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MD.cod_usuario=U.codigo "
+                        sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
                         sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
                         set rsqueryL = conn.execute(sqlstmtL)
                         'response.write sqlstmtL
@@ -39,9 +40,14 @@
                         while not rsqueryL.eof
                             %>
                                 <tr>
-                                    <td><%response.write rsqueryL("dieta")%></td>
                                     <td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
-                                    <td><%response.write rsqueryL("nome")%></td>
+                                    <td>									
+										<% 
+											response.write rsqueryL("nome") & "<br>"
+											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+										%>
+									</td>
+                                    <td><%response.write rsqueryL("dieta")%></td>
                                 </tr>
                             <%
                         rsqueryL.movenext

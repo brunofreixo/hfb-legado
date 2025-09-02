@@ -23,12 +23,13 @@
 							<tbody>
 							<%
 							'sqlstmtL = "select MP.parecer, MP.data, MP.hora, MP.justificativa, E.especialidade from movimentacao_parecer MP left join especialidades E on MP.cod_especialidade=E.codigo where cod_movimentacao=" & codigo
-							sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer "
+							sqlstmtL = "select MP.codigo, MP.parecer, MP.data, MP.hora, MP.justificativa, MP.data_parecer, MP.hora_parecer, MP.data_medico, MP.hora_medico, MP.observacao, MP.parecer_medico, E.especialidade, U.nome, U2.nome as nomemedico, U3.nome as nomeparecer, EP.sigla, U.registro_conselho "
 							sqlstmtL = sqlstmtL & " FROM movimentacao_parecer MP "
 							sqlstmtL = sqlstmtL & " LEFT JOIN especialidades E on MP.cod_especialidade=E.codigo "
 							sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON MP.cod_usuario = U.codigo "
 							sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U2 ON MP.cod_usuario_medico = U2.codigo "
 							sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U3 ON MP.cod_usuario_parecer = U3.codigo "
+							sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
 							sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo & " ORDER BY concat(mid(MP.data,7,4),mid(MP.data,4,2),mid(MP.data,1,2)) DESC, MP.hora DESC"
 							set rsqueryL = conn.execute(sqlstmtL)
 							
@@ -37,7 +38,12 @@
 								<tr>
 									<td><%response.write rsqueryL("especialidade")%></td>
 									<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
-									<td><%response.write rsqueryL("nome")%></td>
+									<td>									
+										<% 
+											response.write rsqueryL("nome") & "<br>"
+											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+										%>
+									</td>
 									<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
 									<th><%response.write local%></th>								
 									<!--#INCLUDE file="justificativa-parecer.asp" -->
