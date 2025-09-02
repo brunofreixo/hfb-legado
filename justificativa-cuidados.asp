@@ -8,27 +8,26 @@
                 </button>
             </div>
             <div class="modal-body">
-                        <%
-                        sqlstmtL = "SELECT MC.*, C.cuidado"
-                        sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_cuidados MC"
-                        sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on MC.cod_cuidado = C.codigo" 
-                        sqlstmtL = sqlstmtL & " WHERE MC.cod_prescricao = " & rsqueryL("codigoprescc")
-                        set rsqueryLM = conn.execute(sqlstmtL)
+                <%
+                sqlstmtL = "SELECT MC.*, C.cuidado"
+                sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_cuidados MC"
+                sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on MC.cod_cuidado = C.codigo" 
+                sqlstmtL = sqlstmtL & " WHERE MC.cod_prescricao = " & rsqueryL("codigoprescc")
+                set rsqueryLM = conn.execute(sqlstmtL)
 
-                        while not rsqueryLM.eof
-                        %>      
-                        <div class="row">
-                            <div class="col-md-12">
-                                <label>Cuidado:</label><br>
-                                <%response.write rsqueryLM("cuidado")%>
-                            </div>
-                        </div>
-                        <hr>
+                while not rsqueryLM.eof
+                %>      
+                <div class="row">
+                    <div class="col-md-12">
+                        <%response.write rsqueryLM("cuidado")%>
+                    </div>
+                </div>
+                <hr>
 
-                        <%
-                        rsqueryLM.movenext
-                        wend
-                        %>
+                <%
+                rsqueryLM.movenext
+                wend
+                %>
             </div>
         </div>
     </div>
