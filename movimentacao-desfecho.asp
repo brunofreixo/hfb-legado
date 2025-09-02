@@ -106,7 +106,7 @@
 				<!--#INCLUDE file="dados-de-entrada.asp" -->
 				<!--#INCLUDE file="sinais-vitais.asp" -->
 					
-				<div class="card card-success" id="c">
+				<div class="card card-success collapsed-card" id="c">
 					<div class="card-header">
 						<h3 class="card-title">Dados de andamento</h3>
 						<div class="card-tools">
@@ -115,7 +115,7 @@
 							</button>
 						</div>
 					</div>
-					<div class="card-body" style="display:none;">
+					<div class="card-body">
 						<div class="col-md-12">
 							<!--#INCLUDE file="info-evolucao.asp" -->
 							
