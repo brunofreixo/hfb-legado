@@ -396,7 +396,7 @@ const TabelasManager = {
                         .append('<div class="alert alert-danger">Erro ao carregar dados</div>');
                 }
             },
-            ordering: false,
+            ordering: true,
             order: [
                 [9, 'desc'], // Ordena pela coluna de código do usuário Responsável (índice 9)
                 [7, 'desc'], // Ordena pela coluna de status (índice 7)

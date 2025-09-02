@@ -93,6 +93,24 @@
             .col-md-2 {
                 padding-right: 0; /* Remove o padding direito para ficar colado na borda */
             }
+
+            thead tr.filters th.sorting,
+            thead tr.filters th.sorting_asc,
+            thead tr.filters th.sorting_desc,
+            thead tr.filters th.sorting_disabled {
+                background-image: none !important;
+                cursor: text !important; /* não fica com o cursor de sort */
+            }
+
+            thead tr.filters th.sorting:before,
+            thead tr.filters th.sorting:after,
+            thead tr.filters th.sorting_asc:before,
+            thead tr.filters th.sorting_asc:after,
+            thead tr.filters th.sorting_desc:before,
+            thead tr.filters th.sorting_desc:after {
+                display: none !important;
+                content: none !important;
+            }
         </style>
     </head>
     <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
