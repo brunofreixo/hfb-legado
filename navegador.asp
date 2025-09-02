@@ -22,10 +22,10 @@
                 <button onclick="location.href='#dieta'" class="btn btn-success">PRESCRIÇÃO</button>
                 <button onclick="location.href='#prescricao'" class="btn btn-success">CUIDADOS</button>
             </div>
-            <div class="col-md-3">
-            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
-            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
-            <button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
+            <div class="col-md-3" align="right">
+				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
+				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
+				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
             </div>
         </div>
     </div>
