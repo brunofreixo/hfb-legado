@@ -156,10 +156,6 @@ function inicializarDataTable(codigoFila) {
                 const $filterRow = $thead.find('tr.filters');
                 const $headerRow = $thead.find('tr.sortable-header');
                 
-                console.log('Tabela:', tableId);
-                console.log('Filter row:', $filterRow.length);
-                console.log('Header row:', $headerRow.length);
-                
                 if ($filterRow.length) {
                     // Previne cliques nos inputs de dispararem ordenação
                     $filterRow.find('input').on('click', function(e) {
