@@ -18,9 +18,10 @@
                         </thead>
                         <tbody>
                             <%
-                            sqlstmtL = "SELECT MC.codigo as codigoprescc, U.usuario, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
+                            sqlstmtL = "SELECT MC.codigo as codigoprescc, U.nome, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao, EP.sigla, U.registro_conselho"
                             sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
                             sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo"
+                            sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
                             sqlstmtL = sqlstmtL & " WHERE MC.cod_movimentacao = " & codigo
                             
                             'response.write sqlstmtL
@@ -29,8 +30,13 @@
                             while not rsqueryL.eof
                             %>
                                 <tr>
-                                    <td><%response.write rsqueryL("data_solicitacao")%>/<%response.write rsqueryL("hora_solicitacao")%></td>
-                                    <td><%response.write rsqueryL("usuario")%></td>
+                                    <td><%response.write rsqueryL("data_solicitacao") & " " & rsqueryL("hora_solicitacao")%></td>
+                                    <td>									
+										<% 
+											response.write rsqueryL("nome") & "<br>"
+											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
+										%>
+									</td>
 									<td><i class="fa fa-eye" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigoprescc")%>"></i></td>
                                 </tr>
                                 <!--#INCLUDE file="justificativa-cuidados.asp" -->

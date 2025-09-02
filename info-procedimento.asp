@@ -15,11 +15,12 @@
 							<%
 							sqlstmtL = "SELECT P.codigo, P.tipo, P.nome as procedNome, P.prazo, MP.codigo as codmp, " & _
 										"MP.data_solicitacao, MP.hora_solicitacao, MP.hora_resultado, MP.data_resultado, " & _
-										"U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult " & _
+										"U.nome as usuario, U.codigo as codus, U2.nome as usuarioresult, U.nome, EP.sigla, U.registro_conselho " & _
 										"FROM procedimentos P " & _
 										"LEFT JOIN movimentacao_procedimentos MP ON P.codigo = MP.cod_procedimento " & _
 										"LEFT JOIN usuarios U ON MP.cod_usuario_solicitacao = U.codigo " & _
 										"LEFT JOIN usuarios U2 ON MP.cod_usuario_resultado = U2.codigo " & _
+										"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
 										"WHERE MP.cod_movimentacao=" & codigo & " ORDER BY MP.data_solicitacao DESC, MP.hora_solicitacao DESC"
 
 							set rsqueryLM = conn.execute(sqlstmtL)
@@ -42,7 +43,7 @@
 											<a class="d-block text-dark fw-bold" data-bs-toggle="collapse" href="#collapse<%=collapseIndex%>" role="button" aria-expanded="false" aria-controls="collapse<%=collapseIndex%>">
 												<div class="row">
 													<div class="col-4"><b>Data:</b> <%=rsqueryLM("data_solicitacao")%></div>
-													<div class="col-4"><b>Usuário:</b> <%=rsqueryLM("usuario")%></div>
+													<div class="col-4"><b>Usuário:</b> <%=rsqueryLM("usuario")%> <br><%=rsqueryLM("sigla")& " : " & rsqueryLM("registro_conselho")%></div>
 													<div class="col-3"><b>Local:</b> <%=local%></div>
 													<div class="col-1"><i class="fas fa-plus"></i></div>
 												</div>
