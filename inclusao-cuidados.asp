@@ -3,6 +3,11 @@
         <div class=" card card-success callout callout-success modal-content">
             <div class="card-header">
                 <h3 class="card-title">CUIDADOS</h3>
+				<div class="card-tools">
+					<button type="button" class="btn btn-tool" data-dismiss="modal" aria-label="Close">
+						<i class="fas fa-times"></i>
+					</button>
+                </div>
             </div>
             <form name="cuidados" method="post">
                 <input type="hidden" name="codigo" value="<%response.write codigo%>">

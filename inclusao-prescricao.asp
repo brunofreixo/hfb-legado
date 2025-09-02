@@ -3,9 +3,11 @@
         <div class="card card-success callout callout-success modal-content">
             <div class="card-header">
                 <h3 class="card-title">PRESCRIÇÃO MÉDICA</h3>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+				<div class="card-tools">
+					<button type="button" class="btn btn-tool" data-dismiss="modal" aria-label="Close">
+						<i class="fas fa-times"></i>
+					</button>
+                </div>
             </div>
             <form name="prescricao" method="post"> 
                 <input type="hidden" name="codigo" value="<%response.write codigo%>">
@@ -94,7 +96,7 @@
                         </div>
                         <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: space-between;">
                             <button type="button" class="btn btn-primary" onclick="IncluirMedicamento();"><i class="fa fa-plus"></i> Medicamento</button>
-                            <button type="button" class="btn btn-success" onclick="adicionaPrescricao();"><i class="fa fa-plus"></i> Adicionar</button>
+                            <button type="button" class="btn btn-success" onclick="adicionaPrescricao();"><i class="fa fa-save"></i> Salvar</button>
                         </div>
                     </div>
                 </div>
