@@ -118,7 +118,7 @@ set rsquery = conn.execute(sqlstmt)
 		sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usuario = U.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo 
+		sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MD.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
 		'response.write sqlstmt
 		set rsquery = conn.execute(sqlstmt)
 		if not rsquery.EOF then
@@ -170,8 +170,8 @@ set rsquery = conn.execute(sqlstmt)
 			sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
 			sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
 			sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-			sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo
-			'response.write sqlstmtL
+			sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
+			response.write sqlstmtL
 			set rsqueryL = conn.execute(sqlstmtL)
 				
 			
@@ -255,7 +255,7 @@ set rsquery = conn.execute(sqlstmt)
 		sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on  MPC.cod_cuidado = C.codigo"
 		sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo "
 		sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo 
+		sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MC.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
 		'response.write sqlstmt
 		set rsquery = conn.execute(sqlstmtL)
 
