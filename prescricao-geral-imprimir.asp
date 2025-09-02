@@ -275,10 +275,10 @@ set rsquery = conn.execute(sqlstmt)
 
 								</tr>
 									<tr>
-										<th>Cuidados</th>
+										<th colspan="6">Cuidados</th>
 									</tr>
 								<tr>
-									<td><%response.write rsquery("cuidado")%></td>  
+									<td colspan="6"><%response.write rsquery("cuidado")%></td>  
 								</tr>
 									<%
 									
@@ -290,7 +290,7 @@ set rsquery = conn.execute(sqlstmt)
 									do while codprescuidados = rsquery("cod_prescricao")
 									%>
 									<tr>
-										<td><%response.write rsquery("cuidado")%></td>  
+										<td colspan="6"><%response.write rsquery("cuidado")%></td>  
 										<%
 										rsquery.movenext
 										if rsquery.eof then
