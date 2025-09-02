@@ -147,7 +147,7 @@ function toggleCheckbox(tr) {
 
 					<div><h5><b>CID</b></h5></div>
 					<div class="callout callout-success">
-						<form name="cid" method="post">
+						<form name="cid" id="cid2" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="row">
 								<div class="col-md-6">

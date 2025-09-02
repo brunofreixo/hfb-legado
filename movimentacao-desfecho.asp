@@ -126,12 +126,14 @@
 							<!--#INCLUDE file="info-parecer.asp" -->
 
 							<!--#INCLUDE file="info-procedimento.asp" -->
+
+							<!--#INCLUDE file="info-dieta.asp" -->
 							
 							<!--#INCLUDE file="info-prescricao.asp" -->
 
 							<!--#INCLUDE file="info-cuidados.asp" -->
 
-							<!--#INCLUDE file="info-dieta.asp" -->
+							
 							</div>
 						</div>							
 					</div>
