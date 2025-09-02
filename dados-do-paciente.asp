@@ -1,4 +1,3 @@
-		<div class="container-fluid">
 			<div class="card card-success">
 				<div class="card-header">
 					<h3 class="card-title">Dados do paciente</h3>
@@ -99,4 +98,3 @@
 				</div>
 				<!-- /.card-body -->
 			</div>
-		</div>
