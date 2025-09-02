@@ -206,3 +206,19 @@ html {
 .card a:hover {
   text-decoration: underline;
 }
+.tr-selecionada {
+	background-color: #d1e7dd; /* verde claro, você pode mudar para a cor que quiser */
+}
+
+/* Remove sublinhado do link */
+a.d-block.text-dark.fw-bold {
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+/* Cor de fundo ao passar o mouse sobre a linha do grupo */
+a.d-block.text-dark.fw-bold:hover {
+    background-color: #e6e6e6;
+    cursor: pointer;
+}
