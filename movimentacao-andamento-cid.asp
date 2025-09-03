@@ -31,7 +31,8 @@
 		set rsquery = conn.execute(sqlstmt)
 		
 		' If requestFromAtendimento = False then
-		 	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#leito"
+		 		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#cid2"
+
 		' Else
 		' 	response.redirect "atendimento.asp"
 		' End If

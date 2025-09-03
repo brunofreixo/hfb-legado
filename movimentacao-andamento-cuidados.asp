@@ -44,7 +44,7 @@
 			set rsquery = conn.execute(sqlstmt)
 		next
 		
-		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#cuidados"
 
 	fecha_conexao()
 %>

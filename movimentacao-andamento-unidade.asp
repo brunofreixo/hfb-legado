@@ -47,11 +47,9 @@
 			'response.write sqlstmt & "<br>"
 		end if
 	end if
-	' If requestFromAtendimento = False then
-	response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#movimentacao-geral"
-	' Else
-	' 	response.redirect "atendimento.asp"
-	' End If
+
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#destino"
+
 
 	fecha_conexao()
 %>
