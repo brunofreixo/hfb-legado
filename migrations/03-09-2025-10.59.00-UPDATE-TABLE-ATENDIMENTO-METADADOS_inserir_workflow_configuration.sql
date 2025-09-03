@@ -3,39 +3,39 @@ SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'atendimento-cadastro-paciente.asp', 'type', 'modal'),
   'encerrar', JSON_OBJECT()
 )
-WHERE id = 1;
+WHERE codigo = 1;
 
-UPDATE setores
+UPDATE atendimento_fila_metadados
 SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'movimentacao-incluir.asp?pid=', 'type', 'redirect'),
   'encerrar', JSON_OBJECT()
 )
-WHERE id = 2;
+WHERE codigo = 2;
 
-UPDATE setores
+UPDATE atendimento_fila_metadados
 SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'movimentacao-andamento.asp?pid=', 'type', 'redirect'),
   'encerrar', JSON_OBJECT('page', 'movimentacao-desfecho.asp?pid=', 'type', 'redirect')
 )
-WHERE id = 3;
+WHERE codigo = 3;
 
-UPDATE setores
+UPDATE atendimento_fila_metadados
 SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'movimentacao-andamento.asp?pid=', 'type', 'redirect'),
   'encerrar', JSON_OBJECT('page', 'movimentacao-desfecho.asp?pid=', 'type', 'redirect')
 )
-WHERE id = 4;
+WHERE codigo = 4;
 
-UPDATE setores
+UPDATE atendimento_fila_metadados
 SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'movimentacao-incluir.asp?pid=', 'type', 'redirect'),
   'encerrar', JSON_OBJECT()
 )
-WHERE id = 5;
+WHERE codigo = 5;
 
-UPDATE setores
+UPDATE atendimento_fila_metadados
 SET workflow_config = JSON_OBJECT(
   'iniciar', JSON_OBJECT('page', 'paciente-incluir-formulario.asp', 'type', 'modal'),
   'encerrar', JSON_OBJECT()
 )
-WHERE id = 6;
+WHERE codigo = 6;
