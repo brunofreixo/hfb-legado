@@ -58,62 +58,6 @@
 
 
 
-//gera um calendario
-
-
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
-$(function() {
-$( "#dataini" ).datepicker();
-});
-
-
-// Formata a data no formato dd/mm/aaaa enquanto o usuário digita
-
-
-    function formataDATA(campo) {
-	// Remove todos os caracteres não numéricos   
-	let data = campo.value.replace(/\D/g, "");
-
-	if (data.length > 5) {
-		data = data.substring(0, 8);
-	}
-
-	if (data.length > 11) {
-		data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4, 8) ;
-	} else if (data.length > 7) {
-		data = data.substring(0, 2) + "/" + data.substring(2, 4) + "/" + data.substring(4);
-	} else if (data.length > 3) {
-		data = data.substring(0, 2) + "/" + data.substring(2);
-	}
-
-	campo.value = data;
-
-	if (data.length === 10) {
-		document.getElementById("errodata").textContent = ""; // Limpa a mensagem de erro
-	} else {
-		document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
-	}
-	}
 
 
 // Configuração do Select2 para o campo CID com busca via AJAX

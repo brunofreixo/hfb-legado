@@ -92,7 +92,7 @@
                         </div> 
                         <div class="col-md-9">
                             <label>Observação</label>
-                            <textarea class="form-control" id="descricao1" name="descricao1" placeholder="Instruções para o paciente" rows="2" required></textarea>
+                            <textarea class="form-control" id="descricao1" name="descricao1" placeholder="Forneça uma justificativa (BREVE/CURTA) para o(s) medicamento(s)." rows="2" required></textarea>
                         </div>
                         <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: space-between;">
                             <button type="button" class="btn btn-primary" onclick="IncluirMedicamento();"><i class="fa fa-plus"></i> Medicamento</button>
