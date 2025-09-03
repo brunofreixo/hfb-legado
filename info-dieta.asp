@@ -1,11 +1,11 @@
-<div class="col-md-12 row" id="dieta">
+<div class="col-md-12 row">
     <%if desbloqueio <> "" then %>
         <div align="center"  class="col-md-12">
             <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
             <label>Ultimas 24HRS</label>
         </div>
     <% end if%>
-    <div class="col-md-11"><h5><b>Dieta</b></h5></div>
+    <div class="col-md-11" id="dieta"><h5><b>Dieta</b></h5></div>
     <%if desbloqueio <> "" then %>
         
         
