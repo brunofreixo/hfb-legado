@@ -145,9 +145,11 @@ function toggleCheckbox(tr) {
 						<!--#INCLUDE file="info-evolucao.asp" -->
 						<!--#INCLUDE file="inclusao-evolucao.asp" -->
 
-					<div><h5><b>CID</b></h5></div>
+					<div class="col-md-12 row" id="cid2">
+						<h5><b>CID</b></h5>
+					</div>
 					<div class="callout callout-success">
-						<form name="cid" id="cid2" method="post">
+						<form name="cid" method="post">
 							<input type="hidden" name="codigo" value="<%response.write codigo%>">
 							<div class="row">
 								<div class="col-md-6">

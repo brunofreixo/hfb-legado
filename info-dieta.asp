@@ -1,4 +1,4 @@
-<div class="col-md-12 row">
+<div class="col-md-12 row" id="dieta">
     <%if desbloqueio <> "" then %>
         <div align="center"  class="col-md-12">
             <a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
@@ -12,7 +12,7 @@
         <div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
 	<% end if%>
 </div>
-<div class="callout callout-success" id="dieta">   						
+<div class="callout callout-success">   						
         <input type="hidden" name="codigo" value="<%response.write codigo%>">
         <div class="row">
             <div class="col-md-12">
