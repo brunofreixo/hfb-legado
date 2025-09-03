@@ -10,9 +10,9 @@
   scroll-margin-top: 150px; /* altura do menu fixo + folga */
 }
 @keyframes blink-bg {
-  0%   { background-color: yellow; }
+  0%   { background-color: #edb100; }
   50%  { background-color: transparent; }
-  100% { background-color: yellow; }
+  100% { background-color: #edb100; }
 }
 
 .highlight {
