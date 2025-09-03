@@ -22,7 +22,7 @@
                             sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
                             sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo"
                             sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-                            sqlstmtL = sqlstmtL & " WHERE MC.cod_movimentacao = " & codigo
+                            sqlstmtL = sqlstmtL & " WHERE MC.cod_movimentacao = " & codigo & " ORDER BY concat(mid(data_solicitacao,7,4),mid(data_solicitacao,4,2),mid(data_solicitacao,1,2)) DESC, hora_solicitacao DESC"
                             
                             'response.write sqlstmtL
                             set rsqueryL = conn.execute(sqlstmtL)

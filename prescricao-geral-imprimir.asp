@@ -68,8 +68,9 @@ set rsquery = conn.execute(sqlstmt)
 %>
 
 <!--#INCLUDE file="logo.asp" -->
-
 	<div style="position: relative;"  class="container">
+	<label>ESTE DOCUMENTO SOMENTE TERÁ VALIDADE NO ÂMBITO DO HFB MEDIANTE CARIMBO OU ASSINATURA.</label>
+
 		<h4>Paciente</h4>
 		<div class="informacoes">
 			<div class="row">
@@ -106,10 +107,7 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 			</div>
 		</div>
-		<hr>
-
-
-
+<BR>
 		<%
 		sqlstmt = "SELECT MD.codigo, M.boletim, MD.cod_usuario, MD.cod_dieta, MD.data_solicitacao, MD.hora_solicitacao, MD.descricao, D.codigo, D.dieta, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc, EP.sigla, U.registro_conselho, U.nome as usuario "
 		sqlstmt = sqlstmt & " FROM movimentacao_dieta MD "
@@ -118,22 +116,22 @@ set rsquery = conn.execute(sqlstmt)
 		sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MD.cod_usuario = U.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 		sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MD.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
+		sqlstmt = sqlstmt & " WHERE MD.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MD.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW() Order by MD.codigo DESC LIMIT 1"
 		'response.write sqlstmt
 		set rsquery = conn.execute(sqlstmt)
 		if not rsquery.EOF then
 		%>
 
-		<h4>Dietas Solicitadas</h4>
-
-<br>
         <div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
 					<table class="table table-sm">
 						<thead>
+								<tr>
+									<th>SOLICITANTE</th>
+									<td colspan="3"><strong><%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td> 
+								</tr>
 							<tr>
-							    <th>Usuário</th>
 								<th>Dieta</th>
 								<th>Data</th>
 								<th>Descrição</th>
@@ -142,7 +140,6 @@ set rsquery = conn.execute(sqlstmt)
 						<tbody>
 							<%while not rsquery.eof%>
 								<tr>
-									<td><strong><%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
 									<td><%response.write rsquery("dieta")%></td>
 									<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
 									<td><%response.write replace(rsquery("descricao"),chr(1),"<br>")%><td>
@@ -156,85 +153,80 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 			</div>
 		</div>
+		<br>
 		<%
 		end if
-		%>
-         <br>
 
-		<h4>Prescrição Solicitada</h4>
-		<br>
-			<%
-			sqlstmtL = "SELECT M. medicamento, MPM.*, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
-			sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
-			sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao"
-			sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
-			sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
-			sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-			sqlstmtL = sqlstmtL & " WHERE MP.cod_movimentacao = " & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
-			'response.write sqlstmtL
-			set rsqueryL = conn.execute(sqlstmtL)
-				
+		sqlstmtL = "SELECT M.medicamento, MPM.cod_prescricao, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+		sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
+		sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao"
+		sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
+		sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
+		sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
+		sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao = 9991 AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod"
+		'response.write sqlstmtL
+		set rsqueryL = conn.execute(sqlstmtL)
 			
-			%>
+		%>
 			
 		<div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
 		            <table class="table table-sm">
-
+						<thead>
+							<tr>
+								<th>SOLICITANTE</th>
+								<td colspan="48"><strong><%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%></td> 
+							</tr>
+						</thead>
                         <tbody>
 							<%
 							do while not rsqueryL.eof
 							%>
-                                <tr>
-                                    <td><strong><%response.write "DATA: " & rsqueryL("data_solicitacao")%> | <%response.write rsqueryL("hora_solicitacao")%></td>
-									<td colspan="6"><strong><%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%></td>
-								</tr>
-									<tr>
-										<th>Medicamento</th>
-										<th>Dose</th>
-										<th>Tipo</th>
-										<th>Administração</th>
-										<th>Intervalo</th>
-										<th>Descrição</th>
-										<th>Aprazamento</th>
-									</tr>
 								<tr>
-									<td><%response.write rsqueryL("medicamento")%></td>  
-									<td><%response.write rsqueryL("dose")%></td>
-									<td><%response.write rsqueryL("apresentacao")%></td>
-									<td><%response.write rsqueryL("via_adm")%></td>
-									<td><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
-									<td><%response.write rsqueryL("descricao")%></td>
-									<td></td>
+									<th colspan="6">Medicamento</th>
+									<th colspan="6">Dose</th>
+									<th colspan="6">Tipo</th>
+									<th colspan="6">Administração</th>
+									<th colspan="6">Intervalo</th>
+									<th colspan="6">Descrição</th>
+									<th colspan="6">Aprazamento</th>
+								</tr>
+													
+								<tr>
+									<td colspan="6"><%response.write rsqueryL("medicamento")%></td>  
+									<td colspan="6"><%response.write rsqueryL("dose")%></td>
+									<td colspan="6"><%response.write rsqueryL("apresentacao")%></td>
+									<td colspan="6"><%response.write rsqueryL("via_adm")%></td>
+									<td colspan="6"><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
+									<td colspan="6"><%response.write rsqueryL("descricao")%></td>
+									<td colspan="6"></td>
 								</tr>
 									<%
-									
-										codprescN = rsqueryL("cod_prescricao")
+									codprescN = rsqueryL("cod_prescricao")
+									rsqueryL.movenext
+									if rsqueryL.eof then
+										exit do
+									end if
+									do while codprescN = rsqueryL("cod_prescricao")
+									%>
+									<tr>
+										<td colspan="6"><%response.write rsqueryL("medicamento")%></td>  
+										<td colspan="6"><%response.write rsqueryL("dose")%></td>
+										<td colspan="6"><%response.write rsqueryL("apresentacao")%></td>
+										<td colspan="6"><%response.write rsqueryL("via_adm")%></td>
+										<td colspan="6"><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
+										<td colspan="6"><%response.write rsqueryL("descricao")%></td>
+										<td colspan="6"></td>
+
+										<%
 										rsqueryL.movenext
 										if rsqueryL.eof then
 											exit do
 										end if
-										do while codprescN = rsqueryL("cod_prescricao")
-										%>
-										<tr>
-											<td><%response.write rsqueryL("medicamento")%></td>  
-											<td><%response.write rsqueryL("dose")%></td>
-											<td><%response.write rsqueryL("apresentacao")%></td>
-											<td><%response.write rsqueryL("via_adm")%></td>
-											<td><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
-											<td><%response.write rsqueryL("descricao")%></td>
-											<td></td>
-
-											<%
-											rsqueryL.movenext
-											if rsqueryL.eof then
-												exit do
-											end if
-										loop
-										%>
-										</tr>
-                                	
+									loop
+									%>
+									</tr>
                             <%
                             loop
                             %>
@@ -243,20 +235,17 @@ set rsquery = conn.execute(sqlstmt)
 				</div>
 			</div>
 		</div>
-	
-	
-		<br>
 
-		<h4>Cuidados solicitados</h4><br>
+	
 		<%
-		sqlstmtL = "SELECT C.cuidado, MPC.*, MC.codigo as codigoprescc, U.nome, EP.sigla, U.registro_conselho, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
+		sqlstmtL = "SELECT C.cuidado, MPC.codigo, MPC.cod_prescricao, MPC.cod_cuidado, MC.codigo as codigoprescc, U.nome, EP.sigla, U.registro_conselho, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
 		sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
 		sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_cuidados MPC on MC.codigo = MPC.cod_prescricao "
 		sqlstmtL = sqlstmtL & " LEFT JOIN cuidados C on  MPC.cod_cuidado = C.codigo"
 		sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MC.cod_usuario = U.codigo "
 		sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmtL = sqlstmtL & " where MC.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MC.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()"
-		'response.write sqlstmt
+		sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPC.cod_prescricao) AS max_cod FROM movimentacao_cuidados MC LEFT JOIN movimentacao_prescricao_cuidados MPC ON MC.codigo = MPC.cod_prescricao where MC.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MC.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPC.cod_prescricao = MAXCOD.max_cod"
+		'response.write sqlstmtL
 		set rsquery = conn.execute(sqlstmtL)
 
 		%>
@@ -264,24 +253,22 @@ set rsquery = conn.execute(sqlstmt)
 			<div class="row">
 				<div class="col-md-12"> 
 		            <table class="table table-sm">
-
                         <tbody>
+
 							<%
 							do while not rsquery.eof
 							%>
-                                <tr>
-                                    <td><strong><%response.write "DATA: " & rsquery("data_solicitacao")%> | <%response.write rsquery("hora_solicitacao")%></td>
-									<td><strong><%response.write rsquery("NOME") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td>
-
+								<tr>
+									<th>SOLICITANTE</th>
+									<td colspan="6"><strong><%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%></td> 
 								</tr>
-									<tr>
-										<th colspan="6">Cuidados</th>
-									</tr>
+								<tr>
+									<th colspan="6">Cuidados</th>
+								</tr>
 								<tr>
 									<td colspan="6"><%response.write rsquery("cuidado")%></td>  
 								</tr>
 									<%
-									
 									codprescuidados = rsquery("cod_prescricao")
 									rsquery.movenext
 									if rsquery.eof then
@@ -308,19 +295,22 @@ set rsquery = conn.execute(sqlstmt)
 			</div>
 		</div>
 
-
-
 		<div class="col-md-12">
-			<br><br><br><br><br>
+			<br><br><br>
 			<div class="row" >
-				<div class="col-md-12" align="center">
+				<div class="col-md-12 row" align="center">
+				<div class="col-md-6">
 					<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
-					<label for="assinatura_medico" style="font-weight: bold;">ASSINATURA / CARIMBO</label>
+					<label for="assinatura_medico" style="font-weight: bold;">SOLICITANTE</label>
+				</div>
+				<div class="col-md-6">
+					<hr style="width: 80%; max-width: 500px; border: 1px solid black; margin: 0;">
+					<label for="assinatura_medico" style="font-weight: bold;">APRAZAMENTO</label>
+				</div>
+					
 				</div>
 			</div>
 		</div>
-
-
 
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 		

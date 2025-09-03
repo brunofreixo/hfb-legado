@@ -32,7 +32,7 @@
                         sqlstmtL = sqlstmtL & " LEFT JOIN dietas D on MD.cod_dieta = D.codigo "
                         sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MD.cod_usuario=U.codigo "
                         sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-                        sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo
+                        sqlstmtL = sqlstmtL & " where cod_movimentacao= " & codigo & " ORDER BY concat(mid(data_solicitacao,7,4),mid(data_solicitacao,4,2),mid(data_solicitacao,1,2)) DESC, hora_solicitacao DESC"
                         set rsqueryL = conn.execute(sqlstmtL)
                         'response.write sqlstmtL
                                 
