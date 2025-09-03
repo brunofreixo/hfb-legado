@@ -6,21 +6,32 @@
     width: 87%;
     z-index: 1; 
 }
+[id] {
+  scroll-margin-top: 150px; /* altura do menu fixo + folga */
+}
+@keyframes blink-bg {
+  0%   { background-color: yellow; }
+  50%  { background-color: transparent; }
+  100% { background-color: yellow; }
+}
 
+.highlight {
+  animation: blink-bg 1s ease-in-out 1; /* 1 vez */
+}
 </style>
 
 <div id="nav-bar" class="card-body nav-bar">
     <div class="card card-success callout callout-success modal-content p-3">
         <div class="row align-items-center">
             <div class="col-md-9">
-                <button onclick="location.href='#sinais-vitais'" class="btn btn-success">EVOLUÇÃO</button>
-                <button onclick="location.href='#evolucao'" class="btn btn-success">CID</button>
-                <button onclick="location.href='#cid2'" class="btn btn-success">DESTINO</button>
-                <button onclick="location.href='#destino'" class="btn btn-success">PARECER</button>
-                <button onclick="location.href='#parecer'" class="btn btn-success">PROCEDIMENTO</button>
-                <button onclick="location.href='#parecer'" class="btn btn-success">DIETA</button>
-                <button onclick="location.href='#dieta'" class="btn btn-success">PRESCRIÇÃO</button>
-                <button onclick="location.href='#prescricao'" class="btn btn-success">CUIDADOS</button>
+                <button onclick="scrollAndHighlight('#evolucao')" class="btn btn-success">EVOLUÇÃO</button>
+                <button onclick="scrollAndHighlight('#cid2')" class="btn btn-success">CID</button>
+                <button onclick="scrollAndHighlight('#destino')" class="btn btn-success">DESTINO</button>
+                <button onclick="scrollAndHighlight('#parecer')" class="btn btn-success">PARECER</button>
+                <button onclick="scrollAndHighlight('#procedimento')" class="btn btn-success">PROCEDIMENTO</button>
+                <button onclick="scrollAndHighlight('#dieta')" class="btn btn-success">DIETA</button>
+                <button onclick="scrollAndHighlight('#prescricao')" class="btn btn-success">PRESCRIÇÃO</button>
+                <button onclick="scrollAndHighlight('#cuidados')" class="btn btn-success">CUIDADOS</button>
             </div>
             <div class="col-md-3" align="right">
 				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
@@ -39,11 +50,26 @@ document.addEventListener("DOMContentLoaded", function() {
     window.addEventListener("scroll", function() {
         if (window.scrollY > navOffsetTop) {
             nav.classList.add("fixed-nav");
-            document.body.style.paddingTop = nav.offsetHeight + "px"; // evita que o conteúdo suba
+            document.body.style.paddingTop = nav.offsetHeight + "px";
         } else {
             nav.classList.remove("fixed-nav");
             document.body.style.paddingTop = "0";
         }
     });
 });
+function scrollAndHighlight(hash) {
+  const target = document.querySelector(hash);
+  if (target) {
+    // Ajusta scroll com offset do menu fixo
+    const nav = document.getElementById("nav-bar");
+    const offset = nav.offsetHeight + 8;
+    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+
+    // Remove highlight antigo (se ainda tiver)
+    target.classList.remove("highlight");
+    void target.offsetWidth; // força reflow (permite reativar animação)
+    target.classList.add("highlight");
+  }
+}
 </script>

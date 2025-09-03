@@ -1,10 +1,10 @@
-<div class="col-md-12 row">
+<div class="col-md-12 row" id="procedimento">
 	<div class="col-md-11"><h5><b>Procedimento</b></h5></div>
 		<%if desbloqueio <> "" then %>
 			<div class="col-md-1" data-toggle="modal" data-target="#procedimento-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
 		<% end if%>
 </div>
-<div class="callout callout-success" id="procedimento">
+<div class="callout callout-success">
 	<form method="post" action="procedimento-medico-imprimir.asp" target="_blank" onsubmit="return validarCheckbox();" id="formProcedimento">
 		<input type="hidden" name="local" value="<%=local%>">
 		<div class="row">
