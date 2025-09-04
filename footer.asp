@@ -50,7 +50,7 @@
             </tr>
             <tr>
               <td>Chefe de Emergência</td>
-              <td>André Barros / Péricles Pilger</td>
+              <td>André Falcão / Péricles Pilger</td>
             </tr>
           </tbody>
         </table>
