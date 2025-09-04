@@ -141,3 +141,4 @@ $('#medi_camento1').on('select2:select', function (e) {
     $('#tipo_med_solict1').val(data.tipo); // preenche o campo readonly
 });
 
+

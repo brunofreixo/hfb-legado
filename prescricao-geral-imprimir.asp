@@ -69,7 +69,7 @@ set rsquery = conn.execute(sqlstmt)
 
 <!--#INCLUDE file="logo.asp" -->
 	<div style="position: relative;"  class="container">
-	<label>ESTE DOCUMENTO SOMENTE TERÁ VALIDADE NO ÂMBITO DO HFB MEDIANTE CARIMBO OU ASSINATURA.</label>
+	<label>ESTE DOCUMENTO NÃO TERÁ VALOR FORA DO ÂMBITO DO HFB, E, DENTRO DO HFB, SOMENTE TERÁ VALIDADE MEDIANTE CARIMBO OU ASSINATURA</label>
 
 		<h4>Paciente</h4>
 		<div class="informacoes">
@@ -236,7 +236,7 @@ set rsquery = conn.execute(sqlstmt)
 			</div>
 		</div>
 
-	
+	<br>
 		<%
 		sqlstmtL = "SELECT C.cuidado, MPC.codigo, MPC.cod_prescricao, MPC.cod_cuidado, MC.codigo as codigoprescc, U.nome, EP.sigla, U.registro_conselho, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
 		sqlstmtL = sqlstmtL & " FROM movimentacao_cuidados MC "
