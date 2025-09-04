@@ -293,13 +293,15 @@ function toggleCheckbox(tr) {
 
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/andamento.js"></script>
-	<script>
-	$(function () {
-		$('.select2').select2();
+<script>
+$(function () {
+    $('#selectdieta').select2();
 
-	});
-
-
+    // quando abrir, já joga o foco no campo de busca
+    $('#selectdieta').on('select2:open', function () {
+        document.querySelector('.select2-container--open .select2-search__field').focus();
+    });
+});
 </script>
 
 <%
