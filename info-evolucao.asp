@@ -7,7 +7,7 @@
 <div class="callout callout-success">
 	<div class="row">
 		<div class="col-md-12">
-			<div style="max-height: 270px;">
+			<div style="max-height: 200px; overflow-y: auto; overflow-x: hidden;">
 				<%
 				sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
 				sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
