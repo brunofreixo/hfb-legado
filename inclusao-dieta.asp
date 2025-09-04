@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label>Dieta</label>
-                            <select name="dieta" class="form-control" required>
+                            <select name="dieta" class="form-control select2" style="width: 100%;" required>
                                 <option></option>
                                 <%
                                 sqlstmtL = "select codigo, dieta from dietas order by dieta"

@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
   <!-- Select2 -->
   <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+  <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
   <!-- DataTables -->
   <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
   <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
@@ -292,6 +293,14 @@ function toggleCheckbox(tr) {
 
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/andamento.js"></script>
+	<script>
+	$(function () {
+		$('.select2').select2();
+
+	});
+
+
+</script>
 
 <%
 fecha_conexao()
