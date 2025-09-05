@@ -39,6 +39,8 @@
                                 <option value="COMP">comprimido(s)</option>
                                 <option value="G">Grama</option>
                                 <option value="UI">UI</option>
+                                <option value="SC">Sache</option>
+                                <option value="JT">Jato</option>
                             </select>
                         </div>
                         <div class="col-md-3">
@@ -53,16 +55,10 @@
                                 <option>Retal</option>
                                 <option>Vaginal</option>
                                 <option>Tópica</option>
-                                <option>Transdérmica</option>
                                 <option>Inalatória</option>
                                 <option>Oftálmica</option>
-                                <option>Ótica</option>
-                                <option>Intratecal</option>
-                                <option>Intraóssea</option>
-                                <option>Nasogástrica</option>
-                                <option>Sonda Enteral</option>
-                                <option>Sache</option>
-                                <option>Jato</option>
+                                <option>Via Sonda Enteral</option>
+                                <option>Via Sonda vesical</option>
                             </select>
                         </div>
                         <div class="col-md-2">
