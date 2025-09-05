@@ -1,75 +1,84 @@
-
 <style>
+/* quando o menu fixa */
 .fixed-nav {
     position: fixed;
     top: 0;
-    width: 87%;
-    z-index: 1; 
+    left: calc(250px + 15px); /* largura do sidebar + gap */
+    right: 15px;              /* igual margem container */
+    z-index: 1030;
 }
+
+/* compensa altura do menu fixo quando rolar até um id */
 [id] {
   scroll-margin-top: 150px; /* altura do menu fixo + folga */
 }
+
+/* animação de piscar */
 @keyframes blink-bg {
   0%   { background-color: #edb100; }
   50%  { background-color: transparent; }
   100% { background-color: #edb100; }
 }
-
 .highlight {
-  animation: blink-bg 1s ease-in-out 1; /* 1 vez */
+  animation: blink-bg 1s ease-in-out 1;  /* 1 vez */
 }
 </style>
 
 <div id="nav-bar" class="card-body nav-bar">
-    <div class="card card-success callout callout-success modal-content p-3">
-        <div class="row align-items-center">
-            <div class="col-md-9">
-                <button onclick="scrollAndHighlight('#evolucao')" class="btn btn-success">EVOLUÇÃO</button>
-                <button onclick="scrollAndHighlight('#cid2')" class="btn btn-success">CID</button>
-                <button onclick="scrollAndHighlight('#destino')" class="btn btn-success">DESTINO</button>
-                <button onclick="scrollAndHighlight('#parecer')" class="btn btn-success">PARECER</button>
-                <button onclick="scrollAndHighlight('#procedimento')" class="btn btn-success">PROCEDIMENTO</button>
-                <button onclick="scrollAndHighlight('#dieta')" class="btn btn-success">DIETA</button>
-                <button onclick="scrollAndHighlight('#prescricao')" class="btn btn-success">PRESCRIÇÃO</button>
-                <button onclick="scrollAndHighlight('#cuidados')" class="btn btn-success">CUIDADOS</button>
-            </div>
-            <div class="col-md-3" align="right">
-				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
-				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
-				<button class="btn btn-success" style="background-color: #155724; border-color: #155724;"onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
-            </div>
-        </div>
+  <div class="card card-success callout callout-success modal-content p-3">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <button onclick="scrollAndHighlight('#evolucao')" class="btn btn-success">EVOLUÇÃO</button>
+        <button onclick="scrollAndHighlight('#cid2')" class="btn btn-success">CID</button>
+        <button onclick="scrollAndHighlight('#destino')" class="btn btn-success">DESTINO</button>
+        <button onclick="scrollAndHighlight('#parecer')" class="btn btn-success">PARECER</button>
+        <button onclick="scrollAndHighlight('#procedimento')" class="btn btn-success">PROCEDIMENTO</button>
+        <button onclick="scrollAndHighlight('#dieta')" class="btn btn-success">DIETA</button>
+        <button onclick="scrollAndHighlight('#prescricao')" class="btn btn-success">PRESCRIÇÃO</button>
+        <button onclick="scrollAndHighlight('#cuidados')" class="btn btn-success">CUIDADOS</button>
+      </div>
+      <div class="col-md-4 text-right">
+        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
+          onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
+        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
+          onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
+        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
+          onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
+      </div>
     </div>
+  </div>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    const nav = document.getElementById("nav-bar");
-    const navOffsetTop = nav.offsetTop;
+  const nav = document.getElementById("nav-bar");
+  const navOffsetTop = nav.offsetTop;
 
-    window.addEventListener("scroll", function() {
-        if (window.scrollY > navOffsetTop) {
-            nav.classList.add("fixed-nav");
-            document.body.style.paddingTop = nav.offsetHeight + "px";
-        } else {
-            nav.classList.remove("fixed-nav");
-            document.body.style.paddingTop = "0";
-        }
-    });
+  window.addEventListener("scroll", function() {
+    if (window.scrollY > navOffsetTop) {
+      nav.classList.add("fixed-nav");
+      document.body.style.paddingTop = nav.offsetHeight + "px";
+    } else {
+      nav.classList.remove("fixed-nav");
+      document.body.style.paddingTop = "0";
+    }
+  });
 });
+
+// função corrigida
 function scrollAndHighlight(hash) {
   const target = document.querySelector(hash);
-  if (target) {
-    // Ajusta scroll com offset do menu fixo
-    const nav = document.getElementById("nav-bar");
-    const offset = nav.offsetHeight + 8;
-    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
-    window.scrollTo({ top, behavior: "smooth" });
+  if (!target) return;
 
-    // Remove highlight antigo (se ainda tiver)
-    target.classList.remove("highlight");
-    void target.offsetWidth; // força reflow (permite reativar animação)
-    target.classList.add("highlight");
-  }
+  const nav = document.getElementById("nav-bar");
+  const offset = nav.offsetHeight + 8; // sempre calcula como fixo
+  const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+  window.scrollTo({ top, behavior: "smooth" });
+
+  // piscar
+  target.classList.remove("highlight");
+  void target.offsetWidth;
+  target.classList.add("highlight");
 }
 </script>
