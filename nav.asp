@@ -51,17 +51,90 @@
 			</li>
 		<%end if%>
 			<li class="nav-item">
-				<a class="nav-link" href="#" title="Ajuda/Tutorial" onclick="iniciarTutorial()">
+					<a class="nav-link" data-toggle="modal" data-target="#modal-funcoes">
 					<i class="fas fa-question-circle"></i>
 				</a>
 			</li>
       </ul>
   </nav>
-  <script>
-    function iniciarTutorial() {
-        // Aqui você coloca o código para iniciar o Driver.js ou seu tutorial
-        StartTutorial();
-        // Ou qualquer outra lógica de ajuda que você queira implementar
-    }
-  </script>
-  <!-- /.navbar -->
+
+
+<div class="modal fade" id="modal-funcoes">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title"><i class="fas fa-book"></i> Treinamento</h4>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body" style="max-height: 70vh; overflow-y: auto;">
+
+        <h5><i class="fas fa-user"></i> Para Recepcionistas:</h5>
+        <ul>
+          <li>Cadastro de pacientes;</li>
+          <li>Chamamento da fila de atendimento;</li>
+          <li>Troca da bobina de senha e do cartucho da pulseira do paciente;</li>
+          <li>Alteração dos dados cadastrais dos pacientes;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
+        </ul>
+
+        <h5><i class="fas fa-user-nurse"></i> Para Enfermeiros:</h5>
+        <ul>
+          <li>Chamamento da fila;</li>
+          <li>Classificação de risco;</li>
+          <li>Evolução de enfermagem do paciente;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
+        </ul>
+
+        <h5><i class="fas fa-user-md"></i> Para Médicos:</h5>
+        <ul>
+          <li>Evolução médica;</li>
+          <li>Chamamento da fila;</li>
+          <li>Solicitação de parecer;</li>
+          <li>Solicitação de procedimentos;</li>
+          <li>Regras sobre prazos e impressão de solicitações, com entrega à Direção;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros;</li>
+          <li>Registro da <b>(Alta/Saída)</b> e <b>(Destino/Desfecho)</b> médica no sistema.</li>
+        </ul>
+
+        <h5><i class="fas fa-hospital-user"></i> Para Todos os Envolvidos no Atendimento:</h5>
+        <ul>
+          <li>Retirada de pacientes da fila de chamamento, quando necessário;</li>
+          <li>Compromisso com a movimentação de pacientes entre leitos em tempo real;</li>
+          <li>Registro correto do desfecho/saída do paciente no sistema;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
+        </ul>
+
+        <h5><i class="fas fa-user-cog"></i> Para Administradores:</h5>
+        <ul>
+          <li>Inclusão e gerenciamento de usuários;</li>
+          <li>Manutenção e atualização das informações do sistema;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros;</li>
+          <li>Registro da <b>(Alta/Saída)</b> no sistema.</li>
+        </ul>
+
+        <h5><i class="fas fa-users"></i> Fisioterapeutas, Fonoaudiólogos, Psicólogos, Nutricionistas e Demais Profissionais Assistenciais:</h5>
+        <ul>
+          <li>Inclusão de evoluções correspondentes à sua especialidade;</li>
+          <li>Resposta a pareceres diretamente pelo sistema;</li>
+          <li>Uso correto e ético do sistema;</li>
+          <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
+        </ul>
+
+        <hr>
+        <p>
+          <b>Estou ciente da responsabilidade sobre as ações realizadas no sistema</b> e me comprometo a seguir os procedimentos conforme orientado, visando a segurança, integridade e rastreabilidade das informações.
+        </p>
+        <p style="color: #d9534f; font-weight: bold;">
+          Proibição expressa de compartilhar seu acesso (login e senha) com outros profissionais.
+        </p>
+      </div>
+
+      <div class="modal-footer justify-content-end">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>
