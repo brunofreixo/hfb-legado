@@ -411,7 +411,7 @@ classificacao = request.form("classificacao")
 											<%If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then%>
 												<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
 													<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
+													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo") &"#finaliza-movimentacao"%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
 												<%end if%>
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>

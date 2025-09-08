@@ -44,7 +44,7 @@
 											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
 										%>
 									</td>
-									<td><i class="fa fa-eye" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
+									<td><i class="fa fa-eye" style="cursor: pointer;" class="btn btn-info" data-toggle="modal" data-target="#modal-default<%response.write rsqueryL("codigo")%>"></i></td>
 									<th><%response.write local%></th>								
 									<!--#INCLUDE file="justificativa-parecer.asp" -->
 								</tr>

@@ -91,7 +91,7 @@
 		end if
 
 		if datafim = "" then
-			AndGoTo "movimentacao-desfecho.asp?pid=" & codigo
+			AndGoTo "movimentacao-desfecho.asp?pid=" & codigo &"#finaliza-movimentacao"
 		else
 			AndGoTo "movimentacao-ver.asp?pid=" & codigo
 		end if

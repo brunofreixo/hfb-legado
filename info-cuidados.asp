@@ -37,7 +37,7 @@
 											response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
 										%>
 									</td>
-									<td><i class="fa fa-eye" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigoprescc")%>"></i></td>
+									<td><i class="fa fa-eye" style="cursor: pointer;" data-toggle="modal" data-target="#modal-default3<%response.write rsqueryL("codigoprescc")%>"></i></td>
                                 </tr>
                                 <!--#INCLUDE file="justificativa-cuidados.asp" -->
                             <%
