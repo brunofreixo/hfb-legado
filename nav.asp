@@ -53,7 +53,7 @@
       <li class="nav-item text-center">
         <a class="nav-link" data-toggle="modal" data-target="#modal-funcoes">
           <i class="fas fa-book"></i><br>
-          <span style="font-size: 12px; position: relative; top: -10px;">Normas de Uso</span>
+          <span style="font-size: 12px; position: relative; top: -10px;"><b>Normas de Uso</b></span>
         </a>
       </li>
     </ul>
@@ -96,10 +96,13 @@
           <li>Chamamento da fila;</li>
           <li>Solicitação de parecer;</li>
           <li>Solicitação de procedimentos;</li>
+          <li>Prescrição de cuidados da enfermagem;</li>
+          <li>Prescrição de dieta;</li>
+          <li>Prescrição de medicamentos;</li>
           <li>Regras sobre prazos e impressão de solicitações, com entrega à Direção;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
-          <li>Registro da <b>Alta/Saída</b> e <b>Destino/Desfecho</b> médica no sistema.</li>
+          <li>Registro da <b>Alta/Saída</b> e <b>Destino/saída do paciente</b> médica no sistema.</li>
         </ul>
 
         <h5><i class="fas fa-hospital-user"></i> Aos Envolvidos no Atendimento:</h5>
@@ -131,7 +134,7 @@
 
         <hr>
         <p>
-          <b>Estou ciente da responsabilidade sobre as ações realizadas no sistema</b> e me comprometo a seguir os procedimentos conforme orientado, visando a segurança, integridade e rastreabilidade das informações.
+          <b>Estou ciente da responsabilidade sobre as ações realizadas no sistema</b> e me comprometo a seguir os procedimentos conforme orientado,<b> Não deve assumir responsabilidades que competem a outro profissional</b>, visando a segurança, integridade e rastreabilidade das informações.
         </p>
         <p style="color: #d9534f; font-weight: bold;">
           Proibição expressa de compartilhar seu acesso (login e senha) com outros profissionais.
