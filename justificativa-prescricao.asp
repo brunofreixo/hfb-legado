@@ -8,47 +8,64 @@
                 </button>
             </div>
             <div class="modal-body">
-                        <%
-                        sqlstmtL = "SELECT MP.*, M.medicamento"
-                        sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_med MP"
-                        sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M  on MP.cod_medicamento = M.codigo" 
-                        sqlstmtL = sqlstmtL & " WHERE MP.cod_prescricao = " & rsqueryL("codigopresc")
-                        set rsqueryLM = conn.execute(sqlstmtL)
+                <%
+                sqlstmtL = "SELECT MP.*, M.medicamento"
+                sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_med MP"
+                sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M  on MP.cod_medicamento = M.codigo" 
+                sqlstmtL = sqlstmtL & " WHERE MP.cod_prescricao = " & rsqueryL("codigopresc")
+                set rsqueryLM = conn.execute(sqlstmtL)
+                'response.write sqlstmtL
+                while not rsqueryLM.eof
 
-                        while not rsqueryLM.eof
-                        %>      
-                        <div class="row">
-                            <div class="col-md-3">
-                                <label>Medicamento:</label><br>
-                                <%response.write rsqueryLM("medicamento")%>
-                            </div>
-                            <div class="col-md-2">
-                                <label>Dose:</label><br>
-                                <%response.write rsqueryLM("dose")%>
-                            </div>
-                            <div class="col-md-2">
-                                <label>Tipo:</label><br>
-                                <%response.write rsqueryLM("apresentacao")%>
-                            </div>
-                            <div class="col-md-2">
-                                <label>Via:</label><br>
-                                <%response.write rsqueryLM("via_adm")%>
-                            </div>
-                            <div class="col-md-2">
-                            <label>Frequencia:</label><br>
-                                DE <%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%>
-                            </div>
-                             <div class="col-md-1">
-                                <label>Descrição:</label><br>
-                                <%response.write replace(rsqueryLM("descricao"),chr(1),"<br>")%>
-                            </div>
-                        </div>
-                        <hr>
-
-                        <%
-                        rsqueryLM.movenext
-                        wend
+                if rsqueryLM("ativo") = "sim" then
+                    cor = "green"
+                    statu = "nao"
+                else
+                    cor = "red"
+                    statu = "sim"
+                end if
+                %>      
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Medicamento:</label><br>
+                        <%response.write rsqueryLM("medicamento")%>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Dose:</label><br>
+                        <%response.write rsqueryLM("dose")%>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Tipo:</label><br>
+                        <%response.write rsqueryLM("apresentacao")%>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Via:</label><br>
+                        <%response.write rsqueryLM("via_adm")%>
+                    </div>
+                    <div class="col-md-2">
+                    <label>Frequencia:</label><br>
+                        DE <%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%>
+                    </div>
+                        <div class="col-md-1">
+                        <label>Descrição:</label><br>
+                        <%response.write replace(rsqueryLM("descricao"),chr(1),"<br>")%>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Status:</label><br>
+                        <% if rsqueryLM("ativo") = "sim" then%>
+                         <a href="movimentacao-andamento-prescricao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codprescricao=<%response.write rsqueryLM("codigo")%>" style="color:<%response.write cor%>;"><label>ATIVO</label></i></a>
+                        <% else 
                         %>
+                         <a style="color:<%response.write cor%>;"><label>SUSPENSO</label></i></a>
+                        <% end if %>
+                    </div>
+                </div>
+                <hr>
+
+                <%
+                rsqueryLM.movenext
+                wend
+                %>
             </div>
         </div>
     </div>

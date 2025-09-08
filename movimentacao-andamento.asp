@@ -98,6 +98,7 @@ function toggleCheckbox(tr) {
 		end if
 
 		tipo = request.form("tipo")
+		codigo = codigo
 		desbloqueio = "sim"
 	%>
 <!--#INCLUDE file="nav.asp" -->

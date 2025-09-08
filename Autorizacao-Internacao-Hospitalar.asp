@@ -289,15 +289,15 @@
                                     <p></p>
                                 </div>
                                 <div class="col-md-2">
-                                    <label>24 - CID 10 PRINCIPAL</label>
+                                    <label>24 - HD PRINCIPAL</label>
                                     <input type="text" class="rcbfocus form-control">
                                 </div>
                                 <div class="col-md-2">
-                                    <label>25 - CID 10 SECUNDÁRIO</label>
+                                    <label>25 - HD SECUNDÁRIO</label>
                                     <input type="text" class="rcbfocus form-control">
                                 </div>
                                 <div class="col-md-3">
-                                    <label>26 - CID 10 CAUSAS ASSOCIADAS</label>
+                                    <label>26 - HD CAUSAS ASSOCIADAS</label>
                                     <input type="text" class="rcbfocus form-control">
                                 </div>
                             </div>
