@@ -9,5 +9,9 @@ CREATE TABLE `movimentacao_prescricao_med` (
   `ini_imedi` varchar(45) DEFAULT NULL,
   `descricao` text,
   `tipo_prescricao` varchar(15) DEFAULT NULL,
+  `ativo` varchar(3) DEFAULT NULL,
+  `data_ativo` varchar(10) DEFAULT NULL,
+  `hora_ativo` varchar(5) DEFAULT NULL,
+  `cod_usuario_ativo` int DEFAULT NULL,
   PRIMARY KEY (`codigo`)
-) ENGINE=InnoDB AUTO_INCREMENT=18 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

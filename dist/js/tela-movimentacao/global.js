@@ -64,7 +64,7 @@
 
 
     $('#cid').select2({
-    placeholder: "Digite o CID...",
+    placeholder: "Escolha HD (Hipótese Diagnóstica)...",
     minimumInputLength: 2,
     language: {
         inputTooShort: function (args) {

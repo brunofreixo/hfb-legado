@@ -157,13 +157,13 @@ set rsquery = conn.execute(sqlstmt)
 		<%
 		end if
 
-		sqlstmtL = "SELECT M.medicamento, MPM.cod_prescricao, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+		sqlstmtL = "SELECT M.medicamento, MPM.cod_prescricao, MPM.ativo, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
 		sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
-		sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao"
+		sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao And MPM.ativo = 'sim'"
 		sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
 		sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
 		sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-		sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao = 	" & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod"
+		sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao =" & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod"
 		'response.write sqlstmtL
 		set rsqueryL = conn.execute(sqlstmtL)
 			
@@ -172,6 +172,7 @@ set rsquery = conn.execute(sqlstmt)
 		<div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
+				<%if  rsqueryL("medicamento") <> "" then%>
 		            <table class="table table-sm">
 						<thead>
 							<tr>
@@ -199,7 +200,7 @@ set rsquery = conn.execute(sqlstmt)
 									<td colspan="6"><%response.write rsqueryL("apresentacao")%></td>
 									<td colspan="6"><%response.write rsqueryL("via_adm")%></td>
 									<td colspan="6"><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
-									<td colspan="6"><%= Replace(Replace(rsqueryL("descricao"), vbCrLf, "<br>"), vbCr, "<br>") %></td>
+									<td colspan="6"><%response.write rsqueryL("descricao")%></td>
 									<td colspan="6"></td>
 								</tr>
 									<%
@@ -232,6 +233,7 @@ set rsquery = conn.execute(sqlstmt)
                             %>
                         </tbody>
                     </table>
+				<%end if%>
 				</div>
 			</div>
 		</div>
@@ -252,6 +254,7 @@ set rsquery = conn.execute(sqlstmt)
 		<div class="col-md-12">
 			<div class="row">
 				<div class="col-md-12"> 
+				<%if  rsquery("cuidado") <> "" then%>
 		            <table class="table table-sm">
                         <tbody>
 
@@ -291,6 +294,7 @@ set rsquery = conn.execute(sqlstmt)
                             %>
                         </tbody>
                     </table>
+				<%end if%>
 				</div>
 			</div>
 		</div>
