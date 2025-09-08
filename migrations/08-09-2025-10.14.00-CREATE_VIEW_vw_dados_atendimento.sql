@@ -1,0 +1,103 @@
+CREATE OR REPLACE VIEW vw_dados_atendimentos AS
+SELECT
+    b.COD_PACIENTE,
+    p.NOME,
+    p.DATA_NASC,
+    p.PRONTUARIO,
+    b.BOLETIM,
+    b.ATIVO,
+    b.DATA AS DATA_CADASTRO,
+    b.HORA AS HORA_CADASTRO,
+
+    m.CODIGO AS COD_MOVIMENTACAO,
+    m.DATA_ENTRADA AS DATA_MOVIMENTACAO,
+    m.HORA_ENTRADA AS HORA_MOVIMENTACAO,
+    m.CLASSIFICACAO,
+    m.DATA_SAIDA AS DATA_DESFECHO,
+    m.HORA_SAIDA AS HORA_DESFECHO,
+    m.DATA_FIM AS DATA_FIM,
+    m.HORA_FIM AS HORA_FIM,
+
+    e.DATA_EVOLUCAO,
+    e.HORA_EVOLUCAO,
+    p2.DATA_PROCEDIMENTO,
+    p2.HORA_PROCEDIMENTO,
+
+    u.UNIDADE AS UNIDADE,
+    l.LEITO AS LEITO,
+    
+    mu_final.DATA_UNIDADE,
+    mu_final.HORA_UNIDADE,
+
+    -- Primeira data de atendimento
+    CASE
+      WHEN e.MENOR_DATETIME IS NULL THEN p2.MENOR_DATETIME
+      WHEN p2.MENOR_DATETIME IS NULL THEN e.MENOR_DATETIME
+      ELSE LEAST(e.MENOR_DATETIME, p2.MENOR_DATETIME)
+    END AS PRIMEIRA_DATA_ATENDIMENTO,
+
+    -- Novo: usuário do primeiro atendimento
+    CASE
+      WHEN e.MENOR_DATETIME IS NULL THEN p2.COD_USUARIO_SOLICITACAO
+      WHEN p2.MENOR_DATETIME IS NULL THEN e.COD_USUARIO
+      WHEN e.MENOR_DATETIME <= p2.MENOR_DATETIME THEN e.COD_USUARIO
+      ELSE p2.COD_USUARIO_SOLICITACAO
+    END AS COD_USUARIO_PRIMEIRO_ATENDIMENTO
+
+FROM movimentacao_boletim b
+LEFT JOIN pacientes p
+    ON p.CODIGO = b.COD_PACIENTE
+LEFT JOIN movimentacoes m
+    ON m.BOLETIM = b.BOLETIM
+   AND m.COD_PACIENTE = b.COD_PACIENTE
+LEFT JOIN (
+    SELECT *
+    FROM (
+        SELECT 
+            me.COD_MOVIMENTACAO,
+            me.CODIGO AS CODIGO_EVOLUCAO,
+            me.DATA AS DATA_EVOLUCAO,
+            me.HORA AS HORA_EVOLUCAO,
+            me.COD_USUARIO,
+            STR_TO_DATE(CONCAT(me.DATA, ' ', me.HORA), '%d/%m/%Y %H:%i') AS MENOR_DATETIME,
+            ROW_NUMBER() OVER (
+                PARTITION BY me.COD_MOVIMENTACAO 
+                ORDER BY STR_TO_DATE(CONCAT(me.DATA, ' ', me.HORA), '%d/%m/%Y %H:%i')
+            ) AS rn
+        FROM movimentacao_evolucao me
+    ) ranked
+    WHERE rn = 1
+) e ON e.COD_MOVIMENTACAO = m.CODIGO
+LEFT JOIN (
+    SELECT *
+    FROM (
+        SELECT 
+            mp.COD_MOVIMENTACAO,
+            mp.CODIGO AS CODIGO_PROCEDIMENTO,
+            mp.DATA_SOLICITACAO AS DATA_PROCEDIMENTO,
+            mp.HORA_SOLICITACAO AS HORA_PROCEDIMENTO,
+            mp.COD_USUARIO_SOLICITACAO,
+            STR_TO_DATE(CONCAT(mp.DATA_SOLICITACAO, ' ', mp.HORA_SOLICITACAO), '%d/%m/%Y %H:%i') AS MENOR_DATETIME,
+            ROW_NUMBER() OVER (
+                PARTITION BY mp.COD_MOVIMENTACAO 
+                ORDER BY STR_TO_DATE(CONCAT(mp.DATA_SOLICITACAO, ' ', mp.HORA_SOLICITACAO), '%d/%m/%Y %H:%i')
+            ) AS rn
+        FROM movimentacao_procedimentos mp
+    ) ranked
+    WHERE rn = 1
+) p2 ON p2.COD_MOVIMENTACAO = m.CODIGO
+LEFT JOIN (
+    SELECT mu.COD_MOVIMENTACAO, mu.COD_UNIDADE, mu.COD_LEITO, mu.DATA AS DATA_UNIDADE, mu.HORA AS HORA_UNIDADE
+    FROM movimentacao_unidades mu
+    INNER JOIN (
+        SELECT COD_MOVIMENTACAO, MAX(CODIGO) AS MAX_CODIGO
+        FROM movimentacao_unidades
+        GROUP BY COD_MOVIMENTACAO
+    ) latest
+      ON mu.COD_MOVIMENTACAO = latest.COD_MOVIMENTACAO
+     AND mu.CODIGO = latest.MAX_CODIGO
+) mu_final ON mu_final.COD_MOVIMENTACAO = m.CODIGO
+LEFT JOIN unidades u
+  ON u.CODIGO = mu_final.COD_UNIDADE
+LEFT JOIN leitos l
+  ON l.CODIGO = mu_final.COD_LEITO;
