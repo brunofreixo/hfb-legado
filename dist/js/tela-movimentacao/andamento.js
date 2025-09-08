@@ -22,12 +22,7 @@ document.getElementById("selectUnidade")?.addEventListener("change", function() 
         });
 });
 
-
-
-
 // Adiciona prescrição médica
-
-
 
 function adicionaPrescricao() {
     // Pega o valor do campo oculto
@@ -61,196 +56,194 @@ function adicionaPrescricao() {
         onCancel: () => {} 
     });
 }
-	function adicionaDieta()
-	{
-		const form = document.forms['dieta'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção dessa Dieta? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							preencherHiddenFields();
-							form.action = "movimentacao-andamento-dieta.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-	}
-	
-	function adicionaCuidados()
-	{
-		const form = document.forms['cuidados'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
-
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção desse cuidado? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							preencherHiddenFields();
-							form.action = "movimentacao-andamento-cuidados.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
+function adicionaDieta()
+{
+	const form = document.forms['dieta'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
 	}
 
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção dessa Dieta? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						preencherHiddenFields();
+						form.action = "movimentacao-andamento-dieta.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
 
-    function salvaCID()
-    {
-	const form = document.forms['cid'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
-
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção desse CID? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							preencherHiddenFields();
-							form.action = "movimentacao-andamento-cid.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-    }
-    function salvaUnidade()
-    {
-		const form = document.forms['unidades'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
-
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção desse Destino? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							preencherHiddenFields();
-							form.action = "movimentacao-andamento-unidade.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-    }
-
-	function adicionaEvolucao()
-	{
-	const form = document.forms['evolucao'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
-
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção dessa evolução? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							form.action = "movimentacao-andamento-evolucao.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-
+function adicionaCuidados()
+{
+	const form = document.forms['cuidados'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
 	}
-    function adicionaParecer()
-    {
-	const form = document.forms['parecer'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a Solicitação desse parecer? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							form.action = "movimentacao-andamento-parecer.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-    }
-	function exibeProcedimento(codigo)
-	{
-		document.procedimento.action = "movimentacao-andamento.asp?pid="+codigo+"#procedimento&pop=sim";
-		document.procedimento.submit();
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção desse cuidado? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						preencherHiddenFields();
+						form.action = "movimentacao-andamento-cuidados.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+
+function salvaCID()
+{
+const form = document.forms['cid'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
 	}
-    function adicionaProcedimento()
-    {
-	const form = document.forms['procedimento'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
 
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Confirma a inserção desses exames? Essa operação é irreversível.", 
-		onConfirm: () => { 
-							form.action = "movimentacao-andamento-procedimento.asp"; 
-							form.submit(); 
-						},
-		onCancel: () => {} 
-	});
-    }
-
-
-    // preenche os campos hidden com os valores do localStorage
-
-
-	function preencherHiddenFields(){
-		const fromAtendimento = localStorage.getItem('fromAtendimento');
-    	const atendimentoSelecionado = localStorage.getItem('AtendimentoSelecionado');
-    	const codigoPaciente = typeof codigo_paciente !== 'undefined' ? codigo_paciente : null;
-
-		document.querySelectorAll('form').forEach(form => {
-			const fromField = form.querySelector('[name="fromAtendimento"]');
-			if (fromField) fromField.value = fromAtendimento;
-
-			const atendimentoField = form.querySelector('[name="AtendimentoSelecionado"]');
-			if (atendimentoField) atendimentoField.value = atendimentoSelecionado;
-
-			const pacienteField = form.querySelector('[name="codigo_paciente"]');
-			if (pacienteField && codigoPaciente !== null) pacienteField.value = codigoPaciente;
-		});
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção desse CID? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						preencherHiddenFields();
+						form.action = "movimentacao-andamento-cid.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+function salvaUnidade()
+{
+	const form = document.forms['unidades'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
 	}
-	const includedMedicine = [];
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção desse Destino? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						preencherHiddenFields();
+						form.action = "movimentacao-andamento-unidade.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+
+function adicionaEvolucao()
+{
+const form = document.forms['evolucao'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
+	}
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção dessa evolução? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						form.action = "movimentacao-andamento-evolucao.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+
+}
+function adicionaParecer()
+{
+const form = document.forms['parecer'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
+	}
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a Solicitação desse parecer? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						form.action = "movimentacao-andamento-parecer.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+function exibeProcedimento(codigo)
+{
+	document.procedimento.action = "movimentacao-andamento.asp?pid="+codigo+"#procedimento&pop=sim";
+	document.procedimento.submit();
+}
+function adicionaProcedimento()
+{
+const form = document.forms['procedimento'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
+	}
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção desses exames? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						form.action = "movimentacao-andamento-procedimento.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+
+// preenche os campos hidden com os valores do localStorage
+
+function preencherHiddenFields(){
+	const fromAtendimento = localStorage.getItem('fromAtendimento');
+	const atendimentoSelecionado = localStorage.getItem('AtendimentoSelecionado');
+	const codigoPacienteAtual = typeof codigo_do_paciente !== 'undefined' ? codigo_do_paciente : null;
+
+	document.querySelectorAll('form').forEach(form => {
+		const fromField = form.querySelector('[name="fromAtendimento"]');
+		if (fromField) fromField.value = fromAtendimento;
+
+		const atendimentoField = form.querySelector('[name="AtendimentoSelecionado"]');
+		if (atendimentoField) atendimentoField.value = atendimentoSelecionado;
+
+		const pacienteField = form.querySelector('[name="codigo_paciente"]');
+		if (pacienteField && codigoPacienteAtual !== null) pacienteField.value = codigoPacienteAtual;
+	});
+}
+const includedMedicine = [];
 
 
 
@@ -263,13 +256,13 @@ function adicionaPrescricao() {
 
 
 
-        $(document).ready(function () {
-      $('#procedimento_list, #cuidados_list').bootstrapDualListbox({
-		infoText:"Quantidade {0}",
-		infoTextEmpty:"Lista vazia",
-		filterPlaceHolder:"Filtro",
-      });
-    });
+$(document).ready(function () {
+	$('#procedimento_list, #cuidados_list').bootstrapDualListbox({
+	infoText:"Quantidade {0}",
+	infoTextEmpty:"Lista vazia",
+	filterPlaceHolder:"Filtro",
+	});
+});
 	
 
 function validarCheckbox() {
@@ -296,25 +289,25 @@ function toggleLinhaSelecionada(checkbox) {
 	}
 }
 
-    $('.toastsDefaultWarning').click(function() {
-      $(document).Toasts('create', {
-        class: 'bg-warning',
-        title: 'Destino',
-		autohide: true,
-        delay: 8000,
-        body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
-      })
-    });
+$('.toastsDefaultWarning').click(function() {
+	$(document).Toasts('create', {
+	class: 'bg-warning',
+	title: 'Destino',
+	autohide: true,
+	delay: 8000,
+	body: 'Defina o local onde o paciente se encontra antes de solicitar qualquer parecer ou procedimento.'
+	})
+});
 
 
-	    $(document).ready(function () {
-        // Quando o valor do select mudar
-        $('#medi_camento1').on('change', function () {
-            var tipo = $('#medi_camento1 option:selected').data('tipo');
-            
-            $('#tipo_med_solict1').val(tipo);
-        });
-    });
+	$(document).ready(function () {
+	// Quando o valor do select mudar
+	$('#medi_camento1').on('change', function () {
+		var tipo = $('#medi_camento1 option:selected').data('tipo');
+		
+		$('#tipo_med_solict1').val(tipo);
+	});
+});
 
 
 

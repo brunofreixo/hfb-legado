@@ -69,9 +69,7 @@
 	%>
 	<script language="JavaScript">
 		const codigo_paciente = <%= rsquery("codigo") %>
-
 	</script>
-	
 <script>
 
 </script>
