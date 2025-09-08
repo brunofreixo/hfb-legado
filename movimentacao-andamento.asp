@@ -101,6 +101,10 @@ function toggleCheckbox(tr) {
 		codigo = codigo
 		desbloqueio = "sim"
 	%>
+	<script>
+		const codigo_do_paciente = <%= rsquery("codigo")%>
+	</script>
+
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
 
