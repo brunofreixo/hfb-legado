@@ -76,7 +76,7 @@
 									dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
 									diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
 									if diferencaHoras < 60 then
-										%><td><input type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
+										%><td><input style="cursor: pointer;" type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
 									else
 										%><td></td><%
 									end if

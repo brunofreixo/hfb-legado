@@ -308,7 +308,7 @@
 					
 
 				<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
-				<div class="card card-success">
+				<div class="card card-success" id="finaliza-movimentacao">
 					<div class="card-header">
 						<h3 class="card-title">Dados de saída do paciente</h3>
 						<div class="card-tools">
