@@ -302,15 +302,6 @@ function validarCheckbox() {
     return true; // permite o envio caso o medico tenha preenchido algum checkedbox
 }
 
-function toggleLinhaSelecionada(checkbox) {
-	var linha = checkbox.closest("tr");
-	if (checkbox.checked) {
-		linha.classList.add("tr-selecionada");
-	} else {
-		linha.classList.remove("tr-selecionada");
-	}
-}
-
 $('.toastsDefaultWarning').click(function() {
 	$(document).Toasts('create', {
 	class: 'bg-warning',
@@ -329,6 +320,16 @@ $('.toastsDefaultWarning').click(function() {
 		
 		$('#tipo_med_solict1').val(tipo);
 	});
+});
+
+//joga o focus diretamente no campo de busca do select2 selecionado
+$(function () {
+    $('#selectdieta').select2();
+
+    // quando abrir, já joga o foco no campo de busca
+    $('#selectdieta').on('select2:open', function () {
+        document.querySelector('.select2-container--open .select2-search__field').focus();
+    });
 });
 
 

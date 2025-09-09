@@ -408,6 +408,9 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/desfecho.js"></script>
+  
+	<!-- Bootstrap JS -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
 

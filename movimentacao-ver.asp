@@ -298,6 +298,9 @@ end if
 <script src="dist/js/adminlte.min.js"></script>
 <script src="dist/js/tela-movimentacao/global.js"></script>
 
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 
 
 <!-- Page specific script -->

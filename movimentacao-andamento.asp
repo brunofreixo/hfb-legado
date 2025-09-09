@@ -28,23 +28,6 @@
   <!-- Dual Listbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/bootstrap-duallistbox.min.css">
 
-
-<script>
-function toggleCheckbox(tr) {
-    // pega o checkbox dentro da TR
-    var checkbox = tr.querySelector("input[type='checkbox']");
-    if (checkbox) {
-        // alterna o estado
-        checkbox.checked = !checkbox.checked;
-        // chama a função existente para adicionar/remover a classe
-        toggleLinhaSelecionada(checkbox);
-    }
-}
-</script>
-	
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 
@@ -291,23 +274,13 @@ function toggleCheckbox(tr) {
 
 
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Dual Listbox JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/jquery.bootstrap-duallistbox.min.js"></script>
 
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/andamento.js"></script>
-<script>
-$(function () {
-    $('#selectdieta').select2();
-
-    // quando abrir, já joga o foco no campo de busca
-    $('#selectdieta').on('select2:open', function () {
-        document.querySelector('.select2-container--open .select2-search__field').focus();
-    });
-});
-</script>
 
 <%
 fecha_conexao()
