@@ -18,7 +18,7 @@
                     </thead>
                     <tbody>
                         <%
-                        sqlstmtL = "SELECT MP.codigo as codigopresc, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao, EP.sigla, U.registro_conselho"
+                        sqlstmtL = "SELECT MP.codigo as codigopresc, U.codigo as codusu, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao, EP.sigla, U.registro_conselho"
                         sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
                         sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
                         sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"

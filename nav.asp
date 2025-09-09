@@ -50,7 +50,7 @@
           </form>
         </li>
       <%end if%>
-      <li class="nav-item text-center">
+      <li style="cursor: pointer;"class="nav-item text-center">
         <a class="nav-link" data-toggle="modal" data-target="#modal-funcoes">
           <i class="fas fa-book"></i><br>
           <span style="font-size: 12px; position: relative; top: -10px;"><b>Normas de Uso</b></span>

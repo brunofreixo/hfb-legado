@@ -7,11 +7,26 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form name="parecer<%response.write rsqueryL("codigo")%>">
-                <input type="hidden"  value="<%response.write codigo%>">
-                <input type="hidden"  value="<%response.write rsqueryL("codigo")%>">
+            <form name="eve<%response.write rsqueryL("codigo")%>">
                 <div class="modal-body">
                     <div class="row">
+                    	<div class="col-md-12">
+                        <label>Status:</label>
+                        <% if rsqueryL("status") = "sim" then
+
+                            dataHoraSolicitacao = CDate(rsqueryL("data") & " " & rsqueryL("hora"))
+                            diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
+                            if session("codigo") = rsqueryL("codusu") AND diferencaHoras < 60 then
+                        %>
+                                <a href="movimentacao-andamento-evolucao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codigo_evo=<%response.write codigo_evo%>"style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label><span style="font-size: 12px;"><b>(Clique para desativar)</b></span></i></a>
+                            <%else%> 
+                                <a style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label><span style="font-size: 12px;"></span></i></a>
+                            <%end if%>
+
+                        <% else %>
+                            <a style="color:<%response.write cor%>;"><label>EVOLUÇÃO SUSPENSA</label></i></a>
+                        <% end if %>
+                        </div>
 						<div class="col-md-12">
 							<label>Evolução:</label> <%response.write replace(rsqueryL("evolucao"),chr(13),"<br>")%>
                         </div>
@@ -32,7 +47,9 @@
 						</div>
                     </div>
                     <div class="modal-footer">
+                    <%if rsqueryL("status") = "sim" then%>
 						<a href="justificativa-evolucao-imprimir.asp?pid=<%response.write rsqueryL("codigo")%>" class="btn btn-default" style="margin:10px; text-decoration: none; color:#444;" target="_blank">Imprimir</a>
+                    <% end if %>
                         <button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
                     </div>
                 </div>

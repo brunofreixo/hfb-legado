@@ -20,18 +20,28 @@
 	abre_conexao()
 	pega_data()
 
-		codigo = request.form("codigo")
+		codigo = request("codigo")
 		evolucao = tiraPlica(request.form("evolucao"))
 		data = wDataAtual
 		hora = wHoraAtual
 		tipo = request.form("tipo")
+		statu = request("status")
+		codigo_evo = request("codigo_evo")
+		habilitado = "sim"
 
+		if statu <> "" then
+			sqlstmt = "UPDATE movimentacao_evolucao SET status= '" & statu & "', data_ativo='" & wDataAtual & "', hora_ativo='" & wHoraAtual & "', cod_usuario_ativo=" & session("codigo") & " WHERE codigo =" & codigo_evo
+			conn.execute(sqlstmt)
+			'response.write sqlstmt
+		else
+
+			sqlstmt = "INSERT INTO movimentacao_evolucao (cod_movimentacao, cod_evolucao, evolucao, data, hora, cod_usuario, status) values (" & codigo & "," & tipo & ",'" & evolucao & "','" & data & "','" & hora & "'," & session("codigo") & ", '" & habilitado & "')"
+			'response.write sqlstmt & "<br>"
+			set rsquery = conn.execute(sqlstmt)
+
+		end if
 		
-		sqlstmt = "INSERT INTO movimentacao_evolucao (cod_movimentacao, cod_evolucao, evolucao, data, hora, cod_usuario) values (" & codigo & "," & tipo & ",'" & evolucao & "','" & data & "','" & hora & "'," & session("codigo") & ")"
-		'response.write sqlstmt & "<br>"
-		set rsquery = conn.execute(sqlstmt)
-		
-		response.redirect "movimentacao-andamento.asp?pid=" & codigo & "#movimentacao-geral"
+			AndGoTo "movimentacao-andamento.asp?pid=" & codigo  & "#evolucao"
 
 	fecha_conexao()
 %>

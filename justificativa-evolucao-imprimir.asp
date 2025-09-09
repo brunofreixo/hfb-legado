@@ -57,7 +57,7 @@ pega_data()
 ' Captura o parâmetro "pid" da URL
 codigo_parecer = Request.QueryString("pid")
 
-sqlstmt = "SELECT ME.codigo, E.tipo, ME.evolucao, ME.data, EP.sigla as sigla, U.registro_conselho, ME.hora, U.nome as Unome  "
+sqlstmt = "SELECT ME.status, ME.codigo, E.tipo, ME.evolucao, ME.data, EP.sigla as sigla, U.registro_conselho, ME.hora, U.nome as Unome  "
 sqlstmt = sqlstmt & " , P.nome, M.boletim, P.cpf, P.prontuario, P.data_nasc "
 sqlstmt = sqlstmt & " FROM movimentacao_evolucao ME "
 sqlstmt = sqlstmt & " LEFT JOIN evolucao E on ME.cod_evolucao=E.codigo "
@@ -113,6 +113,9 @@ Set rsquery = conn.Execute(sqlstmt)
 		<hr>
 
 			<label><strong>Evolução:</strong></label>
+						<% if rsquery("status") = "nao" then%>
+                            <a style="color:<%response.write "red"%>;"><label>EVOLUÇÃO SUSPENSA</label></i></a>
+                        <% end if %>
 					<div class="row">
 						<div class="col-md-12">
 							<%response.write replace(rsquery("evolucao"),chr(13),"<br>")%>

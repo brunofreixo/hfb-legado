@@ -53,7 +53,7 @@
                     <div class="col-md-1">
                         <label>Status:</label><br>
                         <% if rsqueryLM("ativo") = "sim" then%>
-                         <a href="movimentacao-andamento-prescricao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codprescricao=<%response.write rsqueryLM("codigo")%>" style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label></i></a>
+                         <a href="movimentacao-andamento-prescricao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codprescricao=<%response.write rsqueryLM("codigo")%>" style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label><span style="font-size: 12px;"><b>(Clique para desativar)</b></span></i></a>
                         <% else 
                         %>
                          <a style="color:<%response.write cor%>;"><label>SUSPENSO</label></i></a>
