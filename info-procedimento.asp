@@ -9,7 +9,7 @@
 		<input type="hidden" name="local" value="<%=local%>">
 		<div class="row">
 			<div class="col-md-12">
-				<div style="max-height: 470px;">
+				<div style="max-height: 470px;  overflow-x: hidden;">
 					<table class="table table-sm">
 						<tbody>
 							<%
