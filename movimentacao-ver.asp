@@ -136,7 +136,7 @@ end if
 							<%response.write rsquery("hora_saida")%>
 						</div>
 						<div class="col-md-6">
-							<label>CID:</label>
+							<label>HD (Hipótese Diagnóstica):</label>
 							<%response.write rsquery("cid_saida") & " - " & rsquery("descricao_saida")%>
 						</div>
 						<div class="col-md-2">

@@ -178,7 +178,7 @@
 											</div>		
 										</div>
 										<div class="col-md-6">
-											<label>CID</label>
+											<label>HD (Hipótese Diagnóstica)</label>
 											<select id="cid" name="cid" style="width:100%;" required>
 											</select>
 										</div>
@@ -261,7 +261,7 @@
 										%>
 									</div>
 									<div class="col-md-6">
-										<label>CID</label>
+										<label>HD (Hipótese Diagnóstica)</label>
 										<%
 										response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
 										%>
@@ -411,8 +411,6 @@
   
 	<!-- Bootstrap JS -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
 
 <%
 fecha_conexao()

@@ -135,7 +135,7 @@
 						<!--#INCLUDE file="inclusao-evolucao.asp" -->
 
 					<div class="col-md-12 row" id="cid2">
-						<h5><b>CID</b></h5>
+						<h5><b>HD (Hipótese Diagnóstica)</b></h5>
 					</div>
 					<div class="callout callout-success">
 						<form name="cid" method="post">
@@ -158,14 +158,14 @@
 								<%if cid = 0 then%>
 									<div class="col-md-6">
 										<div class="alert alert-warning alert-dismissible">
-											<i class="icon fas fa-exclamation-triangle"></i>Informar o CID do paciente
+											<i class="icon fas fa-exclamation-triangle"></i>Informar o HD (Hipótese Diagnóstica) do paciente
 										</div>
 									</div>
 								<%end if%>
 							</div>
 							<div class="row">
 								<div class="col-md-6" align="center">
-									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
+									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar HD (Hipótese Diagnóstica)</button>
 								</div>
 							</div>
 							<input type="hidden" id="fromAtendimento" name="fromAtendimento">
