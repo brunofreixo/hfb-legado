@@ -340,13 +340,13 @@ classificacao = request.form("classificacao")
 								end if
 								'cor = "#C2FFC2" 'VERDE
 								cor = "success"
-								if cint(diadif) = 1 then
+								if cdbl(diadif) = 1 then
 									if rsquery("hora_entrada") < horacheck then
 										'cor = "#FFFFC2" 'AMARELO
 										cor = "warning"
 									end if
 								else
-									if cint(diadif) = 2 then
+									if cdbl(diadif) = 2 then
 										if rsquery("hora_entrada") < horacheck then
 											'cor = "#FFC2C2" 'VERMELHO
 											cor = "danger"
@@ -354,7 +354,7 @@ classificacao = request.form("classificacao")
 											cor = "warning"
 										end if
 									else
-										if cint(diadif) > 2 then
+										if cdbl(diadif) > 2 then
 											'cor = "#FFC2C2" 'VERMELHO
 											cor = "danger"
 										end if
