@@ -18,7 +18,7 @@
                             diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
                             if session("codigo") = rsqueryL("codusu") AND diferencaHoras < 60 then
                         %>
-                                <a href="movimentacao-andamento-evolucao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codigo_evo=<%response.write codigo_evo%>"style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label><span style="font-size: 12px;"><b>(Clique para desativar)</b></span></i></a>
+                               <span class="badge badge-success"><a href="movimentacao-andamento-evolucao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codigo_evo=<%response.write codigo_evo%>"><label style="color:white; font-size: 13px; cursor: pointer;">ATIVO</label></i></a>
                             <%else%> 
                                 <a style="color:<%response.write cor%>;"><label style="cursor: pointer;">ATIVO</label><span style="font-size: 12px;"></span></i></a>
                             <%end if%>
