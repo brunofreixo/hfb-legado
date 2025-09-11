@@ -218,6 +218,7 @@ function lancarBoletim()
 									<select type="text" class="rcbfocus form-control" id="etnia"  name="etnia" required > 
 										<option value="">-- Selecione --</option>
 										<option <% if rsquery("etnia") = "PRETA" then response.write "selected" end if %>>PRETA</option>
+										<option <% if rsquery("etnia") = "PARDA" then response.write "selected" end if %>>PARDA</option>
 										<option <% if rsquery("etnia") = "BRANCA" then response.write "selected" end if %>>BRANCA</option>
 										<option <% if rsquery("etnia") = "INDIGENA" then response.write "selected" end if %>>INDIGENA</option>
 										<option <% if rsquery("etnia") = "AMARELA" then response.write "selected" end if %>>AMARELA</option>

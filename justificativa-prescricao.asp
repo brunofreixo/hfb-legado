@@ -53,7 +53,7 @@
                     <div class="col-md-1">
                         <label>Status:</label><br>
                         <% if rsqueryLM("ativo") = "sim" then%>
-                         <span class="badge badge-success"><a style="color:white; font-size: 13px; cursor: pointer;" href="movimentacao-andamento-prescricao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codprescricao=<%response.write rsqueryLM("codigo")%>"><%response.write "ATIVO"%></i></a>
+                         <span class="badge badge-success"><a style="text-decoration: none; color:white; font-size: 13px; cursor: pointer;" href="movimentacao-andamento-prescricao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codprescricao=<%response.write rsqueryLM("codigo")%>"><%response.write "ATIVO"%></i></a>
                         <% else 
                         %>
                          <a style="color:<%response.write cor%>;"><label>SUSPENSO</label></i></a>
