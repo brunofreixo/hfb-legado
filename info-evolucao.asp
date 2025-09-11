@@ -55,8 +55,19 @@
 								cor = "red"
 								statu = "sim"
 							end if
+
+
+							if rsqueryL("status") = "nao" then
+								fundo = "#dee2e6"
+								fundolera = "#a59595ff"
+
+							else
+								fundo = "white"
+								fundolera = "black"
+
+							end if
 						%>
-							<tr>
+							<tr  style="color:<%response.write fundolera%>; background-color:<%response.write fundo%>;">
 								<td><%response.write rsqueryL("tipo")%></td>  
 								<td><i class="fa fa-eye" style="cursor: pointer;" data-toggle="modal" data-target="#modal-default1<%response.write rsqueryL("codigo")%>"></i></td>
 								<td><%response.write rsqueryL("data") & " " & rsqueryL("hora")%></td>
@@ -66,6 +77,8 @@
 										response.write rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")
 									%>
 								</td>
+
+
 
 								<!--#INCLUDE file="justificativa-evolucao.asp" -->
 							</tr>
