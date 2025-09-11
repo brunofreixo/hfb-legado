@@ -397,7 +397,12 @@ function validarCpf(idade) {
 			title: "CONFIRMAÇÃO", 
 			width: '800',
 			html: "Deseja incluir este paciente? Essa operação é irreversível.", 
-			onConfirm: () => { 
+			onConfirm: () => {
+								// desativa o botão e mostra spinner
+								const btn = document.getElementById("btnIncluir");
+								btn.disabled = true;
+								btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
+								
 								form.action = "paciente-incluir-grava.asp"; 
 								form.submit(); 
 							},

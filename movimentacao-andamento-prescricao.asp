@@ -59,7 +59,7 @@
 			next
 			
 		end if
-		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao-geral"
+		AndGoTo "movimentacao-andamento.asp?pid=" & codigo & "#prescricao"
 
 
 	fecha_conexao()

@@ -32,6 +32,39 @@
 abre_conexao()
 pega_data()
 
+	Function IdadeAnosMeses(dataNasc,datacad)
+		Dim hoje, anos, meses
+		hoje = datacad
+
+		If Not IsDate(dataNasc) or Not IsDate(datacad) Then
+			IdadeAnosMeses = "-"
+			Exit Function
+		End If
+
+		anos = DateDiff("yyyy", dataNasc, hoje)
+		If Month(hoje) < Month(dataNasc) Or (Month(hoje) = Month(dataNasc) And Day(hoje) < Day(dataNasc)) Then
+			anos = anos - 1
+		End If
+
+		meses = Month(hoje) - Month(dataNasc)
+		If Day(hoje) < Day(dataNasc) Then
+			meses = meses - 1
+		End If
+		If meses < 0 Then
+			meses = meses + 12
+		End If
+		
+		anoNome = " ano"
+		mesNome = " mes"
+		if anos > 1 Then
+			anoNome = anoNome & "s"
+		end if
+		if meses > 1 Then
+			mesNome = mesNome & "es"
+		end if
+		IdadeAnosMeses = anos & anoNome & " e " & meses & mesNome
+	End Function
+
 prontbole = request.form("prontbole")
 paciente = request.form("paciente")
 
@@ -64,6 +97,7 @@ if desfecho = "" then
 end if
 
 classificacao = request.form("classificacao")
+epidemi = request.form("epidemi")
 %>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
@@ -149,11 +183,11 @@ classificacao = request.form("classificacao")
 													<label> </label>
 													<div class="custom-control custom-checkbox">
 													  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
-													  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+													  <label for="customCheckbox1" class="custom-control-label">Com saída</label>
 													</div>
 													<div class="custom-control custom-checkbox">
 													  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
-													  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+													  <label for="customCheckbox2" class="custom-control-label">Sem saída</label>
 													</div>
 												</div>
 												<div class="col-md-2">
@@ -218,6 +252,14 @@ classificacao = request.form("classificacao")
 													<br>
 													<button class="btn btn-info">Filtrar</button>
 												</div>
+												<%If Exibe_recurso(recursos, "check-epidemio") Then 'VERIFICAR RECURSO HABILITADO%>
+													<div class="col-md-6" align="right">
+														<div class="custom-control custom-checkbox">
+															<input class="custom-control-input" type="checkbox" id="checkEpidemi" name="epidemi" value="sim" <%if epidemi <> "" then response.write "checked" end if%>>
+															<label for="checkEpidemi" class="custom-control-label">Relat. Epidemio.</label>
+														</div>
+													</div>
+												<%end if%>
 
 											</div>
 										</fieldset>
@@ -271,12 +313,27 @@ classificacao = request.form("classificacao")
 									  <th>Destino</th>
 									<%end if%>
 									  <th>Local</th>
+									
+									<%if epidemi = "" then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO%>
 									  <th>Detalhes</th>
+									<%else%>
+										<th>Sexo</th>
+										<th>Etnia</th>
+										<th>Idade</th>
+										<th>Descriminador</th>
+										<th>CID Desfecho</th>
+										<th>Status Desfecho</th>
+									<%end if%>
 								</tr>
 							  </thead>
 							  <tbody>
 							  <%
 							  sqlstmt = "SELECT M.codigo, MU.codigo as cod_unidade, L.leito, U.unidade, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
+							  
+							  if epidemi = "sim" then
+								sqlstmt = sqlstmt & " P.sexo, P.etnia, P.data_nasc, C.cid, C.descricao, QP.queixa, "
+							  end if
+							  
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida, " 
 							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_medica = 1 THEN 'evolucao medica' ELSE 'sem evolucao medica' END AS evolucao_medica, " 
 							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem " 
@@ -289,6 +346,11 @@ classificacao = request.form("classificacao")
 							  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT ME.cod_movimentacao, MAX(CASE WHEN U.codigo_especializacao = '2' THEN 1 END) AS tem_medica, MAX(CASE WHEN U.codigo_especializacao = '1' THEN 1 END) AS tem_enfermagem FROM movimentacao_evolucao ME LEFT JOIN usuarios U ON ME.cod_usuario = U.codigo GROUP BY ME.cod_movimentacao) EVO ON EVO.cod_movimentacao = M.codigo "
+							  
+							  if epidemi = "sim" then
+								sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_saida = C.codigo "
+								sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo "
+							  end if
 							
 							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade end if
@@ -401,6 +463,8 @@ classificacao = request.form("classificacao")
 									  <td><%response.write rsquery("saida")%></td>
 									<%end if%>
 									<td><%response.write rsquery("unidade")&"-"&rsquery("leito")%></td>
+									
+									<%if epidemi = "" then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO%>
 									  <td>
 										<div class="custom-control custom-radio">
 											<div class="tooltip-container">
@@ -411,7 +475,7 @@ classificacao = request.form("classificacao")
 											<%If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then%>
 												<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
 													<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo") &"#finaliza-movimentacao"%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
+													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
 												<%end if%>
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
@@ -423,6 +487,14 @@ classificacao = request.form("classificacao")
 											<%end if%>
 										</div>
 									  </td>
+									<%else%>
+										<td><%response.write rsquery("sexo")%></td>
+										<td><%response.write rsquery("etnia")%></td>
+										<td><%response.write IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
+										<td><%response.write rsquery("queixa")%></td>
+										<td><%response.write rsquery("cid") & " - " & rsquery("descricao")%></td>
+										<td><%response.write rsquery("saida")%></td>
+									<%end if%>
 								</tr>
 							  <%
 							  x=x+1

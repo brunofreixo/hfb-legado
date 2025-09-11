@@ -1,13 +1,4 @@
-<script>
-function desativarBotao(form) {
-    var btn = document.getElementById("btnIncluir");
-    btn.disabled = true; // desativa botão
-    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
-    return true; // continua o submit
-}
-</script>
-
-<form name="form" method="post" class="form-responsive" onsubmit="return desativarBotao(this)">
+<form name="form" method="post" class="form-responsive">
     <style>
         /* Estilos responsivos para o formulário */
         .form-responsive {

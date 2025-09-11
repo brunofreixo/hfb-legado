@@ -141,4 +141,26 @@ $('#medi_camento1').on('select2:select', function (e) {
     $('#tipo_med_solict1').val(data.tipo); // preenche o campo readonly
 });
 
+//função para "explodir" o agrupamento dos procedimentos
+function toggleLinhaSelecionada(checkbox) {
+	var linha = checkbox.closest("tr");
+	if (checkbox.checked) {
+		linha.classList.add("tr-selecionada");
+	} else {
+		linha.classList.remove("tr-selecionada");
+	}
+}
+
+function toggleCheckbox(tr) {
+    // pega o checkbox dentro da TR
+    var checkbox = tr.querySelector("input[type='checkbox']");
+    if (checkbox) {
+        // alterna o estado
+        checkbox.checked = !checkbox.checked;
+        // chama a função existente para adicionar/remover a classe
+        toggleLinhaSelecionada(checkbox);
+    }
+}
+
+
 

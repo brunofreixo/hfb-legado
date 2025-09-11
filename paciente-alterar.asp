@@ -69,7 +69,12 @@ function lancarBoletim()
 		title: "CONFIRMAÇÃO", 
 		width: '500',
 		html: "Deseja incluir um novo boletim? Essa operação é irreversível.", 
-		onConfirm: () => { 
+		onConfirm: () => {
+							// pega o botão
+							const btn = form.querySelector("button[type='button']");
+							btn.disabled = true;
+							btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
+							
 							form.action = "paciente-alterar-alterado.asp"; 
 							form.submit(); 
 						},

@@ -248,14 +248,6 @@ const includedMedicine = [];
 
 
 
-
-
-
-
-
-
-
-
 $(document).ready(function () {
 	$('#procedimento_list, #cuidados_list').bootstrapDualListbox({
 	infoText:"Quantidade {0}",
@@ -263,6 +255,36 @@ $(document).ready(function () {
 	filterPlaceHolder:"Filtro",
 	});
 });
+
+document.getElementById("selectTipo")?.addEventListener("change", function() {
+    const tipoId = this.value;
+    const procedimento_list = document.getElementById("procedimento_list");
+
+    procedimento_list.innerHTML = '<option value="0">Carregando...</option>';
+
+    if (tipoId === "") {
+        procedimento_list.innerHTML = '<option value="0">Selecione o Tipo</option>';
+        $('#procedimento_list').bootstrapDualListbox('refresh'); 
+        return;
+    }
+
+    fetch("verifica-procedimento.asp?tipo=" + encodeURIComponent(tipoId))
+        .then(response => response.text())
+        .then(data => {
+            procedimento_list.innerHTML = data;
+            $('#procedimento_list').bootstrapDualListbox('refresh'); 
+            
+        })
+        .catch(error => {
+            procedimento_list.innerHTML = '<option value="0">Erro ao carregar exames</option>';
+            $('#procedimento_list').bootstrapDualListbox('refresh'); 
+            console.error("Erro AJAX:", error);
+        });
+});
+
+
+
+
 	
 
 function validarCheckbox() {
@@ -278,15 +300,6 @@ function validarCheckbox() {
         return false; // cancela o envio do formulário antes de ser enviado
     }
     return true; // permite o envio caso o medico tenha preenchido algum checkedbox
-}
-
-function toggleLinhaSelecionada(checkbox) {
-	var linha = checkbox.closest("tr");
-	if (checkbox.checked) {
-		linha.classList.add("tr-selecionada");
-	} else {
-		linha.classList.remove("tr-selecionada");
-	}
 }
 
 $('.toastsDefaultWarning').click(function() {
@@ -307,6 +320,16 @@ $('.toastsDefaultWarning').click(function() {
 		
 		$('#tipo_med_solict1').val(tipo);
 	});
+});
+
+//joga o focus diretamente no campo de busca do select2 selecionado
+$(function () {
+    $('#selectdieta').select2();
+
+    // quando abrir, já joga o foco no campo de busca
+    $('#selectdieta').on('select2:open', function () {
+        document.querySelector('.select2-container--open .select2-search__field').focus();
+    });
 });
 
 

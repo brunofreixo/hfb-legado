@@ -28,23 +28,6 @@
   <!-- Dual Listbox CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/bootstrap-duallistbox.min.css">
 
-
-<script>
-function toggleCheckbox(tr) {
-    // pega o checkbox dentro da TR
-    var checkbox = tr.querySelector("input[type='checkbox']");
-    if (checkbox) {
-        // alterna o estado
-        checkbox.checked = !checkbox.checked;
-        // chama a função existente para adicionar/remover a classe
-        toggleLinhaSelecionada(checkbox);
-    }
-}
-</script>
-	
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini">
 
@@ -152,7 +135,7 @@ function toggleCheckbox(tr) {
 						<!--#INCLUDE file="inclusao-evolucao.asp" -->
 
 					<div class="col-md-12 row" id="cid2">
-						<h5><b>CID</b></h5>
+						<h5><b>HD (Hipótese Diagnóstica)</b></h5>
 					</div>
 					<div class="callout callout-success">
 						<form name="cid" method="post">
@@ -175,14 +158,14 @@ function toggleCheckbox(tr) {
 								<%if cid = 0 then%>
 									<div class="col-md-6">
 										<div class="alert alert-warning alert-dismissible">
-											<i class="icon fas fa-exclamation-triangle"></i>Informar o CID do paciente
+											<i class="icon fas fa-exclamation-triangle"></i>Informar o HD (Hipótese Diagnóstica) do paciente
 										</div>
 									</div>
 								<%end if%>
 							</div>
 							<div class="row">
 								<div class="col-md-6" align="center">
-									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar o CID</button>
+									<button type="button" class="btn btn-info" onclick="salvaCID();" style="margin:10px;"><i class="fa fa-save"></i> Salvar HD (Hipótese Diagnóstica)</button>
 								</div>
 							</div>
 							<input type="hidden" id="fromAtendimento" name="fromAtendimento">
@@ -291,23 +274,13 @@ function toggleCheckbox(tr) {
 
 
   <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Dual Listbox JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap4-duallistbox/dist/jquery.bootstrap-duallistbox.min.js"></script>
 
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/andamento.js"></script>
-<script>
-$(function () {
-    $('#selectdieta').select2();
-
-    // quando abrir, já joga o foco no campo de busca
-    $('#selectdieta').on('select2:open', function () {
-        document.querySelector('.select2-container--open .select2-search__field').focus();
-    });
-});
-</script>
 
 <%
 fecha_conexao()

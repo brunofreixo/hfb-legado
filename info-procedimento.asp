@@ -9,7 +9,7 @@
 		<input type="hidden" name="local" value="<%=local%>">
 		<div class="row">
 			<div class="col-md-12">
-				<div style="max-height: 470px;">
+				<div style="max-height: 470px;  overflow-x: hidden;">
 					<table class="table table-sm">
 						<tbody>
 							<%
@@ -55,47 +55,49 @@
 									<tr>
 										<td colspan="3" class="p-0">
 											<div class="collapse" id="collapse<%=collapseIndex%>">
-												<table class="table table-sm mb-0">
-													<thead>
-														<tr class="table-light">
-															<th><i class="fas fa-print"></i></th>
-															<th>Exame</th>
-															<th>Procedimento</th>
-															<th>Data solicitação</th>
-														</tr>
-													</thead>
-													<tbody>
-								<%
-									prevKey = groupKey
-								end if
-								%>
-								<!--linha de procedimento dentro do grupo-->
-									<tr onclick='toggleCheckbox(this)'>
-								<%
-								if session("codigo") = rsqueryLM("codus") then
-									dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
-									diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
-									if diferencaHoras < 60 then
-										%><td><input style="cursor: pointer;" type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
+												<div style="max-height: 350px; overflow-y: auto; overflow-x: hidden;">
+													<table class="table table-sm mb-0">
+														<thead>
+															<tr class="table-light">
+																<th><i class="fas fa-print"></i></th>
+																<th>Exame</th>
+																<th>Procedimento</th>
+																<th>Data solicitação</th>
+															</tr>
+														</thead>
+														<tbody>
+									<%
+										prevKey = groupKey
+									end if
+									%>
+									<!--linha de procedimento dentro do grupo-->
+										<tr onclick='toggleCheckbox(this)'>
+									<%
+									if session("codigo") = rsqueryLM("codus") then
+										dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
+										diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
+										if diferencaHoras < 60 then
+											%><td><input style="cursor: pointer;" type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
+										else
+											%><td></td><%
+										end if
 									else
 										%><td></td><%
 									end if
-								else
-									%><td></td><%
-								end if
-								%>
-									<td><%=rsqueryLM("tipo")%></td>
-									<td><%=rsqueryLM("procedNome")%></td>
-									<td><%=rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
-								</tr>
-								<%
-								
-								rsqueryLM.movenext
-							wend
+									%>
+										<td><%=rsqueryLM("tipo")%></td>
+										<td><%=rsqueryLM("procedNome")%></td>
+										<td><%=rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
+									</tr>
+									<%
+									
+									rsqueryLM.movenext
+								wend
 
-							if prevKey <> "" then
-								%>					</tbody>
-												</table>
+								if prevKey <> "" then
+									%>					</tbody>
+													</table>
+												</div>
 											</div>
 										</td>
 									</tr><%

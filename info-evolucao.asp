@@ -7,9 +7,9 @@
 <div class="callout callout-success">
 	<div class="row">
 		<div class="col-md-12">
-			<div style="max-height: 200px; overflow-y: auto; overflow-x: hidden;">
+			<div style="max-height: 400px; overflow-y: auto; overflow-x: hidden;">
 				<%
-				sqlstmtL = "SELECT M.evolucao, M.data, M.hora, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
+				sqlstmtL = "SELECT M.status, M.evolucao, M.data, M.hora, U.codigo as codusu, U.nome, E.tipo, EP.sigla, M.codigo, U.registro_conselho " 
 				sqlstmtL = sqlstmtL & "FROM movimentacao_evolucao M "
 				sqlstmtL = sqlstmtL & " LEFT JOIN evolucao E on M.cod_evolucao=E.codigo "
 				sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U ON M.cod_usuario = U.codigo "
@@ -17,6 +17,8 @@
 				sqlstmtL = sqlstmtL & " WHERE M.cod_movimentacao= " & codigo & " ORDER BY concat(mid(M.data,7,4),mid(M.data,4,2),mid(M.data,1,2)) DESC, M.hora DESC"
 				'response.write sqlstmtL & "<br>"
 				set rsqueryL = conn.execute(sqlstmtL)
+
+
 				
 				if rsqueryL.eof AND desbloqueio <> "" then%>
 				<div class="row">
@@ -43,6 +45,16 @@
 					<tbody>
 						<%
 						while not rsqueryL.eof
+
+							codigo_evo = rsqueryL("codigo") 
+
+							if rsqueryL("status") = "sim" then
+								cor = "green"
+								statu = "nao"
+							else
+								cor = "red"
+								statu = "sim"
+							end if
 						%>
 							<tr>
 								<td><%response.write rsqueryL("tipo")%></td>  

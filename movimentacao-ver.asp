@@ -136,7 +136,7 @@ end if
 							<%response.write rsquery("hora_saida")%>
 						</div>
 						<div class="col-md-6">
-							<label>CID:</label>
+							<label>HD (Hipótese Diagnóstica):</label>
 							<%response.write rsquery("cid_saida") & " - " & rsquery("descricao_saida")%>
 						</div>
 						<div class="col-md-2">
@@ -297,6 +297,9 @@ end if
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
 <script src="dist/js/tela-movimentacao/global.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 
 
