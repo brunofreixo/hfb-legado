@@ -222,8 +222,12 @@ end if
 												<div class="row">
 													<div class="col-12">
 														<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Alterar dados<br>
-														<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar<br>
-														<span class="btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></span> Imprimir Pulseira
+														<%If Exibe_recurso(recursos, "ver-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
+															<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar<br>
+														<%end if%>
+														<%If Exibe_recurso(recursos, "imprimir-pulseira") Then 'VERIFICAR RECURSO HABILITADO%>
+															<span class="btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></span> Imprimir Pulseira
+														<%end if%>
 													</div>
 												</div>
 											</fieldset>
