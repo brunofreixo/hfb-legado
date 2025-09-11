@@ -183,11 +183,11 @@ epidemi = request.form("epidemi")
 													<label> </label>
 													<div class="custom-control custom-checkbox">
 													  <input class="custom-control-input" type="checkbox" id="customCheckbox1" name="desfecho" value="s" <%if instr(desfecho,"s") > 0 then response.write "checked" end if%>>
-													  <label for="customCheckbox1" class="custom-control-label">Com desfecho</label>
+													  <label for="customCheckbox1" class="custom-control-label">Com saída</label>
 													</div>
 													<div class="custom-control custom-checkbox">
 													  <input class="custom-control-input" type="checkbox" id="customCheckbox2" name="desfecho" value="n" <%if instr(desfecho,"n") > 0 then response.write "checked" end if%>>
-													  <label for="customCheckbox2" class="custom-control-label">Sem desfecho</label>
+													  <label for="customCheckbox2" class="custom-control-label">Sem saída</label>
 													</div>
 												</div>
 												<div class="col-md-2">
