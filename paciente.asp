@@ -222,12 +222,8 @@ end if
 												<div class="row">
 													<div class="col-12">
 														<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Alterar dados<br>
-														<%If Exibe_recurso(recursos, "ver-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
-															<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar<br>
-														<%end if%>
-														<%If Exibe_recurso(recursos, "imprimir-pulseira") Then 'VERIFICAR RECURSO HABILITADO%>
-															<span class="btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></span> Imprimir Pulseira
-														<%end if%>
+														<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar<br>
+														<span class="btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></span> Imprimir Pulseira
 													</div>
 												</div>
 											</fieldset>
@@ -313,10 +309,16 @@ end if
 												<td><%response.write rsquery("responsavel")%></td>
 												<td>
 													<a href="paciente-alterar.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-													<%if rsquery("boletim")<> "" and not isnull(rsquery("boletim")) then%>
-														<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
+													
+													<%If Exibe_recurso(recursos, "ver-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
+														<%if rsquery("boletim")<> "" and not isnull(rsquery("boletim")) then%>
+															<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codmov")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
+														<%end if%>
 													<%end if%>
-													<a href="#" class="btn-print btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></a>
+													
+													<%If Exibe_recurso(recursos, "imprimir-pulseira") Then 'VERIFICAR RECURSO HABILITADO%>
+														<a href="#" class="btn-print btn btn-warning btn-sm"><i class="fas fa-print fa-fw"></i></a>
+													<%end if%>
 												</td>
 											</tr>
 										<%
