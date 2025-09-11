@@ -2,41 +2,42 @@
 (function(window) {
     var socketClient = {};
     var ws = null;
-    var config = { url: null, retryInterval: 1000, maxInterval: 30000, maxRetries: 5, handlers: {} };
+    var websocketConfig = { url: null, retryInterval: 1000, maxInterval: 30000, enableUnlimitedRetires: false, maxRetries: 5, handlers: {} };
 
     let retryCount = 0;
     // Inicializa cliente com URL e callbacks
     socketClient.init = function(options) {
-      config.url = options.url;
-      config.retryInterval = options.retryInterval || config.retryInterval;
-      config.handlers = options.handlers || {};
+      websocketConfig.url = options.url;
+      websocketConfig.retryInterval = options.retryInterval || websocketConfig.retryInterval;
+      websocketConfig.handlers = options.handlers || {};
+      websocketConfig.enableUnlimitedRetires = options.enableUnlimitedRetires || websocketConfig.enableUnlimitedRetires;
       connect();
     };
   
     function connect() 
     {
-      if (!config.url) {
+      if (!websocketConfig.url) {
         console.error('WebSocket URL não configurada');
         return;
       }
-      ws = new WebSocket(config.url);
+      ws = new WebSocket(websocketConfig.url);
   
       ws.onopen = function() {
-        config.retryInterval = 1000;
-        config.retryCount = 0;
+        websocketConfig.retryInterval = 1000;
+        websocketConfig.retryCount = 0;
         console.log('WebSocket conectado');
-        if (config.handlers.open) config.handlers.open();
+        if (websocketConfig.handlers.open) websocketConfig.handlers.open();
       };
   
       ws.onmessage = function(event) {
         try {
           var data = JSON.parse(event.data);
-          var handler = config.handlers[data.action];
+          var handler = websocketConfig.handlers[data.action];
           if (typeof handler === 'function') {
             handler(data.payload, data);
-          } else if (config.handlers.message) {
+          } else if (websocketConfig.handlers.message) {
             // handler genérico
-            config.handlers.message(data);
+            websocketConfig.handlers.message(data);
           }
         } catch (e) {
           console.error('Erro processando mensagem WS', e);
@@ -45,25 +46,38 @@
   
       ws.onerror = function(err) {
         console.error('WebSocket erro', err);
-        if (config.handlers.error) config.handlers.error(err);
+        if (websocketConfig.handlers.error) websocketConfig.handlers.error(err);
       };
   
       ws.onclose = function() {
-        console.warn('WebSocket fechado, reconectando em ' + config.retryInterval + 'ms');
-        if (retryCount < config.maxRetries) 
-        {
-          retryCount++;
-          if (config.handlers.close)
-            config.handlers.close();
+        console.warn('WebSocket fechado, reconectando em ' + websocketConfig.retryInterval + 'ms');
 
-          setTimeout(connect, config.retryInterval);
-          config.retryInterval = Math.min(config.maxInterval, config.retryInterval * 2);
+        if(!enableUnlimitedRetires)
+        {
+          if (retryCount < websocketConfig.maxRetries) 
+          {
+            retryConnection()
+          }
+          else
+          {
+            showPopup({ title: "Conexão com o Servidor falhou", icon: "error", text: "Múltiplas tentativas de conexão falharam. Por favor, recarregue a página ou procure o setor de TI." });
+          }
         }
         else
         {
-          showPopup({ title: "Conexão com o Servidor falhou", icon: "error", text: "Múltiplas tentativas de conexão falharam. Por favor, recarregue a página ou procure o setor de TI." });
+          retryConnection()
         }
       };
+    }
+
+    function retryConnection()
+    {
+      retryCount++;
+      if (websocketConfig.handlers.close)
+        websocketConfig.handlers.close();
+
+      setTimeout(connect, websocketConfig.retryInterval);
+      websocketConfig.retryInterval = Math.min(websocketConfig.maxInterval, websocketConfig.retryInterval * 2);
     }
   
     // Envia ação + payload
