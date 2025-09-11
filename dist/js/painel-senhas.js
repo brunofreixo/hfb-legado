@@ -28,7 +28,8 @@ $(document).ready(function ()
             },
             error: function(err) { console.error(err); },
             close: function() { console.warn('WS Fechado'); }
-        }
+        },
+        enableUnlimitedRetires: true
     });
 
     // Inicializar com dados do servidor
