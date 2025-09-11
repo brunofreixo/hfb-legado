@@ -473,7 +473,47 @@ const TabelasManager = {
     },
     
     definirColunas: (codigoFila) => [
-        { name: "Código", data: 'cod_atendimento', className: 'text-center', orderable: false, searchable: true },
+        { 
+            name: "Data (hora)", 
+            data: 'data_hora', 
+            className: 'text-center', 
+            orderable: false, 
+            searchable: true,
+            render: function (data, type, row) {
+                return data || '--';
+            }
+        },
+        { 
+            name: ` ${'Senha/Prontuário'}`,
+            data: 'cod_atendimento_prontuario', 
+            className: 'text-center', 
+            orderable: false, 
+            searchable: true,
+            render: function(data, type, row) {
+
+                const isSenhaDeAtendimento = data.includes('-');
+
+                const cssClassBadgeIdentificador = isSenhaDeAtendimento ?  'badge badge-AZUL' : 'badge badge-VERDE'
+                const labelIdentificador = isSenhaDeAtendimento ? "Senha" : "Prontuário";
+
+                const idadePaciente = Utils.calcularIdade(row.data_nascimento);
+
+                const cssClassBadgeIdentificadorTerceiraIdade = 
+                    idadePaciente.anos >= 65 ? 'badge badge-LARANJA' : 
+                    idadePaciente.anos >= 80 ? 'badge badge-VERMELHO' : "";
+
+                const labelTerceiraIdade = idadePaciente.anos >= 65 ? "+65" : idadePaciente.anos >= 80 ? "+80" : "";
+
+                const spanIdentificador = `<span class="${cssClassBadgeIdentificador}"> ${labelIdentificador} </span>`;
+                const spanIdade = idadePaciente.anos >= 65 ? 
+                    `<span class="${cssClassBadgeIdentificadorTerceiraIdade}"> ${labelTerceiraIdade} </span>` : "";
+
+                const label = `${spanIdentificador} ${data} ${spanIdade}`;
+                
+                return label;
+
+            } 
+        },
         { 
             name: "Paciente",
             data: 'nome_paciente',
@@ -483,8 +523,6 @@ const TabelasManager = {
                 ? `<strong>${data}</strong>` 
                 : '<span class="text-muted">Não informado</span>'
         },
-        { name: "Data", data: 'data', className: 'text-center', orderable: false, searchable: true, render: data => data || '--' },
-        { name: "Hora", data: 'hora', className: 'text-center', orderable: false, searchable: true, render: data => data || '--' },
         { 
             name: "Classificação",
             data: 'classificacao',
@@ -499,7 +537,7 @@ const TabelasManager = {
             className: 'text-center'
         },
         { 
-            name: "Idade",
+            name: "Nascimento (Idade)",
             data: 'data_nascimento',
             orderable: false,
             searchable: false,
@@ -507,7 +545,7 @@ const TabelasManager = {
                 if(!data) return '--';
                 
                 const idade = Utils.calcularIdade(data);
-                return `${idade.anos} anos, ${idade.meses} meses, ${idade.dias} dias`;
+                return `${data} (${idade.anos} anos)`;
             },
             className: 'text-center'
         },
@@ -516,6 +554,7 @@ const TabelasManager = {
             data: null,
             orderable: false,
             searchable: false,
+            visible: false,
             render: TabelasManager.renderizarTempoEspera,
             orderable: false
         },
@@ -525,6 +564,7 @@ const TabelasManager = {
             orderable: false,
             searchable: true,
             className: 'text-center',
+            visible: false,
             // render: data => data || '--'
         },
         {
