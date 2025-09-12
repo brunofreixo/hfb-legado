@@ -26,6 +26,10 @@
 		cod_usuario_atendente = session("codigo")
 
 		' response.write "Atendimento: " & requestAtendimentoSelecionado
+		nvclassificacao = request.form("nvclassificacao")
+		usuarioclss = request.form("usuarioclss")
+		movimentacao = request.form("movimentacao")
+		class_antiga = request.form("class_antiga")
 
 		paciente = request.form("paciente")
 		peso = request.form("peso") 
@@ -33,6 +37,8 @@
 		data_entrada = request.form("data_entrada")
 		hora_entrada = request.form("hora_entrada")
 		origem = request.form("origem")
+
+		
 		if origem = "" then
 			origem = 0
 		end if
@@ -66,76 +72,94 @@
 		sao2 = Replace(sao2, " %", "")
 		flag = request.form("flag")
 		hgt = Replace(hgt, " mg/dL", "")
-		
-		sqlstmt = "select codigo from movimentacoes where boletim='" & boletim & "'"
-		set rsquery = conn.execute(sqlstmt)
-		
-		if rsquery.eof then
-		
-			sqlstmt = "insert into movimentacoes (fora_sem, cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, cod_queixa, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao, boletim, altura, peso) values ('" & flag & "'," & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', " & queixa & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "', '" & boletim & "','" & altura & "','" & peso & "')"
-			'response.write sqlstmt & "<br>"
+
+
+		if nvclassificacao <> "" AND movimentacao <> "" then
+
+		sql = "UPDATE movimentacoes SET classificacao = '" & nvclassificacao & "' WHERE codigo = " & movimentacao
+		conn.execute(sql)
+		'response.write sql & "<br>"
+
+		sqlstmt = "insert into alteracao_classificacao (classificacao, cod_movimentacao, cod_usuario, data_troca, hora_troca) values ('" & class_antiga & "'," & movimentacao & ", " & session("codigo") & ", '" & wDataAtual & "', '" & wHoraAtual & "')"
+		conn.execute(sqlstmt)
+
+		'response.write sqlstmt & "<br>"
+		AndGoTo "movimentacao-andamento.asp?pid=" & movimentacao
+
+		else
+
+
+			sqlstmt = "select codigo from movimentacoes where boletim='" & boletim & "'"
 			set rsquery = conn.execute(sqlstmt)
 			
-			sqlstmt = "select max(codigo) as codigo from movimentacoes where data_cadastro='" & wDataAtual & "' and hora_cadastro='" & wHoraAtual & "' and cod_usuario_cadastro=" & session("codigo")
-			'response.write sqlstmt & "<br>"
-			set rsquery = conn.execute(sqlstmt)
+			if rsquery.eof then
 			
-			codigo_movimentacao = rsquery("codigo")
+				sqlstmt = "insert into movimentacoes (fora_sem, cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, cod_queixa, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao, boletim, altura, peso) values ('" & flag & "'," & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', " & queixa & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "', '" & boletim & "','" & altura & "','" & peso & "')"
+				'response.write sqlstmt & "<br>"
+				set rsquery = conn.execute(sqlstmt)
+				
+				sqlstmt = "select max(codigo) as codigo from movimentacoes where data_cadastro='" & wDataAtual & "' and hora_cadastro='" & wHoraAtual & "' and cod_usuario_cadastro=" & session("codigo")
+				'response.write sqlstmt & "<br>"
+				set rsquery = conn.execute(sqlstmt)
+				
+				codigo_movimentacao = rsquery("codigo")
 
-			sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor, cod_usuario) values (" & codigo_movimentacao & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "', " & session("codigo") & ")"
-			'response.write sqlstmt & "<br>"
-			set rsquery = conn.execute(sqlstmt)
-			
-			' response.write requestFromAtendimento & "<br>"
-			' response.write requestFromAtendimento = "true" & "<br>"
-			' response.write requestFromAtendimento = True
+				sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor, cod_usuario) values (" & codigo_movimentacao & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "', " & session("codigo") & ")"
+				'response.write sqlstmt & "<br>"
+				set rsquery = conn.execute(sqlstmt)
+				
+				' response.write requestFromAtendimento & "<br>"
+				' response.write requestFromAtendimento = "true" & "<br>"
+				' response.write requestFromAtendimento = True
 
-			If requestFromAtendimento = True then
+				If requestFromAtendimento = True then
 
-				' response.write requestAtendimentoSelecionado <> " <br> "
-				' response.write requestAtendimentoSelecionado
+					' response.write requestAtendimentoSelecionado <> " <br> "
+					' response.write requestAtendimentoSelecionado
 
-				If requestAtendimentoSelecionado <> "" Then
+					If requestAtendimentoSelecionado <> "" Then
 
-					' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
-					' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-					sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
-					"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3, " & cod_usuario_atendente & ")"
+						' ENCERRANDO O ATENDIMENTO NA FILA DA AVALIAÇÃO DE RISCO
+						' Atualizando o status da fila da Atendimento: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+						sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila, cod_usuario_atendente) " & _
+						"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 2, 3, " & cod_usuario_atendente & ")"
 
-					' response.write "<br> sql:" & sqlstmt 
-					set filaQuery = conn.execute(sqlstmt)
+						' response.write "<br> sql:" & sqlstmt 
+						set filaQuery = conn.execute(sqlstmt)
 
-					' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
-					' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
-					sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
-					"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1 )"
+						' INICIANDO O ATENDIMENTO NA FILA DO ATENDIMENTO
+						' Criando novo registro para a próxima fila: TODO: Refatorar para uma solução permita callbacks, o ASP deixa a desejar nisso
+						sqlstmt = "insert into atendimento (cod_Atendimento, cod_paciente, data, hora, cod_fila_atual, status_na_fila) " & _
+						"values ('" & requestAtendimentoSelecionado & "', " & paciente & ", '" & wDataAtual & "', '" & wHoraAtualCompleta & "', 3, 1 )"
 
-					' response.write "<br> sql:" & sqlstmt 
-					set novaFilaQuery = conn.execute(sqlstmt)
+						' response.write "<br> sql:" & sqlstmt 
+						set novaFilaQuery = conn.execute(sqlstmt)
 
-					' Correlacionando o atendimento com a movimentação
-					sqlstmt = "insert into atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
-					"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
-					
-					'response.write sqlstmt & "<br>"
+						' Correlacionando o atendimento com a movimentação
+						sqlstmt = "insert into atendimento_movimentacoes (codigo_Atendimento, codigo_movimentacao) " & _
+						"values ('" & requestAtendimentoSelecionado & "', '" & codigo_movimentacao & "')"
+						
+						'response.write sqlstmt & "<br>"
 
-					conn.execute(sqlstmt)
+						conn.execute(sqlstmt)
+					End If
+
+					showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
+				Else
+					sqlstmt = "select codigo from movimentacoes where cod_paciente = "& paciente &" and data_entrada = '" & data_entrada & "' and hora_entrada = '" & hora_entrada & "'"
+					set rsquery2 = conn.execute(sqlstmt)
+					codigo_movimentacao = rsquery2("codigo")
+
+					AndGoTo "boletim.asp?flag=sim&codigo_movimentacao=" & codigo_movimentacao
 				End If
-
-				showAlertAndGoTo "Inserido com sucesso!", "atendimento.asp"
 			Else
-				sqlstmt = "select codigo from movimentacoes where cod_paciente = "& paciente &" and data_entrada = '" & data_entrada & "' and hora_entrada = '" & hora_entrada & "'"
-				set rsquery2 = conn.execute(sqlstmt)
-				codigo_movimentacao = rsquery2("codigo")
+			
+				codigo_movimentacao = rsquery("codigo")
 
-				AndGoTo "boletim.asp?flag=sim&codigo_movimentacao=" & codigo_movimentacao
-			End If
-		Else
-		
-			codigo_movimentacao = rsquery("codigo")
+				showAlertAndGoTo "Boletim já cadastrado!", "paciente.asp?classific=sc&flag=sim&codigo_movimentacao=" & codigo_movimentacao
+			
+			end if
 
-			showAlertAndGoTo "Boletim já cadastrado!", "paciente.asp?classific=sc&flag=sim&codigo_movimentacao=" & codigo_movimentacao
-		
 		end if
 
 	fecha_conexao()

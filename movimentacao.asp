@@ -319,7 +319,7 @@ epidemi = request.form("epidemi")
 										<th>Sexo</th>
 										<th>Etnia</th>
 										<th>Idade</th>
-										<th>Descriminador</th>
+										<th>Discriminador</th>
 										<th>CID Desfecho</th>
 										<th>Status Desfecho</th>
 									<%end if%>

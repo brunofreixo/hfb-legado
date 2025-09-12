@@ -152,6 +152,30 @@ showConfirmation({
 });
 }
 
+function TrocaClassificacao()
+{
+const form = document.forms['reclassificacao'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
+	}
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a reclassificação deste paciente?", 
+	onConfirm: () => { 
+						form.action = "movimentacao-incluir-grava.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+
+}
+
 function adicionaEvolucao()
 {
 const form = document.forms['evolucao'];
@@ -331,8 +355,3 @@ $(function () {
         document.querySelector('.select2-container--open .select2-search__field').focus();
     });
 });
-
-
-
-
-

@@ -157,130 +157,19 @@ classificacao = request.form("classificacao")
 			</div>
 		</div><!-- /.container-fluid -->
 	</section>
+	<%
+	if cint(paciente) > 0 then
+		sqlstmt = "select * from pacientes where codigo=" & paciente
+		set rsquery = conn.execute(sqlstmt)
+	end if
+	%>
 
     <!-- Main content -->
 	<form name="form" method="post">
 		<section class="content">
 			<div class="container-fluid">
-				<div class="card card-success">
-					<div class="card-header">
-						<h3 class="card-title">Dados do paciente</h3>
-						<div class="card-tools">
-						<button type="button" class="btn btn-tool" data-card-widget="collapse">
-							<i class="fas fa-minus"></i>
-						</button>
-						</div>
-					</div>
-					<!-- /.card-header -->
-					<div class="card-body">
-						<div class="col-md-12">
-							<div class="row">
-								<%
-								if cint(paciente) > 0 then
-									sqlstmt = "select * from pacientes where codigo=" & paciente
-									set rsquery = conn.execute(sqlstmt)
-								%>
-									<div class="col-md-6">
-										<label>Paciente</label>
-											<%response.write rsquery("nome")%>
-											<input type="hidden" name="paciente" value="<%response.write rsquery("codigo")%>">
-										</select>
-									</div>
-									<div class="col-md-3">
-										<%
-										if instr(rsquery("nome"),"Sem Identificação") > 0 then
-										%>
-											<input type="hidden" name="flag" value="Sem Identificação">
-										<%
-										End if
 
-										if instr(rsquery("nome"),"Fora de Clinica") > 0 then
-										%>
-											<input type="hidden" name="flag" value="Fora de Clinica">
-										<%
-										End if
-										%>
-										<label>Prontuário:</label>
-										<%response.write rsquery("prontuario")%>
-									</div>
-									<div class="col-md-3">
-										<label>Boletim:</label>
-										<%response.write rsquery("boletim")%>
-									</div>
-									<div class="col-md-3">
-										<label>CPF:</label>
-										<%
-										cpf = rsquery("cpf")
-										if cdbl(cpf) <> 0 then
-											if len(cpf) = 10 then
-												cpf = "0" & cpf
-											else
-												if len(cpf) = 9 then
-													cpf = "00" & cpf
-												end if
-											end if
-											response.write mid(cpf,1,3) & "." & mid(cpf,4,3) & "." & mid(cpf,7,3) & "-" & mid(cpf,10,2)
-										end if
-										%>
-									</div>
-									<div class="col-md-3">
-										<label>CNS:</label>
-										<%response.write rsquery("cns")%>
-									</div>
-									<div id="datanasc" class="col-md-3">
-										<label>Data de Nascimento:</label>
-										<%response.write rsquery("data_nasc")%>
-									</div>
-									<%
-									
-									Function IdadeAnosMeses(dataNasc,datacad)
-										Dim hoje, anos, meses
-										hoje = datacad
-
-										If Not IsDate(dataNasc) or Not IsDate(datacad) Then
-											IdadeAnosMeses = "-"
-											Exit Function
-										End If
-
-										anos = DateDiff("yyyy", dataNasc, hoje)
-										If Month(hoje) < Month(dataNasc) Or (Month(hoje) = Month(dataNasc) And Day(hoje) < Day(dataNasc)) Then
-											anos = anos - 1
-										End If
-
-										meses = Month(hoje) - Month(dataNasc)
-										If Day(hoje) < Day(dataNasc) Then
-											meses = meses - 1
-										End If
-										If meses < 0 Then
-											meses = meses + 12
-										End If
-										
-										anoNome = " ano"
-										mesNome = " mes"
-										if anos > 1 Then
-											anoNome = anoNome & "s"
-										end if
-										if meses > 1 Then
-											mesNome = mesNome & "es"
-										end if
-										IdadeAnosMeses = anos & anoNome & " e " & meses & mesNome
-									End Function
-									%>
-									<div id="idade" class="col-md-3">
-										<label>Idade:</label>
-										<% response.write IdadeAnosMeses(rsquery("data_nasc"),wDataAtual) %> 
-									</div>
-								<%
-								end if
-								%>
-							</div>
-							<!-- /.row -->
-						</div>
-						<!-- /.12 -->
-					</div>
-					<!-- /.card-body -->
-				</div>
-				<!-- /.card -->
+				<!--#INCLUDE file="dados-do-paciente.asp" -->
 				
 				<%
 				if cint(paciente) > 0 then
@@ -384,11 +273,11 @@ classificacao = request.form("classificacao")
 									<label>Classificação de risco</label>
 									<select class="form-control" name="classificacao"  required>
 										<option value="">Selecione a classificação de risco</option>
-										<option <%if classificacao = "AZUL" then response.write "selected" end if%>>AZUL</option>
-										<option <%if classificacao = "VERDE" then response.write "selected" end if%>>VERDE</option>
-										<option <%if classificacao = "AMARELO" then response.write "selected" end if%>>AMARELO</option>
-										<option <%if classificacao = "LARANJA" then response.write "selected" end if%>>LARANJA</option>
-										<option <%if classificacao = "VERMELHO" then response.write "selected" end if%>>VERMELHO</option>
+										<option>AZUL</option>
+										<option>VERDE</option>
+										<option>AMARELO</option>
+										<option>LARANJA</option>
+										<option>VERMELHO</option>
 									</select>
 								</div>
 							</div>
@@ -545,13 +434,9 @@ classificacao = request.form("classificacao")
 
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<script src="dist/js/tela-movimentacao/global.js"></script>
 
 
-<script>
-    $(function () {
-      $('.select2').select2()
-    });
-</script>
 <script>
 
 
@@ -566,43 +451,29 @@ function formatarALTURA(campo) {
 }
 
 	document.addEventListener("DOMContentLoaded", function () {
-    // Seleciona a div pelo ID
-    const dataNascimentoElemento = document.getElementById("datanasc");
-    let dataNascimentoTexto = dataNascimentoElemento ? dataNascimentoElemento.innerText.replace("Data de Nascimento:", "").trim() : "";
-    
-    if (dataNascimentoTexto) {
-        let idade = calcularIdade(dataNascimentoTexto);
-        let pesoInput = document.getElementById("peso");
-        let alturaInput = document.getElementById("altura");
-        
-        if (idade < 16) {
-            pesoInput.setAttribute("required", "true");
-            alturaInput.setAttribute("required", "true");
-        } else {
-            pesoInput.removeAttribute("required");
-            alturaInput.removeAttribute("required");
-        }
-    }
-});
+		const dataNascimentoElemento = document.getElementById("dataNascimento");
+		let dataNascimentoTexto = dataNascimentoElemento ? dataNascimentoElemento.textContent.trim() : "";
+		
+		if (dataNascimentoTexto) {
+			let idadeCalculada = calcularIdade(dataNascimentoTexto);
+			document.getElementById("idadeCalculada").textContent = idadeCalculada;
+			
+			if (!isNaN(parseInt(idadeCalculada))) {
+				let idadeNumerica = parseInt(idadeCalculada);
+				let pesoInput = document.getElementById("peso");
+				let alturaInput = document.getElementById("altura");
+				
+				if (idadeNumerica < 16) {
+					pesoInput.setAttribute("required", "true");
+					alturaInput.setAttribute("required", "true");
+				} else {
+					pesoInput.removeAttribute("required");
+					alturaInput.removeAttribute("required");
+				}
+			}
+		}
+	});
 
-function calcularIdade(dataNascimento) {
-    let partesData = dataNascimento.split("/"); // Supondo formato DD/MM/YYYY
-    if (partesData.length !== 3) return 0; // Validação
-    
-    let dia = parseInt(partesData[0], 10);
-    let mes = parseInt(partesData[1], 10) - 1;
-    let ano = parseInt(partesData[2], 10);
-    
-    let dataNasc = new Date(ano, mes, dia);
-    let hoje = new Date();
-    let idade = hoje.getFullYear() - dataNasc.getFullYear();
-    let mesAtual = hoje.getMonth() - dataNasc.getMonth();
-    
-    if (mesAtual < 0 || (mesAtual === 0 && hoje.getDate() < dataNasc.getDate())) {
-        idade--;
-    }
-    return idade;
-}
 
   function limitarHGT(campo) {
   let valor = campo.value.replace(/\D/g, "");
@@ -708,10 +579,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 </script>
-
-
-
-            <script src="dist/js/paciente/form.js"></script>
+    <script src="dist/js/paciente/form.js"></script>
 
 <%
 fecha_conexao()
