@@ -361,7 +361,7 @@ classificacao = request.form("classificacao")
 						  	</div>
 							<div class="row">
 								<div class="col-md-4">
-									<label>Descriminador</label>
+									<label>Discriminador</label>
 									<select class="form-control" name="queixa"  required>
 										<%
 										sqlstmt = "select codigo, queixa from queixa_principal  WHERE status = 'ATIVO'"
@@ -369,7 +369,7 @@ classificacao = request.form("classificacao")
 										'response.write sqlstmt 
 										set rsquery = conn.execute(sqlstmt)
 										%>
-										<option value="">Selecione o Descriminador</option>
+										<option value="">Selecione o Discriminador</option>
 										<%
 										while not rsquery.eof
 										%>

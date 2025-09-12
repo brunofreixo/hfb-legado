@@ -34,7 +34,7 @@
 								<%response.write rsquery("turno_entrada")%>
 							</div>
 							<div class="col-md-4">
-								<label>Descriminador:</label>
+								<label>Discriminador:</label>
 								<%response.write rsquery("queixa")%>
 							</div>
 
