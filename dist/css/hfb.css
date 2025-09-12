@@ -222,3 +222,6 @@ a.d-block.text-dark.fw-bold:hover {
     background-color: #e6e6e6;
     cursor: pointer;
 }
+.linha-ativa td {
+  background-color: #fff3cd !important; /* amarelinho estilo "warning" */
+}

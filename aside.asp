@@ -89,7 +89,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-internacoes") Then%>
 					<li class="nav-item">
-						<a href="internacoes.asp" class="nav-link">
+						<a href="internacao.asp" class="nav-link">
 							<i class="nav-icon fas fa-medkit"></i>
 							<p>Internações</p>
 						</a>

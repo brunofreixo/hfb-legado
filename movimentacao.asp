@@ -282,8 +282,7 @@ epidemi = request.form("epidemi")
 												<div class="col-md-12">
 												 	<a><i class="fas fa-notes-medical text-medico"></i>Evolução Médica</a><br>
 													<a><i class="fas fa-notes-medical text-enfermeiro"></i>Evolução Enfermagem</a><br>
-													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento<br>
-													<span class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></span> Desfecho<br>
+													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento/Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
 												</div>
 											</div>
@@ -462,7 +461,7 @@ epidemi = request.form("epidemi")
 									<%else%>
 									  <td><%response.write rsquery("saida")%></td>
 									<%end if%>
-									<td><%response.write rsquery("unidade")&"-"&rsquery("leito")%></td>
+									<td><%response.write rsquery("unidade")&" - "&rsquery("leito")%></td>
 									
 									<%if epidemi = "" then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO%>
 									  <td>
@@ -475,7 +474,6 @@ epidemi = request.form("epidemi")
 											<%If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then%>
 												<%if rsquery("data_fim")= "" or isnull(rsquery("data_fim")) then%>
 													<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-													<a href="movimentacao-desfecho.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-tasks fa-fw"></i></a>
 												<%end if%>
 											<%end if%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>

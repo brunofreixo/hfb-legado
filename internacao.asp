@@ -5,7 +5,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HFB WEB | Movimentação de Leito</title>
+  <title>HFB WEB | Solicitações de Internações</title>
 
   <!-- Google Font: Source Sans Pro -->
   <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
@@ -21,31 +21,7 @@
   <link rel="stylesheet" href="dist/css/hfb.css">
 
 <style>
-.tooltip-container {
-    position: relative;
-    display: inline-block;
-}
 
-.tooltip-container .tooltip {
-    visibility: hidden;
-    background-color: black;
-    color: #fff;
-    text-align: right;
-    padding: 5px;
-    border-radius: 5px;
-    position: absolute;
-    bottom: 125%; 
-    left: 50%;
-    transform: translateX(-50%);
-    opacity: 0;
-    transition: opacity 0.3s;
-    white-space: nowrap;
-}
-
-.tooltip-container:hover .tooltip {
-    visibility: visible;
-    opacity: 1;
-}
 </style>
 
 </head>
@@ -65,6 +41,11 @@ unidade = request.form("unidade")
 if unidade = "" then
 	unidade = 0
 end if
+destino = request.form("destino")
+if destino = "" then
+	destino = 0
+end if
+
 prioridade = request.form("prioridade")
 desfecho = request.form("desfecho")
 if desfecho = "" then
@@ -81,7 +62,7 @@ end if
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-9">
-            <h1>Movimentações de Leito</h1>
+            <h1>Solicitações de Internações</h1>
           </div>
           <div class="col-sm-3">
             <ol class="breadcrumb float-sm-right">
@@ -103,7 +84,7 @@ end if
 				<div class="card card-success">
 
               <div class="card-header">
-                <h3 class="card-title">Movimentação de Leito</h3>
+                <h3 class="card-title">Solicitações de Internações</h3>
               </div>
               <!-- /.card-header -->
 			  
@@ -131,7 +112,7 @@ end if
 										value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
 								</div>
 								<div class="col-md-2">
-									<label>Unidade</label>
+									<label>Unidade Origem</label>
 									<%
 									sqlstmt = "select codigo, unidade from unidades WHERE status='ATIVO' order by unidade"
 									set rsquery = conn.execute(sqlstmt)
@@ -141,7 +122,25 @@ end if
 										<%
 										while not rsquery.eof
 										%>
-											<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(unidade	) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
+											<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(unidade) then response.write "selected" end if%>><%response.write rsquery("unidade")%></option>
+										<%
+										rsquery.movenext
+										wend
+										%>
+									</select>
+								</div>
+								<div class="col-md-2">
+									<label>Unidade Destino</label>
+									<%
+									sqlstmt = "select codigo, especialidade from especialidades WHERE status='ATIVO' order by especialidade"
+									set rsquery = conn.execute(sqlstmt)
+									%>
+									<select class="form-control select2" style="width: 100%;" name="destino">
+										<option></option>
+										<%
+										while not rsquery.eof
+										%>
+											<option value="<%response.write rsquery("codigo")%>" <%if cint(rsquery("codigo")) = cint(destino) then response.write "selected" end if%>><%response.write rsquery("especialidade")%></option>
 										<%
 										rsquery.movenext
 										wend
@@ -164,15 +163,17 @@ end if
                     <tr>
 						<th>Data desfecho</th>
 						<th>Hora desfecho</th>
+						<th>Prontuário</th>
 						<th>Paciente</th>
-						<th>Classificação</th>
-						<th>Unidade</th>
+						<th>Unidade Origem</th>
+						<th>Unidade Destino</th>
+						<th>Leito</th>
 						<th>Detalhes</th>
 					</tr>
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT P.nome, M.codigo, M.classificacao, M.data_saida, M.hora_saida, U.unidade, L.leito "
+				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito "
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN (SELECT MU1.* FROM movimentacao_unidades MU1 INNER JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_codigo FROM movimentacao_unidades  GROUP BY cod_movimentacao) MU2 ON MU1.cod_movimentacao = MU2.cod_movimentacao AND MU1.codigo = MU2.max_codigo) MU ON M.codigo = MU.cod_movimentacao "
@@ -196,38 +197,55 @@ end if
 				  
 				  while not rsquery.eof
 					x=1
-					
-					classificacao = rsquery("classificacao")
-					if classificacao = "AZUL" then
-						corclass = "info"
-					else
-						if classificacao = "VERDE" then
-							corclass = "success"
-						else
-							if classificacao = "AMARELO" then
-								corclass = "warning"
-							else
-								if classificacao = "LARANJA" then
-									corclass = "orange"
-								else
-									if classificacao = "VERMELHO" then
-										corclass = "danger"
-									end if
-								end if
-							end if
-						end if
-					end if
+
 				  %>
-					<tr>
+					<tr id="linha<%response.write rsquery("codigo")%>">
 						<td><%response.write mid(rsquery("data_saida"),7,4)&"-"&mid(rsquery("data_saida"),4,2)&"-"&mid(rsquery("data_saida"),1,2)%></td>
 						<td><%response.write rsquery("hora_saida")%></td>
+						<td><%response.write rsquery("prontuario")%></td>
 						<td><%response.write rsquery("nome")%></td>
-						<td><span class="badge badge-<%response.write corclass%>"><%response.write rsquery("classificacao")%></span></td>
-						<td><%response.write rsquery("unidade") 
-							if not isnull(rsquery("leito")) and rsquery("leito") <> "" then
-								response.write " " & rsquery("leito")
-							end if%></td>
-						<td><a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a></td>
+						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
+						<td></td>
+						<td><a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i></a></td>
+						<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a></td>
+						
+						<!-- MODAL -->
+						<div class="modal fade" id="modal-leito<%response.write rsquery("codigo")%>">
+							<div class="modal-dialog">
+								<div class="modal-content">
+								  <div class="modal-header">
+									<h4 class="modal-title"><i class="icon fas fa-procedures"></i> Leito Destino</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+									  <span aria-hidden="true">&times;</span>
+									</button>
+								  </div>
+								  <div class="modal-body">
+									<b>Prontuário:</b> <%response.write rsquery("prontuario")%><br>
+									<b>Paciente:</b> <%response.write rsquery("nome")%><br>
+									<b>Origem:</b> <%response.write rsquery("unidade") & " - " & rsquery("leito")%>
+									<hr>
+									<p>
+										<form name="alocaleito" method="post">
+											<label>Leito Destino</label>
+											<div class="input-group input-group-sm">
+												<input type="text" name="leito" class="form-control" placeholder="Informe o número do leito de destino">
+												<span class="input-group-append">
+													<button type="button" class="btn btn-info btn-flat">Salvar</button>
+												</span>
+											</div>
+										</form>
+									</p>
+								  </div>
+								  <div class="modal-footer justify-content-end">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
+								  </div>
+								</div>
+								<!-- /.modal-content -->
+							</div>
+							<!-- /.modal-dialog -->
+						</div>
+						<!-- /.modal -->
+						
 					</tr>
 				  <%
 				  x=x+1
@@ -403,5 +421,25 @@ $( "#datafim" ).datepicker();
 });
 </script>
 
+<script>
+$(function(){
+  let $linhaAtiva = null;
+
+  // Quando clicar no botão → pega o ID da linha
+  $(document).on('click', '.abrir-modal', function () {
+    if ($linhaAtiva) $linhaAtiva.removeClass('linha-ativa'); // limpa anterior
+    const seletor = $(this).data('row'); // ex: "#linha12455"
+    $linhaAtiva = $(seletor).addClass('linha-ativa');
+  });
+
+  // Quando fechar qualquer modal → remove destaque
+  $(document).on('hidden.bs.modal', '.modal', function () {
+    if ($linhaAtiva) {
+      $linhaAtiva.removeClass('linha-ativa');
+      $linhaAtiva = null;
+    }
+  });
+});
+</script>
 </body>
 </html>
