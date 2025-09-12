@@ -52,7 +52,7 @@
       ws.onclose = function() {
         console.warn('WebSocket fechado, reconectando em ' + websocketConfig.retryInterval + 'ms');
 
-        if(!enableUnlimitedRetires)
+        if(!websocketConfig.enableUnlimitedRetires)
         {
           if (retryCount < websocketConfig.maxRetries) 
           {
@@ -60,7 +60,7 @@
           }
           else
           {
-            showPopup({ title: "Conexão com o Servidor falhou", icon: "error", text: "Múltiplas tentativas de conexão falharam. Por favor, recarregue a página ou procure o setor de TI." });
+            console.log(`Foram feitas ${retryCount} tentativas de conexão websocket com o servidor.`);
           }
         }
         else
