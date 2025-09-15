@@ -74,7 +74,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
 					<li class="nav-item">
 						<a href="movimentacao.asp" class="nav-link">
-							<i class="nav-icon fas fa-medkit"></i>
+							<i class="nav-icon fas fa-exchange-alt"></i>
 							<p>Movimentações</p>
 						</a>
 					</li>
@@ -82,7 +82,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%If Exibe_recurso(recursos, "exibir-pareceres") Then%>
 					<li class="nav-item">
 						<a href="parecer.asp" class="nav-link">
-							<i class="nav-icon fas fa-medkit"></i>
+							<i class="nav-icon fas fa-file-medical-alt"></i>
 							<p>Pareceres</p>
 						</a>
 					</li>
@@ -90,7 +90,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%If Exibe_recurso(recursos, "exibir-internacoes") Then%>
 					<li class="nav-item">
 						<a href="internacao.asp" class="nav-link">
-							<i class="nav-icon fas fa-medkit"></i>
+							<i class="nav-icon fas fa-procedures"></i>
 							<p>Internações</p>
 						</a>
 					</li>
@@ -175,13 +175,13 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 						<ul class="nav nav-treeview">
 							<li class="nav-item">
 								<a href="Conselho.asp" class="nav-link">
-									<i class="nav-icon fas fa-user-cog"></i>
+									<i class="nav-icon fas fa-id-card"></i>
 									<p>Conselhos</p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="especialidade.asp" class="nav-link">
-									<i class="nav-icon fas fa-user-md"></i>
+									<i class="nav-icon fas fa-stethoscope"></i>
 									<p>Especialidades</p>
 								</a>
 							</li>
@@ -249,19 +249,19 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 
 							<li class="nav-item">
 								<a href="permissao-listar-criar.asp" class="nav-link">
-									<i class="nav-icon fas fa-user"></i>
+									<i class="nav-icon fas fa-key"></i>
 									<p>Permissões</p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="recurso.asp" class="nav-link">
-									<i class="nav-icon fas fa-user"></i>
+									<i class="nav-icon fas fa-cubes"></i>
 									<p>Recursos</p>
 								</a>
 							</li>
 							<li class="nav-item">
 								<a href="migrations-page.asp" class="nav-link">
-									<i class="nav-icon fas fa-user"></i>
+									<i class="nav-icon fas fa-exchange-alt"></i>
 									<p>Gerenciar Migrações</p>
 								</a>
 							</li>
