@@ -32,7 +32,7 @@ pega_data()
 
 codigo = request("pid")
 
-sqlstmt = "SELECT MB.boletim, M.data_fim, M.leito_saida, M.obs_movimentacao, M.hora_fim, M.classificacao, M.data_entrada, M.peso, M.altura, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo, P.sexo, P.etnia, P.nome, P.prontuario, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida, S2.saida as saidamovimentacao "
+sqlstmt = "SELECT US.nome as usunome, EP.sigla, US.registro_conselho, MB.boletim, M.data_fim, M.leito_saida, M.obs_movimentacao, M.hora_fim, M.classificacao, M.data_entrada, M.peso, M.altura, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo, P.sexo, P.etnia, P.nome, P.prontuario, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor, U.unidade, L.leito, C.cid, C.descricao, M.data_saida, M.hora_saida, M.turno_saida, M.desfecho, C2.cid as cid_saida, C2.descricao as descricao_saida, U2.unidade as unidade_saida, S.saida, S2.saida as saidamovimentacao "
 
 sqlstmt = sqlstmt & " FROM movimentacoes M "
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON M.boletim = MB.boletim "
@@ -42,6 +42,8 @@ sqlstmt = sqlstmt & " LEFT JOIN queixa_principal QP ON M.cod_queixa = QP.codigo 
 sqlstmt = sqlstmt & " LEFT JOIN movimentacao_sinais MS ON M.codigo = MS.cod_movimentacao "
 sqlstmt = sqlstmt & " LEFT JOIN unidades U ON M.cod_unidade_entrada = U.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN unidades U2 ON M.cod_unidade_saida = U2.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN usuarios US ON M.cod_usuario_cadastro = US.codigo "
+sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON US.codigo_especializacao = EP.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN leitos L ON M.cod_leito_entrada = L.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C ON M.cod_cid_entrada = C.codigo "
 sqlstmt = sqlstmt & " LEFT JOIN cid C2 ON M.cod_cid_saida = C2.codigo "
