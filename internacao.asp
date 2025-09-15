@@ -20,10 +20,6 @@
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
 
-<style>
-
-</style>
-
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
 <div class="wrapper">
@@ -173,9 +169,11 @@ end if
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito "
+				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito, MN.leito as leito_destino, MN.data, MN.hora, US.nome as nome_usuario "
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
+				  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_nir MN on M.codigo = MN.cod_movimentacao "
+				  sqlstmt = sqlstmt & " LEFT JOIN usuarios US on MN.cod_usuario = US.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN (SELECT MU1.* FROM movimentacao_unidades MU1 INNER JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_codigo FROM movimentacao_unidades  GROUP BY cod_movimentacao) MU2 ON MU1.cod_movimentacao = MU2.cod_movimentacao AND MU1.codigo = MU2.max_codigo) MU ON M.codigo = MU.cod_movimentacao "
 				  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
@@ -194,10 +192,9 @@ end if
 				  
 				  'response.write sqlstmt & "<br>"
 				  set rsquery = conn.execute(sqlstmt)
-				  
-				  while not rsquery.eof
-					x=1
 
+					x=1				  
+				  while not rsquery.eof
 				  %>
 					<tr id="linha<%response.write rsquery("codigo")%>">
 						<td><%response.write mid(rsquery("data_saida"),7,4)&"-"&mid(rsquery("data_saida"),4,2)&"-"&mid(rsquery("data_saida"),1,2)%></td>
@@ -206,8 +203,20 @@ end if
 						<td><%response.write rsquery("nome")%></td>
 						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
 						<td></td>
-						<td><a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i></a></td>
-						<td><a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a></td>
+						<td>
+							<%if isnull(rsquery("leito_destino")) then%>
+								<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i></a>
+							<%else%>
+								<%response.write rsquery("leito_destino")%>								
+								<div class="tooltip-container">
+									<i class="fas fa-circle-user"></i>
+									<span class="tooltip"><%response.write "Usuário: " & rsquery("nome_usuario") & "<BR>Data: " & rsquery("data") & " " & rsquery("hora")%></span>
+								</div>
+							<%end if%>
+						</td>
+						<td>
+							<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
+						</td>
 						
 						<!-- MODAL -->
 						<div class="modal fade" id="modal-leito<%response.write rsquery("codigo")%>">
@@ -225,12 +234,13 @@ end if
 									<b>Origem:</b> <%response.write rsquery("unidade") & " - " & rsquery("leito")%>
 									<hr>
 									<p>
-										<form name="alocaleito" method="post">
+										<form name="alocaleito<%=x%>" method="post" action="internacao-aloca-leito.asp">
+											<input type="hidden" name="cod_movimentacao" value="<%=rsquery("codigo")%>">
 											<label>Leito Destino</label>
 											<div class="input-group input-group-sm">
-												<input type="text" name="leito" class="form-control" placeholder="Informe o número do leito de destino">
+												<input type="text" name="leito" class="form-control" placeholder="Informe o número do leito de destino" required>
 												<span class="input-group-append">
-													<button type="button" class="btn btn-info btn-flat">Salvar</button>
+													<button type="submit" class="btn btn-info btn-flat">Salvar</button>
 												</span>
 											</div>
 										</form>
