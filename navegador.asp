@@ -29,7 +29,7 @@
     <div class="row align-items-center">
       <div class="col-md-8">
         <button onclick="scrollAndHighlight('#evolucao')" class="btn btn-success">EVOLUÇÃO</button>
-        <button onclick="scrollAndHighlight('#cid2')" class="btn btn-success">CID</button>
+        <button onclick="scrollAndHighlight('#cid2')" class="btn btn-success">HD</button>
         <button onclick="scrollAndHighlight('#destino')" class="btn btn-success">DESTINO</button>
         <button onclick="scrollAndHighlight('#parecer')" class="btn btn-success">PARECER</button>
         <button onclick="scrollAndHighlight('#procedimento')" class="btn btn-success">PROCEDIMENTO</button>
