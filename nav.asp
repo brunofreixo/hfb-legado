@@ -87,6 +87,8 @@
           <li>Classificação de risco;</li>
           <li>Evolução de enfermagem do paciente;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
+          <li>Caso seja necessário reclassificar o paciente, registrar a nova classificação;</li>
+          <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
         </ul>
 
@@ -102,6 +104,7 @@
           <li>Regras sobre prazos e impressão de solicitações, com entrega à Direção;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
+          <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li>Registro da <b>Alta/Saída</b> e <b>Destino/saída do paciente</b> médica no sistema.</li>
         </ul>
 
@@ -110,6 +113,7 @@
           <li>Retirada de pacientes da fila de chamamento, quando necessário;</li>
           <li>Compromisso com a movimentação de pacientes entre leitos em tempo real;</li>
           <li>Registro correto do desfecho/saída do paciente no sistema;</li>
+          <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
         </ul>
@@ -120,6 +124,7 @@
           <li>Manutenção e atualização das informações do sistema;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
+          <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li>Registro da <b>Alta/Saída</b> no sistema.</li>
         </ul>
 
@@ -128,6 +133,7 @@
           <li>Inclusão de evoluções correspondentes à sua especialidade;</li>
           <li>Resposta a pareceres diretamente pelo sistema;</li>
           <li>Uso correto e ético do sistema;</li>
+          <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
         </ul>
