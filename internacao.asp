@@ -96,12 +96,7 @@ vleito = request.form("vleito")
 							<div class="row">
 								<div class="col-md-2">
 									<label>Data Desfecho</label>
-									<div class="input-group">
-										<div class="input-group-prepend">
-										  <span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
-										</div>
-										<input type="text" id="dataini" class="form-control" name="dataini" value="<%response.write dataini%>"/>
-									</div>
+									<input type="date" class="form-control" name="dataini" value="<%response.write dataini%>"/>
 								</div>
 								<div class="col-md-2">
 									<label>Paciente</label>
@@ -204,7 +199,7 @@ vleito = request.form("vleito")
 				  if vleito = "Não" then sqlstmt = sqlstmt & " and MN.leito is null " end if
 
 				  if dataini <> "" then 
-					sqlstmt = sqlstmt & " and concat(mid(M.data_saida,7,4),mid(M.data_saida,4,2),mid(M.data_saida,1,2)) = " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
+					sqlstmt = sqlstmt & " and M.data_saida = '" & mid(dataini,9,2) & "/" & mid(dataini,6,2)& "/" & mid(dataini,1,4) & "'"
 				  end if
 				  
 				  sqlstmt = sqlstmt & " ORDER BY concat(mid(M.data_saida,7,4),mid(M.data_saida,4,2),mid(M.data_saida,1,2)) desc"
