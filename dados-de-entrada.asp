@@ -48,7 +48,7 @@
 					<%response.write rsquery("altura")%>
 				</div>
 
-				<div class="col-md-4">
+				<div class=" tooltip-container col-md-4">
 					<label>Classificação de Risco:</label>
 					<%
 					classificacao = rsquery("classificacao")
@@ -74,6 +74,45 @@
 					%>
 					<span class="badge badge-<%response.write corclass%>"><%response.write classificacao%></span>
 
+					<span class="tooltip" style=" width: 350px;">
+						<div class="col-md-12" style="max-height: 300px; overflow-y: auto; overflow-x: hidden;">
+							<div style="max-height: 270px; overflow-y: auto; overflow-x: hidden;">
+								<table class="table table-sm table-hover">
+										<tr>
+											<th>Classificação</th>
+											<th>Usuário</th>
+											<th>Data</th>
+										</tr>
+									<tbody>
+										<%
+
+										sqlstmt = "SELECT  EP.sigla, U.registro_conselho, U.nome AS usunome, MA.classificacao, MA.data, MA.hora "
+										sqlstmt = sqlstmt & " FROM movimentacao_alteracao MA "
+										sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MA.cod_usuario = U.codigo "
+										sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo "
+										sqlstmt = sqlstmt & " WHERE MA.cod_movimentacao = " & codigo
+										'response.write sqlstmt & "<br>"
+										set rsqueryMA = conn.execute(sqlstmt)
+
+										while not rsqueryMA.eof
+
+										%>
+											<tr>
+												<td><%response.write rsqueryMA("classificacao")%></td>
+												<td><%response.write rsqueryMA("usunome") %> | <%= rsqueryMA("sigla") %>: <%= rsqueryMA("registro_conselho")%></td>
+												<td><%response.write rsqueryMA("data") & " " & rsqueryMA("hora") %></td>
+											</tr>
+										<%
+										rsqueryMA.movenext
+										wend
+										%>
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</span>
+
+
 					<a href="#" data-toggle="modal" data-target="#troca-classificacao" style="margin-left:5px;">
 						<i class="fas fa-edit fa-fw"></i>
 					</a>
@@ -98,8 +137,6 @@
 											<option>VERMELHO</option>
 										</select>
 										<input type="hidden" name="movimentacao" value="<%= codigo %>">
-										<input type="hidden" name="usuarioclss" value="<%= rsquery("usunome") %>">
-										<input type="hidden" name="class_antiga" value="<%response.write classificacao%>">
 										<button type="button" class="btn btn-primary btn-block" onclick="TrocaClassificacao();">TROCAR</button>
 									</form>
 								</div>
