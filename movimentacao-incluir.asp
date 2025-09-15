@@ -68,6 +68,7 @@ abre_conexao()
 pega_data()
 
 paciente = request.form("paciente")
+
 if paciente = "" then
 	paciente = request("pid")
 	if paciente = "" then
@@ -175,6 +176,7 @@ classificacao = request.form("classificacao")
 				if cint(paciente) > 0 then
 				%>
 				<input type="hidden" name="boletim" value="<%response.write rsquery("boletim")%>">
+				<input type="hidden" name="paciente" value="<%= paciente %>">
 				<input type="hidden" id="fromAtendimento" name="fromAtendimento">
 				<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
 				<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">

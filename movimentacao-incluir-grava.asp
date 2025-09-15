@@ -29,7 +29,6 @@
 		nvclassificacao = request.form("nvclassificacao")
 		usuarioclss = request.form("usuarioclss")
 		movimentacao = request.form("movimentacao")
-		class_antiga = request.form("class_antiga")
 
 		paciente = request.form("paciente")
 		peso = request.form("peso") 
@@ -80,14 +79,13 @@
 		conn.execute(sql)
 		'response.write sql & "<br>"
 
-		sqlstmt = "insert into alteracao_classificacao (classificacao, cod_movimentacao, cod_usuario, data_troca, hora_troca) values ('" & class_antiga & "'," & movimentacao & ", " & session("codigo") & ", '" & wDataAtual & "', '" & wHoraAtual & "')"
+		sqlstmt = "insert into movimentacao_alteracao (classificacao, cod_movimentacao, cod_usuario, data, hora) values ('" & nvclassificacao & "'," & movimentacao & ", " & session("codigo") & ", '" & wDataAtual & "', '" & wHoraAtual & "')"
 		conn.execute(sqlstmt)
 
 		'response.write sqlstmt & "<br>"
 		AndGoTo "movimentacao-andamento.asp?pid=" & movimentacao
 
 		else
-
 
 			sqlstmt = "select codigo from movimentacoes where boletim='" & boletim & "'"
 			set rsquery = conn.execute(sqlstmt)
@@ -97,12 +95,20 @@
 				sqlstmt = "insert into movimentacoes (fora_sem, cod_paciente, data_entrada, hora_entrada, cod_origem, turno_entrada, cod_queixa, data_cadastro, hora_cadastro, cod_usuario_cadastro, classificacao, observacao, alergia, medicacao, boletim, altura, peso) values ('" & flag & "'," & paciente & ", '" & data_entrada & "', '" & hora_entrada & "', " & origem & ", '" & turno & "', " & queixa & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & classificacao & "', '" & observacao & "', '" & alergia & "', '" & medicacao & "', '" & boletim & "','" & altura & "','" & peso & "')"
 				'response.write sqlstmt & "<br>"
 				set rsquery = conn.execute(sqlstmt)
+
 				
 				sqlstmt = "select max(codigo) as codigo from movimentacoes where data_cadastro='" & wDataAtual & "' and hora_cadastro='" & wHoraAtual & "' and cod_usuario_cadastro=" & session("codigo")
 				'response.write sqlstmt & "<br>"
 				set rsquery = conn.execute(sqlstmt)
 				
 				codigo_movimentacao = rsquery("codigo")
+
+
+				sqlstmtMA = "insert into movimentacao_alteracao  (cod_movimentacao, classificacao, cod_usuario, data, hora) values (" & codigo_movimentacao & ", '" & classificacao & "', " & session("codigo") & ",'" & wDataAtual & "', '" & wHoraAtual & "')"
+				'response.write sqlstmt & "<br>"
+				conn.execute(sqlstmtMA)
+
+
 
 				sqlstmt = "insert into movimentacao_sinais (cod_movimentacao, pa, fc, fr, tax, sato2, hgt, dor, cod_usuario) values (" & codigo_movimentacao & ", '" & pa & "', '" & fc & "', '" & fr & "', '" & tax & "', '" & sao2 & "', '" & hgt & "', '" & dor & "', " & session("codigo") & ")"
 				'response.write sqlstmt & "<br>"
