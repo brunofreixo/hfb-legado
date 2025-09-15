@@ -90,7 +90,7 @@
 										sqlstmt = sqlstmt & " FROM movimentacao_alteracao MA "
 										sqlstmt = sqlstmt & " LEFT JOIN usuarios U ON MA.cod_usuario = U.codigo "
 										sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo "
-										sqlstmt = sqlstmt & " WHERE MA.cod_movimentacao = " & codigo
+										sqlstmt = sqlstmt & " WHERE MA.cod_movimentacao = " & codigo & " ORDER BY concat(mid(MA.data,7,4),mid(MA.data,4,2),mid(MA.data,1,2)) DESC, MA.hora DESC"
 										'response.write sqlstmt & "<br>"
 										set rsqueryMA = conn.execute(sqlstmt)
 
