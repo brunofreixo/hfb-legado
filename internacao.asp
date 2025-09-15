@@ -47,6 +47,7 @@ desfecho = request.form("desfecho")
 if desfecho = "" then
 	desfecho = "n"
 end if
+vleito = request.form("vleito")
 %>
 <!--#INCLUDE file="nav.asp" -->
 <!--#INCLUDE file="aside.asp" -->
@@ -143,6 +144,21 @@ end if
 										%>
 									</select>
 								</div>
+								<div class="col-md-2">
+									<label>Leito Destino</label>
+									<div class="custom-control custom-radio">
+									  <input class="custom-control-input" type="radio" id="customRadio0" name="vleito" value="" <%if vleito = "" then response.write "checked" end if%>>
+									  <label for="customRadio0" class="custom-control-label">Todos</label>
+									</div>
+									<div class="custom-control custom-radio">
+									  <input class="custom-control-input" type="radio" id="customRadio1" name="vleito" value="Sim" <%if vleito = "Sim" then response.write "checked" end if%>>
+									  <label for="customRadio1" class="custom-control-label">Informado</label>
+									</div>
+									<div class="custom-control custom-radio">
+									  <input class="custom-control-input" type="radio" id="customRadio2" name="vleito" value="Não" <%if vleito = "Não" then response.write "checked" end if%>>
+									  <label for="customRadio2" class="custom-control-label">Pendente</label>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -183,6 +199,9 @@ end if
 				  sqlstmt = sqlstmt & " AND M.data_fim is null "
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
 				  if unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade & "" end if
+				  
+				  if vleito = "Sim" then sqlstmt = sqlstmt & " and MN.leito is not null " end if
+				  if vleito = "Não" then sqlstmt = sqlstmt & " and MN.leito is null " end if
 
 				  if dataini <> "" then 
 					sqlstmt = sqlstmt & " and concat(mid(M.data_saida,7,4),mid(M.data_saida,4,2),mid(M.data_saida,1,2)) = " & mid(dataini,7,4)&mid(dataini,4,2)&mid(dataini,1,2)
