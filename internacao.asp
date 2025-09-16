@@ -19,6 +19,42 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
+  
+<script>
+function alocarLeito(formId, btn) {
+    const form = document.getElementById(formId);
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+	
+    // pega o input leito relativo ao botão clicado
+    const leitoInput = btn.closest('div.input-group').querySelector('input[name="leito"]');
+    if (!leitoInput) return alert('Campo leito não encontrado!');
+
+    const leito = leitoInput.value.trim();
+    if (!leito) {
+        leitoInput.focus();
+        return alert('Informe o número do leito.');
+    }
+
+    showConfirmation({
+        confirmText: "OK",
+        cancelText: "Cancelar",
+        confirmColor: "#28a745",
+        title: "CONFIRMAÇÃO",
+        width: '500',
+        html: "Deseja alocar o leito <b>" +  leito + "</b>? Essa operação é irreversível.",
+        onConfirm: () => {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
+            form.submit();
+        },
+        onCancel: () => {}
+    });
+}
+</script>
 
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
@@ -248,13 +284,13 @@ vleito = request.form("vleito")
 									<b>Origem:</b> <%response.write rsquery("unidade") & " - " & rsquery("leito")%>
 									<hr>
 									<p>
-										<form name="alocaleito<%=x%>" method="post" action="internacao-aloca-leito.asp">
+										<form id="alocaleito<%=rsquery("codigo")%>" method="post" action="internacao-aloca-leito.asp">
 											<input type="hidden" name="cod_movimentacao" value="<%=rsquery("codigo")%>">
 											<label>Leito Destino</label>
 											<div class="input-group input-group-sm">
 												<input type="text" name="leito" class="form-control" placeholder="Informe o número do leito de destino" required>
 												<span class="input-group-append">
-													<button type="submit" class="btn btn-info btn-flat">Salvar</button>
+													<button type="button" class="btn btn-info btn-flat" onclick="alocarLeito('alocaleito<%=rsquery("codigo")%>', this)">Salvar</button>
 												</span>
 											</div>
 										</form>
@@ -412,38 +448,9 @@ fecha_conexao()
   });
 </script>
 
-<!-- CALENDÁRIO DATA -->
-<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
-<script>
-/* Brazilian initialisation for the jQuery UI date picker plugin. */
-/* Written by Leonildo Costa Silva (leocsilva@gmail.com). */
-jQuery(function($){
-	$.datepicker.regional['pt-BR'] = {
-		closeText: 'Fechar',
-		prevText: '&#x3c;Anterior',
-		nextText: 'Pr&oacute;ximo&#x3e;',
-		currentText: 'Hoje',
-		monthNames: ['Janeiro','Fevereiro','Mar&ccedil;o','Abril','Maio','Junho',
-		'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'],
-		monthNamesShort: ['Jan','Fev','Mar','Abr','Mai','Jun',
-		'Jul','Ago','Set','Out','Nov','Dez'],
-		dayNames: ['Domingo','Segunda-feira','Ter&ccedil;a-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sabado'],
-		dayNamesShort: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		dayNamesMin: ['Dom','Seg','Ter','Qua','Qui','Sex','Sab'],
-		weekHeader: 'Sm',
-		dateFormat: 'dd/mm/yy',
-		firstDay: 0,
-		isRTL: false,
-		showMonthAfterYear: false,
-		yearSuffix: ''};
-	$.datepicker.setDefaults($.datepicker.regional['pt-BR']);
-});
-$(function() {
-$( "#dataini" ).datepicker();
-$( "#datafim" ).datepicker();
-});
-</script>
+<!-- JS DO ALERT -->
+<script src="dist/js/common.js"></script>
+<script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 
 <script>
 $(function(){
