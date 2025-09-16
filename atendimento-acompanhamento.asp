@@ -95,7 +95,7 @@
 			const cod_usuario_cadastro = <%= cod_usuario_cadastro %>;
     	</script>
 	</head>
-	<body class="hold-transition sidebar-mini">
+	<body class="hold-transition sidebar-mini layout-fixed">
 		<div class="wrapper">
 		<!--#INCLUDE file="nav.asp" -->
 		<!--#INCLUDE file="aside.asp" -->
