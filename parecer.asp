@@ -311,10 +311,7 @@ end if
 							</td>
 						<%end if%>
 						
-						<td><%response.write rsquery("unidade") 
-							if not isnull(rsquery("leito")) and rsquery("leito") <> "" then
-								response.write " " & rsquery("leito")
-							end if%></td>
+						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
 						<td><%response.write rsquery("data_medico")%></td>
 						<td><%response.write rsquery("hora_medico")%></td>
 						<td><a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>"><i class="fas fa-file-alt"></i></a></td>

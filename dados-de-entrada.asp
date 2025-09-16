@@ -112,37 +112,38 @@
 						</div>
 					</span>
 
+					<%If Exibe_recurso(recursos, "alterar-classificacao") Then 'VERIFICAR RECURSO HABILITADO%>
+						<a href="#" data-toggle="modal" data-target="#troca-classificacao" style="margin-left:5px;">
+							<i class="fas fa-edit fa-fw"></i>
+						</a>
 
-					<a href="#" data-toggle="modal" data-target="#troca-classificacao" style="margin-left:5px;">
-						<i class="fas fa-edit fa-fw"></i>
-					</a>
-
-					<div class="modal fade" id="troca-classificacao" tabindex="-1" role="dialog" aria-hidden="true">
-						<div class="modal-dialog" role="document"><!-- modal-sm deixa pequeno -->
-							<div class="modal-content">
-								<div class="modal-header">
-									<h5 class="modal-title">Alterar classificação de risco</h5>
-									<button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-										<span aria-hidden="true">&times;</span>
-									</button>
-								</div>
-								<div class="modal-body">
-									<form name="reclassificacao" method="post">
-										<select class="form-control mb-3" name="nvclassificacao" required>
-											<option value="">Selecione nova classificação de risco</option>
-											<option>AZUL</option>
-											<option>VERDE</option>
-											<option>AMARELO</option>
-											<option>LARANJA</option>
-											<option>VERMELHO</option>
-										</select>
-										<input type="hidden" name="movimentacao" value="<%= codigo %>">
-										<button type="button" class="btn btn-primary btn-block" onclick="TrocaClassificacao();">TROCAR</button>
-									</form>
+						<div class="modal fade" id="troca-classificacao" tabindex="-1" role="dialog" aria-hidden="true">
+							<div class="modal-dialog" role="document"><!-- modal-sm deixa pequeno -->
+								<div class="modal-content">
+									<div class="modal-header">
+										<h5 class="modal-title">Alterar classificação de risco</h5>
+										<button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
+											<span aria-hidden="true">&times;</span>
+										</button>
+									</div>
+									<div class="modal-body">
+										<form name="reclassificacao" method="post">
+											<select class="form-control mb-3" name="nvclassificacao" required>
+												<option value="">Selecione nova classificação de risco</option>
+												<option>AZUL</option>
+												<option>VERDE</option>
+												<option>AMARELO</option>
+												<option>LARANJA</option>
+												<option>VERMELHO</option>
+											</select>
+											<input type="hidden" name="movimentacao" value="<%= codigo %>">
+											<button type="button" class="btn btn-primary btn-block" onclick="TrocaClassificacao();">TROCAR</button>
+										</form>
+									</div>
 								</div>
 							</div>
 						</div>
-					</div>
+					<%end if%>
 				</div>
 				<div class="col-md-12">
 					<label>Queixa do paciente:</label>
