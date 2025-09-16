@@ -48,7 +48,7 @@
     </script>
     
   </head>
-  <body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+  <body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
     <div class="wrapper">
         <!--#INCLUDE file="nav.asp" -->
         <!--#INCLUDE file="aside.asp" -->
