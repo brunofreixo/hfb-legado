@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
 </head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
   <%
   abre_conexao()

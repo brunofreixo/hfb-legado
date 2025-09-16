@@ -75,7 +75,7 @@ function apagarDesfecho() {
 </script>
 
 </head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
   <%
   if session("usuario") <> "pericles.pilger" and session("usuario") <> "andre.barros" and session("usuario") = "veronica.costa" and session("usuario") <> "bruno.barreto" then
