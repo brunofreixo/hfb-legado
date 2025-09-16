@@ -220,7 +220,7 @@ end if
 				  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
 				
-				  sqlstmt = sqlstmt & " WHERE MP.codigo is not null "
+				  sqlstmt = sqlstmt & " WHERE MP.codigo is not null and M.data_fim is null "
 				  if especialidade <> "" and especialidade > 0 then sqlstmt = sqlstmt & " and MP.cod_especialidade = " & especialidade end if
 				  if prioridade <> "" then sqlstmt = sqlstmt & " and MP.prioridade = " & prioridade end if
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
