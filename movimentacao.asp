@@ -26,7 +26,7 @@
 </style>
 
 </head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<% response.Write(environment) %> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 <%
 abre_conexao()

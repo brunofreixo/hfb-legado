@@ -2,35 +2,6 @@
 <%
 recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 %>
-<head>
-	<meta charset="UTF-8">
-	<title>HFB WEB</title>
-  
-	<link rel="stylesheet" href="dist/css/adminlte.min.css">
-  
-	<style>
-	  /* Faz a sidebar rolar corretamente */
-	  .main-sidebar {
-		overflow-y: auto;
-	  }
-  
-	  .main-sidebar .sidebar {
-		height: calc(100vh - 57px);
-		overflow-y: auto;
-		overflow-x: hidden;
-		padding-bottom: 10px;
-	  }
-  
-	  body, html {
-		overflow-x: hidden;
-	  }
-  
-	  .wrapper, .content-wrapper, .main-sidebar, .main-footer {
-		max-width: 100%;
-		overflow-x: hidden;
-	  }
-	</style>
-  </head>
 <!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
@@ -52,7 +23,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
       </div>
 
 		<!-- Sidebar Menu -->
-		<nav class="mt-2">
+		<nav class="mt-2 sidebar-menu-scrollable">
 			<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 				<li class="nav-header"> MENU</li>
 				<%If Exibe_recurso(recursos, "exibir-pacientes") Then%>
@@ -64,34 +35,50 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-boletins") Then%>
+					<%
+					sqlstmtT = "select count(MB.codigo) as total from movimentacao_boletim MB LEFT JOIN movimentacoes M ON MB.boletim = M.boletim WHERE M.boletim is null AND ativo is null"
+					set rsqueryT = conn.execute(sqlstmtT)
+					%>
 					<li class="nav-item">
 						<a href="boletim.asp" class="nav-link">
 							<i class="nav-icon fas fa-file-alt"></i>
-							<p>Boletins</p>
+							<p>Boletins <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
+					<%
+					sqlstmtT = "select count(codigo) as total from movimentacoes where data_fim is null"
+					set rsqueryT = conn.execute(sqlstmtT)
+					%>
 					<li class="nav-item">
 						<a href="movimentacao.asp" class="nav-link">
 							<i class="nav-icon fas fa-exchange-alt"></i>
-							<p>Movimentações</p>
+							<p>Movimentações <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-pareceres") Then%>
+					<%
+					sqlstmtT = "select count(codigo) as total from movimentacao_parecer WHERE parecer_medico is null"
+					set rsqueryT = conn.execute(sqlstmtT)
+					%>
 					<li class="nav-item">
 						<a href="parecer.asp" class="nav-link">
 							<i class="nav-icon fas fa-file-medical-alt"></i>
-							<p>Pareceres</p>
+							<p>Pareceres <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-internacoes") Then%>
+					<%
+					sqlstmtT = "select count(codigo) as total from movimentacoes where aih = 'SIM' and data_fim is null"
+					set rsqueryT = conn.execute(sqlstmtT)
+					%>
 					<li class="nav-item">
 						<a href="internacao.asp" class="nav-link">
 							<i class="nav-icon fas fa-procedures"></i>
-							<p>Internações</p>
+							<p>Internações <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>

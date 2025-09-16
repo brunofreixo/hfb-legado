@@ -225,3 +225,17 @@ a.d-block.text-dark.fw-bold:hover {
 .linha-ativa td {
   background-color: #fff3cd !important; /* amarelinho estilo "warning" */
 }
+
+/* Mantém a sidebar ocupando toda a altura */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Menu com scroll, abaixo do user-panel */
+.sidebar-menu-scrollable {
+    flex: 1;              /* ocupa o espaço restante */
+    overflow-y: auto;     /* scroll apenas no menu */
+    overflow-x: hidden;
+}

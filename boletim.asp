@@ -7,25 +7,25 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>HFB WEB | Boletim</title>
 
-<!-- Google Font: Source Sans Pro -->
-<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
-<!-- Font Awesome -->
-<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
-<!-- DataTables -->
-<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
-<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
-<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
-<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
-<!-- Theme style -->
-<link rel="stylesheet" href="dist/css/adminlte.min.css">
-<link rel="stylesheet" href="dist/css/hfb.css">
+	<!-- Google Font: Source Sans Pro -->
+	<link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+	<!-- Font Awesome -->
+	<link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+	<!-- DataTables -->
+	<link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+	<link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+	<!-- Theme style -->
+	<link rel="stylesheet" href="dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="dist/css/hfb.css">
 
 	<script language="JavaScript">
 		const PyClientAgent = "<%= configData("PyClientAgent") %>";
 	</script>
 </head>
 
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<% response.Write(environment) %> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
 <%
 	Function IdadeAnosMeses(dataNasc,datacad)
