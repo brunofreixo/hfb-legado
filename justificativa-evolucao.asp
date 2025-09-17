@@ -10,23 +10,21 @@
             <form name="eve<%response.write rsqueryL("codigo")%>">
                 <div class="modal-body">
                     <div class="row">
-                    	<div>
-                            <label>Status:</label>
-                        </div>
-                        <div>
+                    	<div class="col-md-12" align="right">
                             <% if rsqueryL("status") = "sim" then
 
                                 dataHoraSolicitacao = CDate(rsqueryL("data") & " " & rsqueryL("hora"))
                                 diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
                                 if session("codigo") = rsqueryL("codusu") AND diferencaHoras < 60 then
                             %>
-                                <span  style="margin-top:-7px;" class="btn btn-block btn-success"><a style=" text-decoration: none; color:white; font-size: 13px; cursor: pointer;" href="movimentacao-andamento-evolucao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codigo_evo=<%response.write codigo_evo%>"><%response.write "ATIVO"%></i></a>
+                                <span style="margin-top:-7px;" class="btn btn-success btn-sm">
+									<a style="text-decoration:none;color:white;font-size: 13px; margin-left:25px;margin-right:25px;" href="movimentacao-andamento-evolucao.asp?codigo=<%response.write codigo%>&status=<%response.write statu%>&codigo_evo=<%response.write codigo_evo%>"><%response.write "ATIVO"%></i></a>
                                 <%else%> 
-                                    <a style="color:<%response.write cor%>;"><label>ATIVO</label><span style="font-size: 12px;"></span></i></a>
+                                    <a style="color:<%response.write cor%>;"><label>ATIVO</label></i></a>
                                 <%end if%>
 
                             <% else %>
-                                <a style="color:<%response.write cor%>;"><label>EVOLUÇÃO SUSPENSA</label></i></a>
+                                <a style="color:<%response.write cor%>;"><label>SUSPENSO</label></i></a>
                             <% end if %>
                         </div>
 						<div class="col-md-12">
