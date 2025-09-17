@@ -193,7 +193,7 @@
 										</div>
 										<div class="col-md-3">
 											<label>Desfecho</label>
-											<select class="form-control" required name="saida" id="saida" onchange="verificarTransferencia();">
+											<select class="form-control" required name="saida" id="saida">
 												<option></option>
 												<%
 												sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
@@ -208,7 +208,7 @@
 												%>
 											</select>
 										</div>
-										<div style="display:none;" class="col-md-4" id="unidade-transferencia-container">
+										<div style="display:none;" class="col-md-2" id="unidade-transferencia-container">
 											<label>Unidade (transferência interna)</label>
 											<select name="unidade"  class="form-control campoDefault select2" id="unidade" style="width:100%;">
 												<option ></option>
@@ -409,7 +409,8 @@
 	<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/desfecho.js"></script>
-  
+    <script src="dist/js/paciente/form.js"></script>
+
 	<!-- Bootstrap JS -->
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
