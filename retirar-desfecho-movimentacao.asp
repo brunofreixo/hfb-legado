@@ -276,7 +276,7 @@ function apagarDesfecho() {
 								while not rsquery.eof
 								%>
 									<tr>
-										<td><%response.write rsquery("data")%></td>
+										<td><%response.write mid(rsquery("data"),7,4)&"-"&mid(rsquery("data"),4,2)&"-"&mid(rsquery("data"),1,2)%></td>
 										<td><%response.write rsquery("hora")%></td>
 										<td><%response.write rsquery("boletim")%></td>
 										<td><%response.write rsquery("tipo")%></td>
@@ -328,8 +328,21 @@ function apagarDesfecho() {
   $(function () {
     var table = $("#example1")
     .DataTable({
+      "columnDefs":[
+        {
+        targets: 0,
+              render: function(data, type, row) {
+            if (type === 'display' || type === 'filter') {
+                var parts = data.split('-');
+                return parts[2] + '/' + parts[1] + '/' + parts[0];
+            }
+          return data; 
+          }
+        },
+    ],
       "responsive": true, "lengthChange": false, "autoWidth": false,
       "buttons": ["excel", "pdf", "print"],
+	  "order": [[0, "desc"], [1, "desc"]],
     })
     .buttons()
     .container()
