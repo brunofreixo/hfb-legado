@@ -186,8 +186,8 @@ set rsquery = conn.execute(sqlstmt)
 							%>
 								<tr>
 									<th colspan="6">Medicamento</th>
-									<th colspan="6">Dose</th>
 									<th colspan="6">Tipo</th>
+									<th colspan="6">Dose</th>
 									<th colspan="6">Administração</th>
 									<th colspan="6">Intervalo</th>
 									<th colspan="6">Descrição</th>
@@ -196,8 +196,8 @@ set rsquery = conn.execute(sqlstmt)
 													
 								<tr>
 									<td colspan="6"><%response.write rsqueryL("medicamento")%></td>  
-									<td colspan="6"><%response.write rsqueryL("dose")%></td>
 									<td colspan="6"><%response.write rsqueryL("apresentacao")%></td>
+									<td colspan="6"><%response.write rsqueryL("dose")%></td>
 									<td colspan="6"><%response.write rsqueryL("via_adm")%></td>
 									<td colspan="6"><%response.write " DE " &rsqueryL("intervalo") & " / " & rsqueryL("intervalo") & " " & rsqueryL("ini_imedI")%></td>
 									<td colspan="6"><%response.write rsqueryL("descricao")%></td>
