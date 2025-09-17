@@ -70,10 +70,62 @@
 	%>
 	<script language="JavaScript">
 		const codigo_paciente = <%= rsquery("codigo") %>
-	</script>
-<script>
 
-</script>
+		function finalizaMovimentacao() {
+
+			const form = document.forms['movimentacao'];
+				if (!form.checkValidity()) {
+					form.reportValidity(); 
+					return; 
+				}
+
+			showConfirmation({ 
+				confirmText: "OK", 
+				cancelText: "Cancelar", 
+				confirmColor: "#28a745",
+				title: "IMPORTANTE", 
+				width: '800',
+				html: `<!--#INCLUDE file="mensagem-final.asp" -->`, 
+				onConfirm: () => { 
+									form.action = "movimentacao-desfecho-grava.asp"; 
+									form.submit(); 
+								},
+				onCancel: () => {} 
+			});
+		}
+
+		function finalizaDesfecho() 
+		{
+			const form = document.forms['desfecho'];
+				if (!form.checkValidity()) {
+					form.reportValidity(); 
+					return; 
+				}
+
+				showConfirmation({ 
+					confirmText: "OK", 
+					cancelText: "Cancelar", 
+					confirmColor: "#28a745",
+					title: "IMPORTANTE", 
+					width: '800',
+					html: `<!--#INCLUDE file="mensagem.asp" -->`, 
+					onConfirm: () => { 
+					debugger;
+						document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+						document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+						document.getElementById("codigo_paciente").value = codigo_paciente;
+
+					var urlParams = new URLSearchParams(window.location.search);
+					var movimentacao =  urlParams.get("pid");
+					form.action = "movimentacao-desfecho-grava.asp"; 
+					form.submit(); 
+				},
+				onCancel: () => {} 
+			});
+		}
+		
+
+	</script>
 
 </head>
 <body class="<% response.Write(environment) %> hold-transition sidebar-mini layout-fixed">
@@ -250,32 +302,32 @@
 							%>
 								<div class="row">
 									<div class="col-md-2">
-										<label>Data</label>
+										<label>Data:</label>
 										<%
 										response.write rsquery("data_saida")
 										%>
 									</div>
 									<div class="col-md-2">
-										<label>Hora</label>
+										<label>Hora:</label>
 										<%
 										response.write rsquery("hora_saida")
 										%>
 									</div>
 									<div class="col-md-6">
-										<label>HD (Hipótese Diagnóstica)</label>
+										<label>HD (Hipótese Diagnóstica):</label>
 										<%
 										response.write rsquery("cid_saida") & " " & rsquery("descricao_saida")
 										%>
 									</div>
 									<div class="col-md-2">
-										<label>Turno</label>
+										<label>Turno:</label>
 										<%
 										response.write rsquery("turno_saida")
 										%>	
 									</div>
 
 									<div class="col-md-3">
-										<label>Desfecho</label>
+										<label>Desfecho:</label>
 										<%
 										response.write rsquery("saida")
 										%>
@@ -285,7 +337,7 @@
 									if rsquery("saida") = "INTERNAÇÃO" then
 									%>
 									<div  class="col-md-4">
-										<label>Unidade (transferência interna)</label>
+										<label>Unidade (transferência interna):</label>
 										<%
 										response.write rsquery("unidade")
 										%>	
@@ -294,7 +346,7 @@
 									End if
 									%>
 									<div class="col-md-12">
-										<label>Observações</label>
+										<label>Observações:</label>
 										<%
 										response.write rsquery("desfecho")
 										%>								
@@ -358,17 +410,25 @@
 											wend
 											%>
 										</select>
-									</div> 
+									</div>
+									<div id="leitosaida" class="col-md-4">
+										<label>Leito movimentação:</label>
+									
 									<%
 									if rsquery("saida") = "INTERNAÇÃO" then
+
+										sqlstmtL = "select leito from movimentacao_nir where cod_movimentacao = " & codigo
+										set rsqueryL = conn.execute(sqlstmtL)
+
+										while not rsqueryL.eof
 									%>
-									<div id="leitosaida" class="col-md-4">
-										<label>Leito movimentação</label>
-										<textarea class="form-control" name="leitosaida" placeholder="Informe o leito de movimentação" rows="1" style="margin-top:0px;margin-bottom:0px;"></textarea>
-									</div>
+										<%response.write rsqueryL("leito")%>
 									<%
+										rsqueryL.movenext
+										wend
 									End if
 									%>
+									</div> 
 									<div class="col-md-12">
 										<label>Observação</label>
 										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>

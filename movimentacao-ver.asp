@@ -222,16 +222,24 @@ end if
 							<label>Movimentação:</label>
 							<%response.write rsquery("saidamovimentacao")%>
 						</div>
-						<% 
-						if rsquery("saida") = "INTERNAÇÃO" then
-						%>
-							<div class="col-md-3">
-								<label>Leito Movimentação:</label>
-								<%response.write rsquery("leito_saida")%>
-							</div>
+						<div id="leitosaida" class="col-md-4">
+							<label>Leito movimentação:</label>
+						
 						<%
+						if rsquery("saida") = "INTERNAÇÃO" then
+
+							sqlstmtL = "select leito from movimentacao_nir where cod_movimentacao = " & codigo
+							set rsqueryL = conn.execute(sqlstmtL)
+
+							while not rsqueryL.eof
+						%>
+							<%response.write rsqueryL("leito")%>
+						<%
+							rsqueryL.movenext
+							wend
 						End if
 						%>
+						</div> 
 						<div class="col-md-12">
 							<label>Observação:</label>
 							<%

@@ -29,7 +29,7 @@
 		If Err.Number <> 0 Then
        		Response.Write "Erro: " & Err.Description
    		Else
-			showAlertAndGoTo "Inserido com sucesso!", "internacao.asp"		
+			AndGoTo "internacao.asp"		
 		End If
 
 	fecha_conexao()
