@@ -216,7 +216,7 @@ vleito = request.form("vleito")
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito, MN.leito as leito_destino, MN.data, MN.hora, US.nome as nome_usuario, UN.unidade "
+				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito, MN.leito as leito_destino, MN.data, MN.hora, US.nome as nome_usuario, UN.unidade as unidade_dest "
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_nir MN on M.codigo = MN.cod_movimentacao "
@@ -253,7 +253,7 @@ vleito = request.form("vleito")
 						<td><%response.write rsquery("prontuario")%></td>
 						<td><%response.write rsquery("nome")%></td>
 						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
-						<td><%response.write rsquery("unidade")%></td>
+						<td><%response.write rsquery("unidade_dest")%></td>
 						<td>
 							<%if isnull(rsquery("leito_destino")) then%>
 								<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i></a>
