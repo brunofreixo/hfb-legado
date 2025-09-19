@@ -42,7 +42,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					<li class="nav-item">
 						<a href="boletim.asp" class="nav-link">
 							<i class="nav-icon fas fa-file-alt"></i>
-							<p>Boletins <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
+							<p>Classificações <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
@@ -54,7 +54,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					<li class="nav-item">
 						<a href="movimentacao.asp" class="nav-link">
 							<i class="nav-icon fas fa-exchange-alt"></i>
-							<p>Movimentações <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
+							<p>Atendimentos <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
@@ -273,4 +273,9 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 
 <%
 recursos = List_recursos(Request.ServerVariables("SCRIPT_NAME"), Session("codigo_perfil")) 'INCLUIR PARA VERIFICAÇÂO DE RECURSOS
+
+'If Not VerificaAcessoPagina(Session("codigo_perfil")) Then
+'    Response.Redirect "unauthorized.asp"
+'    Response.End
+'End If
 %>
