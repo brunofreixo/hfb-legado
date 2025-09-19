@@ -42,7 +42,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					<li class="nav-item">
 						<a href="boletim.asp" class="nav-link">
 							<i class="nav-icon fas fa-file-alt"></i>
-							<p>Boletins <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
+							<p>Classificação<span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
@@ -54,7 +54,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					<li class="nav-item">
 						<a href="movimentacao.asp" class="nav-link">
 							<i class="nav-icon fas fa-exchange-alt"></i>
-							<p>Movimentações <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
+							<p>Atendimento <span class="badge bg-danger float-right"><%=rsqueryT("total")%></span></p>
 						</a>
 					</li>
 				<%end if%>
@@ -116,7 +116,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 							<li class="nav-item">
 								<a href="atendimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-headset"></i>
-									<p>Atendimento</p>
+									<p>Fila de Chamada</p>
 								</a>
 							</li>
 							<% If Exibe_recurso(recursos, "exibir-configuracoes-de-fila-atendimento") Then %>
