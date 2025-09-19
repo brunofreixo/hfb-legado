@@ -116,7 +116,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 							<li class="nav-item">
 								<a href="atendimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-headset"></i>
-									<p>Atendimento</p>
+									<p>Fila de Chamada</p>
 								</a>
 							</li>
 							<% If Exibe_recurso(recursos, "exibir-configuracoes-de-fila-atendimento") Then %>
