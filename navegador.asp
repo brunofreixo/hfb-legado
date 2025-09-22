@@ -1,3 +1,6 @@
+<%
+recursos = List_recursos("navegador.asp", Session("codigo_perfil"))
+%>
 <style>
 /* quando o menu fixa */
 .fixed-nav {
@@ -38,12 +41,13 @@
         <button onclick="scrollAndHighlight('#cuidados')" class="btn btn-success">CUIDADOS</button>
       </div>
       <div class="col-md-4 text-right">
-        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
-          onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
-        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
-          onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
-        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;"
-          onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
+		<%If Exibe_recurso(recursos, "botao-andamento") Then%>
+			<button class="btn btn-success" style="background-color:#155724;border-color:#155724;" onclick="window.location.href='movimentacao-andamento.asp?pid=<%=codigo%>'">Andamento</button>
+		<%end if%>
+		<%If Exibe_recurso(recursos, "botao-desfecho") Then%>
+			<button class="btn btn-success" style="background-color:#155724;border-color:#155724;" onclick="window.location.href='movimentacao-desfecho.asp?pid=<%=codigo%>'">Desfecho</button>
+		<%end if%>
+        <button class="btn btn-success" style="background-color:#155724;border-color:#155724;" onclick="window.location.href='movimentacao-ver.asp?pid=<%=codigo%>'">Visualizar</button>
       </div>
     </div>
   </div>
@@ -82,3 +86,6 @@ function scrollAndHighlight(hash) {
   target.classList.add("highlight");
 }
 </script>
+<%
+recursos = List_recursos(Request.ServerVariables("SCRIPT_NAME"), Session("codigo_perfil")) 'INCLUIR PARA VERIFICAÇÂO DE RECURSOS
+%>
