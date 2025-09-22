@@ -132,7 +132,7 @@ classificacao = request.form("classificacao")
 				<div class="col-sm-6">
 					<ol class="breadcrumb float-sm-right">
 						<li class="breadcrumb-item">Home</li>
-						<li class="breadcrumb-item active">Movimentações</li>
+						<li class="breadcrumb-item active">Classificação</li>
 						<li class="breadcrumb-item active">Entrada</li>
 					</ol>
 				</div>

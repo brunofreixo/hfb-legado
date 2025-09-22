@@ -143,6 +143,7 @@ cancelado = request.form("cancelado")
 						<ol class="breadcrumb float-sm-right">
 							<li class="breadcrumb-item">Home</li>
 							<li class="breadcrumb-item active">Boletim</li>
+							<li class="breadcrumb-item active">Consulta</li>
 						</ol>
 					</div>
 				</div>

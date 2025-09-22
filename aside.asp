@@ -94,7 +94,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 					<li class="nav-item">
 						<a href="movimentacao-leito.asp" class="nav-link">
 							<i class="nav-icon fas fa-bed"></i>
-							<p>Mapa Leitos</p>
+							<p>Mapa de Leitos</p>
 						</a>
 					</li>
 				<%end if%>

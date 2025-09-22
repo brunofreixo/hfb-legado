@@ -109,12 +109,12 @@ epidemi = request.form("epidemi")
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-9">
-            <h1>Movimentações</h1>
+            <h1>Atendimentos</h1>
           </div>
           <div class="col-sm-3">
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
-              <li class="breadcrumb-item">Movimentações</li>
+              <li class="breadcrumb-item">Atendimentos</li>
 			  <li class="breadcrumb-item active">Consulta</li>
             </ol>
           </div>
@@ -129,7 +129,7 @@ epidemi = request.form("epidemi")
 				<div class="col-12">
 					<div class="card card-success">
 						<div class="card-header">
-							<h3 class="card-title">Movimentações</h3>
+							<h3 class="card-title">Atendimentos</h3>
 						</div>
 						<!-- /.card-header -->
 				  
