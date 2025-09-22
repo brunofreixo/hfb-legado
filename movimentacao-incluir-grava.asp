@@ -25,11 +25,6 @@
 		requestAtendimentoSelecionado = (UCase(request.form("AtendimentoSelecionado")))
 		cod_usuario_atendente = session("codigo")
 
-		' response.write "Atendimento: " & requestAtendimentoSelecionado
-		nvclassificacao = request.form("nvclassificacao")
-		usuarioclss = request.form("usuarioclss")
-		movimentacao = request.form("movimentacao")
-
 		paciente = request.form("paciente")
 		peso = request.form("peso") 
 		altura = request.form("altura") 
@@ -72,20 +67,6 @@
 		flag = request.form("flag")
 		hgt = Replace(hgt, " mg/dL", "")
 
-
-		if nvclassificacao <> "" AND movimentacao <> "" then
-
-		sql = "UPDATE movimentacoes SET classificacao = '" & nvclassificacao & "' WHERE codigo = " & movimentacao
-		conn.execute(sql)
-		'response.write sql & "<br>"
-
-		sqlstmt = "insert into movimentacao_alteracao (classificacao, cod_movimentacao, cod_usuario, data, hora) values ('" & nvclassificacao & "'," & movimentacao & ", " & session("codigo") & ", '" & wDataAtual & "', '" & wHoraAtual & "')"
-		conn.execute(sqlstmt)
-
-		'response.write sqlstmt & "<br>"
-		AndGoTo "movimentacao-andamento.asp?pid=" & movimentacao
-
-		else
 
 			sqlstmt = "select codigo from movimentacoes where boletim='" & boletim & "'"
 			set rsquery = conn.execute(sqlstmt)
@@ -165,8 +146,6 @@
 				showAlertAndGoTo "Boletim já cadastrado!", "paciente.asp?classific=sc&flag=sim&codigo_movimentacao=" & codigo_movimentacao
 			
 			end if
-
-		end if
 
 	fecha_conexao()
 %>

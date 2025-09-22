@@ -168,7 +168,7 @@ showConfirmation({
 	width: '500',
 	html: "Confirma a reclassificação deste paciente?", 
 	onConfirm: () => { 
-						form.action = "movimentacao-incluir-grava.asp"; 
+						form.action = "movimentacao-reclassificacao.asp"; 
 						form.submit(); 
 					},
 	onCancel: () => {} 
