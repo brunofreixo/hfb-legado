@@ -51,7 +51,7 @@
 			}
 			
 			.container {
-				width: 100%;
+				width: 98%;
 				max-width: 100%;
 				padding: 0;
 			}
@@ -430,42 +430,6 @@ set rsquery = conn.execute(sqlstmt)
 	</div>
 
 </div>
-
-<script>
-// Script para melhorar a experiência de impressão
-document.addEventListener('DOMContentLoaded', function() {
-	// Adicionar data/hora de impressão
-	var printButton = document.querySelector('.btn-print');
-	if (printButton) {
-		printButton.addEventListener('click', function() {
-			// Adicionar timestamp antes da impressão
-			var timestamp = document.createElement('div');
-			timestamp.className = 'print-timestamp no-print';
-			timestamp.innerHTML = '<p style="text-align:right; font-size:9pt; color:#666;">Impresso em: ' + new Date().toLocaleString() + '</p>';
-			document.querySelector('.container').insertBefore(timestamp, document.querySelector('.container').firstChild);
-			
-			// Aguardar um momento antes de imprimir para garantir que o conteúdo seja renderizado
-			setTimeout(function() {
-				window.print();
-			}, 100);
-		});
-	}
-	
-	// Ajustar automaticamente o layout para impressão
-	window.addEventListener('beforeprint', function() {
-		console.log('Preparando para impressão em modo paisagem...');
-	});
-	
-	window.addEventListener('afterprint', function() {
-		// Restaurar estado após impressão
-		var timestamp = document.querySelector('.print-timestamp');
-		if (timestamp) {
-			timestamp.remove();
-		}
-		document.body.classList.remove('screen-preview');
-	});
-});
-</script>
 		
 <%
 fecha_conexao()
