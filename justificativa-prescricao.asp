@@ -9,7 +9,7 @@
             </div>
             <div class="modal-body">
                 <%
-                sqlstmtL = "SELECT MP.*, M.medicamento"
+                sqlstmtL = "SELECT MP.codigo, MP.dose, MP.apresentacao, MP.via_adm, MP.intervalo, MP.ini_imedi, MP.descricao, MP.tipo_prescricao, MP.ativo, MP.data_ativo, MP.hora_ativo, M.medicamento"
                 sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao_med MP"
                 sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M  on MP.cod_medicamento = M.codigo" 
                 sqlstmtL = sqlstmtL & " WHERE MP.cod_prescricao = " & rsqueryL("codigopresc")
