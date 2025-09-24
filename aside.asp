@@ -36,7 +36,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-boletins") Then%>
 					<%
-					sqlstmtT = "select count(MB.codigo) as total from movimentacao_boletim MB LEFT JOIN movimentacoes M ON MB.boletim = M.boletim WHERE M.boletim is null AND ativo is null AND STR_TO_DATE(MB.data, '%d/%m/%Y') >= '2025-09-23'"
+					sqlstmtT = "select count(MB.codigo) as total from movimentacao_boletim MB LEFT JOIN movimentacoes M ON MB.boletim = M.boletim WHERE M.boletim is null AND ativo is null AND STR_TO_DATE(MB.data, '%d/%m/%Y') >= '2025-09-24'"
 					set rsqueryT = conn.execute(sqlstmtT)
 					%>
 					<li class="nav-item">
@@ -52,7 +52,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-movimentacoes") Then%>
 					<%
-					sqlstmtT = "select count(codigo) as total from movimentacoes where data_fim is null AND STR_TO_DATE(data_cadastro, '%d/%m/%Y') >= '2025-09-23'"
+					sqlstmtT = "select count(codigo) as total from movimentacoes where data_fim is null AND STR_TO_DATE(data_cadastro, '%d/%m/%Y') >= '2025-09-24'"
 					set rsqueryT = conn.execute(sqlstmtT)
 					%>
 					<li class="nav-item">
@@ -68,7 +68,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-pareceres") Then%>
 					<%
-					sqlstmtT = "select count(MP.codigo) as total from movimentacao_parecer MP LEFT JOIN movimentacoes M ON MP.cod_movimentacao = M.codigo WHERE MP.parecer_medico is null and M.data_fim is null AND STR_TO_DATE(MP.data, '%d/%m/%Y') >= '2025-09-23'"
+					sqlstmtT = "select count(MP.codigo) as total from movimentacao_parecer MP LEFT JOIN movimentacoes M ON MP.cod_movimentacao = M.codigo WHERE MP.parecer_medico is null and M.data_fim is null AND STR_TO_DATE(MP.data, '%d/%m/%Y') >= '2025-09-24'"
 					set rsqueryT = conn.execute(sqlstmtT)
 					%>
 					<li class="nav-item">
