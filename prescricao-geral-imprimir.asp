@@ -232,6 +232,10 @@ set rsquery = conn.execute(sqlstmt)
 		<strong>AVISO:</strong> ESTE DOCUMENTO NÃO TERÁ VALOR FORA DO ÂMBITO DO HFB, E, DENTRO DO HFB, SOMENTE TERÁ VALIDADE MEDIANTE CARIMBO OU ASSINATURA
 	</div>
 
+	<div class="patient-info">
+		<strong>AVISO:</strong> ESTE DOCUMENTO FOI EMITIDO AS <strong><%response.Write(wHoraAtual)%></strong>   DO DIA   <strong><%response.Write(wDataAtual)%></strong> POR <strong><%response.Write session("nome") & "  " & session("sigla") & ":" & session("registro_conselho")%></strong>
+	</div>
+
 	<!-- Informações do Paciente -->
 	<div class="section">
 		<h4>Dados do Paciente</h4>
@@ -327,12 +331,12 @@ set rsquery = conn.execute(sqlstmt)
 	sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao =" & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod"
 	
 	set rsqueryL = conn.execute(sqlstmtL)
+
+	if  rsqueryL("medicamento") <> "" then
 			
 	%>
-			
-	<!-- Medicamentos -->
-	<div class="section section-spacing">
-		<%if not rsqueryL.eof then%>
+		<!-- Medicamentos -->
+		<div class="section section-spacing">
 			<h4>Medicamentos Prescritos</h4>
 			<div class="prescriber-info">
 				<strong>Solicitante:</strong> <%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%>
@@ -342,8 +346,8 @@ set rsquery = conn.execute(sqlstmt)
 				<thead>
 					<tr>
 						<th width="30%">Medicamento</th>
-						<th width="10%">Apresentação</th>
 						<th width="3%">Dose</th>
+						<th width="10%">Apresentação</th>
 						<th width="5%">Via Admin.</th>
 						<th width="10%">Posologia</th>
 						<th width="20%">Observações</th>
@@ -356,8 +360,8 @@ set rsquery = conn.execute(sqlstmt)
 					%>
 						<tr>
 							<td><strong><%response.write rsqueryL("medicamento")%></strong></td>  
-							<td><%response.write rsqueryL("apresentacao")%></td>
 							<td><%response.write rsqueryL("dose")%></td>
+							<td><%response.write rsqueryL("apresentacao")%></td>
 							<td><%response.write rsqueryL("via_adm")%></td>
 							<td><%response.write "DE " & rsqueryL("intervalo") & "/" & rsqueryL("intervalo") & "H - " & rsqueryL("ini_imedi")%></td>
 							<td><%response.write rsqueryL("descricao")%></td>
@@ -369,8 +373,8 @@ set rsquery = conn.execute(sqlstmt)
 					%>
 				</tbody>
 			</table>
-		<%end if%>
-	</div>
+		</div>
+	<%end if%>
 
 	<%
 	sqlstmtL = "SELECT C.cuidado, MPC.codigo, MPC.cod_prescricao, MPC.cod_cuidado, MC.codigo as codigoprescc, U.nome, EP.sigla, U.registro_conselho, MC.cod_usuario, MC.cod_movimentacao, MC.data_solicitacao, MC.hora_solicitacao"
@@ -382,12 +386,11 @@ set rsquery = conn.execute(sqlstmt)
 	sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPC.cod_prescricao) AS max_cod FROM movimentacao_cuidados MC LEFT JOIN movimentacao_prescricao_cuidados MPC ON MC.codigo = MPC.cod_prescricao where MC.cod_movimentacao=" & codigo  & " AND STR_TO_DATE(MC.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPC.cod_prescricao = MAXCOD.max_cod"
 	
 	set rsquery = conn.execute(sqlstmtL)
-
+	if  rsquery("cuidado") <> "" then
 	%>
 	
 	<!-- Cuidados -->
-	<div class="section section-spacing">
-		<%if not rsquery.eof then%>
+		<div class="section section-spacing">
 			<h4>Cuidados Especiais</h4>
 			<div class="prescriber-info">
 				<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
@@ -412,8 +415,8 @@ set rsquery = conn.execute(sqlstmt)
 					%>
 				</tbody>
 			</table>
-		<%end if%>
-	</div>
+		</div>
+	<%end if%>
 
 	<!-- Área de Assinaturas -->
 	<div class="signature-area">

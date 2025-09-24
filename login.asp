@@ -57,7 +57,10 @@ if erro <> "sim" then
 	pSenha = replace(pSenha,"update","")
 	pSenha = replace(pSenha,"delete","")
 
-	sqlstmt = "select codigo, nome, usuario, email, adm, senha, avatar, acesso, codigo_perfil from usuarios where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
+	sqlstmt = "select U.codigo, U.nome, EP.sigla, U.registro_conselho, U.usuario, U.email, U.adm, U.senha, U.avatar, U.acesso, U.codigo_perfil"
+	sqlstmt = sqlstmt & " from usuarios as U "
+	sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo "
+	sqlstmt = sqlstmt & " where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
 	'response.write sqlstmt
 	'response.write "<BR>" & md5(pSenha)
 	set rsquery = conn.execute(sqlstmt) 
@@ -83,6 +86,8 @@ if erro <> "sim" then
 			Session("adm") = rsquery("adm")
 			Session("acesso") = rsquery("acesso")
 			Session("codigo_perfil") = rsquery("codigo_perfil")
+			Session("sigla") = rsquery("sigla")
+			Session("registro_conselho") = rsquery("registro_conselho")
 
 			if Session("acesso")<>1 then 
 				response.redirect("alterar-senha.asp")
