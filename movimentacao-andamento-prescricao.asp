@@ -51,7 +51,7 @@
 
 				for x=0 to ubound(medicamento)
 				
-				sqlstmt = "INSERT INTO movimentacao_prescricao_med (cod_medicamento, cod_prescricao, dose, apresentacao, via_adm, intervalo, ini_imedi, descricao, tipo_prescricao, ativo) VALUES (" & medicamento(x) & ", " & cod_prescricao & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & tipo_prescricao(x) & "', '" & habilitado & "')"
+				sqlstmt = "INSERT INTO movimentacao_prescricao_med (cod_medicamento, cod_prescricao, dose, apresentacao, via_adm, medida, intervalo, ini_imedi, descricao, tipo_prescricao, ativo) VALUES (" & medicamento(x) & ", " & cod_prescricao & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & medida(x) & "',  '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & tipo_prescricao(x) & "', '" & habilitado & "')"
 				'response.write sqlstmt & "<br>"
 				conn.execute(sqlstmt)
 

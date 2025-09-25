@@ -87,7 +87,7 @@
           <li>Classificação de risco;</li>
           <li>Evolução de enfermagem do paciente;</li>
           <li>Atualizar o campo destino sempre que o paciente trocar de sala ou leito para manter o mapa atualizado;</li>
-          <li>Caso seja necessário reclassificar o paciente, registrar a nova classificação;</li>
+          <li>Caso seja necessário reclassificar um paciente, registrar a nova classificação;</li>
           <li>Desativar uma evolução e as regras que precisam ser seguidas;</li>
           <li><b>Compromisso</b> de não compartilhar dados internos do sistema com terceiros.</li>
         </ul>

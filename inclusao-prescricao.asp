@@ -118,14 +118,14 @@
 					</div>
 				</div>
                 <input type="hidden" id="hiddenFieldMedi_camento" name="medi_camento">
-                <input type="hidden" id="hiddenFieldDose" name="dose">
                 <input type="hidden" id="hiddenFieldTipo_med_solict" name="tipo_med_solict">
-                <input type="hidden" id="hiddenFieldVia" name="via">
-                <input type="hidden" id="hiddenFieldTipoPrescricao" name="tipo_prescricao">
-                <input type="hidden" id="hiddenFieldIntervalo" name="intervalo">
+                <input type="hidden" id="hiddenFieldDose" name="dose">
                 <input type="hidden" id="hiddenFieldMedida" name="medida">
-                <input type="hidden" id="hiddenFieldDescricao" name="descricao">
+                <input type="hidden" id="hiddenFieldVia" name="via">
+                <input type="hidden" id="hiddenFieldIntervalo" name="intervalo">
                 <input type="hidden" id="hiddenFieldIni_imedi" name="ini_imedi">
+                <input type="hidden" id="hiddenFieldTipoPrescricao" name="tipo_prescricao">
+                <input type="hidden" id="hiddenFieldDescricao" name="descricao">
             </form>
         </div> 
     </div>
