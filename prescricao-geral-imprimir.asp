@@ -322,7 +322,7 @@ set rsquery = conn.execute(sqlstmt)
 	<%
 	end if
 
-	sqlstmtL = "SELECT M.medicamento, MPM.cod_prescricao, MPM.ativo, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+	sqlstmtL = "SELECT M.medicamento, MPM.medida, MPM.cod_prescricao, MPM.ativo, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
 	sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
 	sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao And MPM.ativo = 'sim'"
 	sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
@@ -347,6 +347,7 @@ set rsquery = conn.execute(sqlstmt)
 					<tr>
 						<th width="30%">Medicamento</th>
 						<th width="3%">Dose</th>
+						<th width="3%">Medida</th>
 						<th width="10%">Apresentação</th>
 						<th width="5%">Via Admin.</th>
 						<th width="10%">Posologia</th>
@@ -361,6 +362,7 @@ set rsquery = conn.execute(sqlstmt)
 						<tr>
 							<td><strong><%response.write rsqueryL("medicamento")%></strong></td>  
 							<td><%response.write rsqueryL("dose")%></td>
+							<td><%response.write rsqueryL("medida")%></td>
 							<td><%response.write rsqueryL("apresentacao")%></td>
 							<td><%response.write rsqueryL("via_adm")%></td>
 							<td><%response.write "DE " & rsqueryL("intervalo") & "/" & rsqueryL("intervalo") & "H - " & rsqueryL("ini_imedi")%></td>
