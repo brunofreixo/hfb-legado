@@ -272,44 +272,56 @@ const includedMedicine = [];
 
 
 
+//separar o  procedimento_list do cuidados_list no bootstrapDualListbox
 $(document).ready(function () {
-	$('#procedimento_list, #cuidados_list').bootstrapDualListbox({
+	$('#cuidados_list').bootstrapDualListbox({
 	infoText:"Quantidade {0}",
 	infoTextEmpty:"Lista vazia",
 	filterPlaceHolder:"Filtro",
 	});
 });
 
-document.getElementById("selectTipo")?.addEventListener("change", function() {
-    const tipoId = this.value;
-    const procedimento_list = document.getElementById("procedimento_list");
 
-    procedimento_list.innerHTML = '<option value="0">Carregando...</option>';
+$(document).ready(function () {
+	// nomear uma variavel let para ser usada aqui dentro 
+	let ListaDupla = $('#procedimento_list').bootstrapDualListbox({
+		infoText:"Quantidade {0}",
+		infoTextEmpty:"Lista vazia",
+		filterPlaceHolder:"Filtro",
+	});
 
-    if (tipoId === "") {
-        procedimento_list.innerHTML = '<option value="0">Selecione o Tipo</option>';
-        $('#procedimento_list').bootstrapDualListbox('refresh'); 
-        return;
-    }
+	document.getElementById("selectTipo")?.addEventListener("change", function() {
+		const tipoId = this.value;
+		const procedimento_list = document.getElementById("procedimento_list");
 
-    fetch("verifica-procedimento.asp?tipo=" + encodeURIComponent(tipoId))
-        .then(response => response.text())
-        .then(data => {
-            procedimento_list.innerHTML = data;
-            $('#procedimento_list').bootstrapDualListbox('refresh'); 
-            
-        })
-        .catch(error => {
-            procedimento_list.innerHTML = '<option value="0">Erro ao carregar exames</option>';
-            $('#procedimento_list').bootstrapDualListbox('refresh'); 
-            console.error("Erro AJAX:", error);
-        });
+		procedimento_list.innerHTML = '<option value="0">Carregando...</option>';
+		// Força o bootstrapDualListbox a recarregar a lista. vou colocar por garantia dps de todas as ações
+		ListaDupla.bootstrapDualListbox('refresh');
+
+		if (tipoId === "") {
+			procedimento_list.innerHTML = '<option value="0">Selecione o Tipo</option>';
+			// Força o bootstrapDualListbox a recarregar a lista. vou colocar por garantia dps de todas as ações
+			ListaDupla.bootstrapDualListbox('refresh');
+			return;
+		}
+
+		fetch("verifica-procedimento.asp?tipo=" + encodeURIComponent(tipoId))
+			.then(response => response.text())
+			.then(data => {
+				procedimento_list.innerHTML = data;
+			// Força o bootstrapDualListbox a recarregar a lista. vou colocar por garantia dps de todas as ações
+			ListaDupla.bootstrapDualListbox('refresh');
+				
+			})
+			.catch(error => {
+				procedimento_list.innerHTML = '<option value="0">Erro ao carregar exames</option>';
+				// Força o bootstrapDualListbox a recarregar a lista. vou colocar por garantia dps de todas as ações
+				ListaDupla.bootstrapDualListbox('refresh');
+				console.error("Erro AJAX:", error);
+       		});
+	});
 });
 
-
-
-
-	
 
 function validarCheckbox() {
     const checkboxes = document.querySelectorAll('input[name="pid"]:checked');
