@@ -97,3 +97,17 @@ $( "#dataini" ).datepicker();
 		document.getElementById("errodata").textContent = "DATA inválida. Digite 8 dígitos.";
 	}
 	}
+
+
+	  const desfecho = document.getElementById('saida');
+  const transferenciaContainer = document.getElementById('unidade-transferencia-container');
+
+  desfecho.addEventListener('change', function() {
+    if (this.options[this.selectedIndex].text === 'INTERNAÇÃO') {
+      transferenciaContainer.style.display = 'block';
+      transferenciaContainer.querySelector('select').setAttribute('required', 'required');
+    } else {
+      transferenciaContainer.style.display = 'none';
+      transferenciaContainer.querySelector('select').removeAttribute('required');
+    }
+  });

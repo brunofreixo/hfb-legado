@@ -99,7 +99,7 @@
                     </div>
                 </div>
                 <div class="row">
-					<div class="col-md-12" style="padding-top: 25px;">
+					<div class="col-md-12" style="padding-top: 25px; max-height: 500px; overflow-y: auto; ">
 						<table id="includedMedicine" class="table table-bordered table-striped" style="display: none;">
 							<thead>
 								<tr>
