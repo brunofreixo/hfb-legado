@@ -288,6 +288,8 @@ $(document).ready(function () {
 		infoText:"Quantidade {0}",
 		infoTextEmpty:"Lista vazia",
 		filterPlaceHolder:"Filtro",
+		showFilterInputs: false // <<< desativa os filtros sem opção
+
 	});
 
 	document.getElementById("selectTipo")?.addEventListener("change", function() {

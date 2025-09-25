@@ -27,7 +27,7 @@
                     <div class="row" >
                         <div class="col-md-2">
                             <label>Dose</label>
-                            <input type="number" class="form-control" step="any" id="dose1" min="1" name="dose1" required/>
+                            <input type="number" class="form-control" step="any" id="dose1" min="00.1" name="dose1" required/>
                         </div>
                         <div class="col-md-2">
                             <label>Medida</label>
