@@ -284,6 +284,18 @@
 	<script src="dist/js/tela-movimentacao/global.js"></script>
 	<script src="dist/js/tela-movimentacao/andamento.js"></script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("textarea").forEach(function(el) {
+    el.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") e.stopPropagation();
+    });
+    el.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") e.stopPropagation();
+    });
+  });
+});
+</script>
 <%
 fecha_conexao()
 %>
