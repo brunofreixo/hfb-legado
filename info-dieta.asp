@@ -7,7 +7,7 @@
 <div class="col-md-12 row" id="dieta">
     <div class="col-md-11"><h5><b>Dieta</b></h5></div>
     <%if desbloqueio <> "" then %>
-		<div class="col-md-1"data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
+		<div class="col-md-1" data-toggle="modal" data-target="#dieta-pop"><button type="button" class="btn btn-info"><i class="fa fa-plus" ></i> Incluir</button></DIV>
 	<% end if%>
 </div>
 <div class="callout callout-success">   						

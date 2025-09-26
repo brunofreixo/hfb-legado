@@ -235,7 +235,7 @@ set rsquery = conn.execute(sqlstmt)
 	<div class="patient-info">
 		<strong>AVISO:</strong> ESTE DOCUMENTO FOI EMITIDO AS <strong><%response.Write(wHoraAtual)%></strong>   DO DIA   <strong><%response.Write(wDataAtual)%></strong> POR <strong><%response.Write session("nome") & "  " & session("sigla") & ":" & session("registro_conselho")%></strong>
 	</div>
-
+<hr>
 	<!-- Informações do Paciente -->
 	<div class="section">
 		<h4>Dados do Paciente</h4>

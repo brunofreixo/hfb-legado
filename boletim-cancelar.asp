@@ -16,6 +16,7 @@
 	pega_data()
 		
 		codigo = request("pid")
+		justificativa = request("justificativa")
 		
 		if codigo = "" then
 
@@ -23,11 +24,11 @@
 
 		else
 		
-			sqlstmt = "UPDATE movimentacao_boletim SET ativo ='NÃO', data_ativo='" & wDataAtual & "', hora_ativo='" & wHoraAtual & "', cod_usuario_ativo=" & session("codigo") & " WHERE codigo=" & codigo
+			sqlstmt = "UPDATE movimentacao_boletim SET ativo ='NÃO', justificativa = '" & justificativa & "', data_ativo='" & wDataAtual & "', hora_ativo='" & wHoraAtual & "', cod_usuario_ativo=" & session("codigo") & " WHERE codigo=" & codigo
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
 		
-			showAlertAndGoTo "Boletim cancelado com sucesso!", "boletim.asp"
+			AndGoTo "boletim.asp"
 		
 		end if
 

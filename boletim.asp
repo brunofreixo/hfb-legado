@@ -22,6 +22,31 @@
 
 	<script language="JavaScript">
 		const PyClientAgent = "<%= configData("PyClientAgent") %>";
+
+		function fecharboletim()
+		{
+			const form = document.forms['CancelBoletim'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "CONFIRMAÇÃO", 
+			width: '500',
+			html: "Confirma o Cancelamento desse boletim? Essa operação é irreversível.", 
+			onConfirm: () => { 
+								form.action = "boletim-cancelar.asp"; 
+								form.submit(); 
+							},
+			onCancel: () => {} 
+		});
+		}
+
+
 	</script>
 </head>
 
@@ -288,7 +313,8 @@ cancelado = request.form("cancelado")
 														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
 													<%end if%>
 													<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
-														<a href="boletim-cancelar.asp?pid=<%response.write rsquery("cod_boletim")%>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente cancelar o boletim <%response.write rsquery("boletim")%>?\n\nEssa operação é irreversível!!!');"><i class="fas fa-times fa-fw"></i></a>
+													    <button type="button" class="btn btn-danger btn-sm" style="margin:10px;" data-toggle="modal" data-target="#boletim-pop"><i class="fas fa-times fa-fw" ></i></button>
+													    <!--#INCLUDE file="boletim-alert.asp" -->
 													<%end if%>
 												</td>
 												<%end if%>
@@ -468,6 +494,10 @@ cancelado = request.form("cancelado")
 		});
 	}
 </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="dist/js/common.js"></script>
+
+
 
 </body>
 </html>

@@ -36,11 +36,11 @@
                                 <option value="ML">ML</option>
                                 <option value="MG">MG</option>
                                 <option value="GOTA">GOTA(s)</option>
-                                <option value="COMP">comprimido(s)</option>
-                                <option value="G">Grama</option>
+                                <option value="COMPRIMIDO">comprimido(s)</option>
+                                <option value="GRAMA">Grama</option>
                                 <option value="UI">UI</option>
-                                <option value="SC">Sache</option>
-                                <option value="JT">Jato</option>
+                                <option value="SACHE">Sache</option>
+                                <option value="JATO">Jato</option>
                             </select>
                         </div>
                         <div class="col-md-3">
