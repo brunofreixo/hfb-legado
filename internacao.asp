@@ -249,7 +249,18 @@ vleito = request.form("vleito")
 						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
 						<td><%response.write rsquery("unidade_dest")%></td>
 						<td>
-								<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i> <%response.write rsquery("leito_destino")%>								</a> <span id="badge_<%=rsquery("codigo")%>" class="badge bg-danger float-right" style="display:none">0</span>
+							<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>">
+								<i class="fas fa-procedures fa-fw"></i>
+								<%response.write rsquery("leito_destino")%>
+							</a>
+							<%
+							if rsquery("leito_destino") = "" then
+								cor = "danger"
+							else
+								cor = "success"
+							end if
+							%>
+							<span id="badge_<%=rsquery("codigo")%>" class="badge bg-<%=cor%> float-right" style="display:none">0</span>
 						</td>
 						<td>
 							<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
