@@ -34,19 +34,19 @@
                         <label>Dose:</label><br>
                         <%response.write rsqueryLM("dose")%>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <label>Tipo:</label><br>
                         <%response.write rsqueryLM("apresentacao")%>
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-1">
                         <label>Via:</label><br>
                         <%response.write rsqueryLM("via_adm")%>
                     </div>
                     <div class="col-md-2">
                     <label>Frequencia:</label><br>
-                        DE <%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%>
+                        <%response.write rsqueryLM("intervalo")%>/<%response.write rsqueryLM("intervalo")%><%response.write rsqueryLM("ini_imedi")%>
                     </div>
-                        <div class="col-md-1">
+                    <div class="col-md-3">
                         <label>Descrição:</label><br>
                         <%response.write replace(rsqueryLM("descricao"),chr(1),"<br>")%>
                     </div>
