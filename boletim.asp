@@ -250,7 +250,7 @@ cancelado = request.form("cancelado")
 										<%
 										sqlstmt = "SELECT P.codigo, P.cpf, P.telefone, P.nome_mae, P.responsavel, P.cns, P.nome, P.nome_social, P.data_nasc, " &_
 											"P.data_cadastro, P.hora_cadastro, P.prontuario, " &_
-											"MB.codigo as cod_boletim, MB.boletim, MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov, " &_
+											"MB.codigo as cod_boletim, MB.justificativa, MB.boletim, MB.data as data_boletim, MB.hora as hora_boletim, M.codigo as cod_mov, " &_
 											"MB.data_ativo, MB.hora_ativo, U.nome as nomeusu " &_
 											"FROM movimentacao_boletim MB " &_
 											"LEFT JOIN pacientes P ON MB.cod_paciente = P.codigo " &_
@@ -305,7 +305,13 @@ cancelado = request.form("cancelado")
 												<td data-column="data_nascimento"><%response.write rsquery("data_nasc") & " | " & IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
 												<td><%response.write rsquery("responsavel")%></td>
 												<%if cancelado <> "" then%>
-													<td><%response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")%></td>
+													<td>
+														<div class="row">
+															<div class="col-md-8"><%response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")%></div>
+															<div class="col-md-4"><i class="fa fa-eye" style="cursor: pointer;" data-toggle="modal" data-target="#modal-boletim<%response.write rsquery("codigo")%>"></i><div>
+															<!--#INCLUDE file="justificativa-boletim.asp" -->
+														</div>
+													</td>
 												<%end if%>
 												<%if cancelado = "" then%>
 													<td>
