@@ -14,10 +14,9 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-12">
-                            <label>Justificativa Do Solicitante</label>
                             <textarea class="form-control" name="justificativa" placeholder="De uma justificativa (CURTA) para o encerramento desse boletim" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
                         </div>
-                        <div  align="center">
+                        <div align="center">
                             <br>
                             <button type="button" class="btn btn-info" onclick="fecharboletim();"><i class="fa fa-plus"></i> Incluir</button>
                         </div>

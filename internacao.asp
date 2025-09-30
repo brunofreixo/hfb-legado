@@ -53,6 +53,8 @@ function alocarLeito(formId, btn) {
 abre_conexao()
 pega_data()
 
+datainput = mid(wDataAtual,7,4)&"-"&mid(wDataAtual,4,2)&"-"&mid(wDataAtual,1,2)
+
 paciente = request.form("paciente")
 
 paciente = Replace(paciente, "'", " ")
@@ -280,15 +282,15 @@ vleito = request.form("vleito")
 														</div>
 														<div class="col-md-6">
 															<label>Data do contato</label>
-															<input type="date" name="data_contato" class="form-control" placeholder="Informe a data do contato" required>
+															<input type="date" name="data_contato" class="form-control" placeholder="Informe a data do contato" value="<%=datainput%>" required>
 														</div>
 														<div class="col-md-6">
 															<label>Hora do contato</label>
-															<input type="time" name="hora_contato" class="form-control" placeholder="Informe a hora do contato" required>
+															<input type="time" name="hora_contato" class="form-control" placeholder="Informe a hora do contato" value="<%=wHoraAtual%>" required>
 														</div>
 														<div class="col-md-6">
 															<label>Leito Destino</label>
-															<input type="text" name="leito" class="form-control" placeholder="Número do leito de destino">
+															<input type="text" name="leito" class="form-control" placeholder="Número do leito de destino" value="<%=rsquery("leito_destino")%>">
 														</div>
 														<div class="col-md-12">
 															<label>Justificativa</label>

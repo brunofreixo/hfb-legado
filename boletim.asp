@@ -307,8 +307,16 @@ cancelado = request.form("cancelado")
 												<%if cancelado <> "" then%>
 													<td>
 														<div class="row">
-															<div class="col-md-8"><%response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")%></div>
-															<div class="col-md-4"><i class="fa fa-eye" style="cursor: pointer;" data-toggle="modal" data-target="#modal-boletim<%response.write rsquery("codigo")%>"></i><div>
+															<div class="col-md-12">
+																<%
+																justificativa = rsquery("justificativa")
+																if not isnull(justificativa) and justificativa <> "" then%>
+																	<i class="fa fa-eye" style="cursor: pointer;" data-toggle="modal" data-target="#modal-boletim<%response.write rsquery("codigo")%>"></i>
+																<%
+																end if
+																response.write rsquery("data_ativo") & " " & rsquery("hora_ativo") & "<br>" & rsquery("nomeusu")
+																%>
+															</div>
 															<!--#INCLUDE file="justificativa-boletim.asp" -->
 														</div>
 													</td>

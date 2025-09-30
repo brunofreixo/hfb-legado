@@ -1,5 +1,5 @@
 <div class="modal fade" id="modal-boletim<%response.write rsquery("codigo")%>">
-    <div class="modal-dialog modal-xl">
+    <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Justificativa</h4>
@@ -11,7 +11,12 @@
                 <div class="modal-body">
                     <div class="row">
 						<div class="col-md-12">
-							<label>justificativa:</label> <%response.write rsquery("justificativa")%>
+							<%
+							justificativa = rsquery("justificativa")
+							if not isnull(justificativa) then
+								response.write replace(justificativa,chr(13),"<br>")
+							end if
+							%>
                         </div>
 					</div>
                     <div class="modal-footer">
