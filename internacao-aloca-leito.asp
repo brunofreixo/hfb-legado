@@ -17,14 +17,19 @@
 		
 		cod_movimentacao = request.form("cod_movimentacao")
 		leito = request.form("leito")
+		data_contato = request.form("data_contato")
+		data_contato = mid(data_contato,9,2) & "/" & mid(data_contato,6,2) & "/" & mid(data_contato,1,4)
+		hora_contato = request.form("hora_contato")
+		nome_contato = request.form("nome_contato")
+		justificativa = request.form("justificativa")
 		
-		if leito <> "" then
+		'if leito <> "" then
 		
-			sqlstmt = "INSERT INTO movimentacao_nir (cod_movimentacao, data, hora, cod_usuario, leito) VALUES (" & cod_movimentacao & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & leito & "')"
+			sqlstmt = "INSERT INTO movimentacao_nir (cod_movimentacao, data, hora, cod_usuario, leito, data_contato, hora_contato, justificativa, nome_contato) VALUES (" & cod_movimentacao & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & leito & "', '" & data_contato & "', '" & hora_contato & "', '" & justificativa & "', '" & nome_contato & "')"
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
 			
-		end if
+		'end if
 
 		If Err.Number <> 0 Then
        		Response.Write "Erro: " & Err.Description

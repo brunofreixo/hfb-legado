@@ -28,16 +28,6 @@ function alocarLeito(formId, btn) {
         form.reportValidity();
         return;
     }
-	
-    // pega o input leito relativo ao botão clicado
-    const leitoInput = btn.closest('div.input-group').querySelector('input[name="leito"]');
-    if (!leitoInput) return alert('Campo leito não encontrado!');
-
-    const leito = leitoInput.value.trim();
-    if (!leito) {
-        leitoInput.focus();
-        return alert('Informe o número do leito.');
-    }
 
     showConfirmation({
         confirmText: "OK",
@@ -45,7 +35,7 @@ function alocarLeito(formId, btn) {
         confirmColor: "#28a745",
         title: "CONFIRMAÇÃO",
         width: '500',
-        html: "Deseja alocar o leito <b>" +  leito + "</b>? Essa operação é irreversível.",
+        html: "Deseja registrar informação? Essa operação é irreversível.",
         onConfirm: () => {
             btn.disabled = true;
             btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> PROCESSANDO...';
@@ -216,12 +206,13 @@ vleito = request.form("vleito")
                   </thead>
                   <tbody>
 				  <%
-				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito, MN.leito as leito_destino, MN.data, MN.hora, US.nome as nome_usuario, UN.unidade as unidade_dest "
+				  sqlstmt = "SELECT P.nome, P.prontuario, M.codigo, M.data_saida, M.hora_saida, U.unidade, L.leito, MN.leito as leito_destino, MN.data, MN.hora, US.nome as nome_usuario, UN.unidade as unidade_dest, S.saida "
 				  sqlstmt = sqlstmt & " FROM movimentacoes M"
 				  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
-				  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_nir MN on M.codigo = MN.cod_movimentacao "
+				  sqlstmt = sqlstmt & " LEFT JOIN (SELECT MN1.* FROM movimentacao_nir MN1 INNER JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_codigo FROM movimentacao_nir GROUP BY cod_movimentacao) MN2 ON MN1.cod_movimentacao = MN2.cod_movimentacao AND MN1.codigo = MN2.max_codigo) MN ON M.codigo = MN.cod_movimentacao "
 				  sqlstmt = sqlstmt & " LEFT JOIN usuarios US on MN.cod_usuario = US.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN unidades UN on M.cod_unidade_saida = UN.codigo "
+				  sqlstmt = sqlstmt & " LEFT JOIN saidas S on M.cod_saida = S.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN (SELECT MU1.* FROM movimentacao_unidades MU1 INNER JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_codigo FROM movimentacao_unidades  GROUP BY cod_movimentacao) MU2 ON MU1.cod_movimentacao = MU2.cod_movimentacao AND MU1.codigo = MU2.max_codigo) MU ON M.codigo = MU.cod_movimentacao "
 				  sqlstmt = sqlstmt & " LEFT JOIN unidades U on MU.cod_unidade = U.codigo "
 				  sqlstmt = sqlstmt & " LEFT JOIN leitos L on MU.cod_leito = L.codigo "
@@ -229,6 +220,7 @@ vleito = request.form("vleito")
 				  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 				  sqlstmt = sqlstmt & " AND M.aih = 'SIM' "
 				  sqlstmt = sqlstmt & " AND M.data_fim is null "
+				  sqlstmt = sqlstmt & " AND S.saida = 'INTERNAÇÃO' "
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
 				  if unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade & "" end if
 				  
@@ -255,15 +247,7 @@ vleito = request.form("vleito")
 						<td><%response.write rsquery("unidade") & " - " & rsquery("leito")%></td>
 						<td><%response.write rsquery("unidade_dest")%></td>
 						<td>
-							<%if isnull(rsquery("leito_destino")) then%>
-								<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i></a>
-							<%else%>
-								<%response.write rsquery("leito_destino")%>								
-								<div class="tooltip-container">
-									<i class="fas fa-circle-user"></i>
-									<span class="tooltip"><%response.write "Usuário: " & rsquery("nome_usuario") & "<BR>Data: " & rsquery("data") & " " & rsquery("hora")%></span>
-								</div>
-							<%end if%>
+								<a href="#" class="btn btn-info btn-sm abrir-modal" data-toggle="modal" data-target="#modal-leito<%response.write rsquery("codigo")%>" data-row="#linha<%response.write rsquery("codigo")%>"><i class="fas fa-procedures fa-fw"></i> <%response.write rsquery("leito_destino")%>								</a> <span id="badge_<%=rsquery("codigo")%>" class="badge bg-danger float-right" style="display:none">0</span>
 						</td>
 						<td>
 							<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
@@ -271,7 +255,7 @@ vleito = request.form("vleito")
 						
 						<!-- MODAL -->
 						<div class="modal fade" id="modal-leito<%response.write rsquery("codigo")%>">
-							<div class="modal-dialog">
+							<div class="modal-dialog modal-xl">
 								<div class="modal-content">
 								  <div class="modal-header">
 									<h4 class="modal-title"><i class="icon fas fa-procedures"></i> Leito Destino</h4>
@@ -282,20 +266,91 @@ vleito = request.form("vleito")
 								  <div class="modal-body">
 									<b>Prontuário:</b> <%response.write rsquery("prontuario")%><br>
 									<b>Paciente:</b> <%response.write rsquery("nome")%><br>
-									<b>Origem:</b> <%response.write rsquery("unidade") & " - " & rsquery("leito")%>
+									<b>Origem:</b> <%response.write rsquery("unidade") & " - " & rsquery("leito")%><br>
+									<b>Destino:</b> <%response.write rsquery("unidade_dest")%>
 									<hr>
-									<p>
-										<form id="alocaleito<%=rsquery("codigo")%>" method="post" action="internacao-aloca-leito.asp">
-											<input type="hidden" name="cod_movimentacao" value="<%=rsquery("codigo")%>">
-											<label>Leito Destino</label>
-											<div class="input-group input-group-sm">
-												<input type="text" name="leito" class="form-control" placeholder="Informe o número do leito de destino" required>
-												<span class="input-group-append">
-													<button type="button" class="btn btn-info btn-flat" onclick="alocarLeito('alocaleito<%=rsquery("codigo")%>', this)">Salvar</button>
-												</span>
+										<div class="row">
+											<div class="col-md-6">
+												<form id="alocaleito<%=rsquery("codigo")%>" method="post" action="internacao-aloca-leito.asp">
+													<input type="hidden" name="cod_movimentacao" value="<%=rsquery("codigo")%>">
+													<div class="row">
+														<div class="col-md-6">
+															<label>Nome do contato</label>
+															<input type="text" name="nome_contato" class="form-control" placeholder="Informe o nome do contato" required>
+														</div>
+														<div class="col-md-6">
+															<label>Data do contato</label>
+															<input type="date" name="data_contato" class="form-control" placeholder="Informe a data do contato" required>
+														</div>
+														<div class="col-md-6">
+															<label>Hora do contato</label>
+															<input type="time" name="hora_contato" class="form-control" placeholder="Informe a hora do contato" required>
+														</div>
+														<div class="col-md-6">
+															<label>Leito Destino</label>
+															<input type="text" name="leito" class="form-control" placeholder="Número do leito de destino">
+														</div>
+														<div class="col-md-12">
+															<label>Justificativa</label>
+															<textarea name="justificativa" class="form-control" style="margin-top:0px;" placeholder="Informe a justificativa do contato"></textarea>
+														</div>
+														<div class="col-md-12" align="center">
+															<button type="button" class="btn btn-info btn-flat" onclick="alocarLeito('alocaleito<%=rsquery("codigo")%>', this)">Salvar</button>
+														</div>
+													</div>
+												</form>
 											</div>
-										</form>
-									</p>
+											<div class="col-md-6">
+												<div class="row">
+													<div class="col-md-4">
+														<b>Data/Hora</b>
+													</div>
+													<div class="col-md-4">
+														<b>Nome</b>
+													</div>
+													<div class="col-md-4">
+														<b>Justificativa</b>
+													</div>
+												</div>
+												<hr>
+												<%
+												sqlstmtH = "select MN.data, MN.hora, MN.leito, MN.data_contato, MN.hora_contato, MN.nome_contato, MN.justificativa, U.nome "
+												sqlstmtH = sqlstmtH & " FROM movimentacao_nir MN "
+												sqlstmtH = sqlstmtH & " LEFT JOIN movimentacoes M ON MN.cod_movimentacao = M.codigo "
+												sqlstmtH = sqlstmtH & " LEFT JOIN usuarios U ON MN.cod_usuario = U.codigo "
+												sqlstmtH = sqlstmtH & " WHERE MN.cod_movimentacao=" & rsquery("codigo")
+												sqlstmtH = sqlstmtH & " ORDER BY MN.codigo desc "
+												set rsqueryH = conn.execute(sqlstmtH)
+												
+												cont = 0
+												while not rsqueryH.eof
+												%>
+												<div class="row">
+													<div class="col-md-4">
+														<%=rsqueryH("data") & " " & rsqueryH("hora")%>
+													</div>
+													<div class="col-md-5">
+														<%=rsqueryH("nome")%>
+													</div>
+													<div class="col-md-3">
+														<div class="tooltip-container">
+															<i class="fas fa-circle-user"></i>
+															<span class="tooltip"><%=rsqueryH("nome_contato") & " | " & rsqueryH("data_contato") & " " & rsqueryH("hora_contato") & "<br><br>" & rsqueryH("justificativa")%></span>
+															<%=rsqueryH("leito")%>
+														</div>
+													</div>
+												</div>
+												<%
+													cont = cont+1
+												rsqueryH.movenext
+												wend
+												
+												if cont > 0 then
+													Response.Write "<script>document.getElementById('badge_" & rsquery("codigo") & "').innerText='" & cont & "';document.getElementById('badge_" & rsquery("codigo") & "').style.display='inline-block';</script>"
+												end if
+												%>
+											</div>
+										</div>
 								  </div>
 								  <div class="modal-footer justify-content-end">
 									<button type="button" class="btn btn-default" data-dismiss="modal">Fechar</button>
@@ -437,15 +492,15 @@ fecha_conexao()
         .draw();
     });
 
-    // $('#example2').DataTable({
-    //   "paging": true,
-    //   "lengthChange": false,
-    //   "searching": true,
-    //   "ordering": true,
-    //   "info": true,
-    //   "autoWidth": false,
-    //   "responsive": true,
-    // });
+     $('#example2').DataTable({
+       "paging": true,
+       "lengthChange": false,
+       "searching": true,
+       "ordering": true,
+       "info": true,
+       "autoWidth": false,
+       "responsive": true,
+     });
   });
 </script>
 
