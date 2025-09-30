@@ -42,7 +42,7 @@
                         </div>
                         <div class="col-md-12">
                             <label>Procedimento</label>
-                            <select multiple="multiple" size="5" name="procedimento" id="procedimento_list" class="form-control" required>
+                            <select multiple="multiple"  name="procedimento" id="procedimento_list" class="form-control" required>
                                 <option value="0">Selecione o Exame</option>
                             </select>
                         </div>

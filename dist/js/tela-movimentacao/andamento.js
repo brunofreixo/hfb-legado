@@ -288,7 +288,9 @@ $(document).ready(function () {
 		infoText:"Quantidade {0}",
 		infoTextEmpty:"Lista vazia",
 		filterPlaceHolder:"Filtro",
-		showFilterInputs: false // <<< desativa os filtros sem opção
+		showFilterInputs: false, // <<< desativa os filtros sem opção
+		selectorMinimalHeight: 250
+
 
 	});
 
