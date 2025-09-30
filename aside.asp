@@ -84,7 +84,7 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 				<%end if%>
 				<%If Exibe_recurso(recursos, "exibir-internacoes") Then%>
 					<%
-					sqlstmtT = "select count(M.codigo) as total from movimentacoes M LEFT JOIN movimentacao_nir MN ON M.codigo = MN.cod_movimentacao where M.aih = 'SIM' and M.data_fim is null and MN.codigo is null"
+					sqlstmtT = "select count(M.codigo) as total from movimentacoes M LEFT JOIN movimentacao_nir MN ON M.codigo = MN.cod_movimentacao LEFT JOIN saidas S on M.cod_saida = S.codigo where M.aih = 'SIM' and M.data_fim is null AND S.saida = 'INTERNAÇÃO'"
 					set rsqueryT = conn.execute(sqlstmtT)
 					%>
 					<li class="nav-item">
