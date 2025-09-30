@@ -36,7 +36,7 @@
                                 <option value="ML">ML</option>
                                 <option value="MG">MG</option>
                                 <option value="GOTA">GOTA(s)</option>
-                                <option value="COMPRIMIDO">comprimido(s)</option>
+                                <option value="COMPRIMIDO">Comprimido(s)</option>
                                 <option value="GRAMA">Grama</option>
                                 <option value="UI">UI</option>
                                 <option value="SACHE">Sache</option>
@@ -94,6 +94,7 @@
                         </div>
                         <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: space-between;">
                             <button type="button" class="btn btn-primary" onclick="IncluirMedicamento();"><i class="fa fa-plus"></i> Medicamento</button>
+                            <button type="button" class="btn btn-warning" onclick="ultimaPrescricao();;">Última Prescrição</button>
                             <button type="button" class="btn btn-success" onclick="adicionaPrescricao();"><i class="fa fa-save"></i> Salvar</button>
                         </div>
                     </div>
@@ -132,6 +133,99 @@
 </div>
 
 <script>
+
+
+
+
+
+
+
+
+
+function ultimaPrescricao() {
+    // Pega o código da movimentação do select que ja existe
+    const codMovimentacao = '<%response.write codigo%>';
+
+    // esse pedaço da aquele efeito giratorio de carregando
+    const btn = event.target;
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Buscando...';
+    btn.disabled = true;
+
+    //executa a busca passando o cod_movimentação
+    fetch('./busca-prescricao.asp', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: 'cod_movimentacao=' + encodeURIComponent(codMovimentacao)
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Erro na requisição: ' + response.status);
+        }
+        return response.text().then(text => {
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                throw new Error('Resposta não é JSON válido: ' + text);
+            }
+        });
+    })
+    .then(data => {
+        if (data.success && data.prescricoes && data.prescricoes.length > 0) {
+
+            
+            // Adiciona cada medicamento da última prescrição
+            data.prescricoes.forEach(prescricao => {
+                const medicamento = {
+                    cod: prescricao.codigo,
+                    tipo: prescricao.apresentacao || '',
+                    name: prescricao.medicamento,
+                    dose: prescricao.dose,
+                    medida: prescricao.medida,
+                    via: prescricao.via_adm,
+                    descricao: prescricao.descricao,
+                    intervalo: prescricao.intervalo,
+                    ini_imedi: prescricao.ini_imedi,
+                    tipo_prescricao: prescricao.tipo_prescricao
+                };
+                
+                includedMedicine.push(medicamento);
+            });
+            
+            // Atualiza a tabela e campos ocultos
+            updateMedicineTable();
+            atualizarCamposOcultos();
+            
+            showPopup({ 
+                confirmText: "OK", 
+                title: "CONFIRMAÇÃO", 
+                width: '500',
+                html: `${data.prescricoes.length} medicamento(s) da última prescrição adicionado(s) com sucesso!`, 
+
+            });
+
+        } else {
+            showPopup({ 
+                confirmText: "OK", 
+                title: "CONFIRMAÇÃO", 
+                width: '500',
+                html: "Nenhuma prescrição anterior encontrada para este paciente.", 
+            });
+            
+        }
+    }) 
+    // encerra o efeito
+    .finally(() => {
+        // Restaura o botão
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+    });
+}
+
+
+
 document.querySelector('form').addEventListener('submit', function(event) {
     event.preventDefault(); // Impede o envio automático do formulário
     console.log('Formulário enviado!');
@@ -370,7 +464,5 @@ function concatenarValor(campoAtual, novoValor) {
         return novoValor;
     }
     return campoAtual + "||" + novoValor;}
-
-
 
 </script>
