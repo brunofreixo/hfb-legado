@@ -209,12 +209,16 @@ pega_data()
 
 codigo = request("codigo")
 
+
 sqlstmt = "SELECT  M.boletim, P.nome as nomep, P.cpf, P.prontuario, P.data_nasc"
 sqlstmt = sqlstmt & " FROM movimentacoes M"
 sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 sqlstmt = sqlstmt & " WHERE M.codigo=" & codigo 
 
+
 set rsquery = conn.execute(sqlstmt)
+Intercorrencia = request("Intercorrencia")
+
 
 %>
 
@@ -223,8 +227,12 @@ set rsquery = conn.execute(sqlstmt)
 <!-- Botão de impressão (visível apenas na tela) -->
 <div class="no-print text-center" style="margin: 15px 0;">
 	<button onclick="window.print()" class="btn btn-primary btn-print">
-		<i class="fas fa-print"></i> Imprimir Relatório
+		<i class="fas fa-print"></i> Imprimir
 	</button>
+	<div class="custom-control custom-checkbox">
+		<input class="custom-control-input" type="checkbox" id="customCheckbox5" name="Intercorrencia" value="Intercorrencia" <%if Intercorrencia <> "" then response.write "checked" end if%> onclick="filtrarIntercorrencia(this)">
+		<label for="customCheckbox5" class="custom-control-label">Intercorrencia</label>
+	</div>
 </div>
 
 <div class="container">
@@ -322,17 +330,24 @@ set rsquery = conn.execute(sqlstmt)
 	<%
 	end if
 
-	sqlstmtL = "SELECT M.medicamento, MPM.medida, MPM.cod_prescricao, MPM.ativo, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
+	sqlstmtL = "SELECT M.medicamento, MPM.medida, MPM.tipo_prescricao, MPM.cod_prescricao, MPM.ativo, MPM.cod_medicamento, MPM.dose, MPM.apresentacao, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.descricao, MPM.tipo_prescricao, MP.codigo as codigopresc, EP.sigla, U.registro_conselho, U.nome, MP.cod_usuario, MP.cod_movimentacao, MP.data_solicitacao, MP.hora_solicitacao"
 	sqlstmtL = sqlstmtL & " FROM movimentacao_prescricao MP"
 	sqlstmtL = sqlstmtL & " LEFT JOIN movimentacao_prescricao_med MPM on MP.codigo = MPM.cod_prescricao And MPM.ativo = 'sim'"
 	sqlstmtL = sqlstmtL & " LEFT JOIN medicamentos M on MPM.cod_medicamento = M.codigo"
 	sqlstmtL = sqlstmtL & " LEFT JOIN usuarios U on MP.cod_usuario = U.codigo"
 	sqlstmtL = sqlstmtL & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo"
-	sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao =" & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod"
+	sqlstmtL = sqlstmtL & " RIGHT JOIN (SELECT MAX(MPM.cod_prescricao) AS max_cod FROM movimentacao_prescricao MP LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao WHERE MP.cod_movimentacao =" & codigo & " AND STR_TO_DATE(MP.data_solicitacao, '%d/%m/%Y') BETWEEN NOW() - INTERVAL 1 DAY AND NOW()) MAXCOD ON MPM.cod_prescricao = MAXCOD.max_cod "
+
+	' se o checkbox foi marcado troca o filtro
+	If Intercorrencia = "Intercorrencia" Then
+		sqlstmtL = sqlstmtL & " and MPM.tipo_prescricao = 'Intercorrencia' "
+	else
+		sqlstmtL = sqlstmtL & " and MPM.tipo_prescricao = 'rotina' "
+	End If
 
 	set rsqueryL = conn.execute(sqlstmtL)
-	if  rsqueryL("medicamento") <> "" then
-			
+	If Not IsNull(rsqueryL("medicamento")) And Trim(rsqueryL("medicamento")) <> "" Then
+
 	%>
 		<!-- Medicamentos -->
 		<div class="section section-spacing">
@@ -340,7 +355,7 @@ set rsquery = conn.execute(sqlstmt)
 			<div class="prescriber-info">
 				<strong>Solicitante:</strong> <%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%>
 			</div>
-			
+
 			<table class="table">
 				<thead>
 					<tr>
@@ -351,7 +366,7 @@ set rsquery = conn.execute(sqlstmt)
 						<th width="5%">Via Admin.</th>
 						<th width="10%">Posologia</th>
 						<th width="20%">Observações</th>
-						<th width="20%">Aprazamento</th>
+						<th width="20%">Aprazamneto</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -434,6 +449,17 @@ set rsquery = conn.execute(sqlstmt)
 	</div>
 
 </div>
+<script>
+function filtrarIntercorrencia(el) {
+    if (el.checked) {
+        // manda o parâmetro Intercorrencia na URL
+        window.location.href = "prescricao-geral-imprimir.asp?Intercorrencia=Intercorrencia&codigo=<%=codigo%>";
+    } else {
+        // recarrega sem parâmetro (volta pro rotina)
+        window.location.href = "prescricao-geral-imprimir.asp?codigo=<%=codigo%>";
+    }
+}
+</script>
 		
 <%
 fecha_conexao()

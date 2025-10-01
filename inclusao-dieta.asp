@@ -32,7 +32,7 @@
                         </div>
                         
                         <div class="col-md-12">
-                            <label>Justificativa Do Solicitante</label>
+                            <label>Observação</label>
                             <textarea class="form-control" name="descricao" placeholder="De uma justificativa (CURTA) da dieta" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
                         </div>
                         <div class="col-md-4">

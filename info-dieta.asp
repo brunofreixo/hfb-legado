@@ -1,6 +1,6 @@
 <%if desbloqueio <> "" then %>
 	<div align="center"  class="col-md-12">
-		<a href="prescricao-geral-imprimir.asp?codigo=<%= codigo %>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
+		<a href="prescricao-geral-imprimir.asp?codigo=<%=codigo%>" target="_blank" class="btn btn-success">Imprimir a Prescrição</a><BR>
 		<label>Ultimas 24HRS</label>
 	</div>
 <% end if%>

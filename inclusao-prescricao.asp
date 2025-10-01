@@ -95,7 +95,6 @@
                         <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: space-between;">
                             <button type="button" class="btn btn-primary" onclick="IncluirMedicamento();"><i class="fa fa-plus"></i> Medicamento</button>
                             <button type="button" class="btn btn-warning" onclick="ultimaPrescricao();;">Última Prescrição</button>
-                            <button type="button" class="btn btn-success" onclick="adicionaPrescricao();"><i class="fa fa-save"></i> Salvar</button>
                         </div>
                     </div>
                 </div>
@@ -118,6 +117,9 @@
 						</table>
 					</div>
 				</div>
+                <div align="center">
+                    <button type="button" id="botaosalva" style="display: none;" class="btn btn-info" onclick="adicionaPrescricao();"><i class="fa fa-save"></i> Salvar</button>
+                </div>
                 <input type="hidden" id="hiddenFieldMedi_camento" name="medi_camento">
                 <input type="hidden" id="hiddenFieldTipo_med_solict" name="tipo_med_solict">
                 <input type="hidden" id="hiddenFieldDose" name="dose">
@@ -346,6 +348,9 @@ function updateMedicineTable()
 {
     var includedMedicineTable = document.querySelector('#includedMedicine');
     includedMedicineTable.style.display = "";
+
+    var botaosalva = document.querySelector('#botaosalva');
+    botaosalva.style.display = "";
 
     var includedMedicineTableBody = document.querySelector('#includedMedicine tbody');
 
