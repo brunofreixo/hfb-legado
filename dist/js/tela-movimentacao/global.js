@@ -104,6 +104,8 @@
     $('#medi_camento1').select2({
     placeholder: "Digite o MEDICAMENTO...",
     minimumInputLength: 2,
+    dropdownParent: $('#prescricao-pop'),
+    placeholder: "Selecione um medicamento", 
     language: {
         inputTooShort: function (args) {
             return "Digite " + (args.minimum - args.input.length) + " ou mais caracteres";
