@@ -1,4 +1,4 @@
-CREATE TABLE `tipos` (
+CREATE TABLE `medicamentos_tipos` (
   `codigo` int NOT NULL AUTO_INCREMENT,
   `nome` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`codigo`)
