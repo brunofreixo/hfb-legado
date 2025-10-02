@@ -208,8 +208,8 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 							</li>
 							<li class="nav-item">
 								<a href="prescricao.asp" class="nav-link">
-									<i class="nav-icon fas fa-stethoscope"></i>
-									<p>Incluir Prescricao</p>
+									<i class="nav-icon fas fa-file-prescription"></i>
+									<p>Prescrição</p>
 								</a>
 							</li>
 							<li class="nav-item">

@@ -169,7 +169,7 @@
                                 <select class="form-control campoDefault select2" style="width: 100%;" name="tipo">
                                     <option value="">-- Selecione o Tipo --</option>
                                     <%
-                                    sqlstmt = "select nome from tipos"
+                                    sqlstmt = "select nome from medicamento_tipos"
                                     set rsquery = conn.execute(sqlstmt)
                                     Do While Not rsquery.EOF
                                     %>
