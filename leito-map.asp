@@ -15,7 +15,11 @@
         </figure>
         <div class="inform">	
 		<%if not isnull(rsgenerico("cod_movimentacao")) then%>
-			<a href="movimentacao-andamento.asp?pid=<%response.write rsgenerico("cod_movimentacao")%>" style="text-decoration: none; color: inherit;">
+			<%If Exibe_recurso(recursos, "nir-movimentacao-ver") Then%>
+				<a href="movimentacao-ver.asp?pid=<%response.write rsgenerico("cod_movimentacao")%>" style="text-decoration: none; color: inherit;">
+			<%else%>
+				<a href="movimentacao-andamento.asp?pid=<%response.write rsgenerico("cod_movimentacao")%>" style="text-decoration: none; color: inherit;">
+			<%end if%>
 		<%end if%>
 				<p><strong><%=rsgenerico("unidade")%></strong></p>
 				<p><strong><%=nome%></strong></p>
