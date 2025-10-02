@@ -123,12 +123,8 @@
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Prescrição</li>
+              <li class="breadcrumb-item active">Incluir</li>
             </ol>
-          </div>
-          <div class="col-sm-12" align="right">
-            <form action="medicamento-incluir.asp" method="post">
-              <button type="submit" class="btn btn-info">Incluir</button>
-            </form>
           </div>
         </div>
       </div><!-- /.container-fluid -->

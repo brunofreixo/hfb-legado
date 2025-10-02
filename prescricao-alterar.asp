@@ -101,24 +101,24 @@
   <%
   abre_conexao()
 
-codMedicamento = request("pidM")
-codDieta = request("pidD")
-codCuidado = request("pidC")
+  codMedicamento = request("pidM")
+  codDieta = request("pidD")
+  codCuidado = request("pidC")
 
-if codMedicamento <> "" then
-  sqlstmtM = "select M.codigo, M.medicamento, M.tipo from medicamentos M where codigo=" & request("pidM")
-  set rsqueryM = conn.execute(sqlstmtM)
-end if
+  if codMedicamento <> "" then
+    sqlstmtM = "select M.codigo, M.medicamento, M.tipo from medicamentos M where codigo=" & request("pidM")
+    set rsqueryM = conn.execute(sqlstmtM)
+  end if
 
-if codDieta <> "" then
-  sqlstmtD = "select D.codigo, D.dieta from dietas D where codigo=" & request("pidD")
-  set rsqueryD = conn.execute(sqlstmtD)
-end if
+  if codDieta <> "" then
+    sqlstmtD = "select D.codigo, D.dieta from dietas D where codigo=" & request("pidD")
+    set rsqueryD = conn.execute(sqlstmtD)
+  end if
 
-if codCuidado <> "" then
-  sqlstmtC = "select C.codigo, C.cuidado from cuidados C where codigo=" & request("pidC")
-  set rsqueryC = conn.execute(sqlstmtC)
-end if
+  if codCuidado <> "" then
+    sqlstmtC = "select C.codigo, C.cuidado from cuidados C where codigo=" & request("pidC")
+    set rsqueryC = conn.execute(sqlstmtC)
+  end if
   %>
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
@@ -136,12 +136,8 @@ end if
             <ol class="breadcrumb float-sm-right">
               <li class="breadcrumb-item">Home</li>
               <li class="breadcrumb-item active">Prescrição</li>
+              <li class="breadcrumb-item active">Alterar</li>
             </ol>
-          </div>
-          <div class="col-sm-12" align="right">
-            <form action="medicamento-incluir.asp" method="post">
-              <button type="submit" class="btn btn-info">Incluir</button>
-            </form>
           </div>
         </div>
       </div><!-- /.container-fluid -->
@@ -250,7 +246,7 @@ end if
                         </div>
                       </div>
                     </div>
-                  <div>
+                  </div>
                 </form>       
               </div>           
             </div>

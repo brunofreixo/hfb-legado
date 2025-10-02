@@ -7,8 +7,8 @@
 <body class=" hold-transition login-page">
 
 <div class="login-logo">
-    <img src="dist/img/novalogo.png" style="width: 70%; margin-top:100px ;">
-  </div>
+    <img src="dist/img/novalogo.png" style="width: 70%;">
+</div>
 
 </body>
 </html>
