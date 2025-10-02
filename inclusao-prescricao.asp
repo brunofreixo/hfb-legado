@@ -137,14 +137,6 @@
 
 <script>
 
-
-
-
-
-
-
-
-
 function ultimaPrescricao() {
     // Pega o código da movimentação do select que ja existe
     const codMovimentacao = '<%response.write codigo%>';
@@ -283,6 +275,7 @@ function removerMedicamento(index) {
 
     includedMedicine.splice(index, 1);
     updateMedicineTable();
+    atualizarCamposOcultos(); 
     return;
 }
 
