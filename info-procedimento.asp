@@ -59,43 +59,45 @@
 													<table class="table table-sm mb-0">
 														<thead>
 															<tr class="table-light">
-																<th><i class="fas fa-print"></i></th>
+																<th><input type="checkbox" style="cursor: pointer;" onclick="toggleAll(this)"><i class="fas fa-print"></i></th>
 																<th>Exame</th>
 																<th>Procedimento</th>
 																<th>Data solicitação</th>
 															</tr>
 														</thead>
 														<tbody>
-									<%
-										prevKey = groupKey
-									end if
-									%>
-									<!--linha de procedimento dentro do grupo-->
-										<tr onclick='toggleCheckbox(this)'>
-									<%
-									if session("codigo") = rsqueryLM("codus") then
-										dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
-										diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
-										if diferencaHoras < 60 then
-											%><td><input style="cursor: pointer;" type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
-										else
-											%><td></td><%
-										end if
-									else
-										%><td></td><%
-									end if
-									%>
-										<td><%=rsqueryLM("tipo")%></td>
-										<td><%=rsqueryLM("procedNome")%></td>
-										<td><%=rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
-									</tr>
-									<%
-									
-									rsqueryLM.movenext
-								wend
+														<%
+														prevKey = groupKey
+														end if
+														%>
+														<!--linha de procedimento dentro do grupo-->
+															<tr onclick='toggleCheckbox(this)'>
+														<%
+														if session("codigo") = rsqueryLM("codus") then
+															dataHoraSolicitacao = CDate(rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao"))
+															diferencaHoras = DateDiff("n", dataHoraSolicitacao, Now())
+															if diferencaHoras < 60 then
+																%><td><input style="cursor: pointer;" type="checkbox" name="pid" value="<%=rsqueryLM("codmp")%>" onclick="toggleLinhaSelecionada(this)"></td><%
+															else
+																%><td></td><%
+															end if
+														else
+															%><td></td><%
+														end if
+														%>
+															<td><%=rsqueryLM("tipo")%></td>
+															<td><%=rsqueryLM("procedNome")%></td>
+															<td><%=rsqueryLM("data_solicitacao") & " " & rsqueryLM("hora_solicitacao")%></td>
+														</tr>
+														<%
+														
+														rsqueryLM.movenext
+													wend
 
-								if prevKey <> "" then
-									%>					</tbody>
+													if prevKey <> "" then
+
+													%>	
+														</tbody>
 													</table>
 												</div>
 											</div>
@@ -120,3 +122,12 @@
 		%>
 	</form>
 </div>
+<script>
+function toggleAll(master) {
+    const checkboxes = document.querySelectorAll("input[type='checkbox'][name='pid']");
+    checkboxes.forEach(cb => {
+        cb.checked = master.checked;          
+        toggleLinhaSelecionada(cb);     
+    });
+}
+</script>

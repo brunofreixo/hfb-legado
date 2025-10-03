@@ -299,10 +299,14 @@ Intercorrencia = request("Intercorrencia")
 	%>
 
 	<!-- Dietas -->
-	<div class="section section-spacing">
-		<h4>Dietas Prescritas</h4>
-		<div class="prescriber-info">
-			<strong>Solicitante:</strong> <%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+	<div>
+		<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
+			<div>
+				<strong>Dieta Prescrita</strong>
+			</div>
+			<div>				
+				<strong>Solicitante:</strong> <%response.write rsquery("usuario") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+			</div>
 		</div>
 		
 		<table class="table">
@@ -350,10 +354,14 @@ Intercorrencia = request("Intercorrencia")
 
 	%>
 		<!-- Medicamentos -->
-		<div class="section section-spacing">
-			<h4>Medicamentos Prescritos</h4>
-			<div class="prescriber-info">
-				<strong>Solicitante:</strong> <%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%>
+		<div>
+			<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
+				<div>
+					<strong>Medicamentos Prescritos</strong>
+				</div>
+				<div>				
+					<strong>Solicitante:</strong> <%response.write rsqueryL("nome") & " | " & rsqueryL("sigla")& " : " & rsqueryL("registro_conselho")%>
+				</div>
 			</div>
 
 			<table class="table">
@@ -406,10 +414,14 @@ Intercorrencia = request("Intercorrencia")
 	%>
 	
 	<!-- Cuidados -->
-		<div class="section section-spacing">
-			<h4>Cuidados Especiais</h4>
-			<div class="prescriber-info">
-				<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+		<div>
+			<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
+				<div>
+					<strong>Cuidados Especiais</strong>
+				</div>
+				<div>				
+					<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+				</div>
 			</div>
 			
 			<table class="table">

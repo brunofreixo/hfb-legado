@@ -287,21 +287,24 @@
 			</div>
 		</div>
 
-		<div class="section section-spacing">
-			<h4>Medicamentos Prescritos</h4>
-			<div class="prescriber-info">
-				<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+		<div>
+			<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
+				<div>
+					<strong>Procedimentos Solicitados</strong>
+				</div>
+				<div>				
+					<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+				</div>
 			</div>
-
 			<table class="table">
 				<thead>
 					<tr>
 						<th width="10%">EXAME</th>
 						<th width="50%">Procedimento</th>
-						<th width="3%">Data solicitação</th>
+						<th width="10%">Data solicitação</th>
 						<th width="5%">tipo</th>
-						<th width="5%">Local</th>
-						<th width="20%">Indicação</th>
+						<th width="10%">Local</th>
+						<th width="15%">Indicação</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -316,12 +319,15 @@
 							<td><%response.write local%></td>
 							<td><%response.write rsquery("indicacao")%></td>
 						</tr>
+						
 					<%
 					rsquery.movenext
 					loop
 					%>
 				</tbody>
 			</table>
+
+
 		</div>
 
 
