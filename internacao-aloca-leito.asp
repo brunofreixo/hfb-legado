@@ -22,10 +22,11 @@
 		hora_contato = request.form("hora_contato")
 		nome_contato = request.form("nome_contato")
 		justificativa = request.form("justificativa")
+		status = request.form("status")
 		
 		'if leito <> "" then
 		
-			sqlstmt = "INSERT INTO movimentacao_nir (cod_movimentacao, data, hora, cod_usuario, leito, data_contato, hora_contato, justificativa, nome_contato) VALUES (" & cod_movimentacao & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & leito & "', '" & data_contato & "', '" & hora_contato & "', '" & justificativa & "', '" & nome_contato & "')"
+			sqlstmt = "INSERT INTO movimentacao_nir (cod_movimentacao, data, hora, cod_usuario, leito, data_contato, hora_contato, justificativa, nome_contato, status) VALUES (" & cod_movimentacao & ", '" & wDataAtual & "', '" & wHoraAtual & "', " & session("codigo") & ", '" & leito & "', '" & data_contato & "', '" & hora_contato & "', '" & justificativa & "', '" & nome_contato & "', '" & status & "')"
 			'response.write sqlstmt & "<br>"
 			set rsquery = conn.execute(sqlstmt)
 			

@@ -303,9 +303,40 @@ vleito = request.form("vleito")
 															<label>Leito Destino</label>
 															<input type="text" name="leito" class="form-control" placeholder="Número do leito de destino" value="<%=rsquery("leito_destino")%>">
 														</div>
-														<div class="col-md-12">
+														<div class="col-md-6">
+															<label>Status</label>
+															<%
+															a=a+1
+															%>
+															<div class="custom-control custom-radio">
+																<input class="custom-control-input" type="radio" id="Radio<%=a%>" name="status" value="Cedido" required>
+																<label for="Radio<%=a%>" class="custom-control-label">Cedido</label>
+															</div>
+															<%
+															a=a+1
+															%>
+															<div class="custom-control custom-radio">
+																<input class="custom-control-input" type="radio" id="Radio<%=a%>" name="status" value="Indisponível" required>
+																<label for="Radio<%=a%>" class="custom-control-label">Indisponível</label>
+															</div>
+															<%
+															a=a+1
+															%>
+															<div class="custom-control custom-radio">
+																<input class="custom-control-input" type="radio" id="Radio<%=a%>" name="status" value="Impedido" required>
+																<label for="Radio<%=a%>" class="custom-control-label">Impedido</label>
+															</div>
+															<%
+															a=a+1
+															%>
+															<div class="custom-control custom-radio">
+																<input class="custom-control-input" type="radio" id="Radio<%=a%>" name="status" value="Sem aceite" required>
+																<label for="Radio<%=a%>" class="custom-control-label">Sem aceite</label>
+															</div>
+														</div>
+														<div class="col-md-6">
 															<label>Justificativa</label>
-															<textarea name="justificativa" class="form-control" style="margin-top:0px;" placeholder="Informe a justificativa do contato"></textarea>
+															<textarea name="justificativa" class="form-control" style="margin-top:0px;" rows="4" placeholder="Informe a justificativa do contato" required></textarea>
 														</div>
 														<div class="col-md-12" align="center">
 															<button type="button" class="btn btn-info btn-flat" onclick="alocarLeito('alocaleito<%=rsquery("codigo")%>', this)">Salvar</button>
@@ -327,7 +358,7 @@ vleito = request.form("vleito")
 												</div>
 												<hr>
 												<%
-												sqlstmtH = "select MN.data, MN.hora, MN.leito, MN.data_contato, MN.hora_contato, MN.nome_contato, MN.justificativa, U.nome "
+												sqlstmtH = "select MN.data, MN.hora, MN.leito, MN.data_contato, MN.hora_contato, MN.nome_contato, MN.justificativa, MN.status, U.nome "
 												sqlstmtH = sqlstmtH & " FROM movimentacao_nir MN "
 												sqlstmtH = sqlstmtH & " LEFT JOIN movimentacoes M ON MN.cod_movimentacao = M.codigo "
 												sqlstmtH = sqlstmtH & " LEFT JOIN usuarios U ON MN.cod_usuario = U.codigo "
@@ -339,17 +370,17 @@ vleito = request.form("vleito")
 												while not rsqueryH.eof
 												%>
 												<div class="row">
-													<div class="col-md-4">
+													<div class="col-md-3">
 														<%=rsqueryH("data") & " " & rsqueryH("hora")%>
 													</div>
 													<div class="col-md-5">
 														<%=rsqueryH("nome")%>
 													</div>
-													<div class="col-md-3">
+													<div class="col-md-4">
 														<div class="tooltip-container">
 															<i class="fas fa-circle-user"></i>
 															<span class="tooltip"><%=rsqueryH("nome_contato") & " | " & rsqueryH("data_contato") & " " & rsqueryH("hora_contato") & "<br><br>" & rsqueryH("justificativa")%></span>
-															<%=rsqueryH("leito")%>
+															<%=rsqueryH("leito") & " (" & rsqueryH("status") & ")"%>
 														</div>
 													</div>
 												</div>
