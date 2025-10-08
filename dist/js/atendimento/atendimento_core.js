@@ -1090,6 +1090,8 @@ const PacienteManager = {
                 cidade: formData.get('cd'),
                 uf: formData.get('uf'),
                 cep: formData.get('cep')?.replace(/\D/g, ''),
+                etnia: formData.get('etnia'),
+                sexo: formData.get('sexo'),
                 prontuario: formData.get('prontuario'),
                 boletim: formData.get('boletim'),
                 nome_social: formData.get('nomesocial'),
