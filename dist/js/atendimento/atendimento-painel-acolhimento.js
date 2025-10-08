@@ -1,7 +1,16 @@
+let podeEmitir = true;
+
 function OnButtonPress()
 {
+    if (!podeEmitir) return;
+    
+    podeEmitir = false;
     ChangeButtonToLoading();
     processarFilaRecepcao();
+
+    setTimeout(() => {
+        podeEmitir = true;
+    }, 5000);
 }
 
 function ChangeButtonToLoading(){
