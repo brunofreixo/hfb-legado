@@ -370,8 +370,7 @@ Intercorrencia = request("Intercorrencia")
 						<th width="30%">Medicamento</th>
 						<th width="3%">Dose</th>
 						<th width="3%">Medida</th>
-						<th width="10%">Apresentação</th>
-						<th width="5%">Via Admin.</th>
+						<th width="10%">Via Admin.</th>
 						<th width="10%">Posologia</th>
 						<th width="20%">Observações</th>
 						<th width="20%">Aprazamneto</th>
@@ -385,7 +384,6 @@ Intercorrencia = request("Intercorrencia")
 							<td><strong><%response.write rsqueryL("medicamento")%></strong></td>  
 							<td><%response.write rsqueryL("dose")%></td>
 							<td><%response.write rsqueryL("medida")%></td>
-							<td><%response.write rsqueryL("apresentacao")%></td>
 							<td><%response.write rsqueryL("via_adm")%></td>
 							<td><%response.write "DE " & rsqueryL("intervalo") & "/" & rsqueryL("intervalo") & "H - " & rsqueryL("ini_imedi")%></td>
 							<td><%response.write rsqueryL("descricao")%></td>
