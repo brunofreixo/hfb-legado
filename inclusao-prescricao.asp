@@ -70,6 +70,7 @@
                             <label>Unidade Tempo</label>
                             <select  name="ini_imedi1" id="ini_imedi1" class="form-control" required>
                                 <option value=""></option>
+                                <option value="AGORA">AGORA</option>
                                 <option value="HORA">HORA(S)</option>
                                 <option value="DIA">DIA(S)</option>
                                 <option value="SEMANA">SEMANA(S)</option>
@@ -100,7 +101,7 @@
                     </div>
                 </div>
                 <div class="row">
-					<div class="col-md-12" style="padding-top: 25px; max-height: 500px; overflow-y: auto; ">
+					<div class="col-md-12" style="padding-top: 25px; max-height: 300px; overflow-y: auto; ">
 						<table id="includedMedicine" class="table table-bordered table-striped" style="display: none;">
 							<thead>
 								<tr>

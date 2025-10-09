@@ -18,8 +18,6 @@
 				'response.write sqlstmtL & "<br>"
 				set rsqueryL = conn.execute(sqlstmtL)
 
-
-				
 				if rsqueryL.eof AND desbloqueio <> "" then%>
 				<div class="row">
 					<div class="col-md-6">
