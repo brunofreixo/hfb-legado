@@ -123,13 +123,13 @@
 			</select>
 		</div>
         <div class="col-12 col-md-2 form-group">
-            <label>Etnia</label>
+            <label>RAÇA/COR</label>
             <select type="text" class="rcbfocus form-control" id="etnia"  name="etnia" required > 
                 <option value="">-- Selecione --</option>
                 <option>PRETA</option>
                 <option>PARDA</option>
                 <option>INDIGENA</option>
-                <option>AMARELA</option>
+                <option value="AMARELA">ASIÁTICO</option>
                 <option>BRANCA</option>
             </select>        
         </div>
