@@ -232,11 +232,10 @@ end if
 							set rsqueryL = conn.execute(sqlstmtL)
 
 							while not rsqueryL.eof
-						%>
-							<%response.write rsqueryL("leito")%>
-						<%
+								response.write rsqueryL("leito")
 							rsqueryL.movenext
 							wend
+
 						End if
 						%>
 						</div> 

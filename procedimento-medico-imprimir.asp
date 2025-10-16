@@ -144,11 +144,6 @@
 				text-shadow: none !important;
 			}
 			
-			/* Melhorar espaçamento entre seções */
-			br {
-				display: none;
-			}
-			
 			.section-spacing {
 				margin-top: 15px;
 			}
@@ -201,7 +196,7 @@
 	</style>
 
 </head>
-<body class=" <% response.Write(environment) %> hold-transition sidebar-mini">
+<body class="<%response.Write(environment)%> hold-transition sidebar-mini">
 <div class="wrapper">
 	<%
 	abre_conexao()
@@ -252,18 +247,20 @@
 			<h4>Dados do Paciente</h4>
 			<div class="patient-info">
 				<div class="row">
-					<div class="col-md-4">
+					<div class="col-md-12">
 						<label><strong>Nome:</strong></label> <%response.write rsquery("nomep")%>
 					</div>
-					<div class="col-md-2">
+				</div>
+				<div class="row">
+					<div class="col-md-3">
 						<label><strong>Prontuário:</strong></label>
 						<%response.write rsquery("prontuario")%>
 					</div>
-					<div class="col-md-2">
+					<div class="col-md-3">
 						<label><strong>Boletim:</strong></label>
 						<%response.write rsquery("boletim") %>
 					</div>
-					<div class="col-md-2">
+					<div class="col-md-3">
 						<label><strong>CPF:</strong></label>
 						<%
 						cpf = rsquery("cpf")
@@ -279,57 +276,86 @@
 						end if
 						%>
 					</div>
-					<div class="col-md-2">
+					<div class="col-md-3">
 						<label><strong>Data Nasc.:</strong></label>
 						<%response.write rsquery("data_nasc")%>
 					</div>
 				</div>
 			</div>
 		</div>
+		<hr>
 
 		<div>
-			<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
-				<div>
-					<strong>Procedimentos Solicitados</strong>
-				</div>
-				<div>				
-					<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
-				</div>
-			</div>
-			<table class="table">
-				<thead>
+			<%
+			Dim ultimaJustificativa
+			Dim novaJustificativa
+			ultimaJustificativa = ""
+
+			Do While Not rsquery.EOF
+				novaJustificativa = rsquery("indicacao")
+
+				' Se a justificativa mudou, fecha a tabela anterior e imprime a justificativa
+				If ultimaJustificativa <> "" And novaJustificativa <> ultimaJustificativa Then
+			%>
 					<tr>
-						<th width="10%">EXAME</th>
-						<th width="50%">Procedimento</th>
-						<th width="10%">Data solicitação</th>
-						<th width="5%">tipo</th>
-						<th width="10%">Local</th>
-						<th width="15%">Indicação</th>
+						<td colspan="5"><strong>Justificativa:</strong> <%=replace(ultimaJustificativa,chr(13),"<br>")%></td>
 					</tr>
-				</thead>
-				<tbody>
-					<%
-					do while not rsquery.eof
-					%>
-						<tr>
-							<td><%response.write rsquery("tipo")%></td>
-							<td><%response.write rsquery("nompreced")%></td>
-							<td><%response.write rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
-							<td><%response.write rsquery("tipo_exame")%></td>
-							<td><%response.write local%></td>
-							<td><%response.write rsquery("indicacao")%></td>
-						</tr>
-						
-					<%
-					rsquery.movenext
-					loop
-					%>
+					</tbody>
+				</table>
+			<%
+					ultimaJustificativa = ""
+				End If
+
+				' Se a justificativa mudou ou é a primeira, abre nova tabela
+				If ultimaJustificativa = "" Then
+					ultimaJustificativa = novaJustificativa
+			%>
+					<div class="prescriber-info" style="display: flex; justify-content: space-between; align-items: center;">
+						<div>
+							<strong>Procedimentos Solicitados</strong>
+						</div>
+						<div>				
+							<strong>Solicitante:</strong> <%response.write rsquery("nome") & " | " & rsquery("sigla")& " : " & rsquery("registro_conselho")%>
+						</div>
+					</div>
+					<table class="table">
+						<thead>
+							<tr>
+								<th width="15%">EXAME</th>
+								<th width="50%">Procedimento</th>
+								<th width="15%">Data solicitação</th>
+								<th width="5%">Tipo</th>
+								<th width="15%">Local</th>
+							</tr>
+						</thead>
+						<tbody>
+			<%
+				End If
+			%>
+					<tr>
+						<td><%=rsquery("tipo")%></td>
+						<td><%=rsquery("nompreced")%></td>
+						<td><%=rsquery("data_solicitacao") & " " & rsquery("hora_solicitacao")%></td>
+						<td><%=rsquery("tipo_exame")%></td>
+						<td><%=local%></td>
+					</tr>
+			<%
+				rsquery.MoveNext
+			Loop
+
+			' Imprime a última justificativa, depois que o loop termina
+			If ultimaJustificativa <> "" Then
+			%>
+				<tr>
+					<td colspan="5"><strong>Justificativa:</strong> <%=replace(ultimaJustificativa,chr(13),"<br>")%></td>
+				</tr>
 				</tbody>
 			</table>
-
+			<%
+			End If
+			%>
 
 		</div>
-
 
 		<!-- Área de Assinaturas -->
 		<div class="signature-area">
@@ -342,17 +368,6 @@
 		</div>
 	</div>
 </div>
-<script>
-	function filtrarIntercorrencia(el) {
-		if (el.checked) {
-			// manda o parâmetro Intercorrencia na URL
-			window.location.href = "prescricao-geral-imprimir.asp?Intercorrencia=Intercorrencia&codigo=<%=codigo%>";
-		} else {
-			// recarrega sem parâmetro (volta pro rotina)
-			window.location.href = "prescricao-geral-imprimir.asp?codigo=<%=codigo%>";
-		}
-	}
-</script>
 		
 <%
 fecha_conexao()
