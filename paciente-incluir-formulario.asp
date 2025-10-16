@@ -129,7 +129,7 @@
                 <option>PRETA</option>
                 <option>PARDA</option>
                 <option>INDIGENA</option>
-                <option value="AMARELA">ASIÁTICO</option>
+                <option value="AMARELA">ASIÁTICA</option>
                 <option>BRANCA</option>
             </select>        
         </div>

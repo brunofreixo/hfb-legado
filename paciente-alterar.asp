@@ -221,7 +221,7 @@ function lancarBoletim()
 										<option <% if rsquery("etnia") = "PARDA" then response.write "selected" end if %>>PARDA</option>
 										<option <% if rsquery("etnia") = "BRANCA" then response.write "selected" end if %>>BRANCA</option>
 										<option <% if rsquery("etnia") = "INDIGENA" then response.write "selected" end if %>>INDIGENA</option>
-										<option value="AMARELA" <% if rsquery("etnia") = "AMARELA" then response.write "selected" end if %>>ASIÁTICO</option>
+										<option value="AMARELA" <% if rsquery("etnia") = "AMARELA" then response.write "selected" end if %>>ASIÁTICA</option>
 									</select>        
 								</div>
 							</div>
