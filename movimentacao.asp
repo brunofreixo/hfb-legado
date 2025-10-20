@@ -87,6 +87,10 @@ unidade = request.form("unidade")
 if unidade = "" then
 	unidade = 0
 end if
+saida = request.form("saida")
+if saida = "" then
+	saida = 0
+end if
 dados = request.form("dados")
 if dados = "" then
 	dados = "entrada"
@@ -162,9 +166,26 @@ epidemi = request.form("epidemi")
 													<label>Prontuário/Boletim</label>
 													<input type="number" class="form-control" name="prontbole" value="<%response.write prontbole%>" />
 												</div>
-												<div class="col-md-4">
+												<div class="col-md-3">
 													<label>Paciente</label>
 													<input type="text" class="form-control" name="paciente" value="<%= Server.HTMLEncode(paciente) %>" oninput="this.value = this.value.toUpperCase();" />
+												</div>
+												<div class="col-md-2">
+													<label>Desfecho</label>
+													<select class="form-control" name="saida" id="saida">
+														<option></option>
+														<%
+														sqlstmtL = "select codigo, saida from saidas where status = 'ATIVO' and cod_saida=0 order by saida"
+														set rsqueryL = conn.execute(sqlstmtL)
+														
+														while not rsqueryL.eof
+														%>
+															<option value="<%response.write rsqueryL("codigo")%>" <%if cint(rsqueryL("codigo")) = cint(saida) then response.write "selected" end if %>> <%response.write rsqueryL("saida")%></option>
+														<%
+														rsqueryL.movenext
+														wend
+														%>
+													</select>
 												</div>
 											</div>
 											<div class="row">
@@ -354,6 +375,7 @@ epidemi = request.form("epidemi")
 							  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 							  if unidade <> "" and unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade end if
 							  if origem <> "" and origem > 0 then sqlstmt = sqlstmt & " and M.cod_origem = " & origem end if
+							  if saida <> "" and saida > 0 then sqlstmt = sqlstmt & " and M.cod_saida= " & saida end if
 							  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
 							  if classificacao <> "" then sqlstmt = sqlstmt & " and M.classificacao = '" & classificacao & "'" end if
 							  if prontbole <> "" then sqlstmt = sqlstmt & " AND (P.prontuario =" & prontbole & " OR M.boletim=" & prontbole & ") " end if
