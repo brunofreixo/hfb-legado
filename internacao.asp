@@ -71,9 +71,9 @@ if destino = "" then
 end if
 
 prioridade = request.form("prioridade")
-desfecho = request.form("desfecho")
-if desfecho = "" then
-	desfecho = "n"
+boletimfx = request.form("boletimfx")
+if boletimfx = "" then
+	boletimfx = "nao"
 end if
 vleito = request.form("vleito")
 %>
@@ -182,6 +182,17 @@ vleito = request.form("vleito")
 									  <label for="customRadio2" class="custom-control-label">Pendente</label>
 									</div>
 								</div>
+								<div class="col-md-2">
+									<label> </label>
+									<div class="custom-control custom-checkbox">
+										<input class="custom-control-input" type="checkbox" id="customCheckbox1" name="boletimfx" value="sim" <%if instr(boletimfx,"sim") > 0 then response.write "checked" end if%>>
+										<label for="customCheckbox1" class="custom-control-label">Boletim Fechado</label>
+									</div>
+									<div class="custom-control custom-checkbox">
+										<input class="custom-control-input" type="checkbox" id="customCheckbox2" name="boletimfx" value="nao" <%if instr(boletimfx,"nao") > 0 then response.write "checked" end if%>>
+										<label for="customCheckbox2" class="custom-control-label">Boletim aberto</label>
+									</div>
+								</div>
 							</div>
 						</div>
 					</div>
@@ -221,11 +232,22 @@ vleito = request.form("vleito")
 				
 				  sqlstmt = sqlstmt & " WHERE M.codigo is not null "
 				  sqlstmt = sqlstmt & " AND M.aih = 'SIM' "
-				  sqlstmt = sqlstmt & " AND M.data_fim is null "
 				  sqlstmt = sqlstmt & " AND S.saida = 'INTERNAÇÃO' "
 				  if paciente <> "" then sqlstmt = sqlstmt & " and P.nome like '%" & paciente & "%'" end if
 				  if unidade > 0 then sqlstmt = sqlstmt & " and MU.cod_unidade = " & unidade & "" end if
-				  
+
+				  if boletimfx = "sim" then sqlstmt = sqlstmt & " AND M.data_fim is not null " end if
+
+					if boletimfx = "sim, nao" or boletimfx = "" then
+						else
+							if instr(boletimfx,"sim") > 0 then 
+								sqlstmt = sqlstmt & " AND M.data_fim is not null "
+							end if
+							if instr(boletimfx,"nao") > 0  then
+								sqlstmt = sqlstmt & " AND M.data_fim is null "
+							end if
+					end if
+
 				  if vleito = "Sim" then sqlstmt = sqlstmt & " and MN.leito is not null " end if
 				  if vleito = "Não" then sqlstmt = sqlstmt & " and MN.leito is null " end if
 
