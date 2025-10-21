@@ -372,7 +372,7 @@ Intercorrencia = request("Intercorrencia")
 						<th width="10%">Via Admin.</th>
 						<th width="10%">Posologia</th>
 						<th width="20%">Observações</th>
-						<th width="20%">Aprazamneto</th>
+						<th width="20%">Aprazamento</th>
 					</tr>
 				</thead>
 				<tbody>
