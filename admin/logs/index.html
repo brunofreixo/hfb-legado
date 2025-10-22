@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Logs - HFBWeb Movimentação</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <style>
+        .log-viewer {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 5px;
+        }
+        
+        .log-line {
+            padding: 5px 10px;
+            border-bottom: 1px solid #333;
+            word-wrap: break-word;
+        }
+        
+        .log-line:hover {
+            background: #2d2d30;
+        }
+        
+        .level-ERROR { color: #ff6b6b; }
+        .level-WARN { color: #ffd93d; }
+        .level-INFO { color: #6bcf7f; }
+        .level-DEBUG { color: #74b9ff; }
+        .level-FATAL { 
+            color: #ffffff; 
+            background: #d63031; 
+            font-weight: bold; 
+        }
+        
+        .timestamp { 
+            color: #a0a0a0; 
+            font-size: 10px; 
+        }
+        
+        .log-message { 
+            margin-left: 10px; 
+        }
+        
+        .log-data {
+            color: #ce9178;
+            margin-left: 20px;
+            font-size: 11px;
+        }
+        
+        .filter-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .stats-card {
+            border-left: 4px solid #007bff;
+        }
+        
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #28a745;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .log-file-badge {
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="fas fa-file-alt me-2"></i>
+                Sistema de Logs - HFBWeb Movimentação
+            </span>
+            <div class="d-flex">
+                <span id="connectionStatus" class="text-light me-3">
+                    <span class="live-indicator"></span> Conectado
+                </span>
+                <button class="btn btn-outline-light btn-sm" onclick="refreshLogs()">
+                    <i class="fas fa-sync-alt"></i> Atualizar
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Estatísticas -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stats-card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-files text-primary"></i> Total de Arquivos
+                        </h6>
+                        <h4 id="totalFiles">-</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card" style="border-left-color: #28a745;">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-hdd text-success"></i> Tamanho Total
+                        </h6>
+                        <h4 id="totalSize">-</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card" style="border-left-color: #ffc107;">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-lines text-warning"></i> Linhas Estimadas
+                        </h6>
+                        <h4 id="totalLines">-</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stats-card" style="border-left-color: #dc3545;">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="fas fa-clock text-danger"></i> Última Atualização
+                        </h6>
+                        <h6 id="lastUpdate">-</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Painel de Controle -->
+            <div class="col-md-4">
+                <!-- Filtros -->
+                <div class="filter-section">
+                    <h5><i class="fas fa-filter me-2"></i>Filtros</h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Arquivo de Log</label>
+                        <select class="form-select" id="logFileSelect">
+                            <option value="app.log">app.log (Principal)</option>
+                            <option value="error.log">error.log (Apenas Erros)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Nível</label>
+                        <select class="form-select" id="levelFilter">
+                            <option value="">Todos os níveis</option>
+                            <option value="ERROR">ERROR</option>
+                            <option value="WARN">WARN</option>
+                            <option value="INFO">INFO</option>
+                            <option value="DEBUG">DEBUG</option>
+                            <option value="FATAL">FATAL</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Buscar Texto</label>
+                        <input type="text" class="form-control" id="searchFilter" 
+                               placeholder="Buscar nas mensagens...">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Número de Linhas</label>
+                        <select class="form-select" id="linesCount">
+                            <option value="50">50 linhas</option>
+                            <option value="100" selected>100 linhas</option>
+                            <option value="200">200 linhas</option>
+                            <option value="500">500 linhas</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mb-2" onclick="loadLogs()">
+                        <i class="fas fa-search me-2"></i>Carregar Logs
+                    </button>
+
+                    <button class="btn btn-success w-100 mb-2" onclick="toggleLiveLogs()">
+                        <i class="fas fa-play me-2"></i><span id="liveButtonText">Iniciar Tempo Real</span>
+                    </button>
+                </div>
+
+                <!-- Lista de Arquivos -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-folder me-2"></i>Arquivos de Log
+                        </h6>
+                        <button class="btn btn-sm btn-outline-primary" onclick="loadLogFiles()">
+                            <i class="fas fa-sync"></i>
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="logFilesList" class="list-group list-group-flush">
+                            <div class="list-group-item text-center">
+                                <div class="spinner-border spinner-border-sm" role="status">
+                                    <span class="visually-hidden">Carregando...</span>
+                                </div>
+                                Carregando arquivos...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualizador de Logs -->
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0">
+                            <i class="fas fa-terminal me-2"></i>
+                            Visualizador de Logs
+                            <span id="currentLogFile" class="log-file-badge badge bg-secondary ms-2">app.log</span>
+                        </h6>
+                        <div>
+                            <button class="btn btn-sm btn-outline-danger me-2" onclick="clearCurrentLog()">
+                                <i class="fas fa-trash"></i> Limpar
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" onclick="downloadCurrentLog()">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="logViewer" class="log-viewer">
+                            <div class="p-4 text-center text-muted">
+                                <i class="fas fa-file-alt fa-3x mb-3"></i>
+                                <p>Clique em "Carregar Logs" para visualizar os logs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            <span id="logInfo">Pronto para carregar logs</span>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const API_BASE_URL = 'http://localhost:3000/api/logs';
+        let liveLogsEventSource = null;
+        let isLiveMode = false;
+
+        // Carregamento inicial
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLogFiles();
+            loadLogStats();
+        });
+
+        // Carregar estatísticas dos logs
+        async function loadLogStats() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/stats`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const data = result.data;
+                    document.getElementById('totalFiles').textContent = data.totalFiles;
+                    document.getElementById('totalSize').textContent = data.totalSize;
+                    document.getElementById('totalLines').textContent = data.estimatedLines.toLocaleString();
+                    document.getElementById('lastUpdate').textContent = new Date().toLocaleString('pt-BR');
+                }
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+
+        // Carregar lista de arquivos
+        async function loadLogFiles() {
+            try {
+                const response = await fetch(`${API_BASE_URL}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    const filesList = document.getElementById('logFilesList');
+                    filesList.innerHTML = '';
+                    
+                    result.data.forEach(file => {
+                        const item = document.createElement('div');
+                        item.className = 'list-group-item list-group-item-action';
+                        item.style.cursor = 'pointer';
+                        item.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">${file.name}</h6>
+                                    <small class="text-muted">Modificado: ${file.modifiedLocal}</small>
+                                </div>
+                                <span class="badge bg-primary">${file.size}</span>
+                            </div>
+                        `;
+                        item.onclick = () => selectLogFile(file.name);
+                        filesList.appendChild(item);
+                    });
+                }
+            } catch (error) {
+                console.error('Erro ao carregar arquivos:', error);
+                document.getElementById('logFilesList').innerHTML = 
+                    '<div class="list-group-item text-danger">Erro ao carregar arquivos</div>';
+            }
+        }
+
+        // Selecionar arquivo de log
+        function selectLogFile(fileName) {
+            document.getElementById('logFileSelect').value = fileName;
+            document.getElementById('currentLogFile').textContent = fileName;
+            loadLogs();
+        }
+
+        // Carregar logs
+        async function loadLogs() {
+            const fileName = document.getElementById('logFileSelect').value;
+            const level = document.getElementById('levelFilter').value;
+            const search = document.getElementById('searchFilter').value;
+            const lines = document.getElementById('linesCount').value;
+            
+            const logViewer = document.getElementById('logViewer');
+            logViewer.innerHTML = '<div class="p-4 text-center"><div class="spinner-border" role="status"></div><p class="mt-2">Carregando logs...</p></div>';
+            
+            try {
+                const params = new URLSearchParams({
+                    lines: lines,
+                    fromEnd: 'true'
+                });
+                
+                if (level) params.append('level', level);
+                if (search) params.append('search', search);
+                
+                const response = await fetch(`${API_BASE_URL}/${fileName}/content?${params}`);
+                const result = await response.json();
+                
+                if (result.success) {
+                    displayLogs(result.data);
+                    document.getElementById('logInfo').textContent = 
+                        `${result.data.returnedLines} de ${result.data.totalLines} linhas | Arquivo: ${result.data.fileName}`;
+                } else {
+                    logViewer.innerHTML = '<div class="p-4 text-center text-danger">Erro ao carregar logs</div>';
+                }
+            } catch (error) {
+                console.error('Erro ao carregar logs:', error);
+                logViewer.innerHTML = '<div class="p-4 text-center text-danger">Erro de conexão</div>';
+            }
+        }
+
+        // Exibir logs
+        function displayLogs(data) {
+            const logViewer = document.getElementById('logViewer');
+            logViewer.innerHTML = '';
+            
+            if (data.lines.length === 0) {
+                logViewer.innerHTML = '<div class="p-4 text-center text-muted">Nenhum log encontrado com os filtros aplicados</div>';
+                return;
+            }
+            
+            data.lines.forEach(line => {
+                const logLine = document.createElement('div');
+                logLine.className = `log-line level-${line.level}`;
+                
+                let dataContent = '';
+                if (Object.keys(line.data).length > 0) {
+                    dataContent = `<div class="log-data">${JSON.stringify(line.data, null, 2)}</div>`;
+                }
+                
+                logLine.innerHTML = `
+                    <span class="timestamp">[${line.timestamp}]</span>
+                    <span class="fw-bold">${line.level}:</span>
+                    <span class="log-message">${line.message}</span>
+                    ${dataContent}
+                `;
+                
+                logViewer.appendChild(logLine);
+            });
+            
+            // Auto scroll para o final
+            logViewer.scrollTop = logViewer.scrollHeight;
+        }
+
+        // Logs em tempo real
+        function toggleLiveLogs() {
+            if (isLiveMode) {
+                stopLiveLogs();
+            } else {
+                startLiveLogs();
+            }
+        }
+
+        function startLiveLogs() {
+            const fileName = document.getElementById('logFileSelect').value;
+            
+            liveLogsEventSource = new EventSource(`${API_BASE_URL}/live?fileName=${fileName}`);
+            
+            liveLogsEventSource.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                displayLogs({ lines: data.logs, fileName: fileName, totalLines: data.logs.length, returnedLines: data.logs.length });
+            };
+            
+            liveLogsEventSource.onerror = function(error) {
+                console.error('Erro no EventSource:', error);
+                stopLiveLogs();
+            };
+            
+            isLiveMode = true;
+            document.getElementById('liveButtonText').innerHTML = '<i class="fas fa-stop me-2"></i>Parar Tempo Real';
+            document.querySelector('.live-indicator').style.background = '#28a745';
+        }
+
+        function stopLiveLogs() {
+            if (liveLogsEventSource) {
+                liveLogsEventSource.close();
+                liveLogsEventSource = null;
+            }
+            
+            isLiveMode = false;
+            document.getElementById('liveButtonText').innerHTML = '<i class="fas fa-play me-2"></i>Iniciar Tempo Real';
+            document.querySelector('.live-indicator').style.background = '#6c757d';
+        }
+
+        // Download do log atual
+        function downloadCurrentLog() {
+            const fileName = document.getElementById('logFileSelect').value;
+            window.open(`${API_BASE_URL}/${fileName}/download`, '_blank');
+        }
+
+        // Limpar log atual
+        async function clearCurrentLog() {
+            const fileName = document.getElementById('logFileSelect').value;
+            
+            if (confirm(`Tem certeza que deseja limpar o arquivo ${fileName}?\\nUm backup será criado automaticamente.`)) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/${fileName}/clear`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        alert(`Arquivo limpo com sucesso!\\nBackup criado: ${result.data.backup}`);
+                        loadLogs();
+                        loadLogFiles();
+                        loadLogStats();
+                    } else {
+                        alert('Erro ao limpar arquivo: ' + result.message);
+                    }
+                } catch (error) {
+                    alert('Erro de conexão ao limpar arquivo');
+                    console.error(error);
+                }
+            }
+        }
+
+        // Atualizar tudo
+        function refreshLogs() {
+            loadLogs();
+            loadLogFiles();
+            loadLogStats();
+        }
+    </script>
+</body>
+</html>

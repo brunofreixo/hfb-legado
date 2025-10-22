@@ -1,0 +1,7 @@
+# Sistema de Logs - HFBWeb
+# Configuração simples para IIS + Nginx
+
+# Arquivo de documentação para Apache (caso necessário)
+# O IIS usa suas próprias configurações globais
+
+DirectoryIndex index.asp index.html -->
