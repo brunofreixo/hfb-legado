@@ -385,11 +385,11 @@ const TabelasManager = {
             '<"row mt-3"<"col-sm-12 col-md-4"l><"col-sm-12 col-md-4"i><"col-sm-12 col-md-4"p>>',
             ajax: {
                 url: `${ApiEndpoints.atendimentos.listar}/${codigoFila}`,
-                dataSrc: TabelasManager.processarDados,
                 data: function(dados) {
                     dados.cod_usuario_atendente = cod_Usuario_logado;
                     return dados;
                 },
+                dataSrc: TabelasManager.processarDados,
                 error: () => {
                     console.error(`Erro ao carregar atendimentos da fila ${codigoFila}`);
                     $(tabelaId).closest('.card').find('.card-body')
