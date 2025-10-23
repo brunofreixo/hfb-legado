@@ -104,7 +104,7 @@
         </div>
         <div class="col-12 col-md-1 form-group">
             <label>Boletim</label>
-            <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()"oninput="PatientForm.limite(this)">
+            <input type="text" class="rcbfocus form-control" id="boletim" name="boletim" placeholder="Digite o Boletim" required onblur="verificarboletim()" oninput="PatientForm.limite(this)">
         </div>
         <div class="col-12 col-md-4 form-group">
             <label>Paciente</label>
@@ -179,36 +179,13 @@
     </div>
 
     <div class="row" style="margin-top: 35px;">
-        <div class="col-12 col-md-3 form-group">
-            <label>Endereço</label>
-            <input type="text" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua">
-        </div>
-        <div class="col-12 col-md-2 form-group">
-            <label>Número</label>
-            <input type="number" class="rcbfocus form-control" required placeholder="Nº do Endereço" name="nm">
-        </div>
-        <div class="col-12 col-md-4 form-group">
-            <label>Complemento</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp">
-        </div>
-        <div class="col-12 col-md-3 form-group">
-            <label>Bairro</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-12 col-md-2 form-group">
-            <label>Cidade</label>
-            <input type="text" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required>
-        </div>
         <div class="col-12 col-md-2 form-group">
             <label>CEP</label>
-            <input type="text" id="cep" class="rcbfocus form-control" required name="cep" placeholder="12345-678" oninput="PatientForm.formatarCEP(this)">
+            <input type="text" id="cep" class="rcbfocus form-control" required name="cep" onblur="verificarCep(this)" placeholder="12345-678" oninput="PatientForm.formatarCEP(this)">
         </div>
         <div class="col-12 col-md-2 form-group">
             <label>UF</label>
-            <select class="rcbfocus form-control" required name="uf">
+            <select class="rcbfocus form-control" required  id="uf" name="uf">
                 <option value="">Estado</option>
                 <option value="AC">AC</option>
                 <option value="AL">AL</option>
@@ -240,6 +217,31 @@
                 <option value="EX">EX</option>
             </select>
         </div>
+        <div class="col-12 col-md-2 form-group">
+            <label>Cidade</label>
+            <input type="text" id="cidade" class="rcbfocus form-control" placeholder="Digite a cidade" name="cd" required>
+        </div>
+        <div class="col-12 col-md-3 form-group">
+            <label>Bairro</label>
+            <input type="text" id="bairro" class="rcbfocus form-control" placeholder="Digite o bairro" name="br" required>
+        </div>
+        <div class="col-12 col-md-3 form-group">
+            <label>Endereço</label>
+            <input type="text" id="rua" class="rcbfocus form-control" required placeholder="Digite a rua" name="rua">
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-md-2 form-group">
+            <label>Número</label>
+            <input type="number" class="rcbfocus form-control" required placeholder="Nº do Endereço" name="nm">
+        </div>
+        <div class="col-12 col-md-4 form-group">
+            <label>Complemento</label>
+            <input type="text" class="rcbfocus form-control" placeholder="Digite o complemento" name="cp">
+        </div>
+
         <div style="display: none;" id="sumir" class="col-12 col-md-8">
             <label>Características</label>
             <textarea id="campoTexto" class="form-control" name="caracteristica" placeholder="Adicione uma Descrição 'RESPEITOSA' E 'OBJETIVA' do paciente" rows="2" style="margin-top:0px;margin-bottom:0px;"></textarea>
@@ -263,3 +265,6 @@
         </div>
     </div>
 </form>
+
+<script src="dist/js/paciente/form.js" defer></script>
+<script src="dist/js/paciente/paciente-incluir-formulario.js" defer></script>
