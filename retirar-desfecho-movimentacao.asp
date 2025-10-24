@@ -78,7 +78,7 @@ function apagarDesfecho() {
 <body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
   <%
-  if session("usuario") <> "pericles.pilger" and session("usuario") <> "andre.barros" and session("usuario") = "veronica.costa" and session("usuario") <> "bruno.barreto" then
+  if session("usuario") <> "pericles.pilger" and session("usuario") <> "andre.barros" and session("usuario") = "veronica.costa" and session("usuario") <> "bruno.barreto" and session("usuario") <> "adriana.barbosa" then
 	response.redirect "home.asp"
   end if
   abre_conexao()
