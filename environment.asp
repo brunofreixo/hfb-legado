@@ -118,6 +118,10 @@
             ' Extrair a variável WebSocketUri
             Set node = xmlDoc.selectSingleNode("/environment/NodeJS/HttpEndpoint")
             If Not node Is Nothing Then configData("HttpEndpoint") = node.Text
+            
+            ' Extrair a variável LogsEndpoint
+            Set node = xmlDoc.selectSingleNode("/environment/NodeJS/LogsEndpoint")
+            If Not node Is Nothing Then configData("LogsEndpoint") = node.Text
 
             Set node = xmlDoc.selectSingleNode("/environment/Python/PyClientAgent")
             If Not node Is Nothing Then configData("PyClientAgent") = node.Text

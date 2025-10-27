@@ -396,7 +396,7 @@ function validarCpf(idade) {
 			confirmColor: "#28a745",
 			title: "CONFIRMAÇÃO", 
 			width: '800',
-			html: "Deseja incluir este paciente? Essa operação é irreversível.", 
+			html: "Deseja enviar este paciente para a classificação de risco também?", 
 			onConfirm: () => {
 								// desativa o botão e mostra spinner
 								const btn = document.getElementById("btnIncluir");
@@ -406,7 +406,8 @@ function validarCpf(idade) {
 								form.action = "paciente-incluir-grava.asp"; 
 								form.submit(); 
 							},
-			onCancel: () => {} 
+			onCancel: () => {},
+      onThird: () => { /* ação do terceiro botão */ } 
 		});
   }
 
