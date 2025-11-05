@@ -29,28 +29,64 @@
             <tr>
               <th style="width: 40%;">Cargo</th>
               <th>Nome</th>
+              <th>LinkedIn</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td>Gestor</td>
               <td>Sandro Freire</td>
+              <td>
+                <a href="https://www.linkedin.com/in/sandrofreire/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
+                      alt="LinkedIn" width="24" height="24">
+                </a>
+              </td>
             </tr>
             <tr>
               <td>Líder de Projeto</td>
-              <td>Bruno Barreto / Verônica Costa</td>
+              <td>Bruno Barreto</td>
+              <td>
+                <a href="https://www.linkedin.com/in/bcbarreto/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
+                      alt="LinkedIn" width="24" height="24">
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td>Líder de Projeto</td>
+              <td>Verônica Costa</td>
+              <td>
+                <a href="https://www.linkedin.com/in/ver%C3%B4nica-oliveira-da-costa-a9677117a/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
+                      alt="LinkedIn" width="24" height="24">
+                </a>
+              </td>
             </tr>
             <tr>
               <td>Analista de Sistemas</td>
               <td>André Santos</td>
+              <td>
+                <a href="https://www.linkedin.com/in/andre-santos-dev/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
+                      alt="LinkedIn" width="24" height="24">
+                </a>
+              </td>
             </tr>
             <tr>
               <td>Programador</td>
               <td>Ramon Xavier</td>
+              <td>
+                <a href="https://www.linkedin.com/in/ramon-xavier-dev/" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
+                      alt="LinkedIn" width="24" height="24">
+                </a>
+              </td>
             </tr>
             <tr>
               <td>Chefe de Emergência</td>
               <td>André Falcão / Péricles Pilger</td>
+              <td></td>
             </tr>
           </tbody>
         </table>
