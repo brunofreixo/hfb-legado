@@ -148,6 +148,8 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 									<p>Configurações</p>
 								</a>
 							</li>
+							<%end if%>
+							<% If Exibe_recurso(recursos, "exibir-paineis-de-atendimento") Then %>
 							<li class="nav-item">
 								<a href="atendimento-paineis-acolhimento.asp" class="nav-link">
 									<i class="nav-icon fas fa-volume-high"></i>
