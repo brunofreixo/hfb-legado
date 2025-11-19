@@ -46,16 +46,7 @@
 
   <div class="aviso-importante">
     <h3>Aviso Importante</h3>
-    <p>Informamos que todos os usuários devem solicitar o treinamento do sistema (HFBWEB) e assinar a lista de confirmação disponível na Secretaria da Emergência.</p>
-
-    <p><strong>PROFISSIONAIS SEM TREINAMENTO:</strong> solicitar o treinamento na Secretaria da Emergência;</p>
-
-    <p><strong>PROFISSIONAIS COM TREINAMENTO MAS SEM ASSINATURA:</strong> Dirijam-se à Secretaria da Emergência para efetuarem a assinatura;</p>
-
-    <p>Caso já tenha assinado a lista de treinamento, não será necessário tomar nenhuma ação adicional.</p>
-
-    <p><strong>(TREINAMENTO DE SEGUNDA À SEXTA DAS 08:00 ÀS 15:30 HORAS)</strong></p>
-
+    <p>Informamos que, a partir do dia 28/11, serão encerrados o treinamento para o sistema (HFBWEB) e quaisquer atualizações.</p>
     <p><em>Agradecemos pela colaboração de todos.</em></p>
   </div>
 </div>
