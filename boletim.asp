@@ -277,7 +277,7 @@ cancelado = request.form("cancelado")
 											sqlstmt = sqlstmt & " AND MB.ativo is null "
 										end if
 										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
-										response.write sqlstmt & "<br>"
+										'response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
 											
 										while not rsquery.eof
