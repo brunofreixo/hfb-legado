@@ -277,7 +277,7 @@ cancelado = request.form("cancelado")
 											sqlstmt = sqlstmt & " AND MB.ativo is null "
 										end if
 										sqlstmt = sqlstmt & " ORDER BY concat(mid(MB.data,7,4),mid(MB.data,4,2),mid(MB.data,1,2)) desc"
-										'response.write sqlstmt & "<br>"
+										response.write sqlstmt & "<br>"
 										set rsquery = conn.execute(sqlstmt)
 											
 										while not rsquery.eof
@@ -327,7 +327,8 @@ cancelado = request.form("cancelado")
 														<a href="movimentacao-incluir.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-procedures fa-fw"></i></a>
 													<%end if%>
 													<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
-													    <button type="button" class="btn btn-danger btn-sm" style="margin:10px;" data-toggle="modal" data-target="#boletim-pop"><i class="fas fa-times fa-fw" ></i></button>
+													    <button type="button" class="btn btn-danger btn-sm" style="margin:10px;" data-toggle="modal" data-target="#boletim-pop<%=rsquery("cod_boletim")%>"><i class="fas fa-times fa-fw" ></i></button>
+														<%response.write rsquery("cod_boletim")%>
 													    <!--#INCLUDE file="boletim-alert.asp" -->
 													<%end if%>
 												</td>

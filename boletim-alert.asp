@@ -1,4 +1,4 @@
-<div class="modal fade" id="boletim-pop">
+<div class="modal fade" id="boletim-pop<%=rsquery("cod_boletim")%>">
     <div class="modal-dialog modal-xl">
         <div class=" card card-success callout callout-success modal-content">
             <div class="card-header">
