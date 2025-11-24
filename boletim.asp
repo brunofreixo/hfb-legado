@@ -328,7 +328,7 @@ cancelado = request.form("cancelado")
 													<%end if%>
 													<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
 													    <button type="button" class="btn btn-danger btn-sm" style="margin:10px;" data-toggle="modal" data-target="#boletim-pop<%=rsquery("cod_boletim")%>"><i class="fas fa-times fa-fw" ></i></button>
-														<%response.write rsquery("cod_boletim")%>
+														<%'response.write rsquery("cod_boletim")%>
 													    <!--#INCLUDE file="boletim-alert.asp" -->
 													<%end if%>
 												</td>
