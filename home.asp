@@ -44,11 +44,7 @@
     <img class="background-farmacia-img" src="dist/img/emergencia.jpg" >
   </div>
 
-  <div class="aviso-importante">
-    <h3>Aviso Importante</h3>
-    <p>Informamos que, a partir do dia 28/11, serão encerrados o treinamento para o sistema (HFBWEB) e quaisquer atualizações.</p>
-    <p><em>Agradecemos pela colaboração de todos.</em></p>
-  </div>
+
 </div>
 
   <!--#INCLUDE file="footer.asp" -->
