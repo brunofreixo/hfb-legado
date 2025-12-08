@@ -15,12 +15,13 @@
 	abre_conexao()
 	pega_data()
 		
-		codigo = request("pid")
-		justificativa = request("justificativa")
+		codigo = request.form("cod_bol")
+		justificativa = request.form("justificativa")
+		
 		
 		if codigo = "" then
 
-			response.redirect "boletim.asp"
+			response.redirect "usuario.asp"
 
 		else
 		

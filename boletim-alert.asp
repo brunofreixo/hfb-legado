@@ -9,16 +9,17 @@
 					</button>
                 </div>
             </div>
-            <form name="CancelBoletim" method="post">
-                <input type="hidden" name="pid" value="<%response.write rsquery("cod_boletim")%>">
+            <form name="CancelBoletim<%=rsquery("cod_boletim")%>" method="post">
+                <input type="hidden" name="cod_bol" value="<%response.write rsquery("cod_boletim")%>">
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-md-12">
+                            <label>Evolução</label>
                             <textarea class="form-control" name="justificativa" placeholder="De uma justificativa (CURTA) para o encerramento desse boletim" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
                         </div>
                         <div align="center">
                             <br>
-                            <button type="button" class="btn btn-info" onclick="fecharboletim();"><i class="fa fa-plus"></i> Incluir</button>
+                            <button type="button" class="btn btn-info" onclick="fecharboletim(this);"><i class="fa fa-plus"></i> Incluir</button>
                         </div>
                     </div>
                 </div>

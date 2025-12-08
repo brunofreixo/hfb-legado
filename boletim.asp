@@ -23,27 +23,28 @@
 	<script language="JavaScript">
 		const PyClientAgent = "<%= configData("PyClientAgent") %>";
 
-		function fecharboletim()
-		{
-			const form = document.forms['CancelBoletim'];
+		function fecharboletim(buttonElement) {
+			const modal = buttonElement.closest('.modal-content');
+			const form = modal.querySelector('form');
+			
 			if (!form.checkValidity()) {
 				form.reportValidity(); 
 				return; 
 			}
 
-		showConfirmation({ 
-			confirmText: "OK", 
-			cancelText: "Cancelar", 
-			confirmColor: "#28a745",
-			title: "CONFIRMAÇÃO", 
-			width: '500',
-			html: "Confirma o Cancelamento desse boletim? Essa operação é irreversível.", 
-			onConfirm: () => { 
-								form.action = "boletim-cancelar.asp"; 
-								form.submit(); 
-							},
-			onCancel: () => {} 
-		});
+			showConfirmation({ 
+				confirmText: "OK", 
+				cancelText: "Cancelar", 
+				confirmColor: "#28a745",
+				title: "CONFIRMAÇÃO", 
+				width: '500',
+				html: "Confirma o Cancelamento desse boletim? Essa operação é irreversível.", 
+				onConfirm: () => { 
+					form.action = "boletim-cancelar.asp"; 
+					form.submit(); 
+				},
+				onCancel: () => {} 
+			});
 		}
 
 
@@ -328,7 +329,7 @@ cancelado = request.form("cancelado")
 													<%end if%>
 													<%If Exibe_recurso(recursos, "icone-x-cancelar-boletim") Then 'VERIFICAR RECURSO HABILITADO%>
 													    <button type="button" class="btn btn-danger btn-sm" style="margin:10px;" data-toggle="modal" data-target="#boletim-pop<%=rsquery("cod_boletim")%>"><i class="fas fa-times fa-fw" ></i></button>
-														<%'response.write rsquery("cod_boletim")%>
+														<%response.write rsquery("cod_boletim")%>
 													    <!--#INCLUDE file="boletim-alert.asp" -->
 													<%end if%>
 												</td>

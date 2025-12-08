@@ -34,16 +34,6 @@
           </thead>
           <tbody>
             <tr>
-              <td>Gestor</td>
-              <td>Sandro Freire</td>
-              <td>
-                <a href="https://www.linkedin.com/in/sandrofreire/" target="_blank" rel="noopener noreferrer">
-                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" 
-                      alt="LinkedIn" width="24" height="24">
-                </a>
-              </td>
-            </tr>
-            <tr>
               <td>Líder de Projeto</td>
               <td>Bruno Barreto</td>
               <td>
