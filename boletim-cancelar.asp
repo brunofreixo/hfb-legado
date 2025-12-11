@@ -21,7 +21,7 @@
 		
 		if codigo = "" then
 
-			response.redirect "usuario.asp"
+			response.redirect "boletim.asp"
 
 		else
 		
