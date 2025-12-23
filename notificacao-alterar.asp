@@ -1,0 +1,137 @@
+<%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!--#INCLUDE file="helpers/PageAuthorization.asp" -->
+<!DOCTYPE HTML>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HFB WEB | Notificações Alterar</title>
+
+    <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="plugins/fonts-googleapis/fonts.googleapis.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="plugins/fontawesome-free/css/all.min.css">
+  <!-- Select2 -->
+  <link rel="stylesheet" href="plugins/select2/css/select2.min.css">
+  <link rel="stylesheet" href="plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+  <!-- BS Stepper -->
+  <link rel="stylesheet" href="plugins/bs-stepper/css/bs-stepper.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="dist/css/adminlte.min.css">
+	<link rel="stylesheet" href="dist/css/hfb.css">
+    <!-- DataTables -->
+  <link rel="stylesheet" href="plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-fixedcolumns/css/fixedColumns.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-responsive/css/responsive.bootstrap4.min.css">
+  <link rel="stylesheet" href="plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
+  <link rel="stylesheet" href="dist/css/hfb.css">
+
+  <script language="JavaScript">
+
+    function lancarNotificacao() 
+    {
+      if(confirm('Deseja finalizar essa operação?'))
+        document.form.action = "notificacao-alterar-alterado.asp";
+      else
+        return false;
+    }
+    </script>
+
+
+</head>
+<body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+    <%
+    abre_conexao()
+    
+    sqlstmt = "select * from notificacao where codigo=" & request("pid")
+    set rsquery = conn.execute(sqlstmt)
+    %>
+    <!--#INCLUDE file="nav.asp" -->
+    <!--#INCLUDE file="aside.asp" -->
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <section class="content-header">
+        <div class="container-fluid">
+          <div class="row mb-2">
+            <div class="col-sm-6">
+              <h1>Alterar Notificações</h1>
+            </div>
+            <div class="col-sm-6">
+              <ol class="breadcrumb float-sm-right">
+                <li class="breadcrumb-item">Home</li>
+                <li class="breadcrumb-item active">Notificações</li>
+                <li class="breadcrumb-item active">Alterar</li>
+              </ol>
+            </div>
+          </div>
+        </div><!-- /.container-fluid -->
+      </section>
+
+      <!-- Main content -->
+      <section class="content">
+        <div class="container-fluid">
+          <div class="card card-success">
+            <div class="card-header">
+              <h3 class="card-title">Alterar</h3>
+            </div>
+            <!-- /.card-header -->
+            <div class="card-body">
+              <form name="form" method="post">
+                <input type="hidden" name="codigo" value="<%response.write request("pid")%>">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <label>Notificação</label>
+                        <input  type="text" oninput="this.value = this.value.toUpperCase() " class="rcbfocus form-control" placeholder="Digite o tipo de notificacao" name="notificacao" value="<%response.write rsquery("nome")%>" />
+                      </div>
+                      <div class="col-md-1" style="top: 30px;"  align="right">
+                        <button onclick="lancarNotificacao();" class="btn btn-info">Alterar</button>
+                      </div>
+                    </div>
+                  </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  <!--#INCLUDE file="footer.asp" -->
+  
+  <aside class="control-sidebar control-sidebar-dark"></aside>
+
+</div>
+
+<!-- jQuery -->
+<script src="plugins/jquery/jquery.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- Select2 -->
+<script src="plugins/select2/js/select2.full.min.js"></script>
+<!-- InputMask -->
+<script src="plugins/moment/moment.min.js"></script>
+<!-- AdminLTE App -->
+<script src="dist/js/adminlte.min.js"></script>
+
+
+<!-- Page specific script -->
+<script>
+  $(function () {
+    //Initialize Select2 Elements
+    $('.select2').select2()
+
+    //Initialize Select2 Elements
+    $('.select2bs4').select2({
+      theme: 'bootstrap4'
+    })
+
+  })
+
+</script>
+<%
+fecha_conexao()
+%>
+</body>
+</html>
