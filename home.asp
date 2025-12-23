@@ -17,19 +17,29 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
-<style>
-.aviso-importante {
-  position: absolute;
-  top: 10%;
-  left: 30%;
-  width: 40%;
-  background-color: white; /* Fundo branco semi-transparente */
-  padding: 20px;
-  border-radius: 8px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
-}
-</style>
+
+
+	<script language="JavaScript">
+
+		function confirmarAceite()
+		{
+
+		showConfirmation({ 
+			confirmText: "OK", 
+			cancelText: "Cancelar", 
+			confirmColor: "#28a745",
+			title: "CONFIRMAÇÃO", 
+			width: '500',
+			html: "Confirma o aceite dos Termos.", 
+			onConfirm: () => { 
+								window.location.href = "logout.asp?valor=0";
+							},
+			onCancel: () => {} 
+		});
+		}
+
+
+	</script>
 </head>
 <body class=" <% response.Write(environment) %> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
@@ -43,8 +53,25 @@
   <div class="background-farmacia-container">
     <img class="background-farmacia-img" src="dist/img/emergencia.jpg" >
   </div>
+    <%
+    if Session("aceite") = 0 then 
+    %>
+    <!--#INCLUDE file="termos.asp" -->
 
-
+    <script src="plugins/jquery/jquery.min.js"></script>
+    <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+    $(window).on('load', function () {
+        $('#modal-funcoes').modal({
+            backdrop: 'static',   // impede fechar clicando fora
+            keyboard: false       // impede fechar com ESC
+        });
+        $('#modal-funcoes').modal('show');
+    });
+    </script>
+    <%
+    End if
+    %>
 </div>
 
   <!--#INCLUDE file="footer.asp" -->
@@ -56,6 +83,8 @@
 <script src="dist/js/common.js"></script>
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="dist/js/adminlte.min.js"></script>
+
+
 
 <%
 fecha_conexao()
