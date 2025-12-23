@@ -303,6 +303,7 @@ epidemi = request.form("epidemi")
 												<div class="col-md-12">
 												 	<a><i class="fas fa-notes-medical text-medico"></i>Evolução Médica</a><br>
 													<a><i class="fas fa-notes-medical text-enfermeiro"></i>Evolução Enfermagem</a><br>
+													<a><i class="fas fa-hourglass-half" style="color: gold;"></i>Possibilidade De Fechamento</a><br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento/Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
 												</div>
@@ -356,7 +357,17 @@ epidemi = request.form("epidemi")
 							  
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida, " 
 							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_medica = 1 THEN 'evolucao medica' ELSE 'sem evolucao medica' END AS evolucao_medica, " 
-							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem " 
+							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem, " 
+							  sqlstmt = sqlstmt & " CASE WHEN "
+							  sqlstmt = sqlstmt & " NOT EXISTS ( SELECT 1 FROM movimentacao_evolucao e WHERE e.cod_movimentacao = M.codigo AND STR_TO_DATE(e.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY AND STR_TO_DATE(e.data, '%d/%m/%Y') < NOW() - INTERVAL 2 DAY )"
+							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_parecer p WHERE p.cod_movimentacao = M.codigo AND STR_TO_DATE(p.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
+							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_prescricao pr WHERE pr.cod_movimentacao = M.codigo AND STR_TO_DATE(pr.data_solicitacao, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
+							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_procedimentos pc WHERE pc.cod_movimentacao = M.codigo AND STR_TO_DATE(pc.data_solicitacao, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
+							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_unidades u WHERE u.cod_movimentacao = M.codigo AND STR_TO_DATE(u.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
+							  sqlstmt = sqlstmt & " THEN 'SEM_MOVIMENTACAO' ELSE 'COM_MOVIMENTACAO' END AS status_movimentacao, "
+							  sqlstmt = sqlstmt & " CASE WHEN "
+							  sqlstmt = sqlstmt & " EXISTS ( SELECT 1 FROM movimentacao_notificacao mn WHERE mn.codigo_movimentacao = M.codigo )"
+							  sqlstmt = sqlstmt & " THEN 'COM_NOTIFICACAO' ELSE 'SEM_NOTIFICACAO' END AS status_notificacao "
 							  sqlstmt = sqlstmt & " FROM movimentacoes M"
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_cod FROM movimentacao_unidades GROUP BY cod_movimentacao) MU2 ON M.codigo = MU2.cod_movimentacao"
@@ -504,6 +515,12 @@ epidemi = request.form("epidemi")
 											<%end if%>
 											<%if rsquery("evolucao_enfermagem") = "evolucao enfermagem" then%>
 												<a><i class="fas fa-notes-medical text-enfermeiro"></i></a>
+											<%end if%>
+											<%if rsquery("status_movimentacao") = "SEM_MOVIMENTACAO" then%>
+												<a><i class="fas fa-hourglass-half" style="color: gold;"></i></a>
+											<%end if%>
+											<%if rsquery("status_notificacao") = "COM_NOTIFICACAO" then%>
+												<a><i class="fas fa-fist-raised " style="color: red;"></i></a>
 											<%end if%>
 										</div>
 									  </td>
