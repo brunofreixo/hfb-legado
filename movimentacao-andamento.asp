@@ -181,6 +181,11 @@
 						<!--#INCLUDE file="info-destino.asp" -->
 						<!--#INCLUDE file="inclusao-destino.asp" -->
 
+						<!-- Inicio do cadastro e busca da Notificacao-->
+
+						<!-- #INCLUDE file="info-notificacao.asp" -->
+						<!-- #INCLUDE file="inclusao-notificacao.asp" -->
+
 				</div>
 			</div>
 				
