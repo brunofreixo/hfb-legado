@@ -360,7 +360,7 @@ epidemi = request.form("epidemi")
 							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_medica = 1 THEN 'evolucao medica' ELSE 'sem evolucao medica' END AS evolucao_medica, " 
 							  sqlstmt = sqlstmt & " CASE WHEN EVO.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem, " 
 							  sqlstmt = sqlstmt & " CASE WHEN "
-							  sqlstmt = sqlstmt & " NOT EXISTS ( SELECT 1 FROM movimentacao_evolucao e WHERE e.cod_movimentacao = M.codigo AND STR_TO_DATE(e.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY AND STR_TO_DATE(e.data, '%d/%m/%Y') < NOW() - INTERVAL 2 DAY )"
+							  sqlstmt = sqlstmt & " NOT EXISTS ( SELECT 1 FROM movimentacao_evolucao e WHERE e.cod_movimentacao = M.codigo AND STR_TO_DATE(e.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
 							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_parecer p WHERE p.cod_movimentacao = M.codigo AND STR_TO_DATE(p.data, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
 							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_prescricao pr WHERE pr.cod_movimentacao = M.codigo AND STR_TO_DATE(pr.data_solicitacao, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"
 							  sqlstmt = sqlstmt & " AND NOT EXISTS ( SELECT 1 FROM movimentacao_procedimentos pc WHERE pc.cod_movimentacao = M.codigo AND STR_TO_DATE(pc.data_solicitacao, '%d/%m/%Y') > NOW() - INTERVAL 5 DAY )"

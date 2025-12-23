@@ -4,12 +4,10 @@
     <password>HFBmov@2025</password>
     <server>10.21.88.12</server>
     <NodeJS>
-        <!-- <WebSocketUri>ws://hfbweb:3000</WebSocketUri>
-        <HttpEndpoint>http://hfbweb/emergencia_api_dev</HttpEndpoint> -->
-        <WebSocketUri>ws:///localhost:3000</WebSocketUri>
-        <HttpEndpoint>http://localhost:3000</HttpEndpoint>
+        <WebSocketUri>ws://hfbweb/emergencia_api_dev/</WebSocketUri>
+        <HttpEndpoint>http://hfbweb/emergencia_api_dev/</HttpEndpoint>
     </NodeJS>
-    <Python>
+	<Python>
         <PyClientAgent>http://localhost:8000</PyClientAgent>
     </Python>
 </environment>

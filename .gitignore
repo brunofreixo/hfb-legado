@@ -8,3 +8,5 @@ environment - Copy/environment_development.xml
 environment - Copy/environment_{example}.xml
 environment - Copy/environment_production.xml
 environment - Copy/environment_{environment}_example.xml
+web.config
+*.config
