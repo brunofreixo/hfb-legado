@@ -63,7 +63,7 @@
 	
 	if cpf = "" And codigo_perfil = "" And statu = "" then
 
-	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & senha &"'"
+	sqlstmt = "UPDATE usuarios SET nome='" & nome & "', email='" & email & "', avatar='" & avatar & "', senha='" & md5(senha) & "'"
 
 	sqlstmt = sqlstmt & " WHERE codigo= " & codigo
 	'response.write sqlstmt & "<br>"
