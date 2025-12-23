@@ -2,3 +2,7 @@
 localServer/
 /upload/
 
+environment - Copy/environment.xml
+environment - Copy/environment.xml
+environment - Copy/environment_development.xml
+environment - Copy/environment_{example}.xml
