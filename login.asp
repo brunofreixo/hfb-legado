@@ -47,6 +47,8 @@ end if
 if erro <> "sim" then
 
 	Abre_conexao()
+	pega_data()
+
 
 	pUsuario = replace(pUsuario,"select","")
 	pUsuario = replace(pUsuario,"insert","")
@@ -57,7 +59,7 @@ if erro <> "sim" then
 	pSenha = replace(pSenha,"update","")
 	pSenha = replace(pSenha,"delete","")
 
-	sqlstmt = "select U.codigo, U.nome, EP.sigla, U.registro_conselho, U.usuario, U.email, U.adm, U.senha, U.avatar, U.acesso, U.codigo_perfil"
+	sqlstmt = "select U.codigo, U.aceite_termos as aceite, U.nome, EP.sigla, U.registro_conselho, U.usuario, U.email, U.adm, U.senha, U.avatar, U.acesso, U.codigo_perfil"
 	sqlstmt = sqlstmt & " from usuarios as U "
 	sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo "
 	sqlstmt = sqlstmt & " where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
@@ -85,6 +87,7 @@ if erro <> "sim" then
 			Session("avatar") = rsquery("avatar")
 			Session("adm") = rsquery("adm")
 			Session("acesso") = rsquery("acesso")
+			Session("aceite") = rsquery("aceite")
 			Session("codigo_perfil") = rsquery("codigo_perfil")
 			Session("sigla") = rsquery("sigla")
 			Session("registro_conselho") = rsquery("registro_conselho")
@@ -93,7 +96,13 @@ if erro <> "sim" then
 				response.redirect("alterar-senha.asp")
 			end if
 			if erro <> "sim" then
+
+
+				sqlstmt = "update usuarios set data_ultimo_acesso = '" & wDataAtual & "' where codigo = " & Session("codigo")
+				conn.execute(sqlstmt)
+
 				response.redirect("home.asp")
+
 			end if
 		end if
 
