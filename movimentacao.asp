@@ -304,6 +304,7 @@ epidemi = request.form("epidemi")
 												 	<a><i class="fas fa-notes-medical text-medico"></i>Evolução Médica</a><br>
 													<a><i class="fas fa-notes-medical text-enfermeiro"></i>Evolução Enfermagem</a><br>
 													<a><i class="fas fa-hourglass-half" style="color: gold;"></i>Possibilidade De Fechamento</a><br>
+													<a><i class="fas fa-fist-raised " style="color: #dc3545;"></i></a> Notificação De Violência<br>
 													<span class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></span> Andamento/Desfecho<br>
 													<span class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></span> Visualizar
 												</div>
@@ -520,7 +521,7 @@ epidemi = request.form("epidemi")
 												<a><i class="fas fa-hourglass-half" style="color: gold;"></i></a>
 											<%end if%>
 											<%if rsquery("status_notificacao") = "COM_NOTIFICACAO" then%>
-												<a><i class="fas fa-fist-raised " style="color: red;"></i></a>
+												<a><i class="fas fa-fist-raised " style="color: #dc3545;"></i></a>
 											<%end if%>
 										</div>
 									  </td>

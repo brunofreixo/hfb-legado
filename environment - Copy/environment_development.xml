@@ -1,0 +1,13 @@
+<environment> <!-- Esse enviroment precisa ser alterado localmente para apontar para o banco de dados na máquina do desenvolvedor-->
+    <DATABASE>hfbmovimentacao</DATABASE> 
+    <UID>hfbmovimentacao</UID>
+    <password>HFBmov@2025</password>
+    <server>10.21.88.12</server>
+    <NodeJS>
+        <WebSocketUri>ws://hfbweb/emergencia_api_dev/</WebSocketUri>
+        <HttpEndpoint>http://hfbweb/emergencia_api_dev/</HttpEndpoint>
+    </NodeJS>
+	<Python>
+        <PyClientAgent>http://localhost:8000</PyClientAgent>
+    </Python>
+</environment>

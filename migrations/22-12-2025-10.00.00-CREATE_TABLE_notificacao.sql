@@ -1,0 +1,5 @@
+CREATE TABLE notificacao (
+    codigo INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(50) NOT NULL,
+    status VARCHAR(20) NOT NULL 
+) ENGINE=InnoDB;

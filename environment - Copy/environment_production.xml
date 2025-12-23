@@ -1,0 +1,13 @@
+<environment>
+    <DATABASE>hfbmovimentacao_prod</DATABASE>
+    <UID>hfbmovimentacao_prod</UID>
+    <password>HFBmovprod@2025</password>
+    <server>10.21.88.12</server>
+    <NodeJS>
+        <WebSocketUri>ws://10.21.88.12:3002</WebSocketUri>
+        <HttpEndpoint>http://10.21.88.12:3002</HttpEndpoint>
+    </NodeJS>
+	<Python>
+        <PyClientAgent>http://localhost:8000</PyClientAgent>
+    </Python>
+</environment>
