@@ -39,6 +39,7 @@ recursos = List_recursos("navegador.asp", Session("codigo_perfil"))
         <button onclick="scrollAndHighlight('#dieta')" class="btn btn-success">DIETA</button>
         <button onclick="scrollAndHighlight('#prescricao')" class="btn btn-success">PRESCRIÇÃO</button>
         <button onclick="scrollAndHighlight('#cuidados')" class="btn btn-success">CUIDADOS</button>
+        <button onclick="scrollAndHighlight('#notificacao')" class="btn btn-success">NOTIFICAÇÃO</button>
       </div>
       <div class="col-md-4 text-right">
 		<%If Exibe_recurso(recursos, "botao-andamento") Then%>

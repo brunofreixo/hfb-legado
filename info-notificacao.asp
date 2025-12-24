@@ -18,18 +18,6 @@
 				'response.write sqlstmtL & "<br>"
 				set rsqueryL = conn.execute(sqlstmtL)
 
-				if rsqueryL.eof AND desbloqueio <> "" then%>
-				<div class="row">
-					<div class="col-md-6">
-					</div>
-					<div class="col-md-6">
-						<div class="alert alert-warning alert-dismissible">
-							<i class="icon fas fa-exclamation-triangle"></i>Informar notificação do paciente
-						</div>
-					</div>
-				</div>
-				<%
-				else
 				%>
 				<table class="table table-sm">
 					<thead>
@@ -65,7 +53,6 @@
 						wend
 						%>
 					</tbody>
-					<% end if%>
 				</table>
 			</div>
 		</div>

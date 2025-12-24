@@ -197,8 +197,31 @@ showConfirmation({
 					},
 	onCancel: () => {} 
 });
-
 }
+
+function adicionaNotificacao()
+{
+const form = document.forms['notificacao'];
+	if (!form.checkValidity()) {
+		form.reportValidity(); 
+		return; 
+	}
+
+showConfirmation({ 
+	confirmText: "OK", 
+	cancelText: "Cancelar", 
+	confirmColor: "#28a745",
+	title: "CONFIRMAÇÃO", 
+	width: '500',
+	html: "Confirma a inserção dessa notificação? Essa operação é irreversível.", 
+	onConfirm: () => { 
+						form.action = "movimentacao-andamento-notificacao.asp"; 
+						form.submit(); 
+					},
+	onCancel: () => {} 
+});
+}
+
 function adicionaParecer()
 {
 const form = document.forms['parecer'];
