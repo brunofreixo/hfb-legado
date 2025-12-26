@@ -1,0 +1,2 @@
+ALTER TABLE movimentacao_notificacao
+RENAME COLUMN justificativa TO justificativa_notificacao;
