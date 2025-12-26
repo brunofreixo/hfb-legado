@@ -339,6 +339,7 @@ epidemi = request.form("epidemi")
 									<%if epidemi = "" then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO%>
 									  <th>Detalhes</th>
 									<%else%>
+									    <th>evolucao</th>
 										<th>Sexo</th>
 										<th>Etnia</th>
 										<th>Idade</th>
@@ -353,7 +354,7 @@ epidemi = request.form("epidemi")
 							  sqlstmt = "SELECT M.codigo, MU.codigo as cod_unidade, L.leito, U.unidade, M.data_entrada, M.hora_entrada, M.boletim, M.turno_entrada, M.classificacao, P.nome, P.data_nasc, P.prontuario, O.origem, "
 							  
 							  if epidemi = "sim" then
-								sqlstmt = sqlstmt & " P.sexo, P.etnia, P.data_nasc, C.cid, C.descricao, QP.queixa, "
+								sqlstmt = sqlstmt & " P.sexo, P.etnia, P.data_nasc, C.cid, C.descricao, QP.queixa, ME.evolucao, "
 							  end if
 							  
 							  sqlstmt = sqlstmt & " S.saida, M.turno_saida, M.cod_responsavel, M.data_fim, M.hora_fim, M.data_saida, M.hora_saida, " 
@@ -370,6 +371,7 @@ epidemi = request.form("epidemi")
 							  sqlstmt = sqlstmt & " EXISTS ( SELECT 1 FROM movimentacao_notificacao mn WHERE mn.codigo_movimentacao = M.codigo )"
 							  sqlstmt = sqlstmt & " THEN 'COM_NOTIFICACAO' ELSE 'SEM_NOTIFICACAO' END AS status_notificacao "
 							  sqlstmt = sqlstmt & " FROM movimentacoes M"
+							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_evolucao ME ON ME.codigo = ( SELECT E.codigo FROM movimentacao_evolucao E WHERE E.cod_movimentacao = M.codigo ORDER BY E.evolucao DESC LIMIT 1 )"
 							  sqlstmt = sqlstmt & " LEFT JOIN pacientes P on M.cod_paciente = P.codigo "
 							  sqlstmt = sqlstmt & " LEFT JOIN (SELECT cod_movimentacao, MAX(codigo) AS max_cod FROM movimentacao_unidades GROUP BY cod_movimentacao) MU2 ON M.codigo = MU2.cod_movimentacao"
 							  sqlstmt = sqlstmt & " LEFT JOIN movimentacao_unidades MU ON MU.codigo = MU2.max_cod "
@@ -526,6 +528,7 @@ epidemi = request.form("epidemi")
 										</div>
 									  </td>
 									<%else%>
+									    <td><%response.write rsquery("evolucao")%></td>
 										<td><%response.write rsquery("sexo")%></td>
 										<td><%response.write rsquery("etnia")%></td>
 										<td><%response.write IdadeAnosMeses(rsquery("data_nasc"),wDataAtual)%></td>
