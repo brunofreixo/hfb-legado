@@ -12,8 +12,8 @@
 
     ' Verifica se a sessão expirou (usando Session("codigo") como padrão)
     If Session("codigo") = "" Or IsNull(Session("codigo")) Then
-        ' Exceção 1: Página de login sempre permitida
-        If pagina_atual <> "login.asp" Then
+        ' Exceção 1: Páginas de login sempre permitidas (index.asp e login.asp)
+        If pagina_atual <> "login.asp" And pagina_atual <> "index.asp" Then
             ' Exceção 2: Página de migrations permitida apenas para localhost
             If pagina_atual = "migrations-page.asp" Then
                 ' Verifica se é acesso local (localhost/127.0.0.1/::1)
