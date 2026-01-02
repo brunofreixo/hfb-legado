@@ -149,10 +149,10 @@ function verificarCPFPACI(callback = null) {
 
     // temAlergia
 
-	const radios = document.querySelectorAll('input[name="temalergia"]');
+	const radiosAlergia = document.querySelectorAll('input[name="temalergia"]');
 	const alergiaContainer = document.getElementById('alergiaContainer');
 
-	radios.forEach(radio => {
+	radiosAlergia.forEach(radio => {
 	  radio.addEventListener('change', function() {
 		if(this.value === 'Sim' && this.checked) {
 		  alergiaContainer.style.display = 'block';

@@ -142,10 +142,10 @@
     </div>
 </div>
 <script>
-	const radios = document.querySelectorAll('input[name="concorda"]');
+	const radiosTermo = document.querySelectorAll('input[name="concorda"]');
 	const ConfirmarContainer = document.getElementById('ConfirmarContainer');
 
-	radios.forEach(radio => {
+	radiosTermo.forEach(radio => {
 	  radio.addEventListener('change', function() {
 		if(this.value === 'Sim' && this.checked) {
 		  ConfirmarContainer.style.display = 'block';

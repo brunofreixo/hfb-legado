@@ -1,20 +1,11 @@
 <!--#INCLUDE file="environment.asp" -->
+<!--#INCLUDE file="helpers/ExpiredSession.asp" -->
 
 <%
 Dim conn
 Dim wDataAtual, wHoraAtual, wHoraAtualCompleta, wDataAtualInvertida, wIPAtual, wDataAtualTraco, wHoraAtualTraco, wDataAtualInvertidaTraco
 
 function abre_conexao()
-
-
-if session("usuario") = "" then 'VERIFICA SE USUÁRIO ESTÁ ATIVO
-	pagina = Request.ServerVariables("SCRIPT_NAME")
-	pagina = Mid(pagina, InStrRev(pagina, "/") + 1)
-	
-	if pagina <> "login.asp" then
-		response.redirect "index.asp?expired=true"
-	end if
-end if
 
 set conn = server.createobject("adodb.connection") '- abre a conexao com a DLL de acesso aos dados
 	conn.Open "Driver={MySQL ODBC 8.4 ANSI Driver};" & _

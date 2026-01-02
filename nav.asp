@@ -1,5 +1,4 @@
 <!--#INCLUDE file="alert.asp" -->
-<!--#INCLUDE file="helpers/ExpiredSession.asp" -->
 
  <%
 ' 'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
