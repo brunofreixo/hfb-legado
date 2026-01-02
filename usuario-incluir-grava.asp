@@ -56,7 +56,47 @@
 	if ususim = "não" and cpfsim = "não" then
 
 
-        sqlstmt = "insert into usuarios (status,nome, usuario, email, senha, avatar, codigo_especializacao, registro_conselho, acesso, cpf, codigo_perfil, cod_usuario_cad, aceite_termos) values ('" & statu & "', '" & nome & "', '" & usuario & "', '" & email & "', '" & md5(senha) & "'," & avatar & ", '" & codigo_especializacao & "', '" & registro_conselho & "', " & primeiroacesso & ",'" & cpf & "'," & codigo_perfil & ", " & session("codigo")  & ", " & primeiroacesso & "  )"
+        sqlstmt = "insert into usuarios 
+                    (   status,
+                        nome, 
+                        usuario, 
+                        email, 
+                        senha, 
+                        avatar, 
+                        codigo_especializacao, 
+                        registro_conselho, 
+                        acesso, 
+                        cpf, 
+                        codigo_perfil, 
+                        cod_usuario_cad, 
+                        aceite_termos) 
+                    values (
+                    '" 
+                    & statu 
+                    & "', '" 
+                    & nome 
+                    & "', '" 
+                    & usuario 
+                    & "', '" 
+                    & email 
+                    & "', '" 
+                    & bcrypt.Hash(senha) 
+                    & "'," 
+                    & avatar 
+                    & ", '" 
+                    & codigo_especializacao 
+                    & "', '" 
+                    & registro_conselho 
+                    & "', " 
+                    & primeiroacesso 
+                    & ",'" 
+                    & cpf & "'," 
+                    & codigo_perfil 
+                    & ", " 
+                    & session("codigo")  
+                    & ", " 
+                    & primeiroacesso 
+                    & ")"
         'response.write sqlstmt
         ' Executar a query
         conn.Execute sqlstmt
