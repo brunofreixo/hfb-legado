@@ -110,16 +110,15 @@
 					width: '800',
 					html: `<!--#INCLUDE file="mensagem.asp" -->`, 
 					onConfirm: () => { 
-					debugger;
 						document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
 						document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
 						document.getElementById("codigo_paciente").value = codigo_paciente;
 
-					var urlParams = new URLSearchParams(window.location.search);
-					var movimentacao =  urlParams.get("pid");
-					form.action = "movimentacao-desfecho-grava.asp"; 
-					form.submit(); 
-				},
+						var urlParams = new URLSearchParams(window.location.search);
+						var movimentacao =  urlParams.get("pid");
+						form.action = "movimentacao-desfecho-grava.asp"; 
+						form.submit(); 
+					},
 				onCancel: () => {} 
 			});
 		}
@@ -358,89 +357,90 @@
 				</div>
 					
 
+				<!-- SAÍDA DO PACIENTE -->
 				<%if rsquery("data_saida") <> "" and not isnull(rsquery("data_saida")) then%>
-				<div class="card card-success" id="finaliza-movimentacao">
-					<div class="card-header">
-						<h3 class="card-title">Dados de saída do paciente</h3>
-						<div class="card-tools">
-							<button type="button" class="btn btn-tool" data-card-widget="collapse">
-								<i class="fas fa-minus"></i>
-							</button>
+					<div class="card card-success" id="finaliza-movimentacao">
+						<div class="card-header">
+							<h3 class="card-title">Dados de saída do paciente</h3>
+							<div class="card-tools">
+								<button type="button" class="btn btn-tool" data-card-widget="collapse">
+									<i class="fas fa-minus"></i>
+								</button>
+							</div>
 						</div>
-					</div>
-							<!-- /.card-header -->
-					<div class="card-body">
-						<form name="movimentacao" method="post">
-							<input type="hidden" name="codigo" value="<%response.write codigo%>">
-							<input type="hidden" name="flag" value="sim">
-							
-							<div class="col-md-12">
-								<div class="row">
-									<div class="col-md-2">
-										<label>Data Fim</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-												<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+								<!-- /.card-header -->
+						<div class="card-body">
+							<form name="movimentacao" method="post">
+								<input type="hidden" name="codigo" value="<%response.write codigo%>">
+								<input type="hidden" name="flag" value="sim">
+								
+								<div class="col-md-12">
+									<div class="row">
+										<div class="col-md-2">
+											<label>Data Fim</label>
+											<div class="input-group">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><i class="far fa-calendar-alt"></i></span>
+												</div>
+												<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
 											</div>
-											<input type="text" id="dataini" class="form-control" oninput="formataDATA(this)" name="data_fim" value="<%response.write wDataAtual%>" placeholder="dd/mm/aaaa" required/>
 										</div>
-									</div>
-									<div class="col-md-2">
-										<label>Hora Fim</label>
-										<div class="input-group">
-											<div class="input-group-prepend">
-												<span class="input-group-text"><i class="far fa-clock"></i></span>
-											</div>
-												<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
-										</div>		
-									</div>
-									<div class="col-md-3">
-										<label>Movimentação</label>
-										<select class="form-control" required name="codmovimentacao">
-											<option></option>
-											<%
-											sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
+										<div class="col-md-2">
+											<label>Hora Fim</label>
+											<div class="input-group">
+												<div class="input-group-prepend">
+													<span class="input-group-text"><i class="far fa-clock"></i></span>
+												</div>
+													<input type="text" class="form-control" placeholder="hh:mm" name="hora_fim" value="<%response.write wHoraAtual%>"  required/>
+											</div>		
+										</div>
+										<div class="col-md-3">
+											<label>Movimentação</label>
+											<select class="form-control" required name="codmovimentacao">
+												<option></option>
+												<%
+												sqlstmtL = "select codigo, saida from saidas where cod_saida = '" & rsquery("cod_saida") & "'"
+												set rsqueryL = conn.execute(sqlstmtL)
+												
+												while not rsqueryL.eof
+												%>
+													<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
+												<%
+												rsqueryL.movenext
+												wend
+												%>
+											</select>
+										</div>
+										<div id="leitosaida" class="col-md-4">
+											<label>Leito movimentação:</label>
+										
+										<%
+										if rsquery("saida") = "INTERNAÇÃO" then
+
+											sqlstmtL = "select leito from movimentacao_nir where cod_movimentacao = " & codigo
 											set rsqueryL = conn.execute(sqlstmtL)
-											
+
 											while not rsqueryL.eof
-											%>
-												<option value="<%response.write rsqueryL("codigo")%>"<%if rsqueryL("codigo") = rsquery("cod_saida") then response.write "selected" end if%>> <%response.write rsqueryL("saida")%></option>
-											<%
+										%>
+											<%response.write rsqueryL("leito")%>
+										<%
 											rsqueryL.movenext
 											wend
-											%>
-										</select>
-									</div>
-									<div id="leitosaida" class="col-md-4">
-										<label>Leito movimentação:</label>
-									
-									<%
-									if rsquery("saida") = "INTERNAÇÃO" then
-
-										sqlstmtL = "select leito from movimentacao_nir where cod_movimentacao = " & codigo
-										set rsqueryL = conn.execute(sqlstmtL)
-
-										while not rsqueryL.eof
-									%>
-										<%response.write rsqueryL("leito")%>
-									<%
-										rsqueryL.movenext
-										wend
-									End if
-									%>
-									</div> 
-									<div class="col-md-12">
-										<label>Observação</label>
-										<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
-									</div>
-									<div class="col-md-12" id="btnFinalizar" align="center">
-										<button type="button" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+										End if
+										%>
+										</div> 
+										<div class="col-md-12">
+											<label>Observação</label>
+											<textarea class="form-control" name="dados" placeholder="Informe a Observação" rows="2" style="margin-top:0px;margin-bottom:0px;" required></textarea>
+										</div>
+										<div class="col-md-12" id="btnFinalizar" align="center">
+											<button type="button" class="btn btn-info"  onclick="finalizaMovimentacao();" style="margin:10px;"><i class="fa fa-check"></i> Finalizar</button>
+										</div>
 									</div>
 								</div>
-							</div>
-						</form>
+							</form>
+						</div>
 					</div>
-				</div>
 				<%End if%>
 			</section>
 		</div>

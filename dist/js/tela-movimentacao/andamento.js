@@ -178,25 +178,30 @@ showConfirmation({
 
 function adicionaEvolucao()
 {
-const form = document.forms['evolucao'];
-	if (!form.checkValidity()) {
-		form.reportValidity(); 
-		return; 
-	}
+	const form = document.forms['evolucao'];
+		if (!form.checkValidity()) {
+			form.reportValidity(); 
+			return; 
+		}
 
-showConfirmation({ 
-	confirmText: "OK", 
-	cancelText: "Cancelar", 
-	confirmColor: "#28a745",
-	title: "CONFIRMAÇÃO", 
-	width: '500',
-	html: "Confirma a inserção dessa evolução? Essa operação é irreversível.", 
-	onConfirm: () => { 
-						form.action = "movimentacao-andamento-evolucao.asp"; 
-						form.submit(); 
-					},
-	onCancel: () => {} 
-});
+	showConfirmation({ 
+		confirmText: "OK", 
+		cancelText: "Cancelar", 
+		confirmColor: "#28a745",
+		title: "CONFIRMAÇÃO", 
+		width: '500',
+		html: "Confirma a inserção dessa evolução? Essa operação é irreversível.", 
+		onConfirm: () => 
+		{
+			form.querySelector("#evolucaoFromAtendimento").value = localStorage.getItem('fromAtendimento');
+			form.querySelector("#evolucaoAtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+			form.querySelector("#evolucaoCodigo_atendimento").value = localStorage.getItem('codigo_atendimento');
+			form.querySelector("#evolucaoCodigo_paciente").value = codigo_do_paciente;
+			form.action = "movimentacao-andamento-evolucao.asp"; 
+			form.submit(); 
+		},
+		onCancel: () => {} 
+	});
 }
 
 function adicionaNotificacao()

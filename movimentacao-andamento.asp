@@ -39,7 +39,12 @@
 		condicao="1"
 		codigo = request("pid")
 
-		sqlstmt = "SELECT U.nome as usunome, EP.sigla, U.registro_conselho, MB.boletim, M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, P.codigo, P.sexo, P.etnia, P.nome, P.prontuario, P.cpf, P.data_nasc, P.cns, P.nome_mae, P.responsavel, P.telefone, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
+		sqlstmt = "SELECT U.nome as usunome, EP.sigla, U.registro_conselho, " &_
+		"MB.boletim, M.data_fim, M.data_saida, M.classificacao, M.peso, M.altura, " &_ 
+		"aih, data_aih, M.data_entrada, M.hora_entrada, M.turno_entrada, M.observacao, " &_ 
+		"M.alergia, M.medicacao, M.cod_unidade_entrada, M.cod_leito_entrada, M.cod_cid_entrada, " &_ 
+		"P.codigo, P.sexo, P.etnia, P.nome, P.prontuario, P.cpf, P.data_nasc, P.cns, P.nome_mae, " &_ 
+		"P.responsavel, P.telefone, O.origem, QP.queixa, MS.pa, MS.fc, MS.fr, MS.tax, MS.sato2, MS.hgt, MS.dor "
 
 		sqlstmt = sqlstmt & " FROM movimentacoes M "
 		sqlstmt = sqlstmt & " LEFT JOIN movimentacao_boletim MB ON M.boletim = MB.boletim "
@@ -171,8 +176,9 @@
 								</div>
 							</div>
 							<input type="hidden" id="fromAtendimento" name="fromAtendimento">
-							<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 							<input type="hidden" id="AtendimentoSelecionado" name="AtendimentoSelecionado">
+							<input type="hidden" id="codigo_atendimento" name="codigo_atendimento">
+							<input type="hidden" id="codigo_paciente" name="codigo_paciente">
 						</form>
 					</div>
 

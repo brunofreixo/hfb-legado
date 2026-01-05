@@ -1,4 +1,7 @@
+<!-- Página de CLASSIFICAÇÃO DE RISCO -->
+
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="anti-cache.asp" -->
 <!DOCTYPE HTML>
@@ -27,29 +30,28 @@
 
     function incluiMovimenta()
     {
-		const form = document.forms['form'];
-		if (!form.checkValidity()) {
-			form.reportValidity(); 
-			return; 
-		}
-
-	showConfirmation({ 
-		confirmText: "OK", 
-		cancelText: "Cancelar", 
-		confirmColor: "#28a745",
-		title: "CONFIRMAÇÃO", 
-		width: '500',
-		html: "Deseja Incluir esta classificação? Essa operação é irreversível.", 
-		onConfirm: () => { 
-						document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
-		
-						document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
-						document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
-						form.action = "movimentacao-incluir-grava.asp"; 
-						form.submit(); 
-						},
-		onCancel: () => {} 
-	});
+			const form = document.forms['form'];
+			if (!form.checkValidity()) {
+				form.reportValidity(); 
+				return; 
+			}
+			showConfirmation({ 
+				confirmText: "OK", 
+				cancelText: "Cancelar", 
+				confirmColor: "#28a745",
+				title: "CONFIRMAÇÃO", 
+				width: '500',
+				html: "Deseja Incluir esta classificação? Essa operação é irreversível.", 
+				onConfirm: () => 
+				{ 
+					document.getElementById("fromAtendimento").value = localStorage.getItem('fromAtendimento');
+					document.getElementById("AtendimentoSelecionado").value = localStorage.getItem('AtendimentoSelecionado');
+					document.getElementById("codigo_atendimento").value = localStorage.getItem('codigo_atendimento');
+					form.action = "movimentacao-incluir-grava.asp"; 
+					form.submit(); 
+				},
+				onCancel: () => {} 
+			});
     }
 	function selectPaciente()
 	{
@@ -185,9 +187,9 @@ classificacao = request.form("classificacao")
 					<div class="card-header">
 						<h3 class="card-title">Dados de entrada</h3>
 						<div class="card-tools">
-						<button type="button" class="btn btn-tool" data-card-widget="collapse">
-							<i class="fas fa-minus"></i>
-						</button>
+							<button type="button" class="btn btn-tool" data-card-widget="collapse">
+								<i class="fas fa-minus"></i>
+							</button>
 						</div>
 					</div>
 					<!-- /.card-header -->

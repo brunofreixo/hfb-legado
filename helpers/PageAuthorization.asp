@@ -1,7 +1,10 @@
 <!--#INCLUDE file="../db.asp" -->
 
 <%
-    Dim rs, codigo_perfil, permissoes, paginas, pagina_atual
+    Dim rs 
+    Dim codigo_perfil 
+    Dim permissoes 
+    Dim paginas
 
     abre_conexao()
     

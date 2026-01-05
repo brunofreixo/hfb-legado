@@ -58,6 +58,11 @@
                                     <button type="button" class="btn btn-info" onclick="adicionaEvolucao();" style="margin:10px;"><i class="fa fa-plus"></i> Incluir</button>
                                 </div>
                             </div>
+
+                            <input type="hidden" id="evolucaoFromAtendimento" name="evolucaoFromAtendimento">
+							<input type="hidden" id="evolucaoAtendimentoSelecionado" name="evolucaoAtendimentoSelecionado">
+							<input type="hidden" id="evolucaoCodigo_atendimento" name="evolucaoCodigo_atendimento">
+							<input type="hidden" id="evolucaoCodigo_paciente" name="evolucaoCodigo_paciente">
                         </div>
                     </div>
             </form>
