@@ -1,84 +1,90 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
-<!--#INCLUDE file="md5.asp" -->
+<!--#INCLUDE file="alert.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>Login</title>
-<style type="text/css">
-<!--
-body,td,th {
-	font-family: Verdana, Arial, Helvetica, sans-serif;
-	font-size: 9px;
-	color: #003366;
-}
--->
-</style>
-
 </head>
-<body class="  <% response.Write(environment) %> ">
+<body class="<% response.Write(environment) %>">
 <%
-pUsuario = request.form("usuario")
-pSenha = request.form("senha")
-if pUsuario = "" then
-	erro = "sim"
-%>
-	<script language="javascript">
-		window.alert ("Informe o usuário!");
-		window.history.go(-1);
-	</script>
-<%
-else
+	' Recebe token do formulário
+	session_token = request.form("session_token")
 
-	if pSenha = "" then
-		erro = "sim"
-	%>
-		<script language="javascript">
-			window.alert ("Informe a senha!");
-			window.history.go(-1);
-		</script>
-	<%
-	end if 
-end if
+	If session_token = "" Then
+		showAlertAndGoTo "Falha no processo de autenticação!", "index.asp"
+		response.end
+	End If
 
-'response.write "Usuario:" & pUsuario & " senha:" & pSenha 
+	' Valida token com Node.js
+	Dim xhr, jsonBody, responseText
+	Set xhr = Server.CreateObject("MSXML2.ServerXMLHTTP.6.0")
 
-if erro <> "sim" then
+	jsonBody = "{""token"":""" & session_token & """}"
 
-	Abre_conexao()
-	pega_data()
+	xhr.open "POST", "http://localhost:3000/api/usuario/auth/verify-token", False
+	xhr.setRequestHeader "Content-Type", "application/json"
+	
+	On Error Resume Next
+	xhr.send jsonBody
+	
+	If Err.Number <> 0 Then
+		showAlertAndGoTo "Erro ao conectar com servidor de autenticação!", "index.asp"
+		response.end
+	End If
+	On Error Goto 0
 
+	responseText = xhr.responseText
 
-	pUsuario = replace(pUsuario,"select","")
-	pUsuario = replace(pUsuario,"insert","")
-	pUsuario = replace(pUsuario,"update","")
-	pUsuario = replace(pUsuario,"delete","")
-	pSenha = replace(pSenha,"select","")
-	pSenha = replace(pSenha,"insert","")
-	pSenha = replace(pSenha,"update","")
-	pSenha = replace(pSenha,"delete","")
+	' Verifica se token é válido
+	If InStr(responseText, """valid"":true") > 0 Then
+		' Token válido! Extrai usuário e hashType
+		Dim usuarioValidado, hashType, posUsuario, posHashType
+		
+		' Extrai o campo "usuario" do JSON
+		posUsuario = InStr(responseText, """usuario"":""")
+		If posUsuario > 0 Then
+			usuarioValidado = Mid(responseText, posUsuario + 11)
+			usuarioValidado = Mid(usuarioValidado, 1, InStr(usuarioValidado, """") - 1)
+		End If
 
-	sqlstmt = "select U.codigo, U.aceite_termos as aceite, U.nome, EP.sigla, U.registro_conselho, U.usuario, U.email, U.adm, U.senha, U.avatar, U.acesso, U.codigo_perfil"
-	sqlstmt = sqlstmt & " from usuarios as U "
-	sqlstmt = sqlstmt & " LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo "
-	sqlstmt = sqlstmt & " where usuario='" & pUsuario & "' and senha='" & md5(pSenha) & "' and status='ATIVO'"
-	'response.write sqlstmt
-	'response.write "<BR>" & md5(pSenha)
-	set rsquery = conn.execute(sqlstmt) 
+		' Extrai o campo "hashType" do JSON
+		posHashType = InStr(responseText, """hashType"":""")
+		If posHashType > 0 Then
+			hashType = Mid(responseText, posHashType + 13)
+			hashType = Mid(hashType, 1, InStr(hashType, """") - 1)
+		Else
+			hashType = "bcrypt" ' Default
+		End If
 
+		' Busca dados completos no banco
+		Abre_conexao()
+		pega_data()
 
+		sqlstmt = "SELECT U.codigo, U.aceite_termos AS aceite, U.nome, EP.sigla, " & _
+			"U.registro_conselho, U.usuario, U.email, U.adm, U.avatar, U.acesso, U.codigo_perfil, " & _
+			"LENGTH(U.senha) as senha_length " & _
+			"FROM usuarios AS U " & _
+			"LEFT JOIN conselho EP ON U.codigo_especializacao = EP.codigo " & _
+			"WHERE U.usuario = '" & usuarioValidado & "' AND U.status = 'ATIVO'"
 
-		if rsquery.eof then
-			erro = "sim"
-		%> 
-			<script language="javascript">      
-				window.alert ("Usuário e/ou senha não encontrada!");
-				window.history.go(-1);
-			</script>
-		<%
-		else
+		set rsquery = conn.execute(sqlstmt)
 
+		If Not rsquery.eof Then
+			' Detecta tipo de hash pelo tamanho ANTES de fechar conexão
+			Dim tipoHashDB, senhaLength
+			senhaLength = CInt(rsquery("senha_length"))
+			
+			If senhaLength = 32 Then
+				tipoHashDB = "md5"
+			ElseIf senhaLength = 60 Then
+				tipoHashDB = "bcrypt"
+			Else
+				tipoHashDB = "unknown"
+			End If
+
+			' Popula sessão
 			Session.Timeout = 880
 			Session("codigo") = rsquery("codigo")
 			Session("nome") = rsquery("nome")
@@ -92,23 +98,28 @@ if erro <> "sim" then
 			Session("sigla") = rsquery("sigla")
 			Session("registro_conselho") = rsquery("registro_conselho")
 
-			if Session("acesso")<>1 then 
+			' Atualiza data de último acesso
+			sqlstmt = "UPDATE usuarios SET data_ultimo_acesso = '" & wDataAtual & "' WHERE codigo = " & Session("codigo")
+			conn.execute(sqlstmt)
+
+			fecha_conexao()
+
+			' ⚠️ FORÇA troca de senha se MD5 (token OU banco)
+			If hashType = "md5" Or tipoHashDB = "md5" Then
+				response.redirect("alterar-senha.asp?force_md5=1")
+			ElseIf Session("acesso") <> 1 Then
 				response.redirect("alterar-senha.asp")
-			end if
-			if erro <> "sim" then
-
-
-				sqlstmt = "update usuarios set data_ultimo_acesso = '" & wDataAtual & "' where codigo = " & Session("codigo")
-				conn.execute(sqlstmt)
-
+			Else
 				response.redirect("home.asp")
-
-			end if
-		end if
-
-end if
-
-fecha_conexao()
+			End If
+		Else
+			fecha_conexao()
+			showAlertAndGoTo "Usuário não encontrado ou inativo!", "index.asp"
+		End If
+	Else
+		' Token inválido ou expirado
+		showAlertAndGoTo "Token inválido ou expirado. Faça login novamente.", "index.asp"
+	End If
 %>
 </body>
 </html>

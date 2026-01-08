@@ -32,17 +32,112 @@
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
   <link rel="stylesheet" href="dist/css/hfbf.css">
+  <!-- SweetAlert2 -->
+  <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
+  <style>
+    body.swal2-height-auto {
+        height: 100vh !important;
+    }
+  </style>
 
 
   
 <script language="JavaScript">
 
-function alterarusuario() 
+async function alterarusuario() 
 {
-	if(confirm(' Deseja Finalizar?'))
-		document.form.action = "usuario-alterar-alterado.asp";
-	else
+	const result = await Swal.fire({
+		title: 'Confirmar Alteração',
+		text: 'Deseja finalizar?',
+		icon: 'question',
+		showCancelButton: true,
+		confirmButtonText: 'Sim',
+		cancelButtonText: 'Cancelar',
+		confirmButtonColor: '#008B8B',
+		cancelButtonColor: '#d33'
+	});
+	
+	if (!result.isConfirmed) {
 		return false;
+	}
+	
+	const senha = document.form.senha.value;
+	const senhanova = document.form.senhanova.value;
+	const codigo = document.form.codigo.value;
+	
+	// Validação de senhas
+	if (senha && senha.trim() !== '') {
+		if (senha !== senhanova) {
+			Swal.fire({
+				icon: 'error',
+				title: 'Erro',
+				text: 'Senhas não são iguais!',
+				confirmButtonColor: '#008B8B'
+			});
+			return false;
+		}
+		
+		if (typeof CryptoJS === 'undefined') {
+			Swal.fire({
+				icon: 'error',
+				title: 'Erro',
+				text: 'Biblioteca CryptoJS não carregada',
+				confirmButtonColor: '#008B8B'
+			});
+			return false;
+		}
+	}
+	
+	try {
+		// Prepara dados (só campos editáveis pelo usuário comum)
+		const userData = {
+			nome: document.form.nome.value,
+			email: document.form.email.value,
+			avatar: document.form.avatar.value
+		};
+		
+		// Se senha foi informada, adiciona hash SHA-256
+		if (senha && senha.trim() !== '') {
+			userData.passwordHash = CryptoJS.SHA256(senha).toString();
+		}
+		
+		// Envia para Node.js via PATCH
+		const response = await fetch(`http://localhost:3000/api/usuario/${codigo}`, {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(userData)
+		});
+		
+		const apiResult = await response.json();
+		
+		if (apiResult.success) {
+			Swal.fire({
+				icon: 'success',
+				title: 'Sucesso!',
+				text: 'Dados atualizados com sucesso!',
+				confirmButtonColor: '#008B8B'
+			}).then(() => {
+				window.location.href = 'home.asp';
+			});
+		} else {
+			Swal.fire({
+				icon: 'error',
+				title: 'Erro',
+				text: apiResult.error || 'Erro ao atualizar dados!',
+				confirmButtonColor: '#008B8B'
+			});
+		}
+	} catch (error) {
+		console.error('Erro ao atualizar usuário:', error);
+		Swal.fire({
+			icon: 'error',
+			title: 'Erro',
+			text: 'Falha ao conectar com servidor!',
+			confirmButtonColor: '#008B8B'
+		});
+	}
+	
+	return false;
 }
 </script>
 
@@ -200,6 +295,8 @@ end if
 <script src="plugins/dropzone/min/dropzone.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<!-- CryptoJS para SHA-256 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>

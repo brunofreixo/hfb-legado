@@ -34,7 +34,7 @@
   
   <script language="JavaScript">
 
-  function lancarUsuario() 
+  async function lancarUsuario() 
 {
     const form = document.forms['form'];
 			if (!form.checkValidity()) {
@@ -42,19 +42,84 @@
 				return; 
 			}
 
-		showConfirmation({ 
-			confirmText: "OK", 
-			cancelText: "Cancelar", 
-			confirmColor: "#28a745",
-			title: "Confirmação", 
-			width: '500',
-			html: "Deseja incluir este usuario? Esta operação é irreversível.", 
-			onConfirm: () => { 
-								form.action = "usuario-incluir-grava.asp"; 
-								form.submit(); 
-							},
-			onCancel: () => {} 
+		const result = await Swal.fire({
+			title: 'Confirmação',
+			html: 'Deseja incluir este usuário? Esta operação é irreversível.',
+			icon: 'question',
+			showCancelButton: true,
+			confirmButtonText: 'OK',
+			cancelButtonText: 'Cancelar',
+			confirmButtonColor: '#28a745',
+			cancelButtonColor: '#d33',
+			width: '500px'
 		});
+		
+		if (!result.isConfirmed) {
+			return;
+		}
+		
+		// Verifica se CryptoJS está disponível
+		if (typeof CryptoJS === 'undefined') {
+			Swal.fire({
+				icon: 'error',
+				title: 'Erro',
+				text: 'Biblioteca CryptoJS não carregada',
+				confirmButtonColor: '#008B8B'
+			});
+			return;
+		}
+		
+		try {
+			// Prepara dados do usuário
+			const senha = form.senha.value;
+			const passwordHash = CryptoJS.SHA256(senha).toString();
+			
+			const userData = {
+				nome: form.nome.value,
+				usuario: form.usuario.value,
+				email: form.email.value,
+				passwordHash: passwordHash,
+				cpf: form.cpf.value.replace(/\D/g, ''), // Remove formatação
+				codigo_especializacao: form.codigo_especializacao.value || null,
+				registro_conselho: form.registro_conselho.value || null,
+				codigo_perfil: form.codigo_perfil.value || null
+			};
+			
+			// Envia para Node.js via POST
+			const response = await fetch('http://localhost:3000/api/usuario/auth/register', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify(userData)
+			});
+			
+			const apiResult = await response.json();
+			
+			if (apiResult.success) {
+				Swal.fire({
+					icon: 'success',
+					title: 'Sucesso!',
+					text: 'Usuário cadastrado com sucesso!',
+					confirmButtonColor: '#28a745'
+				}).then(() => {
+					window.location.href = 'usuario.asp';
+				});
+			} else {
+				Swal.fire({
+					icon: 'error',
+					title: 'Erro',
+					text: apiResult.error || 'Erro ao cadastrar usuário!',
+					confirmButtonColor: '#008B8B'
+				});
+			}
+		} catch (error) {
+			console.error('Erro ao cadastrar usuário:', error);
+			Swal.fire({
+				icon: 'error',
+				title: 'Erro',
+				text: 'Falha ao conectar com servidor!',
+				confirmButtonColor: '#008B8B'
+			});
+		}
 }
   </script>
 
@@ -224,6 +289,8 @@
 <script src="plugins/dropzone/min/dropzone.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<!-- CryptoJS para SHA-256 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 <!-- Custom HFB/GHC team specific script -->
 <script src="js/script.js"></script>
 <!-- Page specific script -->

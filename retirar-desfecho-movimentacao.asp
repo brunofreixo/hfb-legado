@@ -1,6 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
-<!--#INCLUDE file="md5.asp" -->
 <!--#INCLUDE file="anti-cache.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -26,7 +25,7 @@
 	<link rel="stylesheet" href="dist/css/hfb.css">
 
 <script>
-function apagarDesfecho() {
+async function apagarDesfecho() {
     const form = document.forms['boletim'];
     const tipos = form.elements['tipo'];
 
@@ -52,25 +51,52 @@ function apagarDesfecho() {
         return; 
     }
 
+    // Verifica se CryptoJS está disponível
+    if (typeof CryptoJS === 'undefined') {
+        alert('Biblioteca CryptoJS não carregada');
+        return;
+    }
+
     // Valores para mensagem
     const boletimValor = form.elements['boletim'].value;
     const tiposSelecionados = [...tipos].filter(chk => chk.checked).map(chk => chk.value);
     const tipoTexto = tiposSelecionados.join(" e ").toUpperCase();
 
     // Confirmação
-    showConfirmation({ 
-        confirmText: "OK", 
-        cancelText: "Cancelar", 
-        confirmColor: "#28a745",
-        title: "CONFIRMAÇÃO", 
-        width: '500',
-        html: `Deseja realmente apagar <b>${tipoTexto}</b> do<br>Boletim <b>${boletimValor}</b>?<br><br>Essa operação é <b>irreversível</b>.`, 
-        onConfirm: () => { 
-            form.action = "retirar-desfecho-movimentacao.asp"; 
-            form.submit(); 
-        },
-        onCancel: () => {} 
+    const result = await Swal.fire({
+        title: 'CONFIRMAÇÃO',
+        html: `Deseja realmente apagar <b>${tipoTexto}</b> do<br>Boletim <b>${boletimValor}</b>?<br><br>Essa operação é <b>irreversível</b>.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'OK',
+        cancelButtonText: 'Cancelar',
+        confirmButtonColor: '#28a745',
+        cancelButtonColor: '#d33',
+        width: '500px'
     });
+    
+    if (!result.isConfirmed) {
+        return;
+    }
+    
+    // Gera hash SHA-256 da senha
+    const senha = form.elements['senha'].value;
+    const passwordHash = CryptoJS.SHA256(senha).toString();
+    
+    // Cria campo hidden para enviar o hash
+    let hiddenField = document.getElementById('passwordHash');
+    if (!hiddenField) {
+        hiddenField = document.createElement('input');
+        hiddenField.type = 'hidden';
+        hiddenField.id = 'passwordHash';
+        hiddenField.name = 'passwordHash';
+        form.appendChild(hiddenField);
+    }
+    hiddenField.value = passwordHash;
+    
+    // Submete formulário
+    form.action = "retirar-desfecho-movimentacao.asp"; 
+    form.submit();
 }
 </script>
 
@@ -78,7 +104,7 @@ function apagarDesfecho() {
 <body class="<%response.Write(environment)%> hold-transition sidebar-mini layout-fixed">
 <div class="wrapper">
   <%
-  if session("usuario") <> "pericles.pilger" and session("usuario") <> "andre.barros" and session("usuario") <> "veronica.costa" and session("usuario") <> "bruno.barreto" and session("usuario") <> "adriana.barbosa" then
+  if session("usuario") <> "pericles.pilger" and session("usuario") <> "andre.barros" and session("usuario") <> "andre.santos" and session("usuario") <> "veronica.costa" and session("usuario") <> "bruno.barreto" and session("usuario") <> "adriana.barbosa" then
 	response.redirect "home.asp"
   end if
   abre_conexao()
@@ -86,12 +112,30 @@ function apagarDesfecho() {
   
 	if request.form("boletim") <> "" then
 
-		sqlstmt = "select codigo from usuarios where usuario='" & session("usuario") & "' and senha='" & md5(request.form("senha")) & "'"
-		set rsquery = conn.execute(sqlstmt)
+		' Valida senha via API Node.js (BCrypt)
+		Dim xhr, jsonBody, responseText, passwordHash
+		passwordHash = request.form("passwordHash")
 		
-		if rsquery.eof then
+		If passwordHash = "" Then
 			erro = "sim"
-		else
+		Else
+			Set xhr = Server.CreateObject("MSXML2.ServerXMLHTTP.6.0")
+			jsonBody = "{""usuario"":""" & session("usuario") & """,""passwordHash"":""" & passwordHash & """}"
+			
+			xhr.open "POST", "http://localhost:3000/api/usuario/auth/validate", False
+			xhr.setRequestHeader "Content-Type", "application/json"
+			
+			On Error Resume Next
+			xhr.send jsonBody
+			
+			If Err.Number <> 0 Then
+				erro = "sim"
+			Else
+				responseText = xhr.responseText
+				
+				' Verifica se a validação foi bem-sucedida
+				If InStr(responseText, """valid"":true") > 0 Then
+					' Senha válida - executa operações
 			if instr(request.form("tipo"),"desfecho") > 0 then
 			
 				desfecho = "sim"
@@ -138,8 +182,11 @@ function apagarDesfecho() {
 				end if
 		
 			end if
-		end if
-	end if
+		End If ' Senha válida
+	End If ' Erro API
+	On Error Goto 0
+	End If ' passwordHash vazio
+	end if ' boletim != ""
   %>
   <!--#INCLUDE file="nav.asp" -->
   <!--#INCLUDE file="aside.asp" -->
@@ -323,6 +370,8 @@ function apagarDesfecho() {
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
 <!-- AdminLTE App -->
 <script src="dist/js/adminlte.min.js"></script>
+<!-- CryptoJS para SHA-256 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 
 <script>
   $(function () {
