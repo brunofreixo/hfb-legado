@@ -240,7 +240,7 @@ end if
                             <div class="col-md-12">
                             <div class="row">
                             <div class="col-md-12" align="right">
-                                <button onclick="alterarusuario();" class="btn btn-info">Alterar</button>
+                                <button type="button" onclick="alterarusuario();" class="btn btn-info">Alterar</button>
                             </div>
                         </div>
                     </div>
