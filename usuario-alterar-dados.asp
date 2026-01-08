@@ -31,7 +31,6 @@
   <!-- Theme style -->
   <link rel="stylesheet" href="dist/css/adminlte.min.css">
   <link rel="stylesheet" href="dist/css/hfb.css">
-  <link rel="stylesheet" href="dist/css/hfbf.css">
   <!-- SweetAlert2 -->
   <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
   <style>
@@ -298,8 +297,6 @@ end if
 <!-- CryptoJS para SHA-256 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 
-<!-- Custom HFB/GHC team specific script -->
-<script src="js/script.js"></script>
 <!-- Page specific script -->
 <script>
   $(function () {
