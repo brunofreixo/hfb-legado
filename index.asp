@@ -22,6 +22,27 @@
     body.swal2-height-auto {
         height: 100vh !important;
     }
+    
+    #loadingSpinner {
+        display: none;
+        text-align: center;
+        padding: 40px 0;
+    }
+    
+    .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #008B8B;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 15px;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body class="<%response.Write(environment)%> hold-transition login-page" style="z-index: -100;">
@@ -41,7 +62,7 @@
     <!-- /.login-logo -->
     <div class="card">
       <div class="card-body login-card-body">
-        <p class="login-box-msg">Entre com usuário e senha</p>
+        <p id="loginTitle" class="login-box-msg">Entre com usuário e senha</p>
         <form id="loginForm" method="post">
           <input type="hidden" name="session_token" id="session_token">
           <div class="input-group mb-3">
@@ -75,6 +96,11 @@
             </div>
           </div>
         </form>
+        
+        <div id="loadingSpinner">
+          <div class="spinner"></div>
+          <p style="color: #666;">Autenticando...</p>
+        </div>
       </div>
     </div>
   </div>
@@ -113,19 +139,20 @@
       
       const usuario = document.getElementById('usuario').value;
       const senhaPlain = document.getElementById('senha').value;
-      const submitButton = this.querySelector('button[type="submit"]');
+      const loginTitle = document.getElementById('loginTitle');
+      const loginForm = document.getElementById('loginForm');
+      const loadingSpinner = document.getElementById('loadingSpinner');
       
       try {
-          // Verifica se CryptoJS está disponível
           if (typeof CryptoJS === 'undefined') {
               throw new Error('Biblioteca CryptoJS não carregada');
           }
 
-          // Desabilita botão durante processamento
-          submitButton.disabled = true;
-          submitButton.textContent = 'Processando...';
+          // Esconde form, mostra spinner
+          loginTitle.style.display = 'none';
+          loginForm.style.display = 'none';
+          loadingSpinner.style.display = 'block';
 
-          // 1. Hash SHA-256 no cliente (DETERMINÍSTICO - sempre mesmo resultado)
           const passwordHash = CryptoJS.SHA256(senhaPlain).toString();
 
           // 2. Envia para Node.js validar (com fallback MD5)
@@ -166,26 +193,34 @@
                   this.submit();
               }
           } else {
-              // Login inválido
+              // Login inválido - mostra form, esconde spinner
+              loadingSpinner.style.display = 'none';
+              loginTitle.style.display = 'block';
+              loginForm.style.display = 'block';
+              document.getElementById('senha').value = '';
+              
               Swal.fire({
                   icon: 'error',
                   title: 'Erro',
                   text: 'Usuário ou senha inválidos!',
                   confirmButtonColor: '#008B8B'
               });
-              submitButton.disabled = false;
-              submitButton.textContent = 'Entrar';
           }
       } catch (error) {
           console.error('Erro ao fazer login:', error);
+          
+          // Mostra form, esconde spinner
+          loadingSpinner.style.display = 'none';
+          loginTitle.style.display = 'block';
+          loginForm.style.display = 'block';
+          document.getElementById('senha').value = '';
+          
           Swal.fire({
               icon: 'error',
               title: 'Erro',
               text: 'Falha ao conectar com o servidor.',
               confirmButtonColor: '#008B8B'
           });
-          submitButton.disabled = false;
-          submitButton.textContent = 'Entrar';
       }
   });
 </script>
