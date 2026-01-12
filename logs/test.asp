@@ -1,11 +1,15 @@
 <%@ Language="VBScript" %>
+<!--#INCLUDE file="../environment.asp" -->
 <%
     Dim pageTitle
     pageTitle = "Sistema de Logs - HFBWeb Movimentação"
     
-    ' Configurar URL da API diretamente para teste
+    ' Usar LogsEndpoint do environment.asp
     Dim apiLogsUrl
-    apiLogsUrl = "http://localhost:3000"
+    apiLogsUrl = configData("LogsEndpoint")
+    If apiLogsUrl = "" Then
+        apiLogsUrl = configData("HttpEndpoint")
+    End If
 %>
 <!DOCTYPE html>
 <html lang="pt-BR">

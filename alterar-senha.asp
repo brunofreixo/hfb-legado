@@ -1,4 +1,5 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
+<!-- #include file="environment.asp" -->
 <% 
 ' ========== VALIDAÇÃO DE SESSÃO (SERVER-SIDE) ==========
 Dim codigoUsuario
@@ -101,6 +102,7 @@ End If
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
 
 <script>
+  const HttpEndpoint = "<%= configData("HttpEndpoint") %>";
   // ========== TOGGLE VISIBILIDADE SENHA ==========
   // Função para alternar a visibilidade da senha
   const mostrarSenha1 = document.getElementById('mostrarSenha1');
@@ -179,7 +181,7 @@ End If
               throw new Error('Código de usuário não encontrado na sessão');
           }
 
-          const response = await fetch('http://localhost:3000/api/usuario/auth/update-password', {
+          const response = await fetch(`${HttpEndpoint}api/usuario/auth/update-password`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 

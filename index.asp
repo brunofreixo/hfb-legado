@@ -1,6 +1,7 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="alert.asp" -->
+<!--#INCLUDE file="environment.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -156,7 +157,7 @@
           const passwordHash = CryptoJS.SHA256(senhaPlain).toString();
 
           // 2. Envia para Node.js validar (com fallback MD5)
-          const response = await fetch('http://localhost:3000/api/usuario/auth/validate', {
+          const response = await fetch(`<%= configData("HttpEndpoint") %>api/usuario/auth/validate`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 

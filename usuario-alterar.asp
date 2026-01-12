@@ -1,5 +1,6 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp" -->
+<!--#INCLUDE file="environment.asp" -->
 <!DOCTYPE HTML>
 <html>
 <head>
@@ -105,7 +106,7 @@ async function lancarUsuario()
 		}
 		
 		// Envia para Node.js via PATCH
-		const response = await fetch(`http://localhost:3000/api/usuario/${codigo}`, {
+		const response = await fetch(`<%= configData("HttpEndpoint") %>api/usuario/${codigo}`, {
 			method: 'PATCH',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(userData)
