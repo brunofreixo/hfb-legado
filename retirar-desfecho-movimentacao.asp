@@ -122,7 +122,7 @@ async function apagarDesfecho() {
 			Set xhr = Server.CreateObject("MSXML2.ServerXMLHTTP.6.0")
 			jsonBody = "{""usuario"":""" & session("usuario") & """,""passwordHash"":""" & passwordHash & """}"
 			
-			xhr.open "POST", configData("HttpEndpoint") & "api/usuario/auth/validate", False
+			xhr.open "POST", configData("HttpEndpoint") & "/api/usuario/auth/validate", False
 			xhr.setRequestHeader "Content-Type", "application/json"
 			
 			On Error Resume Next

@@ -101,7 +101,7 @@ async function alterarusuario()
 		}
 		
 		// Envia para Node.js via PATCH
-		const response = await fetch(`<%= configData("HttpEndpoint") %>api/usuario/${codigo}`, {
+		const response = await fetch(`<%= configData("HttpEndpoint") %>/api/usuario/${codigo}`, {
 			method: 'PATCH',
 			headers: { 'Content-Type': 'application/json' },
 			body: JSON.stringify(userData)

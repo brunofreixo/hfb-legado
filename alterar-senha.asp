@@ -181,7 +181,7 @@ End If
               throw new Error('Código de usuário não encontrado na sessão');
           }
 
-          const response = await fetch(`${HttpEndpoint}api/usuario/auth/update-password`, {
+          const response = await fetch(`${HttpEndpoint}/api/usuario/auth/update-password`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 

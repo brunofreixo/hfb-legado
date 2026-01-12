@@ -156,7 +156,7 @@
           const passwordHash = CryptoJS.SHA256(senhaPlain).toString();
 
           // 2. Envia para Node.js validar (com fallback MD5)
-          const response = await fetch(`<%= configData("HttpEndpoint") %>api/usuario/auth/validate`, {
+          const response = await fetch(`<%= configData("HttpEndpoint") %>/api/usuario/auth/validate`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 

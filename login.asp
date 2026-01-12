@@ -23,7 +23,7 @@
 
 	jsonBody = "{""token"":""" & session_token & """}"
 
-	xhr.open "POST", configData("HttpEndpoint") & "api/usuario/auth/verify-token", False
+	xhr.open "POST", configData("HttpEndpoint") & "/api/usuario/auth/verify-token", False
 	xhr.setRequestHeader "Content-Type", "application/json"
 	
 	On Error Resume Next

@@ -86,7 +86,7 @@
 			};
 			
 			// Envia para Node.js via POST
-			const response = await fetch('<%= configData("HttpEndpoint") %>api/usuario/auth/register', {
+			const response = await fetch('<%= configData("HttpEndpoint") %>/api/usuario/auth/register', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify(userData)
