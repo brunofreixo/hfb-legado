@@ -1,5 +1,4 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
-<!-- #include file="environment.asp" -->
 <% 
 ' ========== VALIDAÇÃO DE SESSÃO (SERVER-SIDE) ==========
 Dim codigoUsuario
