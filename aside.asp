@@ -282,13 +282,14 @@ recursos = List_recursos("aside.asp", Session("codigo_perfil"))
 									<p>Gerenciar Migrações</p>
 								</a>
 							</li>
-							<%if session("usuario") = "pericles.pilger" or session("usuario") = "andre.barros" or session("usuario") = "bruno.barreto" or session("usuario") = "andre.santos" or session("usuario") = "veronica.costa" or session("usuario") = "adriana.barbosa" then%>
-							<li class="nav-item">
-								<a href="retirar-desfecho-movimentacao.asp" class="nav-link">
-									<i class="nav-icon fas fa-file"></i>
-									<p>Retirar desfecho</p>
-								</a>
-							</li>
+
+							<% If Exibe_recurso(recursos, "exibir-remocao-de-desfecho") Then%>
+								<li class="nav-item">
+									<a href="retirar-desfecho-movimentacao.asp" class="nav-link">
+										<i class="nav-icon fas fa-file"></i>
+										<p>Retirar desfecho</p>
+									</a>
+								</li>
 							<%end if%>
 						</ul>
 					</li>
