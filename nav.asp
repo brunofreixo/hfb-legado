@@ -57,6 +57,3 @@
       </li>
     </ul>
   </nav>
-
-<!--#INCLUDE file="termos.asp" -->
-

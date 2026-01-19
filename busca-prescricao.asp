@@ -1,54 +1,86 @@
 <%@LANGUAGE="VBSCRIPT" CODEPAGE="65001"%>
 <!--#INCLUDE file="db.asp"-->
 <%
+On Error Resume Next
+Response.Clear
+Response.Buffer = True
+Response.Charset = "utf-8"
+Response.CodePage = 65001
 Response.ContentType = "application/json; charset=utf-8"
 
-' Pega o código da movimentação do POST
-cod_movimentacao = Request.Form("cod_movimentacao")
+Function Nz(v)
+  If IsNull(v) Then
+    Nz = ""
+  Else
+    Nz = CStr(v)
+  End If
+End Function
 
-If cod_movimentacao = "" Then
-    Response.Write("{""success"": false, ""error"": ""Código da movimentação não informado""}")
-    Response.End
+Function JsonEscape(s)
+  s = Nz(s)
+  s = Replace(s, "\", "\\")
+  s = Replace(s, """", "\""")
+  s = Replace(s, vbCrLf, "\n")
+  s = Replace(s, vbCr, "\n")
+  s = Replace(s, vbLf, "\n")
+  s = Replace(s, vbTab, "\t")
+  JsonEscape = s
+End Function
+
+cod_movimentacao = Trim(Request.Form("cod_movimentacao"))
+
+If cod_movimentacao = "" Or Not IsNumeric(cod_movimentacao) Then
+  Response.Write("{""success"":false,""error"":""Código da movimentação inválido""}")
+  Response.End
 End If
 
 abre_conexao()
 
-sqlstmt = "SELECT M.medicamento, M.codigo, MPM.apresentacao, MPM.dose, MPM.medida, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.tipo_prescricao, MPM.descricao "
-sqlstmt = sqlstmt & "FROM movimentacao_prescricao MP "
-sqlstmt = sqlstmt & "LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao "
-sqlstmt = sqlstmt & "LEFT JOIN medicamentos M ON MPM.cod_medicamento = M.codigo "
-sqlstmt = sqlstmt & "WHERE MP.cod_movimentacao = " & cod_movimentacao & " AND MP.codigo = (SELECT MAX(MP2.codigo) FROM movimentacao_prescricao MP2 WHERE MP2.cod_movimentacao = " & cod_movimentacao & ") "
-sqlstmt = sqlstmt & "ORDER BY CONCAT(MID(MP.data_solicitacao,7,4), MID(MP.data_solicitacao,4,2), MID(MP.data_solicitacao,1,2)) DESC, MP.hora_solicitacao DESC"
-
-
+sqlstmt = "SELECT M.medicamento, M.codigo, MPM.apresentacao, MPM.dose, MPM.medida, MPM.via_adm, MPM.intervalo, MPM.ini_imedi, MPM.tipo_prescricao, MPM.descricao " & _
+          "FROM movimentacao_prescricao MP " & _
+          "LEFT JOIN movimentacao_prescricao_med MPM ON MP.codigo = MPM.cod_prescricao " & _
+          "LEFT JOIN medicamentos M ON MPM.cod_medicamento = M.codigo " & _
+          "WHERE MP.cod_movimentacao = " & CLng(cod_movimentacao) & " " & _
+          "AND MP.codigo = (SELECT MAX(MP2.codigo) FROM movimentacao_prescricao MP2 WHERE MP2.cod_movimentacao = " & CLng(cod_movimentacao) & ") " & _
+          "ORDER BY CONCAT(MID(MP.data_solicitacao,7,4), MID(MP.data_solicitacao,4,2), MID(MP.data_solicitacao,1,2)) DESC, MP.hora_solicitacao DESC"
 
 Set rsquery = conn.Execute(sqlstmt)
 
+If Err.Number <> 0 Then
+  Response.Write("{""success"":false,""error"":""Erro SQL/ASP: " & JsonEscape(Err.Description) & """}")
+  fecha_conexao()
+  Response.End
+End If
 
 If Not rsquery.EOF Then
-    Response.Write("{""success"": true, ""prescricoes"": [")
-    first = true
-    Do While Not rsquery.EOF
-        If Not first Then Response.Write(",")
-        first = false
-        
-        Response.Write("{")
-        Response.Write("""codigo"": """ & rsquery("codigo") & """,")
-        Response.Write("""medicamento"": """ & Replace(rsquery("medicamento"), """", "\""") & """,")
-        Response.Write("""apresentacao"": """ & rsquery("apresentacao") & """,")
-        Response.Write("""dose"": """ & rsquery("dose") & """,")
-        Response.Write("""medida"": """ & rsquery("medida") & """,")
-        Response.Write("""via_adm"": """ & rsquery("via_adm") & """,")
-        Response.Write("""intervalo"": """ & rsquery("intervalo") & """,")
-        Response.Write("""ini_imedi"": """ & rsquery("ini_imedi") & """,")
-        Response.Write("""tipo_prescricao"": """ & rsquery("tipo_prescricao") & """,")
-        Response.Write("""descricao"": """ & Replace(rsquery("descricao"), """", "\""") & """")
-        Response.Write("}")
-        rsquery.MoveNext
-    Loop
-    Response.Write("]}")
+  Response.Write("{""success"":true,""prescricoes"":[")
+  first = True
+Do While Not rsquery.EOF
+  If Not first Then Response.Write(",")
+  first = False
+
+  Response.Write("{")
+  sep = ""
+
+  Response.Write sep & """codigo"":""" & JsonEscape(rsquery("codigo")) & """": sep = ","
+  Response.Write sep & """medicamento"":""" & JsonEscape(rsquery("medicamento")) & """": sep = ","
+  Response.Write sep & """apresentacao"":""" & JsonEscape(rsquery("apresentacao")) & """": sep = ","
+  Response.Write sep & """dose"":""" & JsonEscape(rsquery("dose")) & """": sep = ","
+  Response.Write sep & """medida"":""" & JsonEscape(rsquery("medida")) & """": sep = ","
+  Response.Write sep & """via_adm"":""" & JsonEscape(rsquery("via_adm")) & """": sep = ","
+  Response.Write sep & """intervalo"":""" & JsonEscape(rsquery("intervalo")) & """": sep = ","
+  Response.Write sep & """ini_imedi"":""" & JsonEscape(rsquery("ini_imedi")) & """": sep = ","
+  Response.Write sep & """tipo_prescricao"":""" & JsonEscape(rsquery("tipo_prescricao")) & """": sep = ","
+  Response.Write sep & """descricao"":""" & JsonEscape(rsquery("descricao")) & """"
+
+  Response.Write("}")
+
+  rsquery.MoveNext
+Loop
+
+  Response.Write("]}")
 Else
-    Response.Write("{""success"": true, ""prescricoes"": []}")
+  Response.Write("{""success"":true,""prescricoes"":[]}")
 End If
 
 fecha_conexao()

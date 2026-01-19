@@ -61,12 +61,12 @@ async function lancarUsuario()
 	}
 	
 	const senha = document.form.senha.value;
-	const senhanova = document.form.senhanova.value;
+	const senhaConfirm = document.form.senhaConfirm.value;
 	const codigo = document.form.codigo.value;
 	
 	// Validação de senhas
 	if (senha && senha.trim() !== '') {
-		if (senha !== senhanova) {
+		if (senha !== senhaConfirm) {
 			Swal.fire({
 				icon: 'error',
 				title: 'Erro',
@@ -247,8 +247,8 @@ async function lancarUsuario()
                   </div>
                      <div class="col-md-2">
                     <div class="form-group">
-                      <label for="senha">Confirme senha</label>
-                      <input id="senha" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova">
+                      <label for="senhaConfirm">Confirme senha</label>
+                      <input id="senhaConfirm" type="password" class="rcbfocus form-control" placeholder="Digite sua senha" name="senhanova">
                     </div>
                   </div>
                   <!-- Campo PERFIL -->
@@ -276,7 +276,7 @@ async function lancarUsuario()
                 <!-- Botão de Inclusão -->
                 <div class="row">
                   <div class="col-md-12" align="right">
-                    <button onclick="lancarUsuario();" class="btn btn-info">Alterar</button>
+                    <button onclick="lancarUsuario();" type="button" class="btn btn-info">Alterar</button>
                   </div>
                 </div>
               </form>

@@ -11,15 +11,15 @@
 Abre_conexao()
 aceite = request("valor")
 
-if aceite = "0" then
+  if aceite = "0" then
 
-sqlstmt = "update usuarios set aceite_termos = 1, acesso = 0 where codigo=" & Session("codigo") 
-conn.execute(sqlstmt) 
+    sqlstmt = "update usuarios set aceite_termos = 1, acesso = 0 where codigo=" & Session("codigo") 
+    conn.execute(sqlstmt) 
 
-session.Abandon()
-Response.Redirect "index.asp"
+    session.Abandon()
+    Response.Redirect "index.asp"
 
-else
+  else
 
 session.Abandon()
 Response.Redirect "index.asp"

@@ -390,6 +390,15 @@
         }
 
         // Exibir logs
+        function formatTimestamp(ts) {
+            if (!ts) return '';
+            // Se for número ou string numérica
+            if (!isNaN(ts) && ts.toString().length > 10) {
+                return new Date(Number(ts)).toLocaleString('pt-BR');
+            }
+            return ts;
+        }
+
         function displayLogs(data) {
             const logViewer = document.getElementById('logViewer');
             logViewer.innerHTML = '';
@@ -409,7 +418,7 @@
                 }
                 
                 logLine.innerHTML = `
-                    <span class="timestamp">[${line.timestamp}]</span>
+                    <span class="timestamp">[${formatTimestamp(line.timestamp)}]</span>
                     <span class="fw-bold">${line.level}:</span>
                     <span class="log-message">${line.message}</span>
                     ${dataContent}

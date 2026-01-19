@@ -54,13 +54,12 @@
 
         if(!websocketConfig.enableUnlimitedRetires)
         {
-          if (retryCount < websocketConfig.maxRetries) 
-          {
-            retryConnection()
-          }
-          else
-          {
-            console.log(`Foram feitas ${retryCount} tentativas de conexão websocket com o servidor.`);
+          if (retryCount < websocketConfig.maxRetries) {
+            retryConnection();
+          } else {
+            console.log(
+              `Foram feitas ${retryCount} tentativas de conexão websocket com o servidor.`
+            );
           }
         }
         else
