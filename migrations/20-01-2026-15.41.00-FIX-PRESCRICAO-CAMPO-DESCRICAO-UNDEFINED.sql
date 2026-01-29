@@ -54,5 +54,4 @@ START TRANSACTION;
     descricao IS NULL
     OR TRIM(LOWER(descricao)) = 'undefined';
 
-
 COMMIT;
