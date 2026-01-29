@@ -42,20 +42,18 @@
 			sqlstmtL = "INSERT INTO movimentacao_prescricao (cod_usuario, cod_movimentacao, data_solicitacao, hora_solicitacao) VALUES (" & session("codigo") & ", " & codigo & ",'" & wDataAtual & "', '" & wHoraAtual & "')"
 			conn.execute(sqlstmtL)
 
-				sqlstmt = "select max(codigo) as codigo from movimentacao_prescricao where cod_movimentacao =" & codigo
-				'response.write sqlstmt & "<br>"
-				set rsquery = conn.execute(sqlstmt)
+			sqlstmt = "select max(codigo) as codigo from movimentacao_prescricao where cod_movimentacao =" & codigo
+			'response.write sqlstmt & "<br>"
+			set rsquery = conn.execute(sqlstmt)
 
-				cod_prescricao = rsquery("codigo")
+			cod_prescricao = rsquery("codigo")
 
+			for x=0 to ubound(medicamento)
 
-				for x=0 to ubound(medicamento)
-				
 				sqlstmt = "INSERT INTO movimentacao_prescricao_med (cod_medicamento, cod_prescricao, dose, apresentacao, via_adm, medida, intervalo, ini_imedi, descricao, tipo_prescricao, ativo) VALUES (" & medicamento(x) & ", " & cod_prescricao & ", '" & dose(x) & "', '" & tipo_med_solict(x) & "', '" & via(x) & "', '" & medida(x) & "',  '" & intervalo(x) & "', '" & ini_imedi(x) & "', '" & descricao(x) & "', '" & tipo_prescricao(x) & "', '" & habilitado & "')"
 				'response.write sqlstmt & "<br>"
 				conn.execute(sqlstmt)
-
-	
+				
 			next
 			
 		end if
