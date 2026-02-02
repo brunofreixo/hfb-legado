@@ -189,8 +189,8 @@
 
 						<!-- Inicio do cadastro e busca da Notificacao-->
 
-						<!-- #INCLUDE file="info-notificacao.asp" -->
-						<!-- #INCLUDE file="inclusao-notificacao.asp" -->
+						<!-- adicionar o include de info-notificacao.asp quando notificação for reformulado -->
+						<!-- adicionar o include de inclusao-notificacao.asp quando notificação for reformulado  -->
 
 				</div>
 			</div>
