@@ -54,7 +54,6 @@ Function ExecuteSQL(sqlText, migrationName)
             ExecuteSQL = False
         End If
     Else
-        LogMigration migrationName, "success", ""
         'response.write " Migration '" & migrationName & "' executada com sucesso.<br>"
         ExecuteSQL = True
     End If

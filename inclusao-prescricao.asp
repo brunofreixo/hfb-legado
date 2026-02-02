@@ -96,7 +96,7 @@
                         </div>
                         <div class="col-md-12" style="margin-top: 10px; display: flex; justify-content: space-between;">
                             <button type="button" class="btn btn-primary" onclick="IncluirMedicamento();"><i class="fa fa-plus"></i> Medicamento</button>
-                            <button type="button" class="btn btn-warning" onclick="ultimaPrescricao();;">Última Prescrição</button>
+                            <button type="button" class="btn btn-warning" onclick="ultimaPrescricao();">Última Prescrição</button>
                         </div>
                     </div>
                 </div>

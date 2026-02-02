@@ -27,20 +27,21 @@ document.getElementById("selectUnidade")?.addEventListener("change", function() 
 function adicionaPrescricao() {
     // Pega o valor do campo oculto
     const medicamento = document.getElementById("hiddenFieldMedi_camento").value.trim();
-
-    // Verifica se o campo está vazio
-    if (medicamento === "") {
+		const medicamentoEstaVazio = medicamento === "";
+    
+    if (medicamentoEstaVazio) 
+		{
      showPopup({ 
         confirmColor: "#28a745",
         title: "CONFIRMAÇÃO", 
         width: '500',
         html: "Por favor, selecione uma medicação antes de confirmar.", 
         onConfirm: () => {return;}
-    });
-        return; // Interrompe a função
+    	});
+
+			return;
     }
 
-    // Se tiver valor, segue normalmente
     showConfirmation({ 
         confirmText: "OK", 
         cancelText: "Cancelar", 
