@@ -612,6 +612,7 @@ function lancarBoletim()
 
 </script>
 <script src="dist/js/common.js"></script>
+<script src="dist/js/paciente/form.js"></script>
 <script src="plugins/sweetalert2/sweetalert2.all.min.js"></script>
 <link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
 <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>

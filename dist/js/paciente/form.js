@@ -99,7 +99,6 @@ function verificarCPFUSU(callback = null) {
     });
 }
 
-
 function verificarCPFPACI(callback = null) {
     const cpf = document.getElementById("cpf").value.trim();
 
@@ -147,23 +146,19 @@ function verificarCPFPACI(callback = null) {
 }
 
 
-    // temAlergia
+// temAlergia
 
-	const radiosAlergia = document.querySelectorAll('input[name="temalergia"]');
-	const alergiaContainer = document.getElementById('alergiaContainer');
+const radiosAlergia = document.querySelectorAll('input[name="temalergia"]');
+const alergiaContainer = document.getElementById('alergiaContainer');
 
-	radiosAlergia.forEach(radio => {
-	  radio.addEventListener('change', function() {
-		if(this.value === 'Sim' && this.checked) {
-		  alergiaContainer.style.display = 'block';
-		  alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
-		} else if(this.value === 'Não' && this.checked) {
-		  alergiaContainer.style.display = 'none';
-		  alergiaContainer.querySelector('textarea').removeAttribute('required');
-		}
-	  });
-	});
-
-
-
-
+radiosAlergia.forEach(radio => {
+    radio.addEventListener('change', function() {
+    if(this.value === 'Sim' && this.checked) {
+        alergiaContainer.style.display = 'block';
+        alergiaContainer.querySelector('textarea').setAttribute('required', 'required');
+    } else if(this.value === 'Não' && this.checked) {
+        alergiaContainer.style.display = 'none';
+        alergiaContainer.querySelector('textarea').removeAttribute('required');
+    }
+    });
+});
