@@ -118,12 +118,153 @@
 					</div>
 				</section>
 
-				<section class="content">
-					<div class="container-fluid" id="container-tabelas">
-						<!-- As tabelas serão inseridas aqui dinamicamente -->
+				<div class="col-md-10">
+					<fieldset class="border p-3"><legend class="w-auto">Encerrar Fila na Emergência</legend>
+					<div class="card card-danger">
+    				
+   						<div class="card-body">
+        					<div class="row">
+
+            					<div class="col-md-4">
+                					<label>Encerrar Fila</label>
+                				
+									<%
+										sqlstmt = "select codigo, nome, prefixo from atendimento_fila_metadados order by codigo"
+										set rsquery = conn.execute(sqlstmt)
+									%>
+									<select id="filtroFila" class="form-control select2" name="cod_fila">
+										<option value="">Selecione a fila</option>
+										<%
+											while not rsquery.eof
+										%>
+										<option value=
+											"<%response.write rsquery("codigo")%>" 
+											<%if cint(rsquery("codigo")) = cint(codigo) then response.write "selected" end if%>>
+											<%response.write rsquery("nome")%>
+										</option>
+										<%
+											rsquery.movenext
+											wend
+										%>
+									</select>
+
+            					</div>
+
+            					<div class="col-md-3">
+                					<label>Data inicial</label>
+                					<input type="date" id="dataInicio" class="form-control">
+            					</div>
+
+            					<div class="col-md-3">
+                					<label>Data final</label>
+                					<input type="date" id="dataFim" class="form-control">
+            					</div>
+
+            					<div class="col-md-2 d-flex align-items-end">
+                					<button type="button" class="btn btn-danger" id="btnEncerrarFila">
+    									Encerrar Fila
+									</button>
+            					</div>
+
+        					</div>
+    					</div>
 					</div>
-				</section>
+				</fieldset>
 			</div>
+
+			<!-- MODAL CONFIRMAÇÃO -->
+			<div class="modal fade" id="modalConfirmarEncerramento" tabindex="-1" role="dialog" aria-hidden="true">
+  				<div class="modal-dialog modal-dialog-centered" role="document">
+    				<div class="modal-content">
+
+      					<div class="modal-header bg-danger">
+        					<h5 class="modal-title">
+          						<i class="fas fa-exclamation-triangle"></i> Confirmação
+        					</h5>
+        					<button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          						<span aria-hidden="true">&times;</span>
+        					</button>
+      					</div>
+
+      					<div class="modal-body">
+        					<p id="textoConfirmacaoEncerrarFila">
+          						Tem certeza que deseja <strong>encerrar a fila</strong> no período informado?
+        					</p>
+        					<p class="text-danger">
+          						<i class="fas fa-exclamation-circle"></i>
+          						Essa ação é <strong>irreversível</strong>.
+        					</p>
+      					</div>
+
+						<div class="modal-footer">
+        					<button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+        					<button type="button" class="btn btn-danger" id="btnConfirmarEncerramento">Confirmar Encerramento</button>
+      					</div>
+
+    				</div>
+  				</div>
+			</div>
+
+			<div class="modal fade" id="modalInfoEncerramento" tabindex="-1" role="dialog">
+  				<div class="modal-dialog modal-dialog-centered" role="document">
+    				<div class="modal-content">
+
+      					<div class="modal-header bg-info">
+        					<h5 class="modal-title">
+          						<i class="fas fa-info-circle"></i> 
+								<span id="tituloInfoEncerramento">Atenção</span>
+        					</h5>
+        					<button type="button" class="close text-white" data-dismiss="modal">
+          						<span>&times;</span>
+        					</button>
+      					</div>
+
+      					<div class="modal-body">
+        					<p id="textoInfoEncerramento"></p>
+      					</div>
+
+      					<div class="modal-footer">
+        					<button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+      					</div>
+
+    				</div>
+  				</div>
+			</div>
+		
+
+			<!-- MODAL SUCESSO -->
+			<div class="modal fade" id="modalSucessoEncerramento" tabindex="-1" role="dialog" aria-hidden="true">
+  				<div class="modal-dialog modal-dialog-centered" role="document">
+    				<div class="modal-content">
+
+      					<div class="modal-header bg-success">
+        					<h5 class="modal-title">
+          						<i class="fas fa-check-circle"></i> Sucesso
+        					</h5>
+        					<button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          						<span aria-hidden="true">&times;</span>
+        					</button>
+      					</div>
+
+      					<div class="modal-body">
+        					<p id="textoSucessoEncerramento">Fila encerrada com sucesso.</p>
+      					</div>
+
+      					<div class="modal-footer">
+        					<button type="button" class="btn btn-success" data-dismiss="modal">OK</button>
+      					</div>
+
+    				</div>
+  				</div>
+			</div>
+
+
+			<section class="content">
+				<div class="container-fluid" id="container-tabelas">
+					<!-- As tabelas serão inseridas aqui dinamicamente -->
+				</div>
+			</section>
+		</div>
 
 			<!-- Scripts -->
 		<link rel="stylesheet" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
@@ -148,6 +289,7 @@
 		<script src="dist/js/websocketClient.js"></script>
 		<script src="plugins/toastr/toastr.min.js"></script>
 		<script src="dist/js/atendimento/atendimento-acompanhamento.js"></script>
+		<script src="dist/js/atendimento/atendimento-filtro-fila.js"></script>
 		</div>
 		<!--#INCLUDE file="footer.asp" -->
 	</body>

@@ -387,4 +387,136 @@ function renderizarTempoEspera(data) {
     `;
 }
 
+
+let _pendenteEncerramento = null;
+
+// Essa função é chamada lá embaixo no 'document.addEventListener'. Está relacionada ao botão "Encerrar fila"
+async function encerrarFila() {
+  const fila = document.getElementById('filtroFila')?.value;
+  const dataInicio = document.getElementById('dataInicio')?.value;
+  const dataFim = document.getElementById('dataFim')?.value;
+
+  if (!fila || !dataInicio || !dataFim) {
+    toastr.warning('Preencha todos os campos');
+    return;
+  }
+
+  if (dataFim < dataInicio) {
+    toastr.warning('A data final não pode ser menor que a data inicial');
+    return;
+  }
+
+  // data final não pode ser hoje
+  const hoje = new Date();
+  hoje.setHours(0,0,0,0);
+  const fim = new Date(dataFim + 'T00:00:00');
+  if (fim >= hoje) {
+    toastr.warning('O período não pode incluir a data de hoje. Selecione até ontem.');
+    return;
+  }
+
+  // 1) PREVIEW no servidor (antes de abrir a modal)
+  try {
+    const previewResp = await fetch('/HFBWeb_Emergencia/atendimento-acompanhamento-encerrar-fila.asp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        acao: 'preview',
+        codigo: fila,
+        dataInicio,
+        dataFim
+      })
+    });
+
+    const previewJson = await previewResp.json();
+
+    if (!previewJson.success) {
+      toastr.error(previewJson.message || 'Erro ao validar fila');
+      return;
+    }
+
+    const qtd = Number(previewJson.qtd || 0);
+
+    if (qtd <= 0) {
+      toastr.info('Não há registros de atendimento nesta fila no período escolhido.');
+      return;
+    }
+
+    // 2) Só agora guarda e abre a modal
+    _pendenteEncerramento = { fila, dataInicio, dataFim, qtd };
+
+    const elTexto = document.getElementById('textoConfirmacaoEncerrarFila');
+    if (elTexto) {
+      elTexto.innerHTML = `
+        Existem <b>${qtd}</b> atendimentos abertos no período.<br>
+        <span class="text-danger">Confirma encerrar a fila? Essa ação é irreversível.</span>
+      `;
+    }
+
+    $('#modalConfirmarEncerramento').modal('show');
+
+  } catch (err) {
+    console.error(err);
+    toastr.error('Erro inesperado ao validar fila');
+  }
+}
+
+// evento do botão "Confirmar Encerramento"
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('#btnConfirmarEncerramento');
+  if (!btn) return;
+
+  e.preventDefault();
+  $('#modalConfirmarEncerramento').modal('hide');
+
+  if (!_pendenteEncerramento) return;
+
+  try {
+    const response = await fetch('/HFBWeb_Emergencia/atendimento-acompanhamento-encerrar-fila.asp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        acao: 'executar',
+        codigo: _pendenteEncerramento.fila,
+        dataInicio: _pendenteEncerramento.dataInicio,
+        dataFim: _pendenteEncerramento.dataFim
+      })
+    });
+
+    const json = await response.json();
+
+    if (!json.success) {
+      // se o servidor acusar fila vazia, trate bonito
+      if (json.code === 'EMPTY_QUEUE') {
+        toastr.info('Não há registros de atendimento nesta fila no período escolhido.');
+      } else {
+        toastr.error(json.message || 'Erro ao executar encerramento');
+      }
+      return;
+    }
+
+    const elOk = document.getElementById('textoSucessoEncerramento');
+    if (elOk) elOk.innerText = 'Fila encerrada com sucesso!';
+    $('#modalSucessoEncerramento').modal('show');
+
+    atualizarTabelas();
+
+  } catch (err) {
+    console.error(err);
+    toastr.error('Erro inesperado ao encerrar fila');
+  } finally {
+    _pendenteEncerramento = null;
+  }
+});
+
+// fiz aqui por addEventListener pra evitar usar onclick no HTML
+document.addEventListener('DOMContentLoaded', () => {
+  const btnEncerrarFila = document.getElementById('btnEncerrarFila');
+
+  if (btnEncerrarFila) {
+    btnEncerrarFila.addEventListener('click', encerrarFila);
+  }
+});
+
+
 inicializar();
