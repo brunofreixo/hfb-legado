@@ -1,4 +1,6 @@
-<% @LANGUAGE = "VBSCRIPT" CodePage = "65001" %>
+<%
+@LANGUAGE = "VBSCRIPT" CodePage = "65001"
+%>
 <!--#INCLUDE file="db.asp" -->
 <!DOCTYPE HTML>
 <html>
@@ -180,9 +182,13 @@ epidemi = Request.Form("epidemi")
 
 														While Not rsqueryL.eof
 														%>
-															<option value="<%response.write rsqueryL("codigo")%>" <% If CInt(rsqueryL("codigo")) = CInt(saida) Then Response.Write "selected" End If %>> <% Response.Write rsqueryL("saida") %></option>
+															<option value="<%response.write rsqueryL("codigo")%>" <%
+ If CInt(rsqueryL("codigo")) = CInt(saida) Then Response.Write "selected" End If
+ %>> <%
+ Response.Write rsqueryL("saida")
+ %></option>
 														<%
-														  rsqueryL.MoveNext
+														rsqueryL.MoveNext
 														Wend
 														%>
 													</select>
@@ -215,11 +221,15 @@ epidemi = Request.Form("epidemi")
 													<label> </label>
 													<div class="custom-control custom-checkbox">
 														<input class="custom-control-input" type="checkbox" id="customCheckbox3" name="tipo" value="adulto"<%if instr(tipo,"adulto") > 0  then response.write "checked" end if%>>
-														<label for="customCheckbox3" class="custom-control-label"><% Response.Write "Adulto (>= 16 anos)" %></label>
+														<label for="customCheckbox3" class="custom-control-label"><%
+Response.Write "Adulto (>= 16 anos)"
+%></label>
 													</div>
 													<div class="custom-control custom-checkbox">
 														<input class="custom-control-input" type="checkbox" id="customCheckbox4" name="tipo" value="pediatria"<%if instr(tipo,"pediatria") > 0 then response.write "checked" end if%>>
-														<label for="customCheckbox4" class="custom-control-label"><% Response.Write "Pediatria (< 16 anos)" %></label>
+														<label for="customCheckbox4" class="custom-control-label"><%
+Response.Write "Pediatria (< 16 anos)"
+%></label>
 													</div>
 												</div>
 												
@@ -234,9 +244,13 @@ epidemi = Request.Form("epidemi")
 														<%
 														While Not rsquery.eof
 														%>
-															<option value="<%response.write rsquery("codigo")%>" <% If CInt(rsquery("codigo")) = CInt(origem) Then Response.Write "selected" End If %>><% Response.Write rsquery("origem") %></option>
+															<option value="<%response.write rsquery("codigo")%>" <%
+ If CInt(rsquery("codigo")) = CInt(origem) Then Response.Write "selected" End If
+ %>><%
+Response.Write rsquery("origem")
+%></option>
 														<%
-														  rsquery.MoveNext
+														rsquery.MoveNext
 														Wend
 														%>
 													</select>
@@ -262,9 +276,13 @@ epidemi = Request.Form("epidemi")
 
 														While Not rsquery.eof
 														%>
-															<option value="<%response.write rsquery("codigo")%>" <% If CInt(rsquery("codigo")) = CInt(unidade) Then Response.Write "selected" End If %>><% Response.Write rsquery("unidade") %></option>
+															<option value="<%response.write rsquery("codigo")%>" <%
+ If CInt(rsquery("codigo")) = CInt(unidade) Then Response.Write "selected" End If
+ %>><%
+Response.Write rsquery("unidade")
+%></option>
 														<%
-														  rsquery.MoveNext
+														rsquery.MoveNext
 														Wend
 														%>
 													</select>
@@ -273,14 +291,18 @@ epidemi = Request.Form("epidemi")
 													<br>
 													<button class="btn btn-info">Filtrar</button>
 												</div>
-												<% If Exibe_recurso(recursos, "check-epidemio") Then 'VERIFICAR RECURSO HABILITADO %>
+												<%
+												If Exibe_recurso(recursos, "check-epidemio") Then 'VERIFICAR RECURSO HABILITADO
+												%>
 													<div class="col-md-6" align="right">
 														<div class="custom-control custom-checkbox">
 															<input class="custom-control-input" type="checkbox" id="checkEpidemi" name="epidemi" value="sim"<%if epidemi <> "" then response.write "checked" end if%>>
 															<label for="checkEpidemi" class="custom-control-label">Relat. Epidemio.</label>
 														</div>
 													</div>
-												<% End If %>
+												<%
+												End If
+												%>
 
 											</div>
 										</fieldset>
@@ -318,27 +340,43 @@ epidemi = Request.Form("epidemi")
 							<table id="example1" class="table table-bordered table-striped display">
 							  <thead>
 								<tr>
-									<% If dados = "entrada" Then %>
+									<%
+									If dados = "entrada" Then
+									%>
 									  <th>Data Ent.</th>
 									  <th>Hora Ent.</th>
-									<% Else %>
+									<%
+									Else
+									%>
 									  <th>Data Des.</th>
 									  <th>Hora Des.</th>
-									<% End If %>
+									<%
+									End If
+									%>
 									  <th>Paciente</th>
 									  <th>Class. Risco</th>
 									  <th>Pront.</th>
 									  <th>Boletim</th>
-									<% If dados = "entrada" Then %>
+									<%
+									If dados = "entrada" Then
+									%>
 									  <th>Origem</th>
-									<% Else %>
+									<%
+									Else
+									%>
 									  <th>Destino</th>
-									<% End If %>
+									<%
+									End If
+									%>
 									  <th>Local</th>
 									
-									<% If epidemi = "" Then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO %>
+									<%
+									If epidemi = "" Then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO
+									%>
 									  <th>Detalhes</th>
-									<% Else %>
+									<%
+									Else
+									%>
 									    <th>evolucao</th>
 										<th>Sexo</th>
 										<th>Etnia</th>
@@ -346,7 +384,9 @@ epidemi = Request.Form("epidemi")
 										<th>Discriminador</th>
 										<th>CID Desfecho</th>
 										<th>Status Desfecho</th>
-									<% End If %>
+									<%
+									End If
+									%>
 								</tr>
 							  </thead>
 							  <tbody>
@@ -355,14 +395,24 @@ epidemi = Request.Form("epidemi")
 							  sqlstmt = sqlstmt & "WITH " & vbCrLf
 
 							  sqlstmt = sqlstmt & "ult_evolucao AS ( " & vbCrLf
-							  sqlstmt = sqlstmt & "  SELECT cod_movimentacao, evolucao " & vbCrLf
+							  sqlstmt = sqlstmt & "  SELECT " & vbCrLf
+							  sqlstmt = sqlstmt & "    cod_movimentacao, " & vbCrLf
+							  sqlstmt = sqlstmt & "    evolucao " & vbCrLf
 							  sqlstmt = sqlstmt & "  FROM ( " & vbCrLf
-							  sqlstmt = sqlstmt & "    SELECT e.cod_movimentacao, e.evolucao, " & vbCrLf
-							  sqlstmt = sqlstmt & "           ROW_NUMBER() OVER (PARTITION BY e.cod_movimentacao ORDER BY e.evolucao DESC, e.codigo DESC) AS rn " & vbCrLf
+							  sqlstmt = sqlstmt & "    SELECT " & vbCrLf
+							  sqlstmt = sqlstmt & "      e.cod_movimentacao, " & vbCrLf
+							  sqlstmt = sqlstmt & "      e.evolucao, " & vbCrLf
+							  sqlstmt = sqlstmt & "      ROW_NUMBER() OVER ( " & vbCrLf
+							  sqlstmt = sqlstmt & "        PARTITION BY e.cod_movimentacao " & vbCrLf
+							  sqlstmt = sqlstmt & "        ORDER BY " & vbCrLf
+							  sqlstmt = sqlstmt & "          STR_TO_DATE(CONCAT(e.data, ' ', e.hora), '%d/%m/%Y %H:%i') DESC, " & vbCrLf
+							  sqlstmt = sqlstmt & "          e.codigo DESC " & vbCrLf
+							  sqlstmt = sqlstmt & "      ) AS rn " & vbCrLf
 							  sqlstmt = sqlstmt & "    FROM movimentacao_evolucao e " & vbCrLf
 							  sqlstmt = sqlstmt & "  ) x " & vbCrLf
 							  sqlstmt = sqlstmt & "  WHERE rn = 1 " & vbCrLf
 							  sqlstmt = sqlstmt & "), " & vbCrLf
+
 
 							  sqlstmt = sqlstmt & "ult_unidade AS ( " & vbCrLf
 							  sqlstmt = sqlstmt & "  SELECT cod_movimentacao, cod_unidade, cod_leito " & vbCrLf
@@ -446,6 +496,17 @@ epidemi = Request.Form("epidemi")
 							  sqlstmt = sqlstmt & "  M.hora_fim, " & vbCrLf
 							  sqlstmt = sqlstmt & "  M.data_saida, " & vbCrLf
 							  sqlstmt = sqlstmt & "  M.hora_saida, " & vbCrLf
+
+							  If epidemi = "sim" Then
+							    sqlstmt = sqlstmt & "  UE.evolucao AS evolucao, " & vbCrLf
+							    sqlstmt = sqlstmt & "  P.sexo, " & vbCrLf
+							    sqlstmt = sqlstmt & "  P.etnia, " & vbCrLf
+							    sqlstmt = sqlstmt & "  QP.queixa, " & vbCrLf
+							    sqlstmt = sqlstmt & "  C.cid, " & vbCrLf
+							    sqlstmt = sqlstmt & "  C.descricao, " & vbCrLf
+							  End If
+
+
 							  sqlstmt = sqlstmt & "  CASE WHEN EF.tem_medica = 1 THEN 'evolucao medica' ELSE 'sem evolucao medica' END AS evolucao_medica, " & vbCrLf
 							  sqlstmt = sqlstmt & "  CASE WHEN EF.tem_enfermagem = 1 THEN 'evolucao enfermagem' ELSE 'sem evolucao enfermagem' END AS evolucao_enfermagem, " & vbCrLf
 							  sqlstmt = sqlstmt & "  CASE " & vbCrLf
@@ -461,6 +522,14 @@ epidemi = Request.Form("epidemi")
 							  sqlstmt = sqlstmt & "LEFT JOIN leitos L ON L.codigo = UU.cod_leito " & vbCrLf
 							  sqlstmt = sqlstmt & "LEFT JOIN origens O ON O.codigo = M.cod_origem " & vbCrLf
 							  sqlstmt = sqlstmt & "LEFT JOIN saidas S ON S.codigo = M.cod_saida " & vbCrLf
+								sqlstmt = sqlstmt & "LEFT JOIN ult_evolucao UE ON UE.cod_movimentacao = M.codigo " & vbCrLf
+
+
+							  If epidemi = "sim" Then
+							    sqlstmt = sqlstmt & "LEFT JOIN cid C ON C.codigo = M.cod_cid_saida " & vbCrLf
+							    sqlstmt = sqlstmt & "LEFT JOIN queixa_principal QP ON QP.codigo = M.cod_queixa " & vbCrLf
+							  End If
+
 							  sqlstmt = sqlstmt & "LEFT JOIN evo_flags EF ON EF.cod_movimentacao = M.codigo " & vbCrLf
 							  sqlstmt = sqlstmt & "LEFT JOIN mov_5d_evolucao E5 ON E5.cod_movimentacao = M.codigo " & vbCrLf
 							  sqlstmt = sqlstmt & "LEFT JOIN mov_5d_parecer PA5 ON PA5.cod_movimentacao = M.codigo " & vbCrLf
@@ -525,7 +594,6 @@ epidemi = Request.Form("epidemi")
 
 							  sqlstmt = sqlstmt & "ORDER BY STR_TO_DATE(M.data_entrada, '%d/%m/%Y') DESC " & vbCrLf
 
-							  ' Se você quiser limitar como antes:
 							  ' sqlstmt = sqlstmt & " LIMIT 1000 " & vbCrLf
 
 
@@ -590,67 +658,147 @@ epidemi = Request.Form("epidemi")
 							    End If
 							  %>
 								<tr>
-									<% If dados = "entrada" Then %>
-									  <td><% Response.Write Mid(rsquery("data_entrada"), 7, 4) & "-" & Mid(rsquery("data_entrada"), 4, 2) & "-" & Mid(rsquery("data_entrada"), 1, 2) %></td>
-									  <td><% Response.Write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")" %></td>
-									<% Else %>
-									  <td><% Response.Write Mid(rsquery("data_fim"), 7, 4) & "-" & Mid(rsquery("data_fim"), 4, 2) & "-" & Mid(rsquery("data_fim"), 1, 2) %></td>
-									  <td><% Response.Write rsquery("hora_fim") %></td>
-									<% End If %>
-									  <td><% Response.Write rsquery("nome") %></td>
-									  <td><span class="badge badge-<%response.write corclass%>"><% Response.Write rsquery("classificacao") %></span></td>
-									  <td><% Response.Write rsquery("prontuario") %></td>
-									  <td><% Response.Write rsquery("boletim") %></td>
-									<% If dados = "entrada" Then %>
-									  <td><% Response.Write rsquery("origem") %></td>
-									<% Else %>
-									  <td><% Response.Write rsquery("saida") %></td>
-									<% End If %>
-									<td><% Response.Write rsquery("unidade") & " - " & rsquery("leito") %></td>
+									<%
+									If dados = "entrada" Then
+									%>
+									  <td><%
+Response.Write Mid(rsquery("data_entrada"), 7, 4) & "-" & Mid(rsquery("data_entrada"), 4, 2) & "-" & Mid(rsquery("data_entrada"), 1, 2)
+%></td>
+									  <td><%
+Response.Write rsquery("hora_entrada") & "(" & rsquery("turno_entrada") & ")"
+%></td>
+									<%
+									Else
+									%>
+									  <td><%
+Response.Write Mid(rsquery("data_fim"), 7, 4) & "-" & Mid(rsquery("data_fim"), 4, 2) & "-" & Mid(rsquery("data_fim"), 1, 2)
+%></td>
+									  <td><%
+Response.Write rsquery("hora_fim")
+%></td>
+									<%
+									End If
+									%>
+									  <td><%
+Response.Write rsquery("nome")
+%></td>
+									  <td><span class="badge badge-<%response.write corclass%>"><%
+Response.Write rsquery("classificacao")
+%></span></td>
+									  <td><%
+Response.Write rsquery("prontuario")
+%></td>
+									  <td><%
+Response.Write rsquery("boletim")
+%></td>
+									<%
+									If dados = "entrada" Then
+									%>
+									  <td><%
+Response.Write rsquery("origem")
+%></td>
+									<%
+									Else
+									%>
+									  <td><%
+Response.Write rsquery("saida")
+%></td>
+									<%
+									End If
+									%>
+									<td><%
+Response.Write rsquery("unidade") & " - " & rsquery("leito")
+%></td>
 									
-									<% If epidemi = "" Then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO %>
+									<%
+									If epidemi = "" Then 'CASO RELATÓRIO EPIDEMIOLOGIA MARCADO
+									%>
 									  <td>
 										<div class="custom-control custom-radio">
 											<div class="tooltip-container">
 												<input class="custom-control-input custom-control-input-<%response.write cor%>" type="radio" checked>
 												<label class="custom-control-label"></label>
-												<span class="tooltip"><% Response.Write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida") %></span>
+												<span class="tooltip"><%
+Response.Write "Entrada: " & rsquery("data_entrada") & " " & rsquery("hora_entrada") & "<BR>Saída: " & rsquery("data_fim") & " " & rsquery("hora_saida")
+%></span>
 											</div>
-											<% If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then %>
-												<% If rsquery("data_fim") = "" Or IsNull(rsquery("data_fim")) Then %>
+											<%
+											If Exibe_recurso(recursos, "exibe-andamento-desfecho") Then
+											%>
+												<%
+												If rsquery("data_fim") = "" Or IsNull(rsquery("data_fim")) Then
+												%>
 													<a href="movimentacao-andamento.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-info btn-sm"><i class="fas fa-edit fa-fw"></i></a>
-												<% End If %>
-											<% End If %>
+												<%
+												End If
+												%>
+											<%
+											End If
+											%>
 											<a href="movimentacao-ver.asp?pid=<%response.write rsquery("codigo")%>" class="btn btn-primary btn-sm"><i class="fas fa-file-alt fa-fw"></i></a>
-											<% If rsquery("evolucao_medica") = "evolucao medica" Then %>
+											<%
+											If rsquery("evolucao_medica") = "evolucao medica" Then
+											%>
 												<a><i class="fas fa-notes-medical text-medico"></i></a>
-											<% End If %>
-											<% If rsquery("evolucao_enfermagem") = "evolucao enfermagem" Then %>
+											<%
+											End If
+											%>
+											<%
+											If rsquery("evolucao_enfermagem") = "evolucao enfermagem" Then
+											%>
 												<a><i class="fas fa-notes-medical text-enfermeiro"></i></a>
-											<% End If %>
-											<% If rsquery("status_movimentacao") = "SEM_MOVIMENTACAO" Then %>
+											<%
+											End If
+											%>
+											<%
+											If rsquery("status_movimentacao") = "SEM_MOVIMENTACAO" Then
+											%>
 												<a><i class="fas fa-hourglass-half" style="color: gold;"></i></a>
-											<% End If %>
-											<% If rsquery("status_notificacao") = "COM_NOTIFICACAO" Then %>
+											<%
+											End If
+											%>
+											<%
+											If rsquery("status_notificacao") = "COM_NOTIFICACAO" Then
+											%>
 												<a><i class="fas fa-fist-raised " style="color: #dc3545;"></i></a>
-											<% End If %>
+											<%
+											End If
+											%>
 										</div>
 									  </td>
-									<% Else %>
-									    <td><% Response.Write rsquery("evolucao") %></td>
-										<td><% Response.Write rsquery("sexo") %></td>
-										<td><% Response.Write rsquery("etnia") %></td>
-										<td><% Response.Write IdadeAnosMeses(rsquery("data_nasc"), wDataAtual) %></td>
-										<td><% Response.Write rsquery("queixa") %></td>
-										<td><% Response.Write rsquery("cid") & " - " & rsquery("descricao") %></td>
-										<td><% Response.Write rsquery("saida") %></td>
-									<% End If %>
+									<%
+									Else
+									%>
+										<td><%
+Response.Write rsquery("evolucao")
+%></td>
+										<td><%
+Response.Write rsquery("sexo")
+%></td>
+										<td><%
+Response.Write rsquery("etnia")
+%></td>
+										<td><%
+Response.Write IdadeAnosMeses(rsquery("data_nasc"), wDataAtual)
+%></td>
+										<td><%
+Response.Write rsquery("queixa")
+%></td>
+										<td><%
+Response.Write rsquery("cid") & " - " & rsquery("descricao")
+%></td>
+										<td><%
+Response.Write rsquery("saida")
+%></td>
+									<%
+									End If
+									%>
 								</tr>
 							  <%
-							    x = x + 1
-							    rsquery.MoveNext
-							    Response.Flush
-							    Response.clear
+							  x = x + 1
+							  rsquery.MoveNext
+							  Response.Flush
+							  Response.clear
 							  Wend
 							  %>
 							 </tbody>
