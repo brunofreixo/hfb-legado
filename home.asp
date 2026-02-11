@@ -2,6 +2,14 @@
 
 <!--#INCLUDE file="db.asp" -->
 <!--#INCLUDE file="anti-cache.asp" -->
+
+<%
+  Dim recursosHome
+  recursosHome = List_recursos("home.asp", Session("codigo_perfil"))
+%>
+
+
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -162,6 +170,7 @@
             
             <div class="row">
             
+            <% If Exibe_recurso(recursos, "exibir-pacientes") Then %>
               <div class="col-lg-3 col-6">
                 <a href="paciente.asp" class="dash-card">
                   <div class="small-box bg-info">
@@ -173,7 +182,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>
 
+            <% If Exibe_recurso(recursos, "exibir-boletins") Then %>
               <div class="col-lg-3 col-6">
                 <a href="boletim.asp" class="dash-card">
                   <div class="small-box bg-warning">
@@ -185,7 +196,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
 
+            <% If Exibe_recurso(recursos, "exibir-movimentacoes") Then %>
               <div class="col-lg-3 col-6">
                 <a href="movimentacao.asp" class="dash-card">
                   <div class="small-box bg-danger">
@@ -197,7 +210,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
 
+            <% If Exibe_recurso(recursos, "exibir-pareceres") Then %>
               <div class="col-lg-3 col-6">
                 <a href="parecer.asp" class="dash-card">
                   <div class="small-box bg-secondary">
@@ -209,11 +224,13 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
             
             </div>
 
             <div class="row">
 
+            <% If Exibe_recurso(recursos, "exibir-internacoes") Then %>
               <div class="col-lg-3 col-6">
                 <a href="internacao.asp" class="dash-card">
                   <div class="small-box bg-primary">
@@ -225,7 +242,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
 
+            <% If Exibe_recurso(recursos, "exibir-mapa-leitos") Then %>
               <div class="col-lg-3 col-6">
                 <a href="movimentacao-leito.asp" class="dash-card">
                   <div class="small-box bg-teal">
@@ -237,7 +256,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
 
+            <% If Exibe_recurso(recursos, "exibir-fila-de-atendimento") Then %>
               <div class="col-lg-3 col-6">
                 <a href="atendimento.asp" class="dash-card">
                   <div class="small-box bg-gradient-info text-white">
@@ -249,7 +270,9 @@
                   </div>
                 </a>
               </div>
+            <% End If %>
 
+            <% If Exibe_recurso(recursos, "exibir-configuracoes-de-fila-atendimento") Then %>
               <div class="col-lg-3 col-6">
                 <a href="atendimento-acompanhamento.asp" class="dash-card">
                   <div class="small-box bg-gradient-info text-white">
@@ -261,6 +284,35 @@
                   </div>
                 </a>
               </div>
+            <% End If %>  
+
+            <% If Exibe_recurso(recursos, "exibir-paineis-de-atendimento") Then %>
+              <div class="col-lg-3 col-6">
+                <a href="atendimento-paineis-acolhimento.asp" class="dash-card">
+                  <div class="small-box bg-gradient-info text-white">
+                    <div class="inner">
+                      <h4>Paineis de Acolhimento</h4>
+                      <p>Chamada de pacientes</p>
+                    </div>
+                    <div class="icon"><i class="fa-solid fa-person"></i></div>
+                  </div>
+                </a>
+              </div>
+            <% End If %>
+
+            <% If Exibe_recurso(recursos, "exibir-paineis-de-atendimento") Then %>
+              <div class="col-lg-3 col-6">
+                <a href="atendimento-paineis-chamada.asp" class="dash-card">
+                  <div class="small-box bg-gradient-info text-white">
+                    <div class="inner">
+                      <h4>Paineis de Chamada</h4>
+                      <p>Acompanhe os chamados realizados</p>
+                    </div>
+                    <div class="icon"><i class="fa-solid fa-person"></i></div>
+                  </div>
+                </a>
+              </div>
+            <% End If %>
 
             </div>
           </div>

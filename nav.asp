@@ -1,11 +1,12 @@
 <!--#INCLUDE file="alert.asp" -->
 
  <%
-' 'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
-' 'Esse "common.asp" deve ter uma série de verificações para evitar reimportar páginas de maneira repetida
-' 'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
-' 'em todas as páginas.
-' %>
+ ' 'TODO: Esse tipo de lógica deveria estar em um arquivo "common.asp" ou algo do genero, importado em todos os asps.
+ ' 'Esse "common.asp" deve ter uma série de verificações para evitar reimportar páginas de maneira repetida
+ ' 'Digo isso pois jamais pensaria em procurar a verificação da session ativa no "nav.asp", mesmo que ele esteja
+ ' 'em todas as páginas.
+ '
+ %>
 
   <!-- Navbar -->
   <nav class="main-header navbar navbar-expand navbar-white navbar-light">
@@ -21,34 +22,42 @@
         <!-- Right navbar links -->
     </ul>
     <ul class="navbar-nav ml-auto">
-      <%If session("usuario") = "bruno.barreto" or session("usuario") = "ramon.xavier" or session("usuario") = "andre.santos" or session("usuario") = "pericles.pilger" or session("usuario") = "andre.barros" or session("usuario") = "veronica.costa" Then 'VERIFICAR RECURSO HABILITADO%>
+      <%
+        If Session("usuario") = "bruno.barreto" Or Session("usuario") = "ramon.xavier" Or Session("usuario") = "andre.santos" Or Session("usuario") = "pericles.pilger" Or Session("usuario") = "andre.barros" Or Session("usuario") = "veronica.costa" Then 'VERIFICAR RECURSO HABILITADO
+      %>
         <li class="nav-item">
           <%
-          if request.form("perfil") <> "" then
-            session("codigo_perfil") = cint(request.form("perfil"))
-          end if
+          If Request.Form("perfil") <> "" Then
+            Session("codigo_perfil") = CInt(Request.Form("perfil"))
+          End If
           %>
           <form name="atualiza_perfil" method="post">
             <select name="perfil" class="form-control" onchange="this.form.submit();">
               <%
               abre_conexao()
-              
+
               sqlPer = "select codigo, nome from perfil order by nome"
-              set rsPer = conn.execute(sqlPer)
-              
-              while not rsPer.eof
+              Set rsPer = conn.execute(sqlPer)
+
+              While Not rsPer.eof
               %>
-                <option value="<%response.write rsPer("codigo")%>" <%if rsPer("codigo") = session("codigo_perfil") then response.write "selected" end if%>><%response.write rsPer("nome")%></option>
+                <option value="<%response.write rsPer("codigo")%>" <%
+   If rsPer("codigo") = Session("codigo_perfil") Then Response.Write "selected" End If
+ %>><%
+  Response.Write rsPer("nome")
+%></option>
               <%
-              rsPer.movenext
-              wend
-              
+              rsPer.MoveNext
+              Wend
+
               fecha_conexao()
               %>
             </select>
           </form>
         </li>
-      <%end if%>
+      <%
+        End If
+      %>
       <li style="cursor: pointer;"class="nav-item text-center">
         <a class="nav-link" data-toggle="modal" data-target="#modal-funcoes">
           <i class="fas fa-book"></i><br>
